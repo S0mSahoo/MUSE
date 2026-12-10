@@ -5,7 +5,6 @@
  * open-unmix vocal mask (see [VocalTracker]), both over the head and tail of
  * the track, which is the only part a transition ever reads.
  *
- * Copyright (C) 2026 Kushagra Singh
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -1559,7 +1558,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
     }
 
     private companion object {
-        const val TAG = "BitChordTrackAnalyzer"
+        const val TAG = "MuseTrackAnalyzer"
 
         /**
          * What an unmeasured instant reads as. Below the policy's VOCAL_ACTIVE_THRESHOLD by

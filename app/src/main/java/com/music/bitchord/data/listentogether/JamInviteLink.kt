@@ -13,20 +13,19 @@ data class ParsedJamInvite(
     val serverUrl: String? = null,
 )
 
-/** Relays a BitChord web or scheme invite from [com.music.bitchord.MainActivity] to Compose. */
+/** Relays a Muse invite from [com.music.bitchord.MainActivity] to Compose. */
 object JamInviteLink {
 
-    const val ORIGIN = "https://bitchord.kushagrasingh.in"
+    const val ORIGIN = ""
 
     private const val EXTRA_CONSUMED = "bitchord.jamInviteConsumed"
-    private const val HOST = "bitchord.kushagrasingh.in"
     private const val CUSTOM_SCHEME = "bitchord"
     private const val CUSTOM_HOST = "party"
 
     private val _pending = MutableStateFlow<ParsedJamInvite?>(null)
     val pending: StateFlow<ParsedJamInvite?> = _pending.asStateFlow()
 
-    /** Reads a web invite from a cold launch or a new intent on the existing task. */
+    /** Reads an invite from a cold launch or a new intent on the existing task. */
     fun consume(intent: Intent?): Boolean {
         if (
             intent == null ||
@@ -44,14 +43,10 @@ object JamInviteLink {
         _pending.value = null
     }
 
-    /** Returns the normalized party code only for the public invite URL shape. */
+    /** Returns the normalized party code from an invite. */
     fun parse(value: String?): String? = parseInvite(value)?.code
 
-    /**
-     * Parses an incoming invite:
-     * 1. bitchord://party/<CODE>?server=<SERVER>
-     * 2. https://bitchord.kushagrasingh.in/invite/<CODE>?server=<SERVER>
-     */
+    /** Parses an incoming `bitchord://party/<CODE>?server=<SERVER>` invite. */
     fun parseInvite(value: String?): ParsedJamInvite? {
         val uri = runCatching { URI(value ?: return null) }.getOrNull() ?: return null
         val scheme = uri.scheme?.lowercase() ?: return null
@@ -67,23 +62,12 @@ object JamInviteLink {
             return ParsedJamInvite(code = code, serverUrl = server)
         }
 
-        // 2. Official web domain: https://bitchord.kushagrasingh.in/invite/<CODE>
-        if (scheme == "https" && host == HOST) {
-            val match = INVITE_PATH.matchEntire(uri.path.orEmpty()) ?: return null
-            val code = match.groupValues[1].uppercase()
-            return ParsedJamInvite(code = code, serverUrl = server)
-        }
-
         return null
     }
 
     fun url(code: String, customServer: String? = null): String {
         val base = customServer?.trim()?.trimEnd('/')
-        return if (!base.isNullOrBlank() && !base.equals(ORIGIN, ignoreCase = true)) {
-            "$base/invite/${code.uppercase()}"
-        } else {
-            "$ORIGIN/invite/${code.uppercase()}"
-        }
+        return if (!base.isNullOrBlank()) "$base/invite/${code.uppercase()}" else schemeUrl(code)
     }
 
     fun schemeUrl(code: String, customServer: String? = null): String {
@@ -124,6 +108,5 @@ object JamInviteLink {
         return withScheme
     }
 
-    private val INVITE_PATH = Regex("""/invite/([A-Za-z0-9]{${ListenTogether.CODE_LENGTH}})""")
 }
 

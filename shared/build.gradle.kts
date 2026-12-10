@@ -13,18 +13,8 @@ kotlin {
         }
     }
 
-    jvm {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
-        }
-    }
-
-    // Android and desktop are both JVM, but the default hierarchy gives them no source set in
-    // common.
-    applyDefaultHierarchyTemplate()
-
     sourceSets {
-        val jvmSharedMain by creating {
+        val androidSharedMain by creating {
             dependsOn(commonMain.get())
             dependencies {
                 // Compile-only: the two applications supply the runtime artifact themselves.
@@ -47,8 +37,7 @@ kotlin {
                 compileOnly("com.github.TeamNewPipe:NewPipeExtractor:v0.26.3")
             }
         }
-        androidMain.get().dependsOn(jvmSharedMain)
-        jvmMain.get().dependsOn(jvmSharedMain)
+        androidMain.get().dependsOn(androidSharedMain)
 
         commonMain.dependencies {
             // Models in this module intentionally have no Android or Compose dependency.
@@ -56,9 +45,6 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
-        }
-        jvmTest.dependencies {
-            implementation("com.squareup.okhttp3:mockwebserver:5.3.2")
         }
     }
 }

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">dianalisis</string>
-    <string name="analysis_in_progress">menganalisis…</string>
-    <string name="analysis_refining">dianalisis, menyempurnakan…</string>
+    <string name="analysis_in_progress">menganalisisâ€¦</string>
+    <string name="analysis_refining">dianalisis, menyempurnakanâ€¦</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">Automix · lagu ini: %1$s · berikutnya: %2$s</string>
+    <string name="automix_analysis_status">Automix Â· lagu ini: %1$s Â· berikutnya: %2$s</string>
     <string name="automix_not_supported_video">Automix tidak didukung pada lagu video</string>
     <string name="automix_stopped_in_party">Automix: dihentikan saat Dengar bersama</string>
     <string name="autoplay">AutoPlay</string>
@@ -18,7 +18,7 @@
     <string name="cancel">Batal</string>
     <string name="cast">Cast</string>
     <string name="cast_casting">Casting</string>
-    <string name="cast_connecting">Connecting…</string>
+    <string name="cast_connecting">Connectingâ€¦</string>
     <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$d kanal</string>
     <string name="choose_lyrics_provider">Pilih penyedia lirik</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">Tutup lirik</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ dari %1$s</string>
+    <string name="downgraded_from">â†“ dari %1$s</string>
     <string name="drag_to_reorder">Seret untuk mengatur ulang urutan</string>
     <string name="failed">Gagal</string>
     <string name="hi_res_lossless">Hi-Res Lossless</string>
@@ -36,14 +36,14 @@
     <string name="instrumental">Instrumental</string>
     <string name="like">Suka</string>
     <string name="listen_together">Dengar bersama</string>
-    <string name="listen_together_away">Sedang menjauh — tempatnya ditahan</string>
+    <string name="listen_together_away">Sedang menjauh â€” tempatnya ditahan</string>
     <string name="listen_together_host">Tuan rumah</string>
-    <string name="listen_together_in_party">Dalam pesta · %1$s</string>
+    <string name="listen_together_in_party">Dalam pesta Â· %1$s</string>
     <string name="listen_together_jam">Sesi %1$s</string>
     <string name="listen_together_jam_unnamed">Mendengar bersama</string>
     <string name="listen_together_manage">Kelola</string>
     <string name="listen_together_open">Dengar bersama</string>
-    <string name="listen_together_open_count">Mendengar bersama · %1$d</string>
+    <string name="listen_together_open_count">Mendengar bersama Â· %1$d</string>
     <string name="listen_together_you">Kamu</string>
     <string name="mixing">Mixing</string>
     <string name="lossless">Lossless</string>
@@ -83,8 +83,8 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">Penyedia saat ini</string>
-    <string name="lyrics_provider_fetching">Mengambil lirik…</string>
-    <string name="lyrics_provider_found">Lirik ditemukan · Ketuk untuk memakai</string>
+    <string name="lyrics_provider_fetching">Mengambil lirikâ€¦</string>
+    <string name="lyrics_provider_found">Lirik ditemukan Â· Ketuk untuk memakai</string>
     <string name="lyrics_provider_not_fetched">Ketuk untuk mengambil</string>
     <string name="lyrics_provider_not_found">Lirik tidak ditemukan</string>
     <string name="lyrics_romanization_unavailable">Romanisasi tidak tersedia untuk lirik ini</string>
@@ -114,13 +114,13 @@
     <string name="repeat_off">Ulangi nonaktif</string>
     <string name="repeat_one">Ulangi satu</string>
     <string name="romanize_lyrics">Romanisasi lirik</string>
-    <string name="romanizing_lyrics">Meromanisasi lirik…</string>
+    <string name="romanizing_lyrics">Meromanisasi lirikâ€¦</string>
     <string name="show_original_lyrics">Tampilkan lirik asli</string>
     <string name="shuffle_off">Acak nonaktif</string>
     <string name="shuffle_on">Acak aktif</string>
     <string name="stereo">Stereo</string>
     <string name="translate_lyrics">Terjemahkan lirik</string>
-    <string name="translating_lyrics_to">Menerjemahkan ke %1$s…</string>
+    <string name="translating_lyrics_to">Menerjemahkan ke %1$sâ€¦</string>
     <string name="up_next">Berikutnya</string>
     <string name="upgrading_quality">Meningkatkan kualitas</string>
     <string name="waiting">menunggu</string>
@@ -129,7 +129,7 @@
     <string name="wired_headphones">Wired headphones</string>
     <string name="usb_audio">USB audio</string>
     <string name="hdmi_output">HDMI</string>
-    <string name="personal_phone">%1$s’s Phone</string>
+    <string name="personal_phone">%1$sâ€™s Phone</string>
     <string name="this_phone">This phone</string>
     <string name="albums">Album</string>
     <string name="artists">Artis</string>
@@ -149,8 +149,8 @@
     <string name="playlist">playlist</string>
     <string name="playlist_action">Playlist</string>
     <string name="playlists">Playlist</string>
-    <string name="recent_search_edit">Edit “%1$s”</string>
-    <string name="recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
+    <string name="recent_search_edit">Edit â€œ%1$sâ€</string>
+    <string name="recent_search_remove">Hapus â€œ%1$sâ€ dari pencarian terbaru</string>
     <string name="recent_searches">Pencarian terbaru</string>
     <string name="replay_subtitle">Lagu, artis, album, dan genre teratas Anda</string>
     <string name="retry">Coba lagi</string>
@@ -191,13 +191,13 @@
     <string name="subscriptions">Langganan</string>
     <string name="your_replay">Replay Anda</string>
     <string name="your_listening_experience">Pengalaman mendengarkan Anda</string>
-    <string name="default_replay_holder">Pendengar BitChord</string>
+    <string name="default_replay_holder">Pendengar Muse</string>
     <string name="member_since">Anggota sejak</string>
     <string name="import_spotify">Impor dari Spotify</string>
     <string name="import_spotify_subtitle">Dari tautan playlist</string>
     <string name="search_library_empty">Cari lagu di folder Musik Lokal Anda.</string>
     <string name="search_library_hint">Lagu, Artis, dan Album</string>
-    <string name="search_library_no_results">Tidak ada di Musik Lokal yang cocok dengan “%1$s”.</string>
+    <string name="search_library_no_results">Tidak ada di Musik Lokal yang cocok dengan â€œ%1$sâ€.</string>
     <string name="add_to_queue">Tambahkan ke antrean</string>
     <string name="queue_selected_count">%1$d dipilih</string>
     <string name="queue_select_all">Pilih semua</string>

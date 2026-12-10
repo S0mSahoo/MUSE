@@ -33,16 +33,11 @@ buildscript {
     }
 }
 /*
- * The version of the phone app and of the watch app that ships inside it, in
- * one place. The watch has to move with the phone: it is installed and updated
- * from the phone's own APK (see app/build.gradle.kts), and Android refuses an
- * update whose versionCode is lower than the one installed.
- *
- * No "v" in the name — the in-app updater reads it as a number; the "v" is the
- * release tag's alone.
+ * The Android app version, kept in one place. No "v" in the name — the in-app
+ * updater reads it as a number; the "v" is the release tag's alone.
  */
-extra["bitchordVersionCode"] = 43
-extra["bitchordVersionName"] = "1.10.1"
+extra["museVersionCode"] = 43
+extra["museVersionName"] = "1.10.1"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
@@ -58,19 +53,14 @@ extra["bitchordVersionName"] = "1.10.1"
  * the published 1.6.1 then matches it, isNewer() says no, and no prompt ever
  * comes. Blanking this line is the one step that turns a beta into a release,
  * so it is the one place to get right.
- *
- * The watch app carries the same marker. It needs no prompt logic of its own:
- * the phone compares the watch's installed APK with the one it carries, so a
- * beta watch app shows "Update available" as soon as the phone has the release.
  */
-extra["bitchordBetaSuffix"] = ""
+extra["museBetaSuffix"] = ""
 
 plugins {
     id("com.android.application") version "8.10.1" apply false
     id("com.android.library") version "8.10.1" apply false
     id("org.jetbrains.kotlin.android") version "2.3.20" apply false
     id("org.jetbrains.kotlin.multiplatform") version "2.3.20" apply false
-    id("org.jetbrains.kotlin.jvm") version "2.3.20" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.3.20" apply false
     id("org.jetbrains.kotlin.plugin.serialization") version "2.3.20" apply false
     id("org.jetbrains.compose") version "1.10.3" apply false

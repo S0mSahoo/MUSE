@@ -204,7 +204,7 @@ class DownloadTestReceiver : BroadcastReceiver() {
     private fun testSong() = Song(
         videoId = VIDEO_ID,
         title = "Process Death Fixture",
-        artist = "BitChord Test",
+        artist = "Muse Test",
         thumbnailUrl = null,
         durationText = "0:01",
     )

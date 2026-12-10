@@ -75,7 +75,7 @@ import kotlin.coroutines.coroutineContext
 @UnstableApi
 object AudioCache {
 
-    private const val TAG = "BitChord"
+    private const val TAG = "Muse"
 
     /**
      * The disk budget, straight from [AppSettings] — 512MB by default, roughly
@@ -424,17 +424,8 @@ object AudioCache {
      * The videoId behind a request. Playback asks through the custom scheme;
      * read-ahead builds the same URI, so both land on one cache entry.
      */
-    /**
-     * Marks a read made for the BitChord watch app. Its streams are capped below
-     * lossless — see [AppSettings.streamCeilingOverride] — and so are kept apart
-     * from this phone's own: a lossless file cached by the phone must never be
-     * what the watch is handed, and the other way round.
-     */
-    const val WATCH_READ_PARAM = "watch_read"
-
     private val keyFactory = CacheKeyFactory { spec ->
-        val key = phoneKey(spec)
-        if (spec.uri.getQueryParameter(WATCH_READ_PARAM) != null) "$key#watch" else key
+        phoneKey(spec)
     }
 
     private fun phoneKey(spec: androidx.media3.datasource.DataSpec): String =
@@ -1245,7 +1236,6 @@ object AudioCache {
         // A rendition of its own (an upgrade, a revert), the watch's capped
         // copy and Automix's Opus are none of this: each has its own entry.
         if (QualityUpgrade.cacheTag(uri) != null ||
-            uri.getQueryParameter(WATCH_READ_PARAM) != null ||
             AutomixAnalysisSource.requestsYouTubeOpus(
                 uri.getQueryParameter(AutomixAnalysisSource.OPUS_QUERY_PARAMETER),
             )

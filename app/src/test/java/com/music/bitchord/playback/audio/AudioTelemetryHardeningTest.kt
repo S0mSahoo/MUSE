@@ -1,5 +1,4 @@
 /*
- * Copyright (C) 2026 BitChord Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -56,7 +55,7 @@ class AudioTelemetryHardeningTest {
 
     @Test
     fun usbEndpointTelemetryDistinguishesExternal24BitDacFromAudioTrackClientFormat() {
-        // Kushagra hardware: USB device advertising PCM24 / 48000 Hz
+        // USB device advertising PCM24 / 48000 Hz
         val dac24Snapshot = AudioOutputStatus.Snapshot(
             deviceName = "External 24-bit DAC",
             routeKind = AudioRouting.Kind.USB,
