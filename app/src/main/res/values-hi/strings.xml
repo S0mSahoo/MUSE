@@ -138,7 +138,7 @@
     <string name="widget_previous">à¤ªà¤¿à¤›à¤²à¤¾</string>
     <string name="widget_artwork">à¤à¤²à¥à¤¬à¤® à¤†à¤°à¥à¤Ÿ</string>
     <string name="widget_nothing_played">à¤…à¤­à¥€ à¤¤à¤• à¤•à¥à¤› à¤¨à¤¹à¥€à¤‚ à¤šà¤²à¤¾à¤¯à¤¾ à¤—à¤¯à¤¾</string>
-    <string name="widget_open_bitchord">Muse à¤–à¥‹à¤²à¥‡à¤‚</string>
+    <string name="widget_open_muse">Muse à¤–à¥‹à¤²à¥‡à¤‚</string>
     <string name="widget_preview_title">à¤—à¤¾à¤¨à¥‡ à¤•à¤¾ à¤¶à¥€à¤°à¥à¤·à¤•</string>
     <string name="widget_preview_artist">à¤•à¤²à¤¾à¤•à¤¾à¤°</string>
     <string name="widget_pill_label">à¤…à¤­à¥€ à¤šà¤² à¤°à¤¹à¤¾ à¤¹à¥ˆ 4Ã—1</string>
@@ -335,7 +335,7 @@
     <string name="downloads_finished">à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ Â· à¤ªà¥‚à¤°à¥‡ à¤¹à¥à¤</string>
     <string name="downloading_progress">à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ Â· %1$d%%</string>
     <string name="starting">à¤¶à¥à¤°à¥‚ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ</string>
-    <string name="saved_to_bitchord_folder">Music/Muse à¤®à¥‡à¤‚ à¤¸à¥‡à¤µ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾</string>
+    <string name="saved_to_muse_folder">Music/Muse à¤®à¥‡à¤‚ à¤¸à¥‡à¤µ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾</string>
     <string name="nothing_downloading">à¤•à¥à¤› à¤­à¥€ à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹ à¤°à¤¹à¤¾</string>
     <string name="nothing_to_explore">à¤…à¤­à¥€ à¤à¤•à¥à¤¸à¤ªà¥à¤²à¥‹à¤° à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤•à¥à¤› à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆ</string>
     <string name="no_youtube_music_results">YouTube Music à¤¸à¥‡ à¤•à¥‹à¤ˆ à¤¨à¤¤à¥€à¤œà¥‡ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥‡</string>
@@ -684,7 +684,7 @@
     </plurals>
     <string name="no_local_albums">à¤¯à¤¹à¤¾à¤‚ à¤…à¤­à¥€ à¤¤à¤• à¤•à¥à¤› à¤­à¥€ à¤•à¤¿à¤¸à¥€ à¤à¤²à¥à¤¬à¤® à¤¯à¤¾ à¤ªà¥à¤²à¥‡à¤²à¤¿à¤¸à¥à¤Ÿ à¤•à¤¾ à¤¹à¤¿à¤¸à¥à¤¸à¤¾ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤ à¤ªà¥‚à¤°à¤¾ à¤à¤²à¥à¤¬à¤® à¤¯à¤¾ à¤ªà¥à¤²à¥‡à¤²à¤¿à¤¸à¥à¤Ÿ à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ à¤•à¤°à¥‡à¤‚ à¤”à¤° à¤¯à¤¹ à¤¯à¤¹à¤¾à¤‚ à¤¦à¤¿à¤–à¥‡à¤—à¤¾à¥¤</string>
     <string name="play_your_replay">à¤…à¤ªà¤¨à¤¾ Replay à¤šà¤²à¤¾à¤à¤‚</string>
-    <string name="counted_on_device_with_bitchord">à¤‡à¤¸ à¤¡à¤¿à¤µà¤¾à¤‡à¤¸ à¤ªà¤° Muse à¤•à¥‡ à¤¸à¤¾à¤¥ à¤—à¤¿à¤¨à¤¾ à¤—à¤¯à¤¾</string>
+    <string name="counted_on_device_with_muse">à¤‡à¤¸ à¤¡à¤¿à¤µà¤¾à¤‡à¤¸ à¤ªà¤° Muse à¤•à¥‡ à¤¸à¤¾à¤¥ à¤—à¤¿à¤¨à¤¾ à¤—à¤¯à¤¾</string>
     <string name="this_month">à¤‡à¤¸ à¤®à¤¹à¥€à¤¨à¥‡</string>
     <string name="this_year">à¤‡à¤¸ à¤¸à¤¾à¤²</string>
     <string name="all_time">à¤…à¤¬ à¤¤à¤•</string>

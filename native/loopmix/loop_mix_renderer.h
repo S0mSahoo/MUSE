@@ -18,7 +18,7 @@
 
 #include "signalsmith-stretch/signalsmith-stretch.h"
 
-namespace bitchord::loopmix {
+namespace muse::loopmix {
 
 /** A piecewise-linear automation curve over mix time (seconds since t0). */
 struct Envelope {
@@ -133,4 +133,4 @@ class Renderer {
   std::vector<float> mixLeft_, mixRight_;
 };
 
-}  // namespace bitchord::loopmix
+}  // namespace muse::loopmix

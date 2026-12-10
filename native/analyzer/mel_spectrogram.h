@@ -43,7 +43,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace bitchord::smart {
+namespace muse::smart {
 
 // The model's input rate. Audio at any other rate is refused rather than
 // resampled here, because resampling belongs upstream where the decoded
@@ -75,4 +75,4 @@ BeatSpectrogram ComputeBeatSpectrogram(
   double sample_rate
 );
 
-}  // namespace bitchord::smart
+}  // namespace muse::smart

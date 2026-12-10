@@ -133,7 +133,7 @@
     <string name="widget_previous">ä¸Šä¸€é¦–</string>
     <string name="widget_artwork">å°ˆè¼¯å°é¢</string>
     <string name="widget_nothing_played">å°šæœªæ’­æ”¾ä»»ä½•å…§å®¹</string>
-    <string name="widget_open_bitchord">é–‹å•Ÿ Muse</string>
+    <string name="widget_open_muse">é–‹å•Ÿ Muse</string>
     <string name="widget_preview_title">æ­Œæ›²æ¨™é¡Œ</string>
     <string name="widget_preview_artist">è—äºº</string>
     <string name="widget_pill_label">æ­£åœ¨æ’­æ”¾ 4Ã—1</string>
@@ -330,7 +330,7 @@
     <string name="downloads_finished">ä¸‹è¼‰ Â· å·²å®Œæˆ</string>
     <string name="downloading_progress">æ­£åœ¨ä¸‹è¼‰ Â· %1$d%%</string>
     <string name="starting">æ­£åœ¨é–‹å§‹</string>
-    <string name="saved_to_bitchord_folder">å·²å„²å­˜åˆ° Music/Muse</string>
+    <string name="saved_to_muse_folder">å·²å„²å­˜åˆ° Music/Muse</string>
     <string name="nothing_downloading">ç•¶å‰æ²’æœ‰ä¸‹è¼‰ä»»å‹™</string>
     <string name="nothing_to_explore">ç›®å‰æ²’æœ‰å¯æŽ¢ç´¢çš„å…§å®¹</string>
     <string name="no_youtube_music_results">YouTube Music æ²’æœ‰æœå°‹çµæžœ</string>
@@ -664,7 +664,7 @@
     </plurals>
     <string name="no_local_albums">é€™è£¡é‚„æ²’æœ‰ä»»ä½•å±¬æ–¼å°ˆè¼¯æˆ–æ’­æ”¾åˆ—è¡¨çš„å…§å®¹ã€‚ä¸‹è¼‰å®Œæ•´çš„å°ˆè¼¯æˆ–æ’­æ”¾åˆ—è¡¨å¾Œï¼Œå®ƒå€‘æœƒé¡¯ç¤ºåœ¨é€™è£¡ã€‚</string>
     <string name="play_your_replay">æ’­æ”¾ä½ çš„ Replay</string>
-    <string name="counted_on_device_with_bitchord">ç”± Muse åœ¨æ­¤è£ç½®ä¸Šçµ±è¨ˆ</string>
+    <string name="counted_on_device_with_muse">ç”± Muse åœ¨æ­¤è£ç½®ä¸Šçµ±è¨ˆ</string>
     <string name="this_month">æœ¬æœˆ</string>
     <string name="this_year">ä»Šå¹´</string>
     <string name="all_time">å…¨éƒ¨æ™‚é–“</string>

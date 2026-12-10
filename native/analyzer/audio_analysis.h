@@ -42,7 +42,7 @@
 #include <string>
 #include <vector>
 
-namespace bitchord::smart {
+namespace muse::smart {
 
 // Times are seconds, confidence/probability values are nominally in [0, 1],
 // and ordered event vectors use playback order unless stated otherwise.
@@ -146,4 +146,4 @@ TempoResult AnalyzeTempo(
   double audible_start
 );
 
-}  // namespace bitchord::smart
+}  // namespace muse::smart

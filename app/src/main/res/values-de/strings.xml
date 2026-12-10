@@ -138,7 +138,7 @@
     <string name="widget_previous">ZurÃ¼ck</string>
     <string name="widget_artwork">Albumcover</string>
     <string name="widget_nothing_played">Noch nichts wiedergegeben</string>
-    <string name="widget_open_bitchord">Muse Ã¶ffnen</string>
+    <string name="widget_open_muse">Muse Ã¶ffnen</string>
     <string name="widget_preview_title">Songtitel</string>
     <string name="widget_preview_artist">KÃ¼nstler</string>
     <string name="widget_pill_label">Wird wiedergegeben 4Ã—1</string>
@@ -335,7 +335,7 @@
     <string name="downloads_finished">Downloads Â· fertig</string>
     <string name="downloading_progress">Wird heruntergeladen Â· %1$d%%</string>
     <string name="starting">Wird gestartet</string>
-    <string name="saved_to_bitchord_folder">In Music/Muse gespeichert</string>
+    <string name="saved_to_muse_folder">In Music/Muse gespeichert</string>
     <string name="nothing_downloading">Nichts wird heruntergeladen</string>
     <string name="nothing_to_explore">Gerade nichts zu entdecken</string>
     <string name="no_youtube_music_results">Keine Ergebnisse von YouTube Music</string>
@@ -684,7 +684,7 @@
     </plurals>
     <string name="no_local_albums">Hier gehÃ¶rt noch nichts zu einem Album oder einer Playlist. Lade ein vollstÃ¤ndiges Album oder eine Playlist herunter, dann erscheint es hier.</string>
     <string name="play_your_replay">Dein Replay abspielen</string>
-    <string name="counted_on_device_with_bitchord">Auf diesem GerÃ¤t mit Muse gezÃ¤hlt</string>
+    <string name="counted_on_device_with_muse">Auf diesem GerÃ¤t mit Muse gezÃ¤hlt</string>
     <string name="this_month">Dieser Monat</string>
     <string name="this_year">Dieses Jahr</string>
     <string name="all_time">Gesamt</string>
