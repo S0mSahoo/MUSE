@@ -9,7 +9,6 @@ import com.music.muse.data.sources.SourceKind
 import com.music.muse.data.sources.SourceRegistry
 import com.music.muse.data.sources.StreamRequest
 import com.music.muse.data.sources.TrackMatcher
-import com.music.muse.data.sources.addon.AddonAuth
 import com.music.muse.data.sources.addon.AddonClient
 import com.music.muse.data.sources.addon.AddonException
 import com.music.muse.data.sources.addon.AddonQualityOption
@@ -64,9 +63,6 @@ class AddonSourceTest {
         // format never depends on what the machine running it can decode.
         DeviceCodecs.forced = true
         AppSettings.dolbyAtmos.value = true
-        // Every fixture manifest declares `museAuth`, as an up-to-date
-        // addon must. Attestation needs secure hardware, so this stands in.
-        AddonAuth.testHeaders = { _, _ -> mapOf(AddonAuth.TOKEN_HEADER to "test-token", AddonAuth.PROOF_HEADER to "test-proof") }
     }
 
     @After
@@ -74,8 +70,6 @@ class AddonSourceTest {
         server.shutdown()
         DeviceCodecs.forced = null
         AppSettings.dolbyAtmos.value = true
-        AddonAuth.testHeaders = null
-        AddonAuth.refuseForTest(null)
     }
 
     // ── URL handling ──────────────────────────────────────────────────────
@@ -188,25 +182,6 @@ class AddonSourceTest {
         assertTrue("expected Ok, got $health", health is SourceHealth.Ok)
     }
 
-    /**
-     * Out of date, but working: searched and streamed from as before, with no
-     * credentials sent, and unaffected by this device being refused
-     * verification, since it never asked for it.
-     */
-    @Test
-    fun `an out-of-date addon is still searched and streamed without credentials`() = runBlocking {
-        route("/manifest.json", outdatedManifest())
-        route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
-        route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
-        AddonAuth.refuseForTest("Muse couldn't verify this device: The bootloader is unlocked")
-        val source = source()
-
-        assertEquals(1, source.search("S", 10, false, null).size)
-        assertNotNull(source.stream("t1", StreamRequest.Lossless))
-        val sent = synchronized(seen) { seen.toList() }
-        assertTrue(sent.none { it.getHeader(AddonAuth.TOKEN_HEADER) != null })
-    }
-
     /** A manifest that says `false` is the same as one that says nothing. */
     @Test
     fun `museAuth false is out of date but still searched`() = runBlocking {
@@ -217,50 +192,6 @@ class AddonSourceTest {
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
 
         assertEquals(1, source().search("S", 10, false, null).size)
-    }
-
-    /** The sources screen and the add dialog both read this, so the auth service's reason has to reach it. */
-    @Test
-    fun `a device the auth service refuses is reported in its words`() = runBlocking {
-        route("/manifest.json", manifest())
-        AddonAuth.testHeaders = { _, _ ->
-            throw AddonException("Muse couldn't verify this device: The bootloader is unlocked")
-        }
-
-        val health = source().health()
-
-        assertTrue("expected Rejected, got $health", health is SourceHealth.Rejected)
-        assertEquals(
-            "Muse couldn't verify this device: The bootloader is unlocked",
-            (health as SourceHealth.Rejected).reason,
-        )
-    }
-
-    @Test
-    fun `an auth service that can't be reached reads as unreachable`() = runBlocking {
-        route("/manifest.json", manifest())
-        AddonAuth.testHeaders = { _, _ -> throw AddonUnavailable("Couldn't reach Muse's addon verification service") }
-
-        assertTrue(source().health() is SourceHealth.Unreachable)
-    }
-
-    /** One refusal, not one failed request per query per pass. */
-    @Test
-    fun `while the device is refused an addon is not asked to search or stream`() = runBlocking {
-        route("/manifest.json", manifest())
-        route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
-        route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
-        AddonAuth.refuseForTest("Muse couldn't verify this device: revoked")
-        val source = source()
-
-        assertTrue(source.search("S", 10, false, null).isEmpty())
-        assertTrue(source.search("S A", 10, false, null).isEmpty())
-        assertNull(source.stream("t1", StreamRequest.Lossless))
-        val asked = synchronized(seen) { seen.map { it.requestUrl?.encodedPath } }
-        assertEquals(listOf("/manifest.json"), asked.distinct())
-
-        AddonAuth.refuseForTest(null)
-        assertEquals(1, source.search("S", 10, false, null).size)
     }
 
     /** A manifest that is down for a minute doesn't stop the addon being searched. */

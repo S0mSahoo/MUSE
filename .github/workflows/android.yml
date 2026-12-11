@@ -23,7 +23,6 @@ jobs:
     - name: Setup Secrets (Keystore & local.properties)
       run: |
         echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
-        echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
 
         echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > muse-release.jks
         {

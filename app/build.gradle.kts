@@ -40,22 +40,6 @@ val listenTogetherServer: String = (
         ?: ""
     ).trim().trimEnd('/')
 
-/*
- * The service that checks this app's hardware key attestation and issues addon
- * tokens. See AddonAuth. Set ADDON_AUTH_SERVER in local.properties (CI: the
- * ADDON_AUTH_SERVER secret); left out, addons that ask for Muse auth don't
- * work in the build. A fork that points this at its own server gains nothing:
- * addons only trust tokens signed by the official service's key.
- */
-val addonAuthServer: String = (
-    localProps.getProperty("ADDON_AUTH_SERVER")
-        ?: System.getenv("ADDON_AUTH_SERVER")
-        ?: ""
-    ).trim().trimEnd('/')
-if (addonAuthServer.isEmpty()) {
-    logger.warn("ADDON_AUTH_SERVER is not set (local.properties): addons that ask for Muse auth won't work in this build.")
-}
-
 // See the root build.gradle.kts for the shared version configuration.
 val betaSuffix = rootProject.extra["museBetaSuffix"] as String
 
@@ -86,11 +70,6 @@ android {
             "String",
             "LISTEN_TOGETHER_SERVER",
             "\"${listenTogetherServer.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
-        )
-        buildConfigField(
-            "String",
-            "ADDON_AUTH_URL",
-            "\"${addonAuthServer.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
         )
         // Which release assets are this app's: the phone and TV APKs ship in
         // the same GitHub release, told apart by file name. See

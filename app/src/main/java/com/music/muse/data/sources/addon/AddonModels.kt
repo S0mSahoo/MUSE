@@ -72,13 +72,8 @@ data class AddonManifest(
      * Read through [requiresLosslessOutput].
      */
     @SerialName("checkValidLossless") val checkValidLossless: JsonElement? = null,
-    /**
-     * `museAuth`: the addon only serves the genuine Muse app, so every
-     * request has to carry [AddonAuth]'s token and proof. Absent means nothing
-     * is sent. An addon that leaves it out but answers `401` with
-     * `WWW-Authenticate: Muse` is handled the same way, one round trip
-     * later. Read through [requiresMuseAuth].
-     */
+    /** Legacy manifest metadata retained for compatibility; Muse does not
+     * process it or attach authentication credentials. */
     @SerialName("museAuth") val museAuth: JsonElement? = null,
 ) {
     val requiresMuseAuth: Boolean get() = museAuth.asFlag() ?: false

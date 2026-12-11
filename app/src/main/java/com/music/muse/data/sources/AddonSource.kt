@@ -3,7 +3,6 @@ package com.music.muse.data.sources
 import com.music.muse.data.TrackLog
 import com.music.muse.data.model.Song
 import com.music.muse.data.settings.AppSettings
-import com.music.muse.data.sources.addon.AddonAuth
 import com.music.muse.data.sources.addon.AddonClient
 import com.music.muse.data.sources.addon.AddonException
 import com.music.muse.data.sources.addon.AddonManifest
@@ -99,20 +98,8 @@ class AddonSource(
         val declared = refreshPolicy()
         if (shutOut(what)) return false
         if ((declared ?: live.museAuth) != true) return true
-        AddonAuth.standingRefusal()?.let { reason ->
-            if (reason != loggedRefusal) {
-                loggedRefusal = reason
-                TrackLog.d(TAG, "${config.displayName}: skipped until verification is retried — $reason")
-            }
-            return false
-        }
-        loggedRefusal = null
         return true
     }
-
-    /** The refusal [admitted] last logged a skip for, so a run of skips costs one line. */
-    @Volatile
-    private var loggedRefusal: String? = null
 
     /**
      * Reads the manifest (the client's cached copy when there is one) and
@@ -170,19 +157,6 @@ class AddonSource(
         client.manifest().fold(
             onSuccess = { manifest ->
                 recordPolicy(manifest)
-                // An addon that asks for auth is still not usable if this device
-                // can't be verified. Said here, in the auth service's words,
-                // because otherwise the row reads healthy while every search
-                // fails, and the reason is only in the log. One that doesn't ask
-                // is out of date, which the row flags on its own line, but works.
-                if (manifest.requiresMuseAuth) client.checkAuth().exceptionOrNull()?.let { failure ->
-                    val reason = failure.message ?: "Muse couldn't verify this device"
-                    return@fold if (failure is AddonUnavailable) {
-                        SourceHealth.Unreachable(reason)
-                    } else {
-                        SourceHealth.Rejected(reason)
-                    }
-                }
                 SourceHealth.Ok(
                     listOfNotNull(
                         manifest.displayName.takeIf { it.isNotBlank() },
