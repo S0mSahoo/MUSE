@@ -236,3 +236,10 @@ private fun LanguageRow(language: AppLanguage, selected: Boolean, onClick: () ->
     }
 }
 
+// Hidden tester gesture state and constants
+private var titleTaps by mutableStateOf(0)
+private var lastTapAt by mutableStateOf(0L)
+private var showTesterCode by mutableStateOf(false)
+private const val TESTER_TAP_GAP_MS = 300
+private const val TESTER_TAPS = 7
+

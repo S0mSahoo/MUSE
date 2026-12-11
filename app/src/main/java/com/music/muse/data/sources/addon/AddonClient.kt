@@ -5,6 +5,7 @@ import com.music.muse.data.TrackLog
 import com.music.muse.data.settings.AppSettings
 import com.music.muse.data.sources.DeviceCodecs
 import com.music.muse.data.sources.module.SharedCalls
+import java.net.URI
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +13,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.util.concurrent.TimeUnit
@@ -327,9 +330,16 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
 
     /** `{base}/{segments…}?{params}`, with every part properly encoded. */
     private fun endpoint(segments: List<String>, params: Map<String, String>): String {
-        val base = baseUrl.toHttpUrlOrNull()
+        val base = runCatching { URI(baseUrl) }.getOrNull()
             ?: throw AddonException("That is not a usable address")
-        val builder = base.newBuilder()
+        if (base.scheme?.lowercase() !in setOf("http", "https") || base.host.isNullOrBlank()) {
+            throw AddonException("That is not a usable address")
+        }
+        val builder = HttpUrl.Builder()
+            .scheme(base.scheme.lowercase())
+            .host(base.host)
+        if (base.port >= 0) builder.port(base.port)
+        base.path?.trim('/')?.takeIf { it.isNotEmpty() }?.split('/')?.forEach(builder::addPathSegment)
         segments.forEach(builder::addPathSegment)
         params.forEach { (key, value) -> builder.addQueryParameter(key, value) }
         return builder.build().toString()
@@ -511,8 +521,12 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
          * kept, because it is what makes a line traceable to an addon at all
          * and it is not the secret.
          */
-        fun redact(url: String): String =
-            url.toHttpUrlOrNull()?.let { "${it.scheme}://${it.host}/***" } ?: "***"
+        fun redact(url: String): String {
+            val parsed = runCatching { URI(url) }.getOrNull() ?: return "***"
+            val scheme = parsed.scheme ?: return "***"
+            val host = parsed.host ?: return "***"
+            return "$scheme://$host/***"
+        }
 
         /**
          * How long a manifest is trusted.
@@ -588,16 +602,26 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
 }
 
 /** Resolve a redirect against the URL that produced it; null when unusable. */
-internal fun addonRedirectTarget(currentUrl: String, location: String): String? =
-    currentUrl.toHttpUrlOrNull()?.resolve(location)?.toString()
+internal fun addonRedirectTarget(currentUrl: String, location: String): String? {
+    val current = runCatching { URI(currentUrl) }.getOrNull() ?: return null
+    val target = runCatching { current.resolve(location) }.getOrNull() ?: return null
+    if (target.scheme?.lowercase() !in setOf("http", "https") || target.host.isNullOrBlank()) return null
+    return target.toString()
+}
 
 /** Credentials may only follow a redirect that stays on the same host. */
 internal fun addonAuthStillAllowed(currentUrl: String, nextUrl: String): Boolean {
-    val current = currentUrl.toHttpUrlOrNull() ?: return false
-    val next = nextUrl.toHttpUrlOrNull() ?: return false
+    val current = runCatching { URI(currentUrl) }.getOrNull() ?: return false
+    val next = runCatching { URI(nextUrl) }.getOrNull() ?: return false
+    fun effectivePort(uri: URI): Int = when {
+        uri.port >= 0 -> uri.port
+        uri.scheme.equals("http", ignoreCase = true) -> 80
+        uri.scheme.equals("https", ignoreCase = true) -> 443
+        else -> -1
+    }
     return current.scheme.equals(next.scheme, ignoreCase = true) &&
         current.host.equals(next.host, ignoreCase = true) &&
-        current.port == next.port
+        effectivePort(current) == effectivePort(next)
 }
 
 /**

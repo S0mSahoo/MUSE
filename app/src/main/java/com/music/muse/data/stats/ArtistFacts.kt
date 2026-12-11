@@ -2,6 +2,7 @@ package com.music.muse.data.stats
 
 import android.content.Context
 import android.util.Log
+import com.music.muse.BuildConfig
 import com.music.muse.data.YtMusicRepository
 import com.music.muse.data.model.SearchFilter
 import com.music.muse.data.model.SearchResult
@@ -283,7 +284,6 @@ object ArtistFacts {
 
     private const val TAG = "MuseArtists"
     private const val FILE_NAME = "artist_facts.json"
-    private const val USER_AGENT = "Muse/${BuildConfig.VERSION_NAME}"
     private const val MAX_NAME_LENGTH = 120
     private const val MAX_GENRES_PER_ARTIST = 2
     private const val MAX_ARTISTS = 4_000
@@ -404,4 +404,6 @@ object ArtistFacts {
         "gangsta rap" to "rap",
         "underground hip hop" to "hip hop",
     )
+
+    private val USER_AGENT = "Muse/${BuildConfig.VERSION_NAME}"
 }

@@ -56,7 +56,7 @@ kotlin {
 
 android {
     namespace = "com.music.muse.sharedui"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         minSdk = 26
     }
