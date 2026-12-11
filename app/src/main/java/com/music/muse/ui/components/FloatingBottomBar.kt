@@ -98,9 +98,17 @@ internal val NAV_BAR_LIFT = 6.dp
  * is zero, and the tab bar dropped onto the screen's very edge. It keeps the
  * height it has with the hint showing instead. Three-button navigation is
  * taller than the floor, so it still wins there.
+ *
+ * Only the bottom is carried through: landscape navigation bars can have
+ * asymmetric side insets, which would otherwise shift the centered chrome.
  */
 internal val floatingBarInsets: WindowInsets
-    @Composable get() = WindowInsets.navigationBars.union(WindowInsets(bottom = GESTURE_BAR_FLOOR))
+    @Composable get() = WindowInsets(
+        left = 0,
+        top = 0,
+        right = 0,
+        bottom = WindowInsets.navigationBars.getBottom(LocalDensity.current),
+    ).union(WindowInsets(bottom = GESTURE_BAR_FLOOR))
 
 /** A gesture bar's inset — 45px at the test phone's 3x density. */
 private val GESTURE_BAR_FLOOR = 15.dp
