@@ -10563,6 +10563,8 @@ class PlaybackService : MediaLibraryService() {
         val AUDIO_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+            // MUSE owns stereo enhancement; never stack Android's spatializer/HRTF on top.
+            .setSpatializationBehavior(C.SPATIALIZATION_BEHAVIOR_NEVER)
             .build()
 
         /** Length of a FLAC STREAMINFO block, which the format fixes at 34 bytes. */
