@@ -5,6 +5,7 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.roundToInt
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 
 /** Route-aware stereo spatial processing with a native HRTF path and a cheap fallback. */
 class SpatialAudioProcessor {
@@ -25,18 +26,20 @@ class SpatialAudioProcessor {
     /** Decoder fact belongs to this physical player, not its active/spare role. */
     @Volatile var isDolbyAtmos: Boolean = false
 
-    // Route changes arrive on the service thread while PCM is processed on the
-    // sink thread. Publish only the new mode here; the audio thread observes the
-    // generation and resets renderer/filter history at its next block boundary.
-    @Volatile private var outputModeValue: OutputMode = OutputMode.HEADPHONES
-    private val outputModeGeneration = AtomicInteger(0)
-    private var processedOutputModeGeneration = 0
+    // Publish mode and generation as one atomic snapshot. Separate volatile mode
+    // and generation fields can be observed between writes by the PCM thread,
+    // allowing one block to use the new route with the old route's filter state.
+    private val outputRouteState = AtomicLong(packRouteState(0L, OutputMode.HEADPHONES))
+    private var processedOutputModeGeneration = 0L
     var outputMode: OutputMode
-        get() = outputModeValue
+        get() = routeMode(outputRouteState.get())
         set(value) {
-            if (outputModeValue == value) return
-            outputModeValue = value
-            outputModeGeneration.incrementAndGet()
+            while (true) {
+                val current = outputRouteState.get()
+                if (routeMode(current) == value) return
+                val next = packRouteState(routeGeneration(current) + 1L, value)
+                if (outputRouteState.compareAndSet(current, next)) return
+            }
         }
 
     /** True only when this route will actually be modified by this processor. */
@@ -62,7 +65,7 @@ class SpatialAudioProcessor {
         this.channelCount = channelCount
         resetFilterState()
         processedEnabledGeneration = enabledControl.get() ushr 1
-        processedOutputModeGeneration = outputModeGeneration.get()
+        processedOutputModeGeneration = routeGeneration(outputRouteState.get())
         if (sampleRate <= 0 || channelCount != 2) {
             delayLeft = FloatArray(0)
             delayRight = FloatArray(0)
@@ -95,7 +98,8 @@ class SpatialAudioProcessor {
             resetProcessingState()
             processedEnabledGeneration = generation
         }
-        val routeGeneration = outputModeGeneration.get()
+        val routeState = outputRouteState.get()
+        val routeGeneration = routeGeneration(routeState)
         if (routeGeneration != processedOutputModeGeneration) {
             // Never clear native/filter state from the service thread: the
             // renderer is owned by this sink's audio thread.
@@ -104,7 +108,7 @@ class SpatialAudioProcessor {
         }
         if (!currentlyEnabled) return
         if (block.frameCount == 0 || block.channelCount != 2 || channelCount != 2) return
-        val mode = outputModeValue
+        val mode = routeMode(routeState)
         if (mode == OutputMode.MONO_SPEAKER || mode == OutputMode.PLATFORM_SPATIALIZED) return
 
         if (mode == OutputMode.HEADPHONES && nativeHandle != 0L) {
@@ -200,6 +204,16 @@ class SpatialAudioProcessor {
         private const val SPEAKER_OUTPUT_GAIN = 0.94f
         private const val SPEAKER_CROSSFEED_GAIN = 0.06f
         private const val CROSSFEED_CUTOFF_HZ = 2_500.0
+        private const val ROUTE_MODE_BITS = 3L
+        private const val ROUTE_MODE_MASK = (1L shl ROUTE_MODE_BITS) - 1L
+
+        private fun packRouteState(generation: Long, mode: OutputMode): Long =
+            (generation shl ROUTE_MODE_BITS) or mode.ordinal.toLong()
+
+        private fun routeGeneration(state: Long): Long = state ushr ROUTE_MODE_BITS
+
+        private fun routeMode(state: Long): OutputMode =
+            OutputMode.values()[(state and ROUTE_MODE_MASK).toInt()]
 
         internal fun lowPassCoefficientFor(sampleRate: Int): Float {
             if (sampleRate <= 0) return 0f
