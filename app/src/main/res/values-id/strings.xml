@@ -1556,4 +1556,10 @@
     <string name="replay_year_summary_minutes">Menit didengarkan</string>
     <string name="replay_year_mute">Bisukan cerita</string>
     <string name="replay_year_unmute">Bunyikan cerita</string>
+    <string name="player_theme_fluid">BeatSync Dinamis</string>
+    <string name="player_theme_fluid_subtitle">Artwork mengikuti bass dan ritme mid secara langsung; Android 13 atau lebih baru</string>
+    <string name="beat_sync_canvas">Canvas tersinkron ketukan</string>
+    <string name="beat_sync_canvas_subtitle">Menambahkan denyut halus pada artwork animasi selama transisi Automix yang diselaraskan dengan ketukan</string>
+    <string name="live_audio_visualizer">Visualisator audio langsung</string>
+    <string name="live_audio_visualizer_subtitle">Merespons PCM langsung pada output standar yang didukung; memudar otomatis saat jalur output tidak dapat dipantau.</string>
 </resources>
