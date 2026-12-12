@@ -490,7 +490,7 @@ object AppSettings {
     /** Hides the volume slider on the main player, leaving the rest of the layout to reflow. */
     val hideVolumeBar = MutableStateFlow(false)
 
-    /** Enables MUSE's own navigation and interaction haptics, independently of Android's system switch. */
+    /** Enables MUSE's own navigation and interaction haptics, subject to Android's system touch-feedback setting. */
     val hapticFeedbackEnabled = MutableStateFlow(true)
 
     /** Hides the device status bar (clock, battery, notifications) while the main player is open. */
