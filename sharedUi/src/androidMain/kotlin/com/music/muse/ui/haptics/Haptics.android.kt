@@ -15,6 +15,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import java.util.concurrent.atomic.AtomicBoolean
 
+private const val MUSE_SETTINGS_FILE = "muse_settings"
+private const val KEY_HAPTIC_FEEDBACK_ENABLED = "haptic_feedback_enabled"
+
 /**
  * A handle on the device's motor, obtained with [rememberHaptics].
  *
@@ -272,7 +275,13 @@ private class HapticDevice private constructor(
                 }
             }
             runCatching { resolver.registerContentObserver(uri, false, observer) }
-            return { enabled.get() }
+            // Read the app preference on each interaction so toggling it in
+            // Settings takes effect immediately without rebuilding the cached
+            // vibrator or registering another observer.
+            val appPreferences = app.getSharedPreferences(MUSE_SETTINGS_FILE, Context.MODE_PRIVATE)
+            return {
+                enabled.get() && appPreferences.getBoolean(KEY_HAPTIC_FEEDBACK_ENABLED, true)
+            }
         }
     }
 }

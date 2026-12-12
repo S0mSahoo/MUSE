@@ -2402,14 +2402,46 @@ fun NowPlayingScreen(
                         else -> PlayerPane.Main
                     },
                     background = { backgroundModifier ->
-                        // The whole screen is the sheets' frost source: there is
-                        // no full-bleed banner here to be it instead.
-                        fullArtworkBlurContent(
-                            backgroundModifier
+                        // Keep the ambient stack shared with portrait. Landscape
+                        // has no full-bleed banner to host these layers, so the
+                        // full-window background owns the sampled Canvas, Fluid
+                        // shader, blur and live audio visualizer instead.
+                        Box(
+                            modifier = backgroundModifier
+                                .fillMaxSize()
                                 .recordBackdrop(backdropLayer)
                                 .hazeSource(playerHaze)
                                 .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier),
-                        )
+                        ) {
+                            if (
+                                playerTheme == PlayerTheme.FLUID &&
+                                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                                fluidArtworkTextures != null
+                            ) {
+                                BeatSyncFluidArtworkLayer(
+                                    artwork = fluidArtworkTextures.current,
+                                    previousArtwork = fluidArtworkTextures.previous,
+                                    artworkMorph = fluidArtworkTextures.morph,
+                                    seed = (song.videoId.hashCode() * 31) xor song.title.hashCode(),
+                                    dim = 0.70f,
+                                    isPlaying = isPlaying && !queueOpen,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+                            fullArtworkBlurContent(
+                                Modifier
+                                    .fillMaxSize()
+                                    .graphicsLayer { alpha = fullArtworkBackdropAlpha },
+                            )
+                            if (canvas != null && canvasOwnsAmbient && !tabletArtworkBackdrop) {
+                                CanvasMotionBackdrop(
+                                    frameState = motionCanvasFrame,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
+                            }
+                            LiveAudioVisualizerCanvas()
+                        }
                     },
                     artwork = { artworkModifier ->
                         LandscapeArtwork(
