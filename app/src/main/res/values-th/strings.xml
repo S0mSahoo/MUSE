@@ -1572,4 +1572,5 @@
     <string name="haptic_feedback_subtitle">สั่นเมื่อใช้งานการนำทางและโต้ตอบใน MUSE</string>
     <string name="canvas_gradient_blur">เบลอไล่ระดับ Canvas</string>
     <string name="canvas_gradient_blur_subtitle">ทำให้ส่วนล่างของ Canvas แบบสดนุ่มลงและกลมกลืนกับพื้นหลังเครื่องเล่น (Android 12 ขึ้นไป)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">ไม่พร้อมใช้งานขณะใช้เอาต์พุต USB DAC แบบ bit-perfect เฉพาะ ปิดเอาต์พุต bit-perfect เพื่อใช้ AutoMix</string>
 </resources>
