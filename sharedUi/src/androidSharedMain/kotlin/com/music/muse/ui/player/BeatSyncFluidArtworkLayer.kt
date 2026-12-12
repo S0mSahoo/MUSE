@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -78,10 +79,16 @@ internal fun BeatSyncFluidArtworkLayer(
     artwork: Bitmap,
     previousArtwork: Bitmap,
     artworkMorph: Float,
+    seed: Int,
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val renderer = remember { FluidArtworkRenderer() }
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(artwork) {
+        appear.snapTo(0f)
+        appear.animateTo(1f, tween(800))
+    }
     DisposableEffect(Unit) {
         FluidRhythmFeed.setEnabled(true)
         onDispose {
@@ -134,6 +141,7 @@ internal fun BeatSyncFluidArtworkLayer(
                 .graphicsLayer {
                     scaleX = targetWidthPx / size.width.coerceAtLeast(1f)
                     scaleY = targetHeightPx / size.height.coerceAtLeast(1f)
+                    alpha = appear.value
                 }
                 .blur(39.7.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
         ) {
@@ -150,6 +158,7 @@ internal fun BeatSyncFluidArtworkLayer(
                     morph = artworkMorph.coerceIn(0f, 1f),
                     rhythm = rhythm.coerceIn(0f, 1f),
                     seconds = animationClock,
+                    seed = seed,
                 )
             }
         }
@@ -235,6 +244,7 @@ private class FluidArtworkRenderer {
         morph: Float,
         rhythm: Float,
         seconds: Double,
+        seed: Int,
     ) {
         if (bitmap.isRecycled || previousBitmap.isRecycled || width <= 0f || height <= 0f) return
         if (cachedCurrent !== bitmap) {
@@ -255,9 +265,9 @@ private class FluidArtworkRenderer {
 
         val r = rhythm * RHYTHM_STRENGTH * SHAPE_GAIN
         val push = DISPLACEMENT * r
-        val top = turn(seconds, TOP_ROTATION, 0)
-        val bottom = turn(seconds, BOTTOM_ROTATION, 1)
-        val container = turn(seconds, CONTAINER_ROTATION, 2)
+        val top = turn(seconds, TOP_ROTATION, seed, 0)
+        val bottom = turn(seconds, BOTTOM_ROTATION, seed, 1)
+        val container = turn(seconds, CONTAINER_ROTATION, seed, 2)
         shader.setFloatUniform("angles", top, bottom, container)
         shader.setFloatUniform(
             "motion",
@@ -275,8 +285,8 @@ private class FluidArtworkRenderer {
         canvas.drawRect(0f, 0f, width, height, paint)
     }
 
-    private fun turn(clock: Double, rate: Double, index: Int): Float {
-        val phase = index * 0.173
+    private fun turn(clock: Double, rate: Double, seed: Int, index: Int): Float {
+        val phase = ((seed ushr (index * 5)) and 0x1F) / 32.0
         return ((clock * rate / ROTATION_DENOMINATOR / 360.0 + phase) % 1.0 * 2.0 * PI).toFloat()
     }
 }
