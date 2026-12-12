@@ -1033,8 +1033,7 @@ fun NowPlayingScreen(
     val hideLyricsPreview by PlayerSettings.hideLyricsPreview.collectAsStateWithLifecycle()
     val lyricsOffsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
     val beatSyncCanvas by PlayerSettings.beatSyncCanvas.collectAsStateWithLifecycle()
-    val beatMixBlend by PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
-    val liveAudioBands by LiveAudioVisualFeed.state.collectAsStateWithLifecycle()
+    val beatMixBlend = PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
     // A lambda, not a value: read by the lyric strip and panel in scopes of
     // their own, so a tick recomposes them and not the player around them.
     val lyricsPlayhead = rememberLyricPlayhead(position)
@@ -2819,7 +2818,7 @@ fun NowPlayingScreen(
                             .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier)
                             .graphicsLayer { alpha = fullArtworkBackdropAlpha },
                     )
-                    LiveAudioVisualizerCanvas(liveAudioBands)
+                    LiveAudioVisualizerCanvas()
                 }
 
                 // Mount once, behind the controls. A known portrait aspect changes the
@@ -4778,7 +4777,10 @@ private suspend fun AwaitPointerEventScope.dragQueueIn(
 }
 
 @Composable
-private fun LiveAudioVisualizerCanvas(bands: LiveAudioBands?) {
+private fun LiveAudioVisualizerCanvas() {
+    // Keep the 20Hz PCM feed local to this drawing layer; collecting it in
+    // NowPlayingScreen would recompose the entire player for every audio sample.
+    val bands by LiveAudioVisualFeed.state.collectAsStateWithLifecycle()
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
     val tertiary = MaterialTheme.colorScheme.tertiary
@@ -4838,11 +4840,22 @@ private fun LiveAudioVisualizerCanvas(bands: LiveAudioBands?) {
     }
 }
 
-private fun Modifier.beatSyncedCanvas(enabled: Boolean, blend: com.music.muse.data.settings.MixBlend?): Modifier {
-    if (!enabled || blend == null || !blend.playing || blend.beatMs <= 0f) return this
-    val beatNanos = (blend.beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
+private fun Modifier.beatSyncedCanvas(
+    enabled: Boolean,
+    blend: State<com.music.muse.data.settings.MixBlend?>,
+): Modifier {
+    if (!enabled) return this
     return graphicsLayer {
-        val elapsed = System.nanoTime() - blend.beatAnchorNanos
+        // Read the beat clock in the layer phase, not composition: its frequent
+        // fade ticks should invalidate only this artwork layer, not the player.
+        val current = blend.value
+        if (current == null || !current.playing || current.beatMs <= 0f) {
+            scaleX = 1f
+            scaleY = 1f
+            return@graphicsLayer
+        }
+        val beatNanos = (current.beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
+        val elapsed = System.nanoTime() - current.beatAnchorNanos
         val phase = Math.floorMod(elapsed, beatNanos).toDouble() / beatNanos.toDouble()
         val attackWindow = phase.coerceIn(0.0, 0.22)
         val pulse = if (attackWindow == phase) kotlin.math.exp(-phase * 11.0) else 0.0
