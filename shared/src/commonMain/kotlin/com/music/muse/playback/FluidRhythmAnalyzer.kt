@@ -137,8 +137,12 @@ class FluidRhythmAnalyzer {
                     onsetFrame = totalFramesSeen - analysisWindowFrames,
                     audiblePositionUs = audiblePositionUs,
                     playbackSpeed = playbackSpeed,
-                ) ?: continue
-                output += evaluate(bassRms, midRms, nowNanos + lead * 1_000_000L)
+                )
+                evaluate(
+                    bassRms = bassRms,
+                    midRms = midRms,
+                    dueAtNanos = lead?.let { nowNanos + it * 1_000_000L },
+                )?.let(output::add)
             }
         }
 
@@ -180,7 +184,7 @@ class FluidRhythmAnalyzer {
         }
     }
 
-    private fun evaluate(bassRms: Float, midRms: Float, dueAtNanos: Long): FluidRhythmEvent {
+    private fun evaluate(bassRms: Float, midRms: Float, dueAtNanos: Long?): FluidRhythmEvent? {
         fastBassEnv = if (bassRms > fastBassEnv) fastBassEnv * 0.45f + bassRms * 0.55f
         else fastBassEnv * 0.85f + bassRms * 0.15f
         slowBassEnv = slowBassEnv * 0.96f + bassRms * 0.04f
@@ -211,8 +215,9 @@ class FluidRhythmAnalyzer {
             if (isKick) framesSinceBassTrigger = 0
         }
 
+        val due = dueAtNanos ?: return null
         return FluidRhythmEvent(
-            dueAtNanos = dueAtNanos,
+            dueAtNanos = due,
             level = max(bassLevel, MID_WEIGHT * midLevel).coerceIn(0f, 1f),
             bassEnergy = if (isKick) max(normBass, 0.55f) else normBass,
             midEnergy = normMid,
