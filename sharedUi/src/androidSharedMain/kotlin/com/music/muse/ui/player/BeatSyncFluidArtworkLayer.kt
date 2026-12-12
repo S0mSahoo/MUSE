@@ -10,7 +10,17 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.muse.playback.FluidRhythmEngine
+import com.music.muse.playback.FluidRhythmFeed
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -29,11 +39,47 @@ import kotlin.math.sin
 @Composable
 internal fun BeatSyncFluidArtworkLayer(
     artwork: Bitmap,
-    rhythm: Float,
+    isPlaying: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val renderer = remember { FluidArtworkRenderer() }
+    val sample by FluidRhythmFeed.state.collectAsStateWithLifecycle()
+    val latestSample by rememberUpdatedState(sample)
+    var rhythm by remember { mutableFloatStateOf(0f) }
+    var animationClock by remember { mutableDoubleStateOf(0.0) }
+    var frameToken by remember { mutableLongStateOf(0L) }
+
+    // A 30 Hz visual clock is enough for the blurred colour field. The rhythm
+    // envelope comes from the sink's passive post-DSP feed, not Automix timing.
+    LaunchedEffect(isPlaying) {
+        var lastNanos = System.nanoTime()
+        while (isPlaying || FluidRhythmEngine.currentRhythmValue > 0.005f) {
+            delay(33L)
+            val now = System.nanoTime()
+            val dt = ((now - lastNanos) / 1_000_000_000f).coerceIn(0.001f, 0.1f)
+            lastNanos = now
+            val current = latestSample
+            val fresh = current != null && now - current.sampledAtNanos < 500_000_000L
+            val level = FluidRhythmEngine.tick(
+                dtSeconds = dt,
+                low = if (fresh) current!!.low else 0f,
+                mid = if (fresh) current!!.mid else 0f,
+                isPlaying = isPlaying && fresh,
+            )
+            rhythm = level
+            animationClock += dt * (1.0 + 1.8 * level * 0.85)
+            frameToken = now
+        }
+        if (!isPlaying) {
+            rhythm = 0f
+            FluidRhythmEngine.reset()
+        }
+    }
+
     Canvas(modifier.fillMaxSize()) {
+        // Reading this token invalidates only this drawing layer at ~30 Hz.
+        @Suppress("UNUSED_VARIABLE")
+        val frame = frameToken
         drawIntoCanvas { canvas ->
             renderer.draw(
                 canvas.nativeCanvas,
@@ -41,7 +87,7 @@ internal fun BeatSyncFluidArtworkLayer(
                 size.height,
                 artwork,
                 rhythm.coerceIn(0f, 1f),
-                System.nanoTime() / 1_000_000_000.0,
+                animationClock,
             )
         }
     }
