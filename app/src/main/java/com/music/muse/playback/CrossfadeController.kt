@@ -915,6 +915,13 @@ class CrossfadeController(
     // ---- Ticker -------------------------------------------------------------
 
     private fun tick() {
+        // An exclusive DAC session can carry only one unchanged stream. If it
+        // becomes ready during an AutoMix (including loop mix), stop the
+        // two-player transition before another tick writes into both sinks.
+        if (BitPerfectOutput.ready.value && smartFadeActive) {
+            bail()
+            return
+        }
         if (visualGeneration != null && !AppSettings.smartFadeEnabled.value) cancelAutoMixVisual()
         // A pause has to take the other player with it, or one half of the blend
         // carries on alone over a stopped one. Mirrored every tick rather than
@@ -1054,7 +1061,7 @@ class CrossfadeController(
         }
         // Bit-perfect output carries one stream to the DAC, unchanged. A blend
         // needs two, with gain on both, so the queue plays gapless instead.
-        if (BitPerfectOutput.status.value.active) {
+        if (BitPerfectOutput.ready.value) {
             AppSettings.smartTransitionWindow.value = null
             return
         }
