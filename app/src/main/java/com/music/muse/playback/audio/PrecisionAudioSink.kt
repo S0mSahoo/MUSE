@@ -671,6 +671,7 @@ class PrecisionAudioSink(
     }
 
     override fun flush() {
+        if (isAudible()) FluidRhythmFeed.clear()
         processedEndUs = C.TIME_UNSET
         dspChain.transition.leadUs = 0L
         loopInterrupted()
@@ -689,6 +690,7 @@ class PrecisionAudioSink(
     }
 
     override fun reset() {
+        if (isAudible()) FluidRhythmFeed.clear()
         processedEndUs = C.TIME_UNSET
         dspChain.transition.leadUs = 0L
         loopInterrupted()
