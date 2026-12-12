@@ -134,7 +134,7 @@ class SpatialAudioProcessor {
         lowpassCoeff = 0f
         resetFilterState()
         processedEnabledGeneration = enabledControl.get() ushr 1
-        processedOutputModeGeneration = outputModeGeneration.get()
+        processedOutputModeGeneration = routeGeneration(outputRouteState.get())
     }
 
     private fun processStereoEnhancement(block: AudioBlock, mode: OutputMode) {
