@@ -36,8 +36,6 @@ data class CanvasArtwork(
      * else keeps the square [url].
      */
     val portraitUrl: String? = null,
-    /** A wide landscape framing when the provider publishes one. */
-    val wideUrl: String? = null,
 ) {
     /**
      * Whether this clip really belongs to the track we asked about.
@@ -51,21 +49,17 @@ data class CanvasArtwork(
      * for most of a session.
      */
     fun matches(wantTitle: String, wantArtist: String, wantAlbum: String?): Boolean {
-        val titleOk = title == null || wantTitle.isBlank() || sameReleaseTitle(title, wantTitle)
+        val titleOk = title == null || wantTitle.isBlank() ||
+            title.normalizeForMatch() == wantTitle.normalizeForMatch()
 
         val titleArtists = splitArtists(wantArtist)
         val ourArtists = splitArtists(artist.orEmpty())
         val artistOk = artist == null || wantArtist.isBlank() ||
-            if (titleArtists.isNotEmpty() && ourArtists.isNotEmpty()) {
-                titleArtists.all { want -> ourArtists.any { it == want } }
-            } else {
-                // Preserve exact non-Latin credits when the ASCII search
-                // normaliser cannot represent either name.
-                artist.trim().equals(wantArtist.trim(), ignoreCase = true)
-            }
+            (titleArtists.isNotEmpty() && ourArtists.isNotEmpty() &&
+                titleArtists.all { want -> ourArtists.any { it == want } })
 
         val albumOk = album.isNullOrBlank() || wantAlbum.isNullOrBlank() ||
-            sameReleaseTitle(album, wantAlbum)
+            album.normalizeForMatch() == wantAlbum.normalizeForMatch()
 
         return titleOk && artistOk && albumOk
     }
@@ -98,34 +92,3 @@ private val ARTIST_SEPARATORS = Regex(
     "(?:\\s*,\\s*|\\s*&\\s*|\\s+×\\s+|\\s+x\\s+|\\bfeat\\.?\\b|\\bft\\.?\\b|\\bfeaturing\\b|\\bwith\\b)",
     RegexOption.IGNORE_CASE,
 )
-
-
-/** Only explicit trailing packaging qualifiers are ignored. Remix, live,
- * acoustic and radio edits remain distinct recordings. */
-private val RELEASE_PACKAGING_SUFFIX = Regex(
-    """(?i)\s*(?:\((?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?)\)|\[(?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?)\]|[-–—:]\s*(?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?))\s*$""",
-    RegexOption.IGNORE_CASE,
-)
-
-private fun String.releasePackagingKey(): String {
-    var value = trim()
-    while (true) {
-        val next = value.replace(RELEASE_PACKAGING_SUFFIX, "").trim()
-        if (next == value) break
-        value = next
-    }
-    val normalized = value.normalizeForMatch()
-    return normalized.ifBlank { value.lowercase(Locale.ROOT) }
-}
-
-private fun sameReleaseTitle(left: String, right: String): Boolean {
-    val leftExact = left.normalizeForMatch()
-    val rightExact = right.normalizeForMatch()
-    if (leftExact.isNotBlank() && rightExact.isNotBlank() && leftExact == rightExact) return true
-    if (leftExact.isBlank() || rightExact.isBlank()) {
-        if (left.trim().equals(right.trim(), ignoreCase = true)) return true
-    }
-    val leftBase = left.releasePackagingKey()
-    val rightBase = right.releasePackagingKey()
-    return leftBase.isNotBlank() && leftBase == rightBase
-}

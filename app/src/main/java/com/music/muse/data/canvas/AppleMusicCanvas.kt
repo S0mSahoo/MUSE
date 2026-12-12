@@ -444,7 +444,10 @@ object AppleMusicCanvas {
      * retry everywhere else when the square won't play.
      */
     private fun motionUrls(video: JsonObject): Pair<String, String?>? {
-        val square = link(video, "motionDetailSquare") ?: link(video, "motionSquareVideo1x1")
+        val square = link(video, "motionDetailSquare")
+            ?: link(video, "motionSquareVideo1x1")
+            ?: link(video, "motionArtistSquare1x1")
+            ?: link(video, "motionArtistSquare")
         val raw = link(video, "motionDetailRaw")
         val tall = tallUrl(video)
         val wide = wideUrl(video)
