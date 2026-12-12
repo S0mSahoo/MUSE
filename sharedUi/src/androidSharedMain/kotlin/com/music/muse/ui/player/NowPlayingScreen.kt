@@ -185,6 +185,7 @@ import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import kotlin.math.exp
 
 
 /** Collapsed-header geometry, shared by the layout and its animation. */
@@ -1026,6 +1027,8 @@ fun NowPlayingScreen(
     val syncedLyricsEnabled by PlayerSettings.syncedLyrics.collectAsStateWithLifecycle()
     val hideLyricsPreview by PlayerSettings.hideLyricsPreview.collectAsStateWithLifecycle()
     val lyricsOffsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
+    val beatSyncCanvas by PlayerSettings.beatSyncCanvas.collectAsStateWithLifecycle()
+    val beatMixBlend by PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
     // A lambda, not a value: read by the lyric strip and panel in scopes of
     // their own, so a tick recomposes them and not the player around them.
     val lyricsPlayhead = rememberLyricPlayhead(position)
@@ -4723,6 +4726,20 @@ fun NowPlayingScreen(
  * @param onSettle the state the release decided on, which that animation then
  *   finishes reaching from wherever the finger left off.
  */
+private fun Modifier.beatSyncedCanvas(enabled: Boolean, blend: com.music.muse.data.settings.MixBlend?): Modifier {
+    if (!enabled || blend == null || !blend.playing || blend.beatMs <= 0f) return this
+    val beatNanos = (blend.beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
+    return graphicsLayer {
+        val elapsed = System.nanoTime() - blend.beatAnchorNanos
+        val phase = Math.floorMod(elapsed, beatNanos).toDouble() / beatNanos.toDouble()
+        val attackWindow = phase.coerceIn(0.0, 0.22)
+        val pulse = if (attackWindow == phase) kotlin.math.exp(-phase * 11.0) else 0.0
+        val scale = 1f + (pulse * 0.022).toFloat()
+        scaleX = scale
+        scaleY = scale
+    }
+}
+
 private suspend fun AwaitPointerEventScope.dragQueueIn(
     down: PointerInputChange,
     travel: Float,

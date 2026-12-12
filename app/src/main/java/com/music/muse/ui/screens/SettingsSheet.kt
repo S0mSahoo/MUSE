@@ -2708,7 +2708,7 @@ private fun SubtitleWithAction(
 
 /**
  * The standard row: glyph, title, optional subtitle, and on the right either
- * [trailing] (a switch, say) or the current [value] followed by a chevron.
+ * [trailing] (a switch, say) or the current [value] followed by a chevron into it.
  *
  * [iconPainter] is for the handful of rows whose glyph is a drawable rather
  * than a Material icon — the Dolby double-D, which is a mark and not something
@@ -2944,6 +2944,7 @@ internal fun SliderRow(
                 text = value,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
             )
         }
         Slider(
