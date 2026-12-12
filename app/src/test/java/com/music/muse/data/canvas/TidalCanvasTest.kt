@@ -8,6 +8,19 @@ import org.junit.Test
 
 class TidalCanvasTest {
     @Test
+    fun tidalArtworkCarriesDistinctTidalSource() {
+        val artwork = TidalCanvas.createArtwork(
+            url = "https://example.invalid/tidal.mp4",
+            title = "Song",
+            artist = "Artist",
+            album = "Album",
+        )
+        assertEquals(CanvasSource.TIDAL, artwork.source)
+        assertFalse(artwork.source == CanvasSource.COMMUNITY)
+    }
+
+
+    @Test
     fun formatsCanonicalVideoCoverUuidAsCdnPath() {
         assertEquals(
             "https://resources.tidal.com/videos/a1b2c3d4/e5f6/7890/abcd/ef1234567890/1280x1280.mp4",
