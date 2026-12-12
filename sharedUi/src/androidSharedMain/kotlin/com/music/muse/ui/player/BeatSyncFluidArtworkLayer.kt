@@ -130,20 +130,22 @@ internal fun BeatSyncFluidArtworkLayer(
         val density = LocalDensity.current
         val targetWidthPx = with(density) { maxWidth.toPx() }
         val targetHeightPx = with(density) { maxHeight.toPx() }
-        // Render at roughly 100dp wide, preserving the player's aspect ratio.
-        // Blur the small layer before scaling it to the screen, as in LastWave.
-        val aspectRatio = if (maxWidth.value > 0f) (maxHeight / maxWidth).coerceAtLeast(1f) else 1f
-        val lowResolutionHeight = 100.dp * aspectRatio
+        // Match LastWave's 100dp maximum dimension while preserving the
+        // screen aspect ratio; its blur sigma is specified in low-res pixels.
+        val portrait = maxHeight >= maxWidth
+        val lowResolutionWidth = if (portrait) 100.dp * (maxWidth / maxHeight) else 100.dp
+        val lowResolutionHeight = if (portrait) 100.dp else 100.dp * (maxHeight / maxWidth)
+        val blurRadius = with(density) { 39.7f.toDp() }
         Canvas(
             Modifier
-                .size(width = 100.dp, height = lowResolutionHeight)
+                .size(width = lowResolutionWidth, height = lowResolutionHeight)
                 .align(Alignment.Center)
                 .graphicsLayer {
                     scaleX = targetWidthPx / size.width.coerceAtLeast(1f)
                     scaleY = targetHeightPx / size.height.coerceAtLeast(1f)
                     alpha = appear.value
                 }
-                .blur(39.7.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
+                .blur(blurRadius, edgeTreatment = BlurredEdgeTreatment.Unbounded),
         ) {
             // Reading this token invalidates only this drawing layer at ~30 Hz.
             @Suppress("UNUSED_VARIABLE")
