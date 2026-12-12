@@ -2,7 +2,6 @@ package com.music.muse.playback
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class FluidRhythmEngineTest {
@@ -58,7 +57,7 @@ class FluidRhythmEngineTest {
         val rate = 48_000
         val frames = 4_800
         val samples = FloatArray(frames) { index ->
-            (0.8 * kotlin.math.sin(2.0 * Math.PI * 60.0 * index / rate)).toFloat()
+            (0.8 * kotlin.math.sin(2.0 * kotlin.math.PI * 60.0 * index / rate)).toFloat()
         }
         val events = analyzer.analyze(
             samples = samples,
@@ -70,8 +69,7 @@ class FluidRhythmEngineTest {
             playbackSpeed = 1f,
             nowNanos = 5_000_000_000L,
         )
-        val kick = events.firstOrNull { it.isKick }
-        assertNotNull(kick)
+        val kick = events.firstOrNull { it.isKick } ?: error("Expected a detected bass kick")
         assertTrue(kick.isSharpTransient)
         assertTrue(kick.dueAtNanos >= 5_000_000_000L)
         assertTrue(kick.dueAtNanos <= 6_100_000_000L)
