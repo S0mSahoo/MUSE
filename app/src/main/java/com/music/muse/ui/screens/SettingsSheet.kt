@@ -122,11 +122,11 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalHapticFeedback
+import com.music.muse.ui.haptics.Haptic
+import com.music.muse.ui.haptics.rememberHaptics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.viewinterop.AndroidView
@@ -3254,8 +3254,7 @@ internal fun <T> ChoiceGroup(
     header: String? = null,
     onSelect: (T) -> Unit,
 ) {
-    val haptics = LocalHapticFeedback.current
-    val hapticFeedbackEnabled by AppSettings.hapticFeedbackEnabled.collectAsStateWithLifecycle()
+    val haptics = rememberHaptics()
     // Every page it is the body of leads with its large heading — see
     // [SettingsPageTitle], whose own bottom padding is all the room it needs.
     SettingsGroup(header = header, footer = footer, topSpacing = 0.dp) {
@@ -3272,9 +3271,7 @@ internal fun <T> ChoiceGroup(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(enabled = available) {
-                        if (hapticFeedbackEnabled) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
+                        haptics.play(Haptic.Select)
                         onSelect(option)
                     }
                     .alpha(if (available) 1f else 0.45f)
