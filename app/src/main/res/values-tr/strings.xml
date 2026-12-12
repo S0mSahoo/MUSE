@@ -1552,4 +1552,5 @@
     <string name="haptic_feedback_subtitle">MUSE içinde gezinirken ve etkileşim kurarken titreşim.</string>
     <string name="canvas_gradient_blur">Canvas geçişli bulanıklığı</string>
     <string name="canvas_gradient_blur_subtitle">Canlı Canvas alt bölümünü yumuşatarak oynatıcı arka planıyla harmanlar (Android 12 veya üzeri)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Özel USB DAC bit-perfect çıkışı sırasında kullanılamaz. AutoMix'i kullanmak için bit-perfect çıkışını kapatın.</string>
 </resources>
