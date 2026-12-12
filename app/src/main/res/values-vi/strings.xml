@@ -1425,7 +1425,7 @@
     <string name="drive_sync_failed">Đồng bộ thất bại: %1$s</string>
     <string name="drive_sync_last">Lần đồng bộ cuối</string>
     <string name="drive_sync_now">Đồng bộ ngay</string>
-    <string name="drive_sync_preparing">Đang chuẩn bị đồng bá»™…</string>
+    <string name="drive_sync_preparing">Đang chuẩn bị đồng bộ…</string>
     <string name="drive_sync_uploading">Đang tải lên tháng %1$d / %2$d</string>
     <string name="drive_this_phone">Điện thoại này</string>
     <string name="drive_this_phone_header">Điện thoại này</string>
