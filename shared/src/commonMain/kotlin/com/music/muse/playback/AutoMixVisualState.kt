@@ -29,6 +29,15 @@ object AutoMixArtworkTuning {
     const val MAX_PROGRESS_EXTRAPOLATION_SECONDS = 0.12
     // Leave one audio-clock sample of margin so a late UI callback cannot join the window.
     const val CANVAS_READY_MARGIN_SECONDS = 0.05
+    // Start the already-prepared standby video just before its first reveal frame.
+    const val CANVAS_PREROLL_LEAD_SECONDS = 0.5
+
+    fun shouldPreRollCanvas(
+        audioSeconds: Double,
+        window: AutoMixArtworkWindow?,
+        incomingReady: Boolean,
+    ): Boolean = incomingReady && window != null &&
+        audioSeconds >= window.startSeconds - CANVAS_PREROLL_LEAD_SECONDS
 
     /**
      * The artwork window for a swap observed at [swap], with the overlap ending at [end].

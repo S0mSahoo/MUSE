@@ -970,6 +970,18 @@ private class FadingBottomFrame(context: Context) : FrameLayout(context) {
         outgoingStill: CanvasStillRevealTarget?,
     ): Boolean {
         val bounds = IntSize(view.width, view.height)
+        if (generation != null && view.isHardwareAccelerated && bounds.width > 0 && bounds.height > 0) {
+            // RuntimeShader construction/compilation must happen while the reveal
+            // is still hidden. First-use compilation on the first visible frame
+            // was competing with the incoming decoder's start.
+            if (outgoingStill != null && !outgoingMaskFailed && outgoingMask == null) {
+                outgoingMask = runCatching { OutgoingStillRevealMask() }
+                    .onFailure { outgoingMaskFailed = true }.getOrNull()
+            } else if (outgoingStill == null && !revealFailed && reveal == null) {
+                reveal = runCatching { LiveAutoMixMask() }
+                    .onFailure { revealFailed = true }.getOrNull()
+            }
+        }
         if (generation == null || !view.isHardwareAccelerated || !(progress > 0f && progress < 1f) ||
             bounds.width <= 0 || bounds.height <= 0
         ) {

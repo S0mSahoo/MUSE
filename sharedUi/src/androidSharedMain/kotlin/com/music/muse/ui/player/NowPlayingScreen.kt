@@ -1155,9 +1155,6 @@ fun NowPlayingScreen(
     val canvasRendered = canvasSurfaceRendered && !staticCanvasMix
     RememberDisplayedAutoMixCanvas(canvasPair, coverEntry, canvas, canvasRendered)
     var canvasFrame by remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
-    // Separate tiny frames for the Motion Canvas layer, keeping its 320ms
-    // refreshes from invalidating the larger artwork-mesh colour sampling.
-    val motionCanvasFrame = remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
     val canvasOwnsAmbient = pair?.started != true
     val ambientCanvasKey = canvas?.url?.takeIf { canvasOwnsAmbient }?.let { Triple(coverEntry, remoteArt, it) }
     // Spotify's phone presentation starts with the full control deck over its
@@ -2471,13 +2468,6 @@ fun NowPlayingScreen(
                                     .fillMaxSize()
                                     .graphicsLayer { alpha = fullArtworkBackdropAlpha },
                             )
-                            if (canvas != null && canvasOwnsAmbient && !tabletArtworkBackdrop) {
-                                CanvasMotionBackdrop(
-                                    frameState = motionCanvasFrame,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
-                            }
                         }
                     },
                     artwork = { artworkModifier ->
@@ -2901,14 +2891,6 @@ fun NowPlayingScreen(
                             .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier)
                             .graphicsLayer { alpha = fullArtworkBackdropAlpha },
                     )
-                    if (canvas != null && canvasOwnsAmbient && !tabletArtworkBackdrop) {
-                        CanvasMotionBackdrop(
-                            frameState = motionCanvasFrame,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                        // Keep controls legible over bright or rapidly changing clips.
-                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
-                    }
                 }
 
                 // Mount once, behind the controls. A known portrait aspect changes the
@@ -2974,7 +2956,7 @@ fun NowPlayingScreen(
                             // screen, and keeps playing under them, blurred live.
                             pausedForTransition = lyricsOpen || queueOpen || queueDragging ||
                                 collapseStarted || dockMoving || (overlayOpen.value && !fullscreen) ||
-                                (standby && pair?.started != true) || (!standby && freezeOutgoingCanvas),
+                                (standby && (pair?.preRollIncoming != true || captureStandby(clip))) || (!standby && freezeOutgoingCanvas),
                             // Spotify's 9:16 Canvas is the phone background, so it
                             // covers every edge. Other providers retain the contained
                             // portrait treatment introduced for motion cover art.
@@ -3058,28 +3040,14 @@ fun NowPlayingScreen(
                             } else {
                                 0
                             },
-                            // Match LastWave: a dedicated 36px frame readback
-                            // refreshed every 320ms while the Canvas is moving.
-                            motionFrameCapturePx = if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) 36 else 0,
-                            motionFrameRefreshEveryMs = if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) 320L else null,
-                            onMotionFrameCaptured = {
-                                if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) motionCanvasFrame.value = it
-                            },
+                            refreshFrameEveryMs = if (
+                                standby || !canvasOwnsAmbient || fullscreen || tabletArtworkBackdrop || lyricsOpen || queueOpen ||
+                                queueDragging || dockMoving
+                            ) null else meshRefreshMs,
                             onFrameCaptured = {
                                 if (!standby && canvasOwnsAmbient && !fullscreen && !tabletArtworkBackdrop &&
                                     !lyricsOpen && !queueOpen && !queueDragging
                                 ) canvasFrame = it
-                            },
-                            // The full-screen Spotify video has no mesh to re-tint.
-                            // Keeping this null also removes the old three-second GPU
-                            // readback cadence from this provider alone.
-                            refreshFrameEveryMs = if (
-                                standby || !canvasOwnsAmbient || fullscreen || tabletArtworkBackdrop || lyricsOpen || queueOpen ||
-                                queueDragging || dockMoving
-                            ) {
-                                null
-                            } else {
-                                meshRefreshMs
                             },
                             onCoverChanged = { if (!standby) canvasCover.floatValue = it },
                             bottomFade = when {
@@ -4050,7 +4018,7 @@ fun NowPlayingScreen(
                                             // Pause as soon as the panels ask for the collapse.
                                             pausedForTransition = lyricsOpen || queueOpen || queueDragging ||
                                                 collapseStarted || dockMoving || overlayOpen.value ||
-                                                (standby && pair?.started != true) || (!standby && freezeOutgoingCanvas),
+                                                (standby && (pair?.preRollIncoming != true || captureStandby(clip))) || (!standby && freezeOutgoingCanvas),
                                             presentationAlpha = {
                                                 if (gesturePair != null || stillTakesOver()) 0f
                                                 else if (standby) 1f
