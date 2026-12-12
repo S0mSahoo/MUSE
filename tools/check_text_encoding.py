@@ -7,17 +7,18 @@ import subprocess
 import sys
 import unicodedata
 from pathlib import Path
+import re
 
 # Keep these signatures expressed as code points so this checker does not
 # trigger its own scan.
 SUSPICIOUS = (
-    "\u00c3[\u0080-\u00bf]",       # UTF-8 bytes decoded as Latin-1
-    "\u00c2[\u0080-\u00bf]",       # stray UTF-8 continuation prefix
+    "\u00c3[\u0080-\u00ff]",       # UTF-8 bytes decoded as Latin-1
+    "\u00c2[\u0080-\u00ff]",       # stray UTF-8 continuation prefix
+    "\u00f0\u0178",                 # common UTF-8 emoji mojibake prefix
     "\u00e2\u20ac[\u0080-\u00bf]",  # punctuation decoded as Windows-1252
     "\u00ef\u00bf\u00bd",         # replacement character encoded as mojibake
     "\ufffd",                           # Unicode replacement character
 )
-import re
 
 SIGNATURE_RE = re.compile("|".join(SUSPICIOUS))
 TEXT_SUFFIXES = {
