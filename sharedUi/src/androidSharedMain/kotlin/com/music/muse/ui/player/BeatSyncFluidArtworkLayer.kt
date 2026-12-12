@@ -1,6 +1,18 @@
 package com.music.muse.ui.player
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.asAndroidBitmap
+import coil3.SingletonImageLoader
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.request.forPixelAccess
+import coil3.size.Precision
+import coil3.size.Scale
+import com.music.muse.ui.graphics.toImageBitmap
 import android.graphics.BitmapShader
 import android.graphics.Paint
 import android.graphics.RuntimeShader
@@ -184,4 +196,31 @@ private class FluidArtworkRenderer {
         val phase = (index * 0.173)
         return ((seconds * rate / 0.034 / 360.0 + phase) % 1.0 * 2.0 * PI).toFloat()
     }
+}
+
+
+/** Load a small software artwork copy for AGSL; keyed to the selected cover. */
+@Composable
+internal fun rememberFluidArtworkBitmap(imageUrl: String?): Bitmap? {
+    val context = LocalPlatformContext.current
+    var loaded by remember(imageUrl) { mutableStateOf(imageUrl to null as Bitmap?) }
+    LaunchedEffect(imageUrl) {
+        if (imageUrl.isNullOrBlank()) {
+            loaded = imageUrl to null
+            return@LaunchedEffect
+        }
+        val request = ImageRequest.Builder(context)
+            .data(imageUrl)
+            .size(256)
+            .forPixelAccess()
+            .scale(Scale.FILL)
+            .precision(Precision.INEXACT)
+            .build()
+        val result = SingletonImageLoader.get(context).execute(request)
+        val bitmap = (result as? SuccessResult)?.image
+            ?.toImageBitmap()
+            ?.asAndroidBitmap()
+        loaded = imageUrl to bitmap
+    }
+    return loaded.second.takeIf { loaded.first == imageUrl && it?.isRecycled == false }
 }
