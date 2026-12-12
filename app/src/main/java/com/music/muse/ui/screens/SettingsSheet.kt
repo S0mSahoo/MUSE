@@ -1962,8 +1962,7 @@ fun SettingsScreen(
         if (section == null && searchQuery.isBlank()) {
         Text(
             text = buildAnnotatedString {
-                append("Muse $version  ")
-                append("\n~YouTube Music & Listen Together Backend")
+                append("Muse $version")
             },
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
