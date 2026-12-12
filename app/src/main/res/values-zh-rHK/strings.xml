@@ -5,11 +5,11 @@
     <string name="download_channel_description">æ­£åœ¨å„²å­˜åˆ°ä½ çš„éŸ³æ¨‚è³‡æ–™å¤¾çš„æ­Œæ›²</string>
     <string name="download_notification_title">æ­£åœ¨ä¸‹è¼‰</string>
     <string name="download_notification_starting">æ­£åœ¨é–‹å§‹</string>
-    <string name="download_notification_queued">%1$s Â· é‚„æœ‰%2$dé¦–æŽ’éšŠä¸­</string>
+    <string name="download_notification_queued">%1$s · é‚„æœ‰%2$dé¦–æŽ’éšŠä¸­</string>
     <string name="upload_channel_name">ä¸Šå‚³</string>
     <string name="upload_channel_description">æ­£åœ¨å‚³é€åˆ°ä½ çš„ WebDAV ä¼ºæœå™¨çš„æ­Œæ›²</string>
     <string name="upload_notification_title">æ­£åœ¨ä¸Šå‚³</string>
-    <string name="upload_notification_queued">%1$s Â· é‚„æœ‰ %2$d é¦–åœ¨æŽ’éšŠ</string>
+    <string name="upload_notification_queued">%1$s · é‚„æœ‰ %2$d é¦–åœ¨æŽ’éšŠ</string>
     <plurals name="uploading_song_count">
         <item quantity="other">æ­£åœ¨ä¸Šå‚³ %1$d é¦–æ­Œæ›²</item>
     </plurals>
@@ -65,8 +65,8 @@
     <string name="recent_searches">æœ€è¿‘æœå°‹</string>
     <string name="clear">æ¸…é™¤</string>
     <string name="search_hint">è—äººã€æ­Œæ›²ã€æ­Œè©žç­‰</string>
-    <string name="recent_search_edit">ç·¨è¼¯â€œ%1$sâ€</string>
-    <string name="recent_search_remove">å¾žæœ€è¿‘æœå°‹ä¸­ç§»é™¤â€œ%1$sâ€</string>
+    <string name="recent_search_edit">ç·¨è¼¯“%1$s”</string>
+    <string name="recent_search_remove">å¾žæœ€è¿‘æœå°‹ä¸­ç§»é™¤“%1$s”</string>
     <string name="storage_required_save">éœ€è¦å„²å­˜è¨ªå•è¨±å¯æ¬Šæ‰èƒ½å„²å­˜æ­Œæ›²</string>
     <string name="storage_required_read">éœ€è¦å„²å­˜è¨±å¯æ¬Šæ‰èƒ½è®€å–æœ¬åœ°éŸ³è¨Šæª”æ¡ˆ</string>
     <string name="sharing_coming_soon">åˆ†äº«åŠŸèƒ½å³å°‡æŽ¨å‡º</string>
@@ -82,11 +82,11 @@
     <string name="add_module_source">æ–°å¢žæ¨¡çµ„ä¾†æº</string>
     <string name="remove_source">ç§»é™¤æ­¤ä¾†æº</string>
     <string name="test">æ¸¬è©¦</string>
-    <string name="testing">æ¸¬è©¦ä¸­â€¦</string>
+    <string name="testing">æ¸¬è©¦ä¸­…</string>
     <string name="connected">å·²é€£ç·š</string>
     <string name="account_integrations">è³¬è™Ÿèˆ‡æ•´åˆ</string>
     <string name="youtube_premium_audio">YouTube Premium éŸ³è¨Š</string>
-    <string name="youtube_premium_audio_subtitle">æˆ‘æœ‰ Premiumï¼šä¸²æµæ›´é«˜éŸ³è³ªçš„ç´„ 256 kbps Opusï¼Œè€Œéžæ¨™æº–çš„ 160 kbps</string>
+    <string name="youtube_premium_audio_subtitle">æˆ‘æœ‰ Premiumï¼šä¸²æµæ›´é«˜éŸ³è³ªçš„ç´„ 256 kbps Opus，而非標æº–çš„ 160 kbps</string>
     <string name="account_scrobbling">è³¬è™Ÿèˆ‡Scrobbling</string>
     <string name="rich_presence">Rich Presence</string>
     <string name="scrobbling">Scrobbling</string>
@@ -103,7 +103,7 @@
     <string name="update_available">æœ‰å¯ç”¨æ›´æ–°ï¼šv%1$s</string>
     <string name="software_update">è»Ÿé«”æ›´æ–°</string>
     <string name="update_available_body">Muse %1$s ç¾å·²å¯ä¾›ä¸‹è¼‰ã€‚</string>
-    <string name="update_downloading_body">æ­£åœ¨ä¸‹è¼‰ Muse %1$sâ€¦</string>
+    <string name="update_downloading_body">æ­£åœ¨ä¸‹è¼‰ Muse %1$s…</string>
     <string name="update_ready_body">Muse %1$s å·²æº–å‚™å¥½å®‰è£ã€‚</string>
     <string name="update_failed_body">ç„¡æ³•ä¸‹è¼‰ Muse %1$sã€‚</string>
     <string name="download_now">ç«‹å³ä¸‹è¼‰</string>
@@ -113,18 +113,18 @@
     <string name="try_again">é‡è©¦</string>
     <string name="open_releases_page">é–‹å•Ÿç™¼å¸ƒé é¢</string>
     <string name="whats_new">æ–°ç‰ˆæœ¬èªªæ˜Ž</string>
-    <string name="log_copied">æ—¥èªŒå·²è¤‡è£½ Â· %1$d è¡Œ</string>
+    <string name="log_copied">æ—¥èªŒå·²è¤‡è£½ · %1$d è¡Œ</string>
     <string name="sign_in_youtube_music">ç™»å…¥ YouTube Music</string>
     <string name="sign_in_discord">ç™»å…¥ Discord</string>
     <string name="personalized_recommendations">ç²å–å€‹æ€§åŒ–æŽ¨è–¦</string>
     <string name="play_next">ä¸‹ä¸€é¦–æ’­æ”¾</string>
     <string name="queue">æ’­æ”¾ä½‡åˆ—</string>
     <string name="source_setup_required">é»žæŒ‰ä»¥å®Œæˆè¨­å®š</string>
-    <string name="source_unreachable">ç›®å‰ç„¡æ³•è¨ªå• Â· %1$s</string>
-    <string name="checking">æ­£åœ¨æª¢æŸ¥â€¦</string>
+    <string name="source_unreachable">ç›®å‰ç„¡æ³•è¨ªå• · %1$s</string>
+    <string name="checking">æ­£åœ¨æª¢æŸ¥…</string>
     <string name="failed">å¤±æ•—</string>
-    <string name="widget_square_label">æ­£åœ¨æ’­æ”¾ 2Ã—2</string>
-    <string name="widget_wide_label">æ­£åœ¨æ’­æ”¾ 4Ã—2</string>
+    <string name="widget_square_label">æ­£åœ¨æ’­æ”¾ 2×2</string>
+    <string name="widget_wide_label">æ­£åœ¨æ’­æ”¾ 4×2</string>
     <string name="widget_square_description">å¸¶æœ‰æ’­æ”¾æŽ§åˆ¶å…ƒä»¶çš„æ­£æ–¹å½¢å°ˆè¼¯å°é¢ã€‚</string>
     <string name="widget_wide_description">å¸¶æœ‰æ›²ç›®å’Œæ’­æ”¾æŽ§åˆ¶å…ƒä»¶çš„å…¨å¯¬å°ˆè¼¯å°é¢ã€‚</string>
     <string name="widget_play">æ’­æ”¾</string>
@@ -136,14 +136,14 @@
     <string name="widget_open_muse">é–‹å•Ÿ Muse</string>
     <string name="widget_preview_title">æ­Œæ›²æ¨™é¡Œ</string>
     <string name="widget_preview_artist">è—äºº</string>
-    <string name="widget_pill_label">æ­£åœ¨æ’­æ”¾ 4Ã—1</string>
-    <string name="widget_pill_description">å–®è¡Œé¡¯ç¤ºæ›²ç›®ï¼Œä»¥åŠå–œæ­¡ã€éš¨æ©Ÿæ’­æ”¾å’Œæ’­æ”¾æŽ§åˆ¶å…ƒä»¶ã€‚</string>
+    <string name="widget_pill_label">æ­£åœ¨æ’­æ”¾ 4×1</string>
+    <string name="widget_pill_description">å–®è¡Œé¡¯ç¤ºæ›²ç›®，以及喜æ­¡ã€éš¨æ©Ÿæ’­æ”¾å’Œæ’­æ”¾æŽ§åˆ¶å…ƒä»¶ã€‚</string>
     <string name="widget_preview_pill">æ­Œæ›²æ¨™é¡Œ - è—äºº</string>
     <string name="download_quality">ä¸‹è¼‰è³ªé‡</string>
     <string name="download_wifi_only">åƒ…é€éŽ Wi-Fi ä¸‹è¼‰</string>
     <string name="spatial_audio">ç©ºé–“éŸ³è¨Š</string>
-    <string name="spatial_audio_subtitle">æ‹“å¯¬ç«‹é«”è²éŸ³è»Œï¼Œå¸¶ä¾†æ›´æ²‰æµ¸çš„é«”é©—</string>
-    <string name="spatial_audio_atmos_subtitle">æ­¤æ›²ç›®å·²æš«åœ â€” Dolby Atmos æœ¬èº«å°±æ˜¯ç©ºé–“éŸ³è¨Š</string>
+    <string name="spatial_audio_subtitle">æ‹“å¯¬ç«‹é«”è²éŸ³è»Œ，帶來æ›´æ²‰æµ¸çš„é«”é©—</string>
+    <string name="spatial_audio_atmos_subtitle">æ­¤æ›²ç›®å·²æš«åœ — Dolby Atmos æœ¬èº«å°±æ˜¯ç©ºé–“éŸ³è¨Š</string>
     <string name="animated_cover_cellular">åœ¨ç§»å‹•è³‡æ–™ä¸‹æ’­æ”¾å‹•æ…‹å°é¢</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">ä½ çš„ç†±é–€æ­Œæ›²ã€è—äººã€å°ˆè¼¯å’Œæµæ´¾</string>
@@ -152,7 +152,7 @@
     <string name="export_data_subtitle">å°‡è¨­å®šå’Œæ”¶è½è¨˜éŒ„åŒ¯å‡ºç‚ºä¸€å€‹ JSON æª”æ¡ˆ</string>
     <string name="import_data">åŒ¯å…¥è³‡æ–™</string>
     <string name="import_data_subtitle">æ›¿æ›æ­¤è£ç½®ä¸Šçš„è¨­å®šå’Œè¨˜éŒ„</string>
-    <string name="import_backup_title">è¦åŒ¯å…¥å‚™ä»½å—Žï¼Ÿ</string>
+    <string name="import_backup_title">è¦åŒ¯å…¥å‚™ä»½å—Ž？</string>
     <string name="choose_file">é¸æ“‡æª”æ¡ˆ</string>
     <string name="top_artists">ç†±é–€è—äºº</string>
     <string name="top_albums">ç†±é–€å°ˆè¼¯</string>
@@ -171,9 +171,9 @@
     <string name="hindi">å°åœ°èªž</string>
     <string name="japanese">æ—¥èªž</string>
     <string name="russian">ä¿„èªž</string>
-    <string name="chinese_simplified">ä¸­æ–‡ï¼ˆç°¡é«”ï¼‰</string>
-    <string name="chinese_traditional">ä¸­æ–‡ï¼ˆç¹é«”ï¼‰</string>
-    <string name="chinese">ä¸­æ–‡ï¼ˆç°¡é«”ï¼‰</string>
+    <string name="chinese_simplified">ä¸­æ–‡（簡體）</string>
+    <string name="chinese_traditional">ä¸­æ–‡（繁體）</string>
+    <string name="chinese">ä¸­æ–‡（簡體）</string>
     <string name="hebrew">å¸Œä¼¯ä¾†èªž</string>
     <string name="italian">ç¾©å¤§åˆ©èªž</string>
     <string name="turkish">åœŸè€³å…¶èªž</string>
@@ -208,11 +208,11 @@
     <string name="show_nerd_stats_subtitle">åœ¨æ’­æ”¾å™¨ä¸Šé¡¯ç¤ºç·¨è§£ç¢¼å™¨ã€ä½å…ƒçŽ‡å’Œå–æ¨£çŽ‡</string>
     <string name="theme">ä¸»é¡Œ</string>
     <string name="reduce_animation">æ¸›å°‘å‹•ç•«</string>
-    <string name="reduce_animation_subtitle">è®“ä¸»æ’­æ”¾å™¨çš„æ¼¸è®Šä¿æŒéœæ­¢ï¼Œè€Œä¸æ˜¯æµå‹•</string>
+    <string name="reduce_animation_subtitle">è®“ä¸»æ’­æ”¾å™¨çš„æ¼¸è®Šä¿æŒéœæ­¢，而不是æµå‹•</string>
     <string name="reduce_dynamic_blur">æ¸›å°‘å‹•æ…‹æ¨¡ç³Š</string>
     <string name="reduce_dynamic_blur_subtitle">åœ¨æ•´å€‹æ‡‰ç”¨ä¸­ç”¨ç´”è‰²å¡«å……æ›¿ä»£ç£¨ç ‚çŽ»ç’ƒæ•ˆæžœ</string>
     <string name="disable_blend_effects">é—œé–‰æ··åˆæ•ˆæžœ</string>
-    <string name="disable_blend_effects_subtitle">æ’­æ”¾å™¨åœ–ç¤ºã€æ–‡å­—å’Œæ·±è‰²é¸å–®ä»¥ç´”ç™½é¡¯ç¤ºï¼Œä¸å†æ··å…¥å°é¢é¡è‰²</string>
+    <string name="disable_blend_effects_subtitle">æ’­æ”¾å™¨åœ–ç¤ºã€æ–‡å­—å’Œæ·±è‰²é¸å–®ä»¥ç´”ç™½é¡¯ç¤º，不再混å…¥å°é¢é¡è‰²</string>
     <string name="full_screen_cover_art">å…¨å±å°é¢</string>
     <string name="animated_cover_art">å‹•æ…‹å°é¢</string>
     <string name="synced_lyrics">åŒæ­¥æ­Œè©ž</string>
@@ -232,7 +232,7 @@
     <string name="hide_status_bar_in_player">åœ¨æ’­æ”¾å™¨ä¸­éš±è—ç‹€æ…‹åˆ—</string>
     <string name="hide_status_bar_in_player_subtitle">ä¸»æ’­æ”¾å™¨é–‹å•Ÿæ™‚éš±è—æ™‚é˜ã€é›»é‡å’Œé€šçŸ¥åœ–ç¤º</string>
     <string name="hide_song_status">éš±è—æ­Œæ›²ç‹€æ…‹</string>
-    <string name="hide_song_status_subtitle">éš±è—ä¸»æ’­æ”¾å™¨ä¸­çš„â€œæ’­æ”¾è‡ªâ€æˆ–â€œæ’­æ”¾è€…â€æ–‡å­—</string>
+    <string name="hide_song_status_subtitle">éš±è—ä¸»æ’­æ”¾å™¨ä¸­çš„“播放自”或“播放者”文字</string>
     <string name="off">é—œé–‰</string>
     <string name="low">ä½Ž</string>
     <string name="medium">ä¸­</string>
@@ -242,25 +242,25 @@
     <string name="system">è·Ÿéš¨ç³»çµ±</string>
     <string name="light">æ·ºè‰²</string>
     <string name="dark">æ·±è‰²</string>
-    <string name="full_screen_cover_art_subtitle">è®“å°é¢å»¶ä¼¸è‡³æ’­æ”¾å™¨é‚Šç·£ï¼Œè€Œä¸æ˜¯é¡¯ç¤ºç‚ºæ–¹å½¢</string>
+    <string name="full_screen_cover_art_subtitle">è®“å°é¢å»¶ä¼¸è‡³æ’­æ”¾å™¨é‚Šç·£，而不是é¡¯ç¤ºç‚ºæ–¹å½¢</string>
     <string name="full_screen_detail_cover">å…¨å±å°ˆè¼¯/æ’­æ”¾æ¸…å–®å°é¢</string>
-    <string name="full_screen_detail_cover_subtitle">è®“å°ˆè¼¯å’Œæ’­æ”¾æ¸…å–®å°é¢å»¶ä¼¸è‡³é é¢é‚Šç·£ï¼Œè€Œä¸æ˜¯é¡¯ç¤ºç‚ºæ–¹å½¢</string>
-    <string name="animated_cover_art_subtitle">æ’­æ”¾éƒ¨åˆ†ç™¼è¡Œç‰ˆè‡ªå¸¶çš„è¿´åœˆå½±ç‰‡ï¼Œè€Œä¸æ˜¯éœæ…‹å°é¢</string>
+    <string name="full_screen_detail_cover_subtitle">è®“å°ˆè¼¯å’Œæ’­æ”¾æ¸…å–®å°é¢å»¶ä¼¸è‡³é é¢é‚Šç·£，而不是é¡¯ç¤ºç‚ºæ–¹å½¢</string>
+    <string name="animated_cover_art_subtitle">æ’­æ”¾éƒ¨åˆ†ç™¼è¡Œç‰ˆè‡ªå¸¶çš„è¿´åœˆå½±ç‰‡，而不是éœæ…‹å°é¢</string>
     <string name="dont_repeat_songs_subtitle">è‡ªå‹•æ’­æ”¾ä¸æœƒåœ¨æœ¬æ¬¡æœƒè©±ä¸­é‡è¤‡æŽ¨è–¦å·²æ’­æ”¾æˆ–å·²æŽ¨è–¦éŽçš„æ­Œæ›²</string>
-    <string name="download_quality_subtitle">ç„¡è«–ä½•ç¨®ç¶²è·¯é€£ç·šï¼Œæ¯é¦–æ›²ç›®å‡ç‚º%1$s</string>
+    <string name="download_quality_subtitle">ç„¡è«–ä½•ç¨®ç¶²è·¯é€£ç·š，每首æ›²ç›®å‡ç‚º%1$s</string>
     <string name="filter_non_music_audio">éŽæ¿¾éžéŸ³æ¨‚éŸ³è¨Š</string>
     <string name="filter_non_music_audio_subtitle">éš±è—æ™‚é•·ä½Žæ–¼ 30 ç§’çš„ç‰‡æ®µã€WAV æª”æ¡ˆã€èªžéŸ³å‚™å¿˜éŒ„ã€éŒ„éŸ³å’Œç³»çµ±æç¤ºéŸ³</string>
     <string name="performance">æ•ˆèƒ½</string>
     <string name="high_performance_mode">é«˜æ•ˆèƒ½æ¨¡å¼</string>
-    <string name="high_performance_subtitle">ä½¿ç”¨å®Œæ•´å‹•ç•«å’Œæ¨¡ç³Šæ•ˆæžœï¼Œä¸¦è«‹æ±‚æ›´é«˜çš„èž¢å¹•é‡æ–°æ•´ç†çŽ‡</string>
+    <string name="high_performance_subtitle">ä½¿ç”¨å®Œæ•´å‹•ç•«å’Œæ¨¡ç³Šæ•ˆæžœ，並請求æ›´é«˜çš„èž¢å¹•é‡æ–°æ•´ç†çŽ‡</string>
     <string name="high_performance_active">å·²è«‹æ±‚ %1$d Hzã€‚Android å¯èƒ½æœƒåœ¨éœ€è¦æ™‚é™ä½Žæ­¤æ•¸å€¼ã€‚</string>
     <string name="beta">æ¸¬è©¦ç‰ˆ</string>
     <string name="refresh_rate">é‡æ–°æ•´ç†çŽ‡</string>
     <string name="high_performance_before_enabling">å•Ÿç”¨å‰</string>
-    <string name="high_performance_battery_warning">è«‹å…ˆå°‡ Muse çš„é›»é‡ä½¿ç”¨è¨­å®šç‚ºâ€œä¸å—é™åˆ¶â€ã€‚æ›´é«˜çš„é‡æ–°æ•´ç†çŽ‡æœƒæ¶ˆè€—æ›´å¤šé›»é‡ã€CPU å’Œ GPU è³‡æºï¼Œä¸¦å¯èƒ½ä½¿è£ç½®ç™¼ç†±ã€‚</string>
+    <string name="high_performance_battery_warning">è«‹å…ˆå°‡ Muse çš„é›»é‡ä½¿ç”¨è¨­å®šç‚º“不受限åˆ¶”。æ›´é«˜çš„é‡æ–°æ•´ç†çŽ‡æœƒæ¶ˆè€—æ›´å¤šé›»é‡ã€CPU å’Œ GPU è³‡æº，並可能ä½¿è£ç½®ç™¼ç†±ã€‚</string>
     <string name="open_battery_settings">é–‹å•Ÿé›»é‡è¨­å®š</string>
-    <string name="enable_high_performance_title">è¦å•Ÿç”¨é«˜æ•ˆèƒ½æ¨¡å¼å—Žï¼Ÿ</string>
-    <string name="enable_high_performance_confirmation">åƒ…ç•¶ Muse çš„é›»é‡ä½¿ç”¨è¨­å®šç‚ºâ€œä¸å—é™åˆ¶â€æ™‚æ‰å•Ÿç”¨ã€‚è£ç½®ç™¼ç†±æˆ–é›»é‡ä¸è¶³æ™‚ï¼ŒAndroid ä»å¯èƒ½é™åˆ¶é‡æ–°æ•´ç†çŽ‡ã€‚</string>
+    <string name="enable_high_performance_title">è¦å•Ÿç”¨é«˜æ•ˆèƒ½æ¨¡å¼å—Ž？</string>
+    <string name="enable_high_performance_confirmation">åƒ…ç•¶ Muse çš„é›»é‡ä½¿ç”¨è¨­å®šç‚º“不受限åˆ¶”時才啟ç”¨ã€‚è£ç½®ç™¼ç†±æˆ–é›»é‡ä¸è¶³æ™‚，Android ä»å¯èƒ½é™åˆ¶é‡æ–°æ•´ç†çŽ‡ã€‚</string>
     <string name="enable">å•Ÿç”¨</string>
     <string name="not_yet">æš«ä¸</string>
     <string name="activity">æ´»å‹•</string>
@@ -279,7 +279,7 @@
     <string name="buttons">æŒ‰éˆ•</string>
     <string name="clear_name">æ¸…é™¤åç¨±</string>
     <string name="connect_account_first">è«‹å…ˆé€£ç·šè³¬è™Ÿ</string>
-    <string name="connected_presence_off">å·²é€£ç·šï¼Œç‹€æ…‹é¡¯ç¤ºå·²é—œé–‰</string>
+    <string name="connected_presence_off">å·²é€£ç·š，狀態顯ç¤ºå·²é—œé–‰</string>
     <string name="copy_log">è¤‡è£½æ—¥èªŒ</string>
     <string name="couldnt_find">æ‰¾ä¸åˆ°%1$s</string>
     <string name="couldnt_open_link">ç„¡æ³•é–‹å•Ÿè©²é€£çµ</string>
@@ -291,15 +291,15 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Discord è³¬è™Ÿ</string>
     <string name="discord_button_variables">{song_name}ã€{artist_name} å’Œ {album_name} æœƒè¢«æ›¿æ›ç‚ºç•¶å‰æ›²ç›®çš„è³‡è¨Šã€‚</string>
-    <string name="discord_buttons_footer">{song_name}ã€{artist_name} å’Œ {album_name} æœƒè¢«æ›¿æ›ç‚ºè©²æ›²ç›®çš„è³‡è¨Šã€‚ç¬¬ä¸€å€‹æŒ‰éˆ•æœƒåœ¨ YouTube Music ä¸­é–‹å•Ÿé€™é¦–æ­Œï¼Œç¬¬äºŒå€‹æŒ‰éˆ•æœƒé–‹å•Ÿæœ¬å°ˆæ¡ˆã€‚</string>
-    <string name="discord_presence_footer">ç•¶æ›²ç›®ã€æ’­æ”¾é€²åº¦æˆ–æ’­æ”¾ç‹€æ…‹ç™¼ç”Ÿè®ŠåŒ–æ™‚ï¼Œå¡ç‰‡æœƒéš¨ä¹‹æ›´æ–°ï¼›æ’­æ”¾åœæ­¢æ™‚æœƒæ¸…é™¤ã€‚</string>
+    <string name="discord_buttons_footer">{song_name}ã€{artist_name} å’Œ {album_name} æœƒè¢«æ›¿æ›ç‚ºè©²æ›²ç›®çš„è³‡è¨Šã€‚ç¬¬ä¸€å€‹æŒ‰éˆ•æœƒåœ¨ YouTube Music ä¸­é–‹å•Ÿé€™é¦–æ­Œ，第二個æŒ‰éˆ•æœƒé–‹å•Ÿæœ¬å°ˆæ¡ˆã€‚</string>
+    <string name="discord_presence_footer">ç•¶æ›²ç›®ã€æ’­æ”¾é€²åº¦æˆ–æ’­æ”¾ç‹€æ…‹ç™¼ç”Ÿè®ŠåŒ–æ™‚，卡片會éš¨ä¹‹æ›´æ–°ï¼›æ’­æ”¾åœæ­¢æ™‚æœƒæ¸…é™¤ã€‚</string>
     <string name="discord_show_audio_quality">é¡¯ç¤ºéŸ³è³ª</string>
     <string name="discord_show_audio_quality_subtitle">åœ¨ç‹€æ…‹å¡ç‰‡ä¸Šé¡¯ç¤º Hi-Resã€ç„¡æå’Œ Dolby è¦æ ¼</string>
-    <string name="discord_sign_in_footer">ç™»å…¥æœƒé–‹å•Ÿ Discord çš„ç™»å…¥é é¢ï¼Œä½ ä¸æœƒåœ¨ Muse ä¸­è¼¸å…¥ä»»ä½•å…§å®¹ã€‚</string>
+    <string name="discord_sign_in_footer">ç™»å…¥æœƒé–‹å•Ÿ Discord çš„ç™»å…¥é é¢，你不會åœ¨ Muse ä¸­è¼¸å…¥ä»»ä½•å…§å®¹ã€‚</string>
     <string name="discord_token">Discord ä»¤ç‰Œ</string>
-    <string name="discord_token_description">è²¼ä¸Šä½ çš„ Discord è³¬è™Ÿä»¤ç‰Œã€‚å®ƒæœƒåœ¨æ­¤è£ç½®ä¸ŠåŠ å¯†å„²å­˜ï¼Œä¸”åªæœƒå‚³é€çµ¦ Discordã€‚</string>
+    <string name="discord_token_description">è²¼ä¸Šä½ çš„ Discord è³¬è™Ÿä»¤ç‰Œã€‚å®ƒæœƒåœ¨æ­¤è£ç½®ä¸ŠåŠ å¯†å„²å­˜，且只會å‚³é€çµ¦ Discordã€‚</string>
     <string name="discord_token_rejected">Discord æ‹’çµ•äº†è©²ä»¤ç‰Œã€‚</string>
-    <string name="discord_token_warning">Discord æ²’æœ‰æä¾›å¯ä¾›æ‡‰ç”¨è¨­å®šç‹€æ…‹çš„ APIï¼Œå› æ­¤æ­¤åŠŸèƒ½æœƒä»¥ä½ çš„è³¬è™Ÿç™»å…¥ä¸¦ä½¿ç”¨ Discord çš„å”è­°ã€‚ä½ çš„ä»¤ç‰Œæœƒåœ¨æ­¤è£ç½®ä¸ŠåŠ å¯†å„²å­˜ï¼Œä¸”åªæœƒå‚³é€çµ¦ Discordã€‚å®ƒæœƒæŽˆäºˆå°ä½ æ•´å€‹è³¬è™Ÿçš„è¨ªå•è¨±å¯æ¬Šï¼Œè€Œè³¬è™Ÿè‡ªå‹•åŒ–é•åäº† Discord çš„æœå‹™æ¢æ¬¾ã€‚è«‹åƒ…åœ¨ä½ æŽ¥å—æ­¤é¢¨éšªæ™‚ä½¿ç”¨æ­¤åŠŸèƒ½ã€‚</string>
+    <string name="discord_token_warning">Discord æ²’æœ‰æä¾›å¯ä¾›æ‡‰ç”¨è¨­å®šç‹€æ…‹çš„ API，å› æ­¤æ­¤åŠŸèƒ½æœƒä»¥ä½ çš„è³¬è™Ÿç™»å…¥ä¸¦ä½¿ç”¨ Discord çš„å”è­°ã€‚ä½ çš„ä»¤ç‰Œæœƒåœ¨æ­¤è£ç½®ä¸ŠåŠ å¯†å„²å­˜，且只會å‚³é€çµ¦ Discordã€‚å®ƒæœƒæŽˆäºˆå°ä½ æ•´å€‹è³¬è™Ÿçš„è¨ªå•è¨±å¯æ¬Š，而賬號è‡ªå‹•åŒ–é•åäº† Discord çš„æœå‹™æ¢æ¬¾ã€‚è«‹åƒ…åœ¨ä½ æŽ¥å—æ­¤é¢¨éšªæ™‚ä½¿ç”¨æ­¤åŠŸèƒ½ã€‚</string>
     <string name="dislike">ä¸å–œæ­¡</string>
     <string name="done">å®Œæˆ</string>
     <string name="download">ä¸‹è¼‰</string>
@@ -308,7 +308,7 @@
     <string name="drag_to_reorder">æ‹–å‹•ä»¥é‡æ–°æŽ’åº</string>
     <string name="enabled">å·²å•Ÿç”¨</string>
     <string name="enter_token_instead">æ”¹ç‚ºè¼¸å…¥ä»¤ç‰Œ</string>
-    <string name="enter_token_instead_subtitle">å¦‚æžœç™»å…¥é é¢ç„¡æ³•è¼‰å…¥ï¼Œè«‹ä½¿ç”¨æ­¤æ–¹å¼</string>
+    <string name="enter_token_instead_subtitle">å¦‚æžœç™»å…¥é é¢ç„¡æ³•è¼‰å…¥，請使用æ­¤æ–¹å¼</string>
     <string name="enter_token_to_enable">è¼¸å…¥ä»¤ç‰Œä»¥å•Ÿç”¨</string>
     <string name="first_button">ç¬¬ä¸€å€‹æŒ‰éˆ•</string>
     <string name="got_it">çŸ¥é“äº†</string>
@@ -326,9 +326,9 @@
     <string name="pinned_playlist_limit">æœ€å¤šéš»èƒ½å›ºå®š %1$d å€‹æ’­æ”¾åˆ—è¡¨</string>
     <string name="downloaded_playlist">å·²ä¸‹è¼‰çš„æ’­æ”¾åˆ—è¡¨</string>
     <string name="library_sign_in_description">ç™»å…¥ Google è³¬è™Ÿå³å¯æª¢è¦–ä½ å–œæ­¡çš„æ­Œæ›²ã€æ’­æ”¾åˆ—è¡¨å’Œ YouTube Music æ­·å²è¨˜éŒ„ã€‚</string>
-    <string name="downloads_progress">ä¸‹è¼‰ Â· %1$d%%</string>
-    <string name="downloads_finished">ä¸‹è¼‰ Â· å·²å®Œæˆ</string>
-    <string name="downloading_progress">æ­£åœ¨ä¸‹è¼‰ Â· %1$d%%</string>
+    <string name="downloads_progress">ä¸‹è¼‰ · %1$d%%</string>
+    <string name="downloads_finished">ä¸‹è¼‰ · å·²å®Œæˆ</string>
+    <string name="downloading_progress">æ­£åœ¨ä¸‹è¼‰ · %1$d%%</string>
     <string name="starting">æ­£åœ¨é–‹å§‹</string>
     <string name="saved_to_muse_folder">å·²å„²å­˜åˆ° Music/Muse</string>
     <string name="nothing_downloading">ç•¶å‰æ²’æœ‰ä¸‹è¼‰ä»»å‹™</string>
@@ -341,11 +341,11 @@
     <string name="downloaded_playlist_empty">æ­¤è£ç½®ä¸Šå·²æ²’æœ‰è©²æ’­æ”¾åˆ—è¡¨ä¸­çš„ä»»ä½•å…§å®¹</string>
     <string name="no_local_audio_found">æ­¤è£ç½®ä¸Šæœªæ‰¾åˆ°éŸ³è¨Šæª”æ¡ˆ</string>
     <string name="no_internet_connection">ç„¡ç¶²è·¯é€£ç·š</string>
-    <string name="youtube_request_rejected">YouTube Music æ‹’çµ•äº†æ­¤è«‹æ±‚ï¼Œè«‹å˜—è©¦é‡æ–°ç™»å…¥ã€‚</string>
+    <string name="youtube_request_rejected">YouTube Music æ‹’çµ•äº†æ­¤è«‹æ±‚，請嘗試é‡æ–°ç™»å…¥ã€‚</string>
     <string name="something_went_wrong">å‡ºäº†é»žå•é¡Œ</string>
     <string name="unknown_artist">æœªçŸ¥è—äºº</string>
     <plurals name="downloads_failed_count">
-        <item quantity="other">ä¸‹è¼‰ Â· %1$d å€‹å¤±æ•—</item>
+        <item quantity="other">ä¸‹è¼‰ · %1$d å€‹å¤±æ•—</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="other">%1$d å€‹ç­‰å¾…ä¸­</item>
@@ -363,12 +363,12 @@
     <string name="who_can_see_it">èª°å¯ä»¥çœ‹åˆ°</string>
     <string name="about_artist">é—œæ–¼é€™ä½è—äºº</string>
     <string name="about_album">é—œæ–¼é€™å¼µå°ˆè¼¯</string>
-    <string name="nothing_matches">é€™è£¡æ²’æœ‰èˆ‡â€œ%1$sâ€åŒ¹é…çš„å…§å®¹</string>
+    <string name="nothing_matches">é€™è£¡æ²’æœ‰èˆ‡“%1$s”匹配çš„å…§å®¹</string>
     <string name="close_search">é—œé–‰æœå°‹</string>
     <string name="less">æ”¶èµ·</string>
-    <string name="song_count_with_minutes">%1$sï¼Œ%2$d åˆ†é˜</string>
-    <string name="song_count_with_duration">%1$sï¼Œ%2$s</string>
-    <string name="song_count_with_hours_minutes">%1$sï¼Œ%2$s %3$d åˆ†é˜</string>
+    <string name="song_count_with_minutes">%1$s，%2$d åˆ†é˜</string>
+    <string name="song_count_with_duration">%1$s，%2$s</string>
+    <string name="song_count_with_hours_minutes">%1$s，%2$s %3$d åˆ†é˜</string>
     <plurals name="hour_count">
         <item quantity="other">%1$d å°æ™‚</item>
     </plurals>
@@ -379,26 +379,26 @@
         <item quantity="other">å·²å°‡ %1$d é¦–æ­Œæ›²æ–°å¢žåˆ°æ’­æ”¾ä½‡åˆ—</item>
     </plurals>
     <plurals name="log_copied_line_count">
-        <item quantity="other">æ—¥èªŒå·²è¤‡è£½ Â· %1$d è¡Œ</item>
+        <item quantity="other">æ—¥èªŒå·²è¤‡è£½ · %1$d è¡Œ</item>
     </plurals>
     <string name="integrate_spotify_canvas">è¨­å®š Spotify Canvas</string>
     <string name="lastfm_login">Last.fm ç™»å…¥</string>
     <string name="lastfm_login_description">ä½¿ç”¨ä½ çš„ Last.fm è³¬è™Ÿç™»å…¥ä»¥å•Ÿç”¨ Scrobblingã€‚</string>
     <string name="lastfm_now_playing_subtitle">å°‡ä½ æ­£åœ¨æ”¶è½çš„å…§å®¹æ›´æ–°åˆ° Last.fm</string>
     <string name="lead_with_song">å„ªå…ˆé¡¯ç¤ºæ­Œæ›²</string>
-    <string name="lead_with_song_subtitle">å°‡æ­Œæ›²æ¨™é¡Œé¡¯ç¤ºåœ¨ç²—é«”è¡Œï¼Œè€Œä¸æ˜¯è—äººå</string>
+    <string name="lead_with_song_subtitle">å°‡æ­Œæ›²æ¨™é¡Œé¡¯ç¤ºåœ¨ç²—é«”è¡Œ，而不是è—äººå</string>
     <string name="like">å–œæ­¡</string>
     <string name="listenbrainz_token">ListenBrainz ä»¤ç‰Œ</string>
     <string name="listenbrainz_token_description">è²¼ä¸Šä½ çš„ ListenBrainz ä½¿ç”¨è€…ä»¤ç‰Œä»¥å•Ÿç”¨ Scrobblingã€‚</string>
     <string name="listening_history">æ”¶è½è¨˜éŒ„</string>
-    <string name="lyrics_sources_order">ç³»çµ±æœƒæŒ‰æ­¤é †åºå˜—è©¦å„å€‹ä¾†æºã€‚æ‹–å‹•å³å¯èª¿æ•´é †åºã€‚é™¤éžå„ªå…ˆä½¿ç”¨é€å­—æ­Œè©žï¼Œå¦å‰‡æœƒæŽ¡ç”¨ç¬¬ä¸€å€‹æ‰¾åˆ°æ­Œè©žçš„ä¾†æºã€‚</string>
+    <string name="lyrics_sources_order">ç³»çµ±æœƒæŒ‰æ­¤é †åºå˜—è©¦å„å€‹ä¾†æºã€‚æ‹–å‹•å³å¯èª¿æ•´é †åºã€‚é™¤éžå„ªå…ˆä½¿ç”¨é€å­—æ­Œè©ž，否則會æŽ¡ç”¨ç¬¬ä¸€å€‹æ‰¾åˆ°æ­Œè©žçš„ä¾†æºã€‚</string>
     <string name="max_delay">æœ€å¤§å»¶é²</string>
-    <string name="max_delay_subtitle">Scrobble çš„æœ€å¤§å»¶é²ï¼ˆç§’ï¼‰</string>
+    <string name="max_delay_subtitle">Scrobble çš„æœ€å¤§å»¶é²（秒）</string>
     <string name="min_song_duration">æœ€çŸ­æ­Œæ›²æ™‚é•·</string>
     <string name="min_song_duration_subtitle">çŸ­æ–¼æ­¤æ™‚é•·çš„æ­Œæ›²ä¸æœƒè¢« Scrobble</string>
     <string name="monthly_listeners">%1$s ä½æœˆåº¦è½çœ¾</string>
     <string name="name">åç¨±</string>
-    <string name="no_playlists_yet">é‚„æ²’æœ‰æ’­æ”¾åˆ—è¡¨ï¼Œä½¿ç”¨ä¸Šæ–¹çš„é¸é …å»ºç«‹ä¸€å€‹å§ã€‚</string>
+    <string name="no_playlists_yet">é‚„æ²’æœ‰æ’­æ”¾åˆ—è¡¨，使用上æ–¹çš„é¸é …å»ºç«‹ä¸€å€‹å§ã€‚</string>
     <string name="no_tracks_here">é€™è£¡æ²’æœ‰æ›²ç›®</string>
     <string name="not_connected">æœªé€£ç·š</string>
     <string name="one_hour">1 å°æ™‚</string>
@@ -412,9 +412,9 @@
     <string name="presence">ç‹€æ…‹</string>
     <string name="preview">é è¦½</string>
     <string name="prioritize_syllable_lyrics">å„ªå…ˆä½¿ç”¨é€å­—æ­Œè©ž</string>
-    <string name="prioritize_syllable_lyrics_subtitle">å³ä½¿å·²æ‰¾åˆ°é€è¡ŒåŒæ­¥çš„æ­Œè©žï¼Œä¹Ÿç¹¼çºŒæœå°‹é€å­—æ­Œè©ž</string>
-    <string name="quality_hourly">%1$s Â· %2$s</string>
-    <string name="quality_per_track">%1$s Â· æ¯é¦–æ›²ç›® %2$s</string>
+    <string name="prioritize_syllable_lyrics_subtitle">å³ä½¿å·²æ‰¾åˆ°é€è¡ŒåŒæ­¥çš„æ­Œè©ž，也繼續æœå°‹é€å­—æ­Œè©ž</string>
+    <string name="quality_hourly">%1$s · %2$s</string>
+    <string name="quality_per_track">%1$s · æ¯é¦–æ›²ç›® %2$s</string>
     <string name="queued">å·²åŠ å…¥ä½‡åˆ—</string>
     <string name="remove">ç§»é™¤</string>
     <string name="remove_from_liked">å¾žå–œæ­¡çš„éŸ³æ¨‚ä¸­ç§»é™¤</string>
@@ -435,7 +435,7 @@
     <string name="scrobble_tracks">Scrobble æ›²ç›®</string>
     <string name="scrobble_tracks_subtitle">å°‡æ’­æ”¾è¨˜éŒ„åŒæ­¥åˆ°ä½ çš„ Last.fm æ™‚é–“ç·š</string>
     <string name="scrobbling_footer">å°‡ä½ çš„æ”¶è½è¨˜éŒ„ Scrobble åˆ° Last.fm å’Œ ListenBrainzã€‚</string>
-    <string name="scrobbling_paused_footer">Last.fm å’Œ ListenBrainz åœ¨æ­¤ç‰ˆæœ¬ä¸­å·²æš«åœï¼Œç¨å¾Œæœƒæ¢å¾©ã€‚å·²æœ‰çš„é€£ç·šä»æœƒä¿ç•™ã€‚</string>
+    <string name="scrobbling_paused_footer">Last.fm å’Œ ListenBrainz åœ¨æ­¤ç‰ˆæœ¬ä¸­å·²æš«åœ，稍後會æ¢å¾©ã€‚å·²æœ‰çš„é€£ç·šä»æœƒä¿ç•™ã€‚</string>
     <string name="search_this_folder">æœå°‹æ­¤è³‡æ–™å¤¾</string>
     <string name="search_this_list">æœå°‹æ­¤åˆ—è¡¨</string>
     <string name="second_button">ç¬¬äºŒå€‹æŒ‰éˆ•</string>
@@ -444,37 +444,37 @@
     <string name="sharing_listens">æ­£åœ¨åˆ†äº«ä½ çš„æ”¶è½è¨˜éŒ„</string>
     <string name="show_what_playing">é¡¯ç¤ºæˆ‘æ­£åœ¨æ’­æ”¾çš„å…§å®¹</string>
     <string name="signed_in_as">å·²ç™»å…¥ç‚º %1$s</string>
-    <string name="signing_in">æ­£åœ¨ç™»å…¥â€¦</string>
+    <string name="signing_in">æ­£åœ¨ç™»å…¥…</string>
     <string name="sleep_timer">ç¡çœ å®šæ™‚å™¨</string>
     <string name="sleep_timer_custom">è‡ªè¨‚</string>
     <string name="start_sleep_timer">é–‹å§‹è¨ˆæ™‚</string>
-    <string name="sources_no_lossless">å·²å•Ÿç”¨çš„ä¾†æºå‡ç„¡æ³•æä¾›ç„¡æéŸ³è¨Šã€‚æ–°å¢žè‡ªå®šç¾©æ¨¡çµ„å³å¯æ’­æ”¾å¯ç”¨çš„ç„¡ææª”æ¡ˆï¼Œè€Œç„¡éœ€è½‰ç¢¼ã€‚</string>
-    <string name="sources_order_footer">å¦‚æžœæŸå€‹ä¾†æºæ²’æœ‰è©²æ›²ç›®æˆ–ç„¡æ³•è¨ªå•ï¼ŒMuse æœƒå˜—è©¦ä¸‹ä¸€å€‹ä¾†æºã€‚æŽ’åœ¨ YouTube ä¹‹å‰çš„ä¾†æºå¦‚æžœè¿”å›žæ›´å¥½çš„ç‰ˆæœ¬ï¼Œå¯ä»¥æ›¿æ›å…¶éŒ„éŸ³ã€‚</string>
-    <string name="sources_order_header">ä¾†æºï¼ŒæŒ‰æ­¤é †åºå˜—è©¦</string>
-    <string name="sources_quality_capped">æ­¤é€£ç·šçš„è¨­å®šä½Žæ–¼é«˜å“è³ªï¼Œå› æ­¤ä¸²æµæœƒè¢«è½‰ç¢¼ä»¥ç¬¦åˆè©²é™åˆ¶ï¼Œä¸‹è¼‰ä¸å—å½±éŸ¿ã€‚</string>
+    <string name="sources_no_lossless">å·²å•Ÿç”¨çš„ä¾†æºå‡ç„¡æ³•æä¾›ç„¡æéŸ³è¨Šã€‚æ–°å¢žè‡ªå®šç¾©æ¨¡çµ„å³å¯æ’­æ”¾å¯ç”¨çš„ç„¡ææª”æ¡ˆ，而無需è½‰ç¢¼ã€‚</string>
+    <string name="sources_order_footer">å¦‚æžœæŸå€‹ä¾†æºæ²’æœ‰è©²æ›²ç›®æˆ–ç„¡æ³•è¨ªå•，Muse æœƒå˜—è©¦ä¸‹ä¸€å€‹ä¾†æºã€‚æŽ’åœ¨ YouTube ä¹‹å‰çš„ä¾†æºå¦‚æžœè¿”å›žæ›´å¥½çš„ç‰ˆæœ¬，可以æ›¿æ›å…¶éŒ„éŸ³ã€‚</string>
+    <string name="sources_order_header">ä¾†æº，按此順åºå˜—è©¦</string>
+    <string name="sources_quality_capped">æ­¤é€£ç·šçš„è¨­å®šä½Žæ–¼é«˜å“è³ª，å› æ­¤ä¸²æµæœƒè¢«è½‰ç¢¼ä»¥ç¬¦åˆè©²é™åˆ¶，下載不å—å½±éŸ¿ã€‚</string>
     <string name="jiosaavn_mismatch_warning">å¯èƒ½åŒ¹é…åˆ°æ­Œæ›²çš„éŒ¯èª¤ç‰ˆæœ¬ã€‚å•Ÿç”¨é¢¨éšªè‡ªè² ã€‚</string>
-    <string name="enable_jiosaavn">å•Ÿç”¨ JioSaavnï¼Ÿ</string>
+    <string name="enable_jiosaavn">å•Ÿç”¨ JioSaavn？</string>
     <string name="enable_anyway">ä»ç„¶å•Ÿç”¨</string>
     <string name="sources_subtitle">éŸ³è¨Šçš„ä¾†æºåŠä½¿ç”¨é †åº</string>
     <string name="source_matching">ä¾†æºåŒ¹é…</string>
     <string name="upgrade_length_slack">æ›²ç›®æ™‚é•·å®¹å·®</string>
     <string name="upgrade_length_slack_subtitle">æ›¿æ›éŸ³è¨Šæµå…è¨±çš„æœ€å¤§æ™‚é•·å·®</string>
-    <string name="upgrade_length_slack_footer">å®¹å·®è¶Šå¤§ï¼ŒæŽ¥å—çš„ä¾†æºåŒ¹é…è¶Šå¤šï¼›å®¹å·®è¶Šå°å‰‡è¶Šåš´æ ¼ã€‚é è¨­ç‚º 5 ç§’ã€‚</string>
+    <string name="upgrade_length_slack_footer">å®¹å·®è¶Šå¤§，接受çš„ä¾†æºåŒ¹é…è¶Šå¤šï¼›å®¹å·®è¶Šå°å‰‡è¶Šåš´æ ¼ã€‚é è¨­ç‚º 5 ç§’ã€‚</string>
     <string name="seconds_short">%1$d ç§’</string>
     <string name="spdc_token">sp_dc ä»¤ç‰Œ</string>
     <string name="spotify_canvas_setup">Spotify Canvas è¨­å®š</string>
-    <string name="spotify_canvas_setup_description">è¦ä½¿ç”¨ Spotify Canvasï¼Œè«‹æä¾›ä½ çš„ Spotify sp_dc cookieã€‚</string>
-    <string name="spotify_canvas_setup_steps">1. åœ¨ç€è¦½å™¨ä¸­ç™»å…¥ open.spotify.comã€‚\n2. é–‹å•Ÿé–‹ç™¼è€…å·¥å…·ï¼Œç„¶å¾Œé€²å…¥â€œæ‡‰ç”¨ç¨‹å¼â€å’Œâ€œCookieâ€ã€‚\n3. è¤‡è£½ sp_dc cookie çš„å€¼ã€‚\n4. å°‡å…¶è²¼ä¸Šåˆ°ä¸‹æ–¹ã€‚</string>
+    <string name="spotify_canvas_setup_description">è¦ä½¿ç”¨ Spotify Canvas，請提ä¾›ä½ çš„ Spotify sp_dc cookieã€‚</string>
+    <string name="spotify_canvas_setup_steps">1. åœ¨ç€è¦½å™¨ä¸­ç™»å…¥ open.spotify.comã€‚\n2. é–‹å•Ÿé–‹ç™¼è€…å·¥å…·，然後進å…¥“應用程å¼”和“Cookie”。\n3. è¤‡è£½ sp_dc cookie çš„å€¼ã€‚\n4. å°‡å…¶è²¼ä¸Šåˆ°ä¸‹æ–¹ã€‚</string>
     <string name="spotify_canvas_auto_hide">è‡ªå‹•éš±è—æ’­æ”¾æŽ§åˆ¶å…ƒä»¶</string>
-    <string name="spotify_canvas_auto_hide_subtitle">æ’­æ”¾ Spotify Canvas æ™‚ï¼Œ5 ç§’å¾Œæ”¶èµ·åŠå±æ’­æ”¾å™¨</string>
+    <string name="spotify_canvas_auto_hide_subtitle">æ’­æ”¾ Spotify Canvas æ™‚，5 ç§’å¾Œæ”¶èµ·åŠå±æ’­æ”¾å™¨</string>
     <string name="prioritize_spotify_canvas">å„ªå…ˆä½¿ç”¨ Spotify Canvas</string>
-    <string name="prioritize_spotify_canvas_subtitle">å…ˆåšè©¦ Spotifyï¼Œå†å˜—è©¦ Apple Music å’Œå…¶ä»–å‹•æ…‹å°é¢ä¾†æº</string>
+    <string name="prioritize_spotify_canvas_subtitle">å…ˆåšè©¦ Spotify，再嘗試 Apple Music å’Œå…¶ä»–å‹•æ…‹å°é¢ä¾†æº</string>
     <string name="status">ç‹€æ…‹</string>
-    <string name="status_dialog_message">ç‹€æ…‹é¡¯ç¤ºé–‹å•Ÿæ™‚ï¼Œä½ çš„è³¬è™Ÿæ‰€å±•ç¤ºçš„å…§å®¹ã€‚</string>
+    <string name="status_dialog_message">ç‹€æ…‹é¡¯ç¤ºé–‹å•Ÿæ™‚，你çš„è³¬è™Ÿæ‰€å±•ç¤ºçš„å…§å®¹ã€‚</string>
     <string name="status_dnd">è«‹å‹¿æ‰“æ“¾</string>
-    <string name="status_dnd_detail">ç´…è‰²æ©«ç·šåœ–ç¤ºï¼ŒåŒæ™‚æœƒé®è”½é€šçŸ¥ã€‚</string>
+    <string name="status_dnd_detail">ç´…è‰²æ©«ç·šåœ–ç¤º，同時會é®è”½é€šçŸ¥ã€‚</string>
     <string name="status_idle">é›¢é–‹</string>
-    <string name="status_idle_detail">ç¥ç€è‰²æœˆç‰™åœ–ç¤ºï¼Œé¡¯ç¤ºç‚ºé›¢é–‹ç‹€æ…‹</string>
+    <string name="status_idle_detail">ç¥ç€è‰²æœˆç‰™åœ–ç¤º，顯示為é›¢é–‹ç‹€æ…‹</string>
     <string name="status_online">ç·šä¸Š</string>
     <string name="status_online_detail">ç¶ è‰²åœ“é»ž</string>
     <string name="subscribers">%1$s ä½è¨‚é–±è€…</string>
@@ -491,24 +491,24 @@
     <plurals name="minute_count">
         <item quantity="other">%1$d åˆ†é˜</item>
     </plurals>
-    <string name="biggest_day_note">ä½ æ”¶è½æœ€å¤šçš„ä¸€å¤©æ˜¯ %1$sï¼Œå…±æ”¶è½äº† %2$sã€‚</string>
+    <string name="biggest_day_note">ä½ æ”¶è½æœ€å¤šçš„ä¸€å¤©æ˜¯ %1$s，共收聽äº† %2$sã€‚</string>
     <string name="close_replay">é—œé–‰ Replay</string>
     <string name="couldnt_draw_picture">ç„¡æ³•ç”Ÿæˆåœ–ç‰‡</string>
     <string name="default_replay_holder">Muse è½çœ¾</string>
     <string name="different_albums">ä¸åŒå°ˆè¼¯</string>
-    <string name="genres_pending">éš¨è‘—æ”¶è½è¨˜éŒ„å¢žå¤šï¼Œæµæ´¾è³‡è¨Šæœƒé€æ¼¸é¡¯ç¤º</string>
+    <string name="genres_pending">éš¨è‘—æ”¶è½è¨˜éŒ„å¢žå¤š，流派資è¨Šæœƒé€æ¼¸é¡¯ç¤º</string>
     <string name="hour_am">ä¸Šåˆ%1$dé»ž</string>
     <string name="hour_pm">ä¸‹åˆ%1$dé»ž</string>
     <string name="hours_minutes_short">%1$dæ™‚%2$dåˆ†</string>
     <string name="listen_most_around">ä½ é€šå¸¸åœ¨%1$så·¦å³æ”¶è½æœ€å¤šã€‚</string>
     <string name="lyrics_share_title">åˆ†äº«æ­Œè©ž</string>
-    <string name="lyrics_share_description">ä½ é¸ä¸­çš„å¹¾è¡Œï¼Œé€£åŒå°é¢æŽ’åœ¨ä¸€å¼µå¡ç‰‡ä¸Šã€‚</string>
+    <string name="lyrics_share_description">ä½ é¸ä¸­çš„å¹¾è¡Œ，連同封é¢æŽ’åœ¨ä¸€å¼µå¡ç‰‡ä¸Šã€‚</string>
     <string name="lyrics_share_story">è½‰ç‚ºå¿«æ‹</string>
     <string name="lyrics_share_story_revert">è½‰ç‚ºå¡ç‰‡</string>
     <string name="lyrics_share_canvas">å‹•æ…‹å°é¢</string>
     <string name="lyrics_share_video">å½±ç‰‡</string>
     <string name="lyrics_share_image">åœ–ç‰‡</string>
-    <string name="lyrics_share_saving">æ­£åœ¨å„²å­˜â€¦</string>
+    <string name="lyrics_share_saving">æ­£åœ¨å„²å­˜…</string>
     <string name="lyrics_share_gradient">æ¼¸å±¤</string>
     <string name="lyrics_share_show_logo">é¡¯ç¤º Muse æ¨™èªŒ</string>
     <string name="listening_shape">ä½ çš„æ”¶è½è¦å¾‹</string>
@@ -526,14 +526,14 @@
     <string name="replay_across">è·¨è¶Š</string>
     <string name="replay_album_end">ä½”æ“šäº†ä½ çš„é—œæ³¨ã€‚</string>
     <string name="replay_album_focus">åŒä¸€å¼µå°ˆè¼¯</string>
-    <string name="replay_album_start">é€™ä¸€æ¬¡ï¼Œ</string>
+    <string name="replay_album_start">é€™ä¸€æ¬¡，</string>
     <string name="replay_artist_end">è®“ä½ ä¸€è½å†è½ã€‚</string>
     <string name="replay_artist_focus">åŒä¸€ä½è—äºº</string>
-    <string name="replay_artist_start">æ•´æœˆè£¡ï¼Œ</string>
-    <string name="replay_empty_description">å†å¤šè½ä¸€æœƒå…’ï¼ŒMuse å°±æœƒæŠŠä½ çš„æ”¶è½è¨˜éŒ„è®Šæˆä¸€ä»½ Replayã€‚</string>
+    <string name="replay_artist_start">æ•´æœˆè£¡，</string>
+    <string name="replay_empty_description">å†å¤šè½ä¸€æœƒå…’，Muse å°±æœƒæŠŠä½ çš„æ”¶è½è¨˜éŒ„è®Šæˆä¸€ä»½ Replayã€‚</string>
     <string name="replay_genre_end">å¡‘é€ äº†ä½ çš„è½æ„Ÿã€‚</string>
     <string name="replay_genre_focus">ä½ çš„æµæ´¾</string>
-    <string name="replay_genre_start">ç¸½çš„ä¾†èªªï¼Œ</string>
+    <string name="replay_genre_start">ç¸½çš„ä¾†èªª，</string>
     <string name="replay_habits_middle"> ä¾†è‡ª </string>
     <string name="replay_habits_start">ä½ æŽ¢ç´¢äº† </string>
     <string name="replay_hours_across">%1$s å°æ™‚</string>
@@ -545,15 +545,15 @@
     <plurals name="replay_minutes_unit">
         <item quantity="other">%1$s åˆ†é˜</item>
     </plurals>
-    <string name="replay_mostly_around">ï¼Œä¸»è¦é›†ä¸­åœ¨%1$så·¦å³ã€‚</string>
+    <string name="replay_mostly_around">，主要é›†ä¸­åœ¨%1$så·¦å³ã€‚</string>
     <string name="replay_private_counting">æ ¹æ“šä½ åœ¨æ­¤è£ç½®ä¸Šçš„æ”¶è½è¨˜éŒ„ç§å¯†ç”Ÿæˆ</string>
-    <string name="replay_share_card_description">ä¸€å¼µç²¾ç¾Žçš„å¡ç‰‡ï¼Œå±•ç¤ºä½ çš„ä¸»è¦æ”¶è½äº®é»žã€‚</string>
+    <string name="replay_share_card_description">ä¸€å¼µç²¾ç¾Žçš„å¡ç‰‡，展示你çš„ä¸»è¦æ”¶è½äº®é»žã€‚</string>
     <string name="replay_share_summary_description">å®Œæ•´å‘ˆç¾æ­Œæ›²ã€è—äººã€å°ˆè¼¯ã€æµæ´¾å’Œæ”¶è½ç¿’æ…£ã€‚</string>
     <string name="replay_songs_end"> å¡«æ»¿äº†ä½ çš„é€™å€‹æœˆã€‚</string>
-    <string name="replay_songs_start">ç¸½å…±ï¼Œ</string>
+    <string name="replay_songs_start">ç¸½å…±，</string>
     <string name="replay_summary_start">ä½ çš„æ”¶è½å‘ˆç¾å‡º </string>
     <string name="saved">å·²å„²å­˜</string>
-    <string name="saved_bang">å·²å„²å­˜ï¼</string>
+    <string name="saved_bang">å·²å„²å­˜！</string>
     <string name="share_my_replay">åˆ†äº«æˆ‘çš„ Replay</string>
     <string name="share_your_lyrics">å‚³é€æ­Œè©žå¡ç‰‡</string>
     <string name="share_your_replay">åˆ†äº«ä½ çš„ Replay</string>
@@ -579,39 +579,39 @@
     <string name="all_audio_folders">æ‰€æœ‰éŸ³è¨Šè³‡æ–™å¤¾</string>
     <string name="local_music_folder">æœ¬åœ°éŸ³æ¨‚è³‡æ–™å¤¾</string>
     <string name="sort_music">æŽ’åºæ–¹å¼</string>
-    <string name="sort_title_ascending">æŒ‰å­—æ¯é †åºï¼ˆA åˆ° Zï¼‰</string>
-    <string name="sort_title_descending">æŒ‰å­—æ¯é †åºï¼ˆZ åˆ° Aï¼‰</string>
-    <string name="sort_date_added">æ–°å¢žæ—¥æœŸï¼ˆæœ€æ–°å„ªå…ˆï¼‰</string>
-    <string name="sort_date_modified">ä¿®æ”¹æ—¥æœŸï¼ˆæœ€æ–°å„ªå…ˆï¼‰</string>
+    <string name="sort_title_ascending">æŒ‰å­—æ¯é †åº（A åˆ° Z）</string>
+    <string name="sort_title_descending">æŒ‰å­—æ¯é †åº（Z åˆ° A）</string>
+    <string name="sort_date_added">æ–°å¢žæ—¥æœŸ（最新優å…ˆ）</string>
+    <string name="sort_date_modified">ä¿®æ”¹æ—¥æœŸ（最新優å…ˆ）</string>
     <string name="use_all_audio_folders">ä½¿ç”¨æ‰€æœ‰éŸ³è¨Šè³‡æ–™å¤¾</string>
-    <string name="use_all_audio_folders_subtitle">å–æ¶ˆè³‡æ–™å¤¾é™åˆ¶ï¼ŒæŽƒææ•´å€‹è£ç½®ä¸Šçš„éŸ³æ¨‚</string>
+    <string name="use_all_audio_folders_subtitle">å–æ¶ˆè³‡æ–™å¤¾é™åˆ¶，掃描整å€‹è£ç½®ä¸Šçš„éŸ³æ¨‚</string>
     <string name="album">å°ˆè¼¯</string>
     <string name="artist">è—äºº</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">ä½ ä¼ºæœå™¨ä¸Šçš„éŸ³æ¨‚</string>
-    <string name="webdav_not_configured">è«‹åœ¨â€œä¾†æºâ€ä¸­é€£ç·šä¼ºæœå™¨</string>
+    <string name="webdav_not_configured">è«‹åœ¨“來源”ä¸­é€£ç·šä¼ºæœå™¨</string>
     <string name="webdav_empty">WebDAV ä¼ºæœå™¨ä¸Šæ²’æœ‰æ‰¾åˆ°éŸ³è¨Šæª”æ¡ˆã€‚è«‹åœ¨è¨­å®šä¸­æª¢æŸ¥ URLã€‚</string>
-    <string name="webdav_description">å°‡ Muse æŒ‡å‘ä¸€å€‹ WebDAV éŸ³æ¨‚è³‡æ–™å¤¾ â€” ä½ çš„ Nextcloud éŸ³æ¨‚ç›®éŒ„æˆ–ä»»ä½•æ”¯æ´ WebDAV çš„ä¼ºæœå™¨ã€‚</string>
+    <string name="webdav_description">å°‡ Muse æŒ‡å‘ä¸€å€‹ WebDAV éŸ³æ¨‚è³‡æ–™å¤¾ — ä½ çš„ Nextcloud éŸ³æ¨‚ç›®éŒ„æˆ–ä»»ä½•æ”¯æ´ WebDAV çš„ä¼ºæœå™¨ã€‚</string>
     <string name="webdav_server_url">ä¼ºæœå™¨ URL</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">æ–·é–‹é€£ç·š</string>
     <string name="webdav_test_failed">ç„¡æ³•é€£ç·šï¼š%1$s</string>
     <string name="upload_to_webdav">ä¸Šå‚³åˆ° WebDAV</string>
-    <string name="webdav_conflict_title">â€œ%1$sâ€å·²åœ¨ä¼ºæœå™¨ä¸Š</string>
-    <string name="webdav_conflict_message">è¦è¦†è“‹ï¼Œé‚„æ˜¯ä¿ç•™å…©ä»½ï¼Ÿ</string>
+    <string name="webdav_conflict_title">“%1$s”已在伺æœå™¨ä¸Š</string>
+    <string name="webdav_conflict_message">è¦è¦†è“‹，還是保ç•™å…©ä»½？</string>
     <string name="webdav_overwrite">è¦†è“‹</string>
     <string name="webdav_keep_both">ä¿ç•™å…©ä»½</string>
     <string name="webdav_skip">è·³éŽ</string>
     <string name="webdav_apply_to_all">å…¨éƒ¨æ‡‰ç”¨</string>
-    <string name="webdav_upload_summary">å·²ä¸Šå‚³ %1$d Â· å·²è·³éŽ %2$d Â· å¤±æ•— %3$d</string>
+    <string name="webdav_upload_summary">å·²ä¸Šå‚³ %1$d · å·²è·³éŽ %2$d · å¤±æ•— %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">å…±äº«è³‡æ–™å¤¾ä¸­çš„éŸ³æ¨‚</string>
-    <string name="smb_not_configured">è«‹åœ¨â€œä¾†æºâ€ä¸­é€£ç·šå…±äº«</string>
-    <string name="smb_empty">SMB å…±äº«ä¸­æ²’æœ‰æ‰¾åˆ°éŸ³è¨Šæª”æ¡ˆã€‚è«‹åœ¨â€œä¾†æºâ€ä¸­æª¢æŸ¥ä¼ºæœå™¨ã€‚</string>
-    <string name="smb_description">å°‡ Muse æŒ‡å‘ä¸€å€‹å…±äº«éŸ³æ¨‚è³‡æ–™å¤¾ â€” æ”¯æ´ SMB çš„ NAS æˆ– Windows å…±äº«ã€‚</string>
+    <string name="smb_not_configured">è«‹åœ¨“來源”ä¸­é€£ç·šå…±äº«</string>
+    <string name="smb_empty">SMB å…±äº«ä¸­æ²’æœ‰æ‰¾åˆ°éŸ³è¨Šæª”æ¡ˆã€‚è«‹åœ¨“來源”ä¸­æª¢æŸ¥ä¼ºæœå™¨ã€‚</string>
+    <string name="smb_description">å°‡ Muse æŒ‡å‘ä¸€å€‹å…±äº«éŸ³æ¨‚è³‡æ–™å¤¾ — æ”¯æ´ SMB çš„ NAS æˆ– Windows å…±äº«ã€‚</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
-    <string name="smb_share_hint">å…±äº«åç¨±ï¼Œä¾‹å¦‚ Music</string>
-    <string name="smb_folder_hint">è³‡æ–™å¤¾ï¼ˆå¯é¸ï¼‰</string>
+    <string name="smb_share_hint">å…±äº«åç¨±，例如 Music</string>
+    <string name="smb_folder_hint">è³‡æ–™å¤¾（可選）</string>
     <string name="smb_disconnect">æ–·é–‹é€£ç·š</string>
     <string name="smb_test_failed">ç„¡æ³•é€£ç·šï¼š%1$s</string>
     <string name="playlist">æ’­æ”¾åˆ—è¡¨</string>
@@ -623,34 +623,34 @@
     <string name="downloading">æ­£åœ¨ä¸‹è¼‰</string>
     <string name="delete_playlist">åˆªé™¤æ’­æ”¾åˆ—è¡¨</string>
     <string name="delete_download">åˆªé™¤ä¸‹è¼‰å…§å®¹</string>
-    <string name="delete_playlist_confirmation">åˆªé™¤â€œ%1$sâ€ï¼Ÿå†æ¬¡é»žæŒ‰ä»¥ç¢ºèªã€‚</string>
-    <string name="delete_download_confirmation">å¾žæ­¤è£ç½®ä¸­ç§»é™¤â€œ%1$sâ€ï¼Ÿå†æ¬¡é»žæŒ‰ä»¥ç¢ºèªã€‚</string>
+    <string name="delete_playlist_confirmation">åˆªé™¤“%1$s”？再次é»žæŒ‰ä»¥ç¢ºèªã€‚</string>
+    <string name="delete_download_confirmation">å¾žæ­¤è£ç½®ä¸­ç§»é™¤“%1$s”？再次é»žæŒ‰ä»¥ç¢ºèªã€‚</string>
     <string name="running">åŸ·è¡Œä¸­</string>
-    <string name="version_alignment_status">%1$s Â· %2$s</string>
+    <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">æœªç²å–</string>
     <string name="version_cut_fetching">ç²å–ä¸­</string>
     <string name="version_cut_measuring">åˆ†æžä¸­</string>
     <string name="version_cut_aligned">å·²å°é½Š</string>
-    <string name="automix_enabled_subtitle">æ ¹æ“šæ›²ç›®æœ¬èº«è‡ªå‹•æŠŠæŽ§æ¯æ¬¡éŽæ¸¡çš„æ™‚æ©Ÿèˆ‡æ··åˆæ•ˆæžœã€‚å¦‚æžœæ‰‹æ©Ÿç™¼ç†±æˆ–æ’­æ”¾å¡é “ï¼Œè«‹å°‡å…¶é—œé–‰ã€‚</string>
-    <string name="automix_disabled_subtitle">è‡ªå‹•æŠŠæŽ§éŽæ¸¡çš„æ™‚æ©Ÿèˆ‡æ··åˆæ•ˆæžœï¼Œç„¡éœ€æ‰‹å‹•èª¿ç¯€ã€‚åœ¨æ•ˆèƒ½è¼ƒå¼±çš„è£ç½®ä¸Šæ•ˆæžœå¯èƒ½æœ‰æ‰€ä¸åŒã€‚</string>
-    <string name="automix_models_downloading">æ­£åœ¨ä¸‹è¼‰ Automixï¼ˆ%1$d MBï¼‰â€¦ %2$d%%ã€‚å®Œæˆå‰æ­Œæ›²æœƒä½¿ç”¨ä¸€èˆ¬æ·¡å…¥æ·¡å‡ºã€‚</string>
+    <string name="automix_enabled_subtitle">æ ¹æ“šæ›²ç›®æœ¬èº«è‡ªå‹•æŠŠæŽ§æ¯æ¬¡éŽæ¸¡çš„æ™‚æ©Ÿèˆ‡æ··åˆæ•ˆæžœã€‚å¦‚æžœæ‰‹æ©Ÿç™¼ç†±æˆ–æ’­æ”¾å¡é “，請將其é—œé–‰ã€‚</string>
+    <string name="automix_disabled_subtitle">è‡ªå‹•æŠŠæŽ§éŽæ¸¡çš„æ™‚æ©Ÿèˆ‡æ··åˆæ•ˆæžœ，無需手å‹•èª¿ç¯€ã€‚åœ¨æ•ˆèƒ½è¼ƒå¼±çš„è£ç½®ä¸Šæ•ˆæžœå¯èƒ½æœ‰æ‰€ä¸åŒã€‚</string>
+    <string name="automix_models_downloading">æ­£åœ¨ä¸‹è¼‰ Automix（%1$d MB）… %2$d%%ã€‚å®Œæˆå‰æ­Œæ›²æœƒä½¿ç”¨ä¸€èˆ¬æ·¡å…¥æ·¡å‡ºã€‚</string>
     <string name="automix_model">Automix æ¨¡åž‹</string>
-    <string name="automix_model_missing">å°šæœªä¸‹è¼‰ã€‚é–‹å•Ÿ Automix æ™‚æœƒè‡ªå‹•ä¸‹è¼‰ï¼Œä¹Ÿå¯ä»¥ç¾åœ¨ä¸‹è¼‰ã€‚</string>
+    <string name="automix_model_missing">å°šæœªä¸‹è¼‰ã€‚é–‹å•Ÿ Automix æ™‚æœƒè‡ªå‹•ä¸‹è¼‰，也可以ç¾åœ¨ä¸‹è¼‰ã€‚</string>
     <string name="automix_model_download">ä¸‹è¼‰ (%1$d MB)</string>
-    <string name="automix_model_ready">å·²ä¸‹è¼‰ï¼Œåœ¨æ­¤è£ç½®ä¸Šä½”ç”¨ %1$d MBã€‚</string>
+    <string name="automix_model_ready">å·²ä¸‹è¼‰，在此裝ç½®ä¸Šä½”ç”¨ %1$d MBã€‚</string>
     <string name="automix_models_failed">ç„¡æ³•ä¸‹è¼‰æ¨¡åž‹ã€‚è«‹æª¢æŸ¥ç¶²è·¯é€£ç·šå¾Œé‡è©¦ã€‚</string>
-    <string name="automix_model_delete_title">åˆªé™¤ Automix æ¨¡åž‹ï¼Ÿ</string>
+    <string name="automix_model_delete_title">åˆªé™¤ Automix æ¨¡åž‹？</string>
     <string name="automix_model_delete_warning">é€™å°‡é‡‹æ”¾ %1$d MB ä¸¦é—œé–‰ Automixã€‚å†æ¬¡é–‹å•Ÿ Automix æ™‚æœƒé‡æ–°ä¸‹è¼‰æ¨¡åž‹ã€‚</string>
     <string name="advanced_automix">é«˜éšŽè‡ªå‹•æ··éŸ³</string>
-    <string name="advanced_automix_subtitle">åƒ DJ ä¸€æ¨£æ··éŸ³ï¼šä¿æŒç¯€æ‹åŒæ­¥ï¼Œæ¯æ¬¡åˆ‡æ›éƒ½è¸©åœ¨æ‹å­ä¸Šï¼Œä¸¦åœ¨ä¸æ­çš„æ­Œæ›²ä¹‹é–“ç›´æŽ¥åˆ‡æ›ã€‚ç„¡éœ€é¡å¤–è™•ç†ã€‚</string>
+    <string name="advanced_automix_subtitle">åƒ DJ ä¸€æ¨£æ··éŸ³ï¼šä¿æŒç¯€æ‹åŒæ­¥，每次切æ›éƒ½è¸©åœ¨æ‹å­ä¸Š，並在不æ­çš„æ­Œæ›²ä¹‹é–“ç›´æŽ¥åˆ‡æ›ã€‚ç„¡éœ€é¡å¤–è™•ç†ã€‚</string>
     <string name="no_lyrics_sources_enabled">ç„¡ã€‚å°‡ä¸æœƒç²å–æ­Œè©žã€‚</string>
-    <string name="song_cache_large_subtitle">æœ€å¤šåœ¨ç£ç¢Ÿä¸Šä¿ç•™ %1$s çš„å·²ä¸‹è¼‰éŸ³è¨Šï¼Œé€™å¯èƒ½æœƒä½”ç”¨è¼ƒå¤šå¯ç”¨ç©ºé–“ã€‚</string>
-    <string name="song_cache_limit_subtitle">å°‡å·²ä¸‹è¼‰çš„éŸ³è¨Šä¿ç•™åœ¨ç£ç¢Ÿä¸Šï¼Œä»¥ä¾¿å³æ™‚è·³è½‰å’Œé‡æ’­</string>
-    <string name="replay_genres_enabled_subtitle">å‘ Last.fm è«‹æ±‚è—äººçš„æµæ´¾è³‡è¨Šï¼Œåƒ…æœƒå‚³é€è—äººåç¨±ã€‚</string>
-    <string name="replay_genres_disabled_subtitle">é—œé–‰æ­¤é …æ™‚ï¼ŒReplay çš„æµæ´¾åœ–è¡¨å°‡ä¿æŒéš±è—</string>
+    <string name="song_cache_large_subtitle">æœ€å¤šåœ¨ç£ç¢Ÿä¸Šä¿ç•™ %1$s çš„å·²ä¸‹è¼‰éŸ³è¨Š，這可能æœƒä½”ç”¨è¼ƒå¤šå¯ç”¨ç©ºé–“ã€‚</string>
+    <string name="song_cache_limit_subtitle">å°‡å·²ä¸‹è¼‰çš„éŸ³è¨Šä¿ç•™åœ¨ç£ç¢Ÿä¸Š，以便即æ™‚è·³è½‰å’Œé‡æ’­</string>
+    <string name="replay_genres_enabled_subtitle">å‘ Last.fm è«‹æ±‚è—äººçš„æµæ´¾è³‡è¨Š，僅會傳é€è—äººåç¨±ã€‚</string>
+    <string name="replay_genres_disabled_subtitle">é—œé–‰æ­¤é …æ™‚，Replay çš„æµæ´¾åœ–è¡¨å°‡ä¿æŒéš±è—</string>
     <string name="swipe_plays_next">æ»‘å‹•æ­Œæ›²å¾Œå°‡å…¶è¨­ç‚ºä¸‹ä¸€é¦–æ’­æ”¾</string>
-    <string name="swipe_adds_to_queue">é—œé–‰å¾Œï¼Œæ»‘å‹•æœƒå°‡æ­Œæ›²æ–°å¢žåˆ°æ’­æ”¾ä½‡åˆ—æœ«å°¾</string>
-    <string name="import_backup_warning">é€™å°‡ç”¨æª”æ¡ˆä¸­çš„å…§å®¹æ›¿æ›æ­¤è£ç½®ä¸Šçš„è¨­å®šå’Œæ”¶è½è¨˜éŒ„ã€‚å¦‚æžœæƒ³ä¿ç•™ç•¶å‰è³‡æ–™ï¼Œè«‹å…ˆå°‡å…¶åŒ¯å‡ºã€‚</string>
+    <string name="swipe_adds_to_queue">é—œé–‰å¾Œ，滑動會å°‡æ­Œæ›²æ–°å¢žåˆ°æ’­æ”¾ä½‡åˆ—æœ«å°¾</string>
+    <string name="import_backup_warning">é€™å°‡ç”¨æª”æ¡ˆä¸­çš„å…§å®¹æ›¿æ›æ­¤è£ç½®ä¸Šçš„è¨­å®šå’Œæ”¶è½è¨˜éŒ„ã€‚å¦‚æžœæƒ³ä¿ç•™ç•¶å‰è³‡æ–™，請先將å…¶åŒ¯å‡ºã€‚</string>
     <string name="youtube_music_account">YouTube Music è³¬è™Ÿ</string>
     <string name="tap_to_sign_in_google">é»žæŒ‰ä»¥ä½¿ç”¨ Google ç™»å…¥</string>
     <string name="export_succeeded">å·²åŒ¯å‡ºè¨­å®šå’Œ%1$s</string>
@@ -662,7 +662,7 @@
     <plurals name="listening_month_count">
         <item quantity="other">%1$d å€‹æœˆçš„æ”¶è½è¨˜éŒ„</item>
     </plurals>
-    <string name="no_local_albums">é€™è£¡é‚„æ²’æœ‰ä»»ä½•å±¬æ–¼å°ˆè¼¯æˆ–æ’­æ”¾åˆ—è¡¨çš„å…§å®¹ã€‚ä¸‹è¼‰å®Œæ•´çš„å°ˆè¼¯æˆ–æ’­æ”¾åˆ—è¡¨å¾Œï¼Œå®ƒå€‘æœƒé¡¯ç¤ºåœ¨é€™è£¡ã€‚</string>
+    <string name="no_local_albums">é€™è£¡é‚„æ²’æœ‰ä»»ä½•å±¬æ–¼å°ˆè¼¯æˆ–æ’­æ”¾åˆ—è¡¨çš„å…§å®¹ã€‚ä¸‹è¼‰å®Œæ•´çš„å°ˆè¼¯æˆ–æ’­æ”¾åˆ—è¡¨å¾Œ，它們會é¡¯ç¤ºåœ¨é€™è£¡ã€‚</string>
     <string name="play_your_replay">æ’­æ”¾ä½ çš„ Replay</string>
     <string name="counted_on_device_with_muse">ç”± Muse åœ¨æ­¤è£ç½®ä¸Šçµ±è¨ˆ</string>
     <string name="this_month">æœ¬æœˆ</string>
@@ -671,32 +671,32 @@
 
     <!-- Listen together -->
     <string name="listen_together">ä¸€èµ·è½</string>
-    <string name="listen_together_subtitle">åˆ†äº«ä¸€å€‹ç¨‹å¼ç¢¼ï¼ŒåŒæ­¥æ’­æ”¾åŒä¸€é¦–éŸ³æ¨‚</string>
-    <string name="listen_together_in_party">æ´¾å°ä¸­ Â· %1$s</string>
-    <string name="listen_together_sign_in_footer">ä¸€èµ·è½éœ€è¦è³¬è™Ÿï¼Œé€™æ¨£æ´¾å°è£¡çš„æ¯å€‹äººéƒ½èƒ½çœ‹åˆ°é‚„æœ‰èª°åœ¨ã€‚</string>
+    <string name="listen_together_subtitle">åˆ†äº«ä¸€å€‹ç¨‹å¼ç¢¼，同步播æ”¾åŒä¸€é¦–éŸ³æ¨‚</string>
+    <string name="listen_together_in_party">æ´¾å°ä¸­ · %1$s</string>
+    <string name="listen_together_sign_in_footer">ä¸€èµ·è½éœ€è¦è³¬è™Ÿ，這樣派å°è£¡çš„æ¯å€‹äººéƒ½èƒ½çœ‹åˆ°é‚„æœ‰èª°åœ¨ã€‚</string>
     <string name="listen_together_server">æ´¾å°ä¼ºæœå™¨</string>
-    <string name="listen_together_server_online">ç·šä¸Š Â· %1$d æ¯«ç§’</string>
-    <string name="listen_together_server_online_fallback">ç·šä¸Šï¼ˆé è¨­å‚™ç”¨ï¼‰Â· %1$d æ¯«ç§’</string>
+    <string name="listen_together_server_online">ç·šä¸Š · %1$d æ¯«ç§’</string>
+    <string name="listen_together_server_online_fallback">ç·šä¸Š（預設備ç”¨）· %1$d æ¯«ç§’</string>
     <string name="listen_together_server_offline">ç›®å‰ç„¡æ³•é€£ç·š</string>
-    <string name="listen_together_server_checking">æ­£åœ¨æª¢æŸ¥â€¦</string>
+    <string name="listen_together_server_checking">æ­£åœ¨æª¢æŸ¥…</string>
     <string name="listen_together_server_unknown">é»žæŒ‰ä»¥æª¢æŸ¥</string>
     <string name="listen_together_custom_server">ä½¿ç”¨è‡ªå·±çš„ä¼ºæœå™¨</string>
-    <string name="listen_together_custom_server_footer">ç•™ç©ºå‰‡ä½¿ç”¨å…§å»ºä¼ºæœå™¨ã€‚å¦‚æžœä½ åŸ·è¡Œè‡ªå·±çš„å‰¯æœ¬ï¼Œæ´¾å°ä¸­çš„æ‰€æœ‰äººéƒ½å¿…é ˆæŒ‡å‘åŒä¸€å€‹ã€‚</string>
+    <string name="listen_together_custom_server_footer">ç•™ç©ºå‰‡ä½¿ç”¨å…§å»ºä¼ºæœå™¨ã€‚å¦‚æžœä½ åŸ·è¡Œè‡ªå·±çš„å‰¯æœ¬，派對中çš„æ‰€æœ‰äººéƒ½å¿…é ˆæŒ‡å‘åŒä¸€å€‹ã€‚</string>
     <string name="listen_together_using_default">æ­£åœ¨ä½¿ç”¨å…§å»ºä¼ºæœå™¨</string>
     <string name="listen_together_remove_server">ç§»é™¤ä¼ºæœå™¨</string>
     <string name="listen_together_switched_to_default">å·²åˆ‡æ›åˆ°é è¨­ä¼ºæœå™¨</string>
     <string name="listen_together_custom_server_saved">è‡ªå®šç¾©ä¼ºæœå™¨å·²å„²å­˜</string>
     <string name="listen_together_create">å»ºç«‹æ´¾å°</string>
-    <string name="listen_together_create_subtitle">ç²å–ç¨‹å¼ç¢¼ï¼Œåˆ†äº«çµ¦æœ‹å‹</string>
-    <string name="listen_together_create_footer">ä½ æœƒå¾—åˆ°ä¸€å€‹å…­ä½ç¨‹å¼ç¢¼ã€‚æ‹¿åˆ°ç¨‹å¼ç¢¼çš„äººéƒ½èƒ½åŠ å…¥ï¼ŒåŒ…æ‹¬ä½ è‡ªå·±æœ€å¤š %1$d è‡ºè£ç½®ã€‚</string>
+    <string name="listen_together_create_subtitle">ç²å–ç¨‹å¼ç¢¼，分享給æœ‹å‹</string>
+    <string name="listen_together_create_footer">ä½ æœƒå¾—åˆ°ä¸€å€‹å…­ä½ç¨‹å¼ç¢¼ã€‚æ‹¿åˆ°ç¨‹å¼ç¢¼çš„äººéƒ½èƒ½åŠ å…¥，包括你è‡ªå·±æœ€å¤š %1$d è‡ºè£ç½®ã€‚</string>
     <string name="listen_together_profile">ä½ çš„æ´¾å°è³‡æ–™</string>
     <string name="listen_together_nickname_hint">æ­¤æ´¾å°ä¸­çš„æš±ç¨±</string>
     <string name="listen_together_party_size">æ´¾å°äººæ•¸</string>
-    <string name="listen_together_party_size_subtitle">é¸æ“‡ 2â€“10 ä½è½çœ¾</string>
+    <string name="listen_together_party_size_subtitle">é¸æ“‡ 2–10 ä½è½çœ¾</string>
     <string name="listen_together_host_controls">åªæœ‰ä½ å¯ä»¥æ›´æ”¹äººæ•¸ä¸Šé™æˆ–ç§»é™¤è½çœ¾</string>
     <string name="listen_together_remove">ç§»é™¤</string>
     <string name="listen_together_activity">æœ€è¿‘æ´»å‹•</string>
-    <string name="listen_together_activity_footer">åƒ…æœ¬æ¬¡æœƒè©± Â· æœ€æ–°åœ¨å‰ Â· æœ€å¤š 100 æ¢</string>
+    <string name="listen_together_activity_footer">åƒ…æœ¬æ¬¡æœƒè©± · æœ€æ–°åœ¨å‰ · æœ€å¤š 100 æ¢</string>
     <string name="listen_together_activity_played">é–‹å§‹æ’­æ”¾</string>
     <string name="listen_together_activity_paused">æš«åœæ’­æ”¾</string>
     <string name="listen_together_activity_seeked">èª¿æ•´äº†æ’­æ”¾é€²åº¦</string>
@@ -713,26 +713,26 @@
     <string name="listen_together_join_action">åŠ å…¥</string>
     <string name="listen_together_code_hint">å…­ä½å­—æ¯æˆ–æ•¸å­—</string>
     <string name="listen_together_code">æ´¾å°ç¨‹å¼ç¢¼</string>
-    <string name="listen_together_code_footer">è®€å‡ºä¾†æˆ–ç™¼å‡ºåŽ»ã€‚å­—æ¯ O å’Œ I ä¸æœƒç”¨åˆ°ï¼Œæ‰€ä»¥â€œæ­â€æ°¸é æ˜¯é›¶ã€‚</string>
+    <string name="listen_together_code_footer">è®€å‡ºä¾†æˆ–ç™¼å‡ºåŽ»ã€‚å­—æ¯ O å’Œ I ä¸æœƒç”¨åˆ°，所以“æ­”永遠是é›¶ã€‚</string>
     <string name="copy_code">è¤‡è£½ç¨‹å¼ç¢¼</string>
-    <string name="listen_together_share_text">åœ¨ Muse ä¸Šå’Œæˆ‘ä¸€èµ·è½ â€” æ´¾å°ç¨‹å¼ç¢¼ %1$s</string>
+    <string name="listen_together_share_text">åœ¨ Muse ä¸Šå’Œæˆ‘ä¸€èµ·è½ — æ´¾å°ç¨‹å¼ç¢¼ %1$s</string>
     <string name="listen_together_now_playing">æ­£åœ¨æ’­æ”¾</string>
     <string name="listen_together_nothing_playing">é‚„æ²’æœ‰æ’­æ”¾ä»»ä½•å…§å®¹</string>
-    <string name="listen_together_listening">æ­£åœ¨æ”¶è½ Â· %1$d / %2$d</string>
+    <string name="listen_together_listening">æ­£åœ¨æ”¶è½ · %1$d / %2$d</string>
     <string name="listen_together_members_footer">ä¸€å€‹æ´¾å°å¯å®¹ç´ %1$d è‡ºè£ç½®ã€‚å…¶ä¸­ä»»ä½•äººéƒ½å¯ä»¥æŽ§åˆ¶éŸ³æ¨‚ã€‚</string>
     <string name="listen_together_you">ä½ </string>
     <string name="listen_together_host">ä¸»æŒäºº</string>
-    <string name="listen_together_away">æš«é›¢ â€” ä½ç½®ç‚ºå…¶ä¿ç•™</string>
+    <string name="listen_together_away">æš«é›¢ — ä½ç½®ç‚ºå…¶ä¿ç•™</string>
     <string name="listen_together_landing_title">é–‹å§‹æ´¾å°</string>
-    <string name="listen_together_landing_subtitle">å› ç‚ºä¸€èµ·è½çš„éŸ³æ¨‚æ›´å‹•è½ã€‚é‚€è«‹æœ‹å‹ä¸€èµ·æ”¶è½ï¼Œä¸¦å¯¦æ™‚æ–°å¢žæ­Œæ›²ï¼Œç„¡è«–ä»–å€‘èº«åœ¨ä½•è™•ã€‚</string>
+    <string name="listen_together_landing_subtitle">å› ç‚ºä¸€èµ·è½çš„éŸ³æ¨‚æ›´å‹•è½ã€‚é‚€è«‹æœ‹å‹ä¸€èµ·æ”¶è½，並實時æ–°å¢žæ­Œæ›²，無論他å€‘èº«åœ¨ä½•è™•ã€‚</string>
     <string name="listen_together_create_action">å»ºç«‹æ´¾å°</string>
     <string name="listen_together_join_existing">åŠ å…¥ç¾æœ‰æ´¾å°</string>
-    <string name="listen_together_create_sheet_subtitle">é¸æ“‡ä½ çš„é¡¯ç¤ºæ–¹å¼ï¼Œä»¥åŠå¯åŠ å…¥çš„äººæ•¸ã€‚</string>
-    <string name="listen_together_creating">æ­£åœ¨å»ºç«‹â€¦</string>
-    <string name="listen_together_joining">æ­£åœ¨åŠ å…¥â€¦</string>
+    <string name="listen_together_create_sheet_subtitle">é¸æ“‡ä½ çš„é¡¯ç¤ºæ–¹å¼，以及可åŠ å…¥çš„äººæ•¸ã€‚</string>
+    <string name="listen_together_creating">æ­£åœ¨å»ºç«‹…</string>
+    <string name="listen_together_joining">æ­£åœ¨åŠ å…¥…</string>
     <string name="listen_together_full">æ­¤æ´¾å°å·²æ»¿</string>
-    <string name="listen_together_join_question">åŠ å…¥ %1$s çš„æ´¾å°ï¼Ÿ</string>
-    <string name="listen_together_join_question_unnamed">åŠ å…¥æ­¤æ´¾å°ï¼Ÿ</string>
+    <string name="listen_together_join_question">åŠ å…¥ %1$s çš„æ´¾å°？</string>
+    <string name="listen_together_join_question_unnamed">åŠ å…¥æ­¤æ´¾å°？</string>
     <string name="listen_together_not_now">ä»¥å¾Œå†èªª</string>
     <string name="listen_together_preview_footer">æ´¾å°ä¸­çš„äººæœƒçœ‹åˆ°ä½ çš„åå­—å’Œé ­åƒã€‚</string>
     <string name="listen_together_invite_title">é‚€è«‹æœ‹å‹åŠ å…¥ä½ çš„æ´¾å°</string>
@@ -741,23 +741,23 @@
     <string name="listen_together_scan_qr_subtitle">è®“æœ‹å‹æŽƒææ­¤ç¢¼å³å¯åŠ å…¥ã€‚</string>
     <string name="listen_together_invite">é‚€è«‹</string>
     <string name="listen_together_host_only">åªæœ‰æˆ‘èƒ½æŽ§åˆ¶éŸ³æ¨‚</string>
-    <string name="listen_together_host_only_subtitle">å…¶ä»–äººä¸€èµ·æ”¶è½ï¼Œä¸¦å¯åœ¨è‡ªå·±çš„è£ç½®ä¸Šæš«åœ</string>
+    <string name="listen_together_host_only_subtitle">å…¶ä»–äººä¸€èµ·æ”¶è½，並可在è‡ªå·±çš„è£ç½®ä¸Šæš«åœ</string>
     <string name="listen_together_host_only_notice">åªæœ‰ä¸»æŒäººå¯ä»¥æŽ§åˆ¶éŸ³æ¨‚</string>
     <string name="listen_together_leave">é›¢é–‹æ´¾å°</string>
     <string name="listen_together_leave_subtitle">å…¶ä»–äººç¹¼çºŒæ”¶è½</string>
-    <string name="listen_together_reconnecting">æ­£åœ¨é‡æ–°é€£ç·šâ€¦</string>
-    <string name="listen_together_syncing_clock">æ­£åœ¨æ ¡æº–æ™‚é˜â€¦</string>
-    <string name="listen_together_in_sync">å·²åŒæ­¥ Â· å¾€è¿” %1$d æ¯«ç§’</string>
-    <string name="listen_together_custom_server_dialog_title">åŠ å…¥è‡ªå®šç¾©ä¼ºæœå™¨ä¸Šçš„æ´¾å°ï¼Ÿ</string>
-    <string name="listen_together_custom_server_dialog_message">æ­¤æ´¾å°è¨—ç®¡åœ¨å¤–éƒ¨ä¼ºæœå™¨ä¸Šï¼š\n\n%1$s\n\nè¦åˆ‡æ›æ´¾å°ä¼ºæœå™¨ä¸¦åŠ å…¥æ´¾å° %2$s å—Žï¼Ÿ</string>
+    <string name="listen_together_reconnecting">æ­£åœ¨é‡æ–°é€£ç·š…</string>
+    <string name="listen_together_syncing_clock">æ­£åœ¨æ ¡æº–æ™‚é˜…</string>
+    <string name="listen_together_in_sync">å·²åŒæ­¥ · å¾€è¿” %1$d æ¯«ç§’</string>
+    <string name="listen_together_custom_server_dialog_title">åŠ å…¥è‡ªå®šç¾©ä¼ºæœå™¨ä¸Šçš„æ´¾å°？</string>
+    <string name="listen_together_custom_server_dialog_message">æ­¤æ´¾å°è¨—ç®¡åœ¨å¤–éƒ¨ä¼ºæœå™¨ä¸Šï¼š\n\n%1$s\n\nè¦åˆ‡æ›æ´¾å°ä¼ºæœå™¨ä¸¦åŠ å…¥æ´¾å° %2$s å—Ž？</string>
     <string name="listen_together_custom_server_switch_and_join">åˆ‡æ›ä¸¦åŠ å…¥</string>
-    <string name="listen_together_official_server_dialog_title">åˆ‡æ›åˆ°å®˜æ–¹ä¼ºæœå™¨ï¼Ÿ</string>
-    <string name="listen_together_official_server_dialog_message">æ­¤æ´¾å°è¨—ç®¡åœ¨ Muse å®˜æ–¹ä¼ºæœå™¨ä¸Šã€‚\n\nè¦åˆ‡æ›å›žå®˜æ–¹ä¼ºæœå™¨ä¸¦åŠ å…¥æ´¾å° %1$s å—Žï¼Ÿ</string>
+    <string name="listen_together_official_server_dialog_title">åˆ‡æ›åˆ°å®˜æ–¹ä¼ºæœå™¨？</string>
+    <string name="listen_together_official_server_dialog_message">æ­¤æ´¾å°è¨—ç®¡åœ¨ Muse å®˜æ–¹ä¼ºæœå™¨ä¸Šã€‚\n\nè¦åˆ‡æ›å›žå®˜æ–¹ä¼ºæœå™¨ä¸¦åŠ å…¥æ´¾å° %1$s å—Ž？</string>
     <string name="listen_together_switch_failed_stayed_in_party">ç„¡æ³•åŠ å…¥æ´¾å°ï¼š%1$sã€‚ä»ç•™åœ¨æ´¾å° %2$s ä¸­ã€‚</string>
     <string name="listen_together_switch_failed">ç„¡æ³•åŠ å…¥æ´¾å°ï¼š%1$sã€‚</string>
     <string name="listen_together_ping">%1$d ms</string>
-    <string name="listen_together_server_offline_dash">â€”</string>
-    <string name="listen_together_invalid_server_url">ä¼ºæœå™¨ URL ç„¡æ•ˆã€‚è«‹è¼¸å…¥æœ‰æ•ˆåœ°å€ï¼ˆä¾‹å¦‚ https://your-server.comï¼‰</string>
+    <string name="listen_together_server_offline_dash">—</string>
+    <string name="listen_together_invalid_server_url">ä¼ºæœå™¨ URL ç„¡æ•ˆã€‚è«‹è¼¸å…¥æœ‰æ•ˆåœ°å€（例如 https://your-server.com）</string>
     <string name="listen_together_err_whitespace">ä¼ºæœå™¨ URL ä¸èƒ½åŒ…å«ç©ºæ ¼</string>
     <string name="listen_together_err_invalid_path">ä¼ºæœå™¨ URL åŒ…å«ç„¡æ•ˆè·¯å¾‘</string>
     <string name="listen_together_err_no_path">ä¼ºæœå™¨ URL ä¸èƒ½åŒ…å«è·¯å¾‘</string>
@@ -766,14 +766,14 @@
     <string name="listen_together_err_invalid_port">ä¼ºæœå™¨åŸ å¿…é ˆåœ¨ 1 åˆ° 65535 ä¹‹é–“</string>
     <string name="listen_together_custom_server_connected">å·²é€£ç·šåˆ°è‡ªå®šç¾©ä¼ºæœå™¨</string>
     <string name="listen_together_custom_server_unreachable_fallback">ç„¡æ³•é€£ç·šè‡ªå®šç¾©ä¼ºæœå™¨ã€‚æ­£åœ¨ä½¿ç”¨é è¨­å‚™ç”¨ä¼ºæœå™¨ã€‚</string>
-    <string name="listen_together_status_custom_online">å·²é€£ç·šåˆ°è‡ªå®šç¾©ä¼ºæœå™¨ Â· %1$d æ¯«ç§’</string>
-    <string name="listen_together_status_custom_fallback">ç„¡æ³•é€£ç·šè‡ªå®šç¾©ä¼ºæœå™¨ Â· æ­£åœ¨ä½¿ç”¨é è¨­å‚™ç”¨ï¼ˆ%1$d æ¯«ç§’ï¼‰</string>
+    <string name="listen_together_status_custom_online">å·²é€£ç·šåˆ°è‡ªå®šç¾©ä¼ºæœå™¨ · %1$d æ¯«ç§’</string>
+    <string name="listen_together_status_custom_fallback">ç„¡æ³•é€£ç·šè‡ªå®šç¾©ä¼ºæœå™¨ · æ­£åœ¨ä½¿ç”¨é è¨­å‚™ç”¨（%1$d æ¯«ç§’）</string>
     <string name="listen_together_status_all_offline">è‡ªå®šç¾©ä¼ºæœå™¨å’Œé è¨­ä¼ºæœå™¨å‡å·²é›¢ç·š</string>
-    <string name="listen_together_top_bar_fallback">å‚™ç”¨ Â· %1$s</string>
+    <string name="listen_together_top_bar_fallback">å‚™ç”¨ · %1$s</string>
 
     <string name="vietnamese">è¶Šå—èªž</string>
 
-    <string name="miscellaneous_footer">å•Ÿç”¨å¾Œï¼Œå¾žæœ€è¿‘ä»»å‹™ä»‹é¢é—œé–‰æ‡‰ç”¨ä¹Ÿæœƒåœæ­¢éŸ³æ¨‚æ’­æ”¾ã€‚</string>
+    <string name="miscellaneous_footer">å•Ÿç”¨å¾Œ，從最近ä»»å‹™ä»‹é¢é—œé–‰æ‡‰ç”¨ä¹Ÿæœƒåœæ­¢éŸ³æ¨‚æ’­æ”¾ã€‚</string>
 
 
     <plurals name="track_count_plural">
@@ -790,27 +790,27 @@
 
     <string name="add_addon_detail">å°‡ Muse æŒ‡å‘ä½ è‡ªå»ºæˆ–ç²å–é€£çµçš„å¤–æŽ›ä¼ºæœå™¨</string>
 
-    <string name="addon_url_description">è²¼ä¸Šå¤–æŽ›ç¶²å€ â€” æ ¹ç›®éŒ„æˆ– manifest.json å‡å¯ã€‚Muse æœƒè®€å–å…¶æœå°‹å’Œæµå¼æ’­æ”¾å…§å®¹ï¼Œä¸¦é€éŽæ¨™æº– HTTP è«‹æ±‚æ›²ç›®ã€‚</string>
+    <string name="addon_url_description">è²¼ä¸Šå¤–æŽ›ç¶²å€ — æ ¹ç›®éŒ„æˆ– manifest.json å‡å¯ã€‚Muse æœƒè®€å–å…¶æœå°‹å’Œæµå¼æ’­æ”¾å…§å®¹，並透過æ¨™æº– HTTP è«‹æ±‚æ›²ç›®ã€‚</string>
 
 
     <string name="automix_mode_balanced">å‡è¡¡</string>
 
-    <string name="automix_mode_balanced_subtitle">2 å€‹åŸ·è¡Œç·’ Â· æŽ¨è–¦çš„å¹³è¡¡æ–¹æ¡ˆ</string>
+    <string name="automix_mode_balanced_subtitle">2 å€‹åŸ·è¡Œç·’ · æŽ¨è–¦çš„å¹³è¡¡æ–¹æ¡ˆ</string>
 
     <string name="automix_mode_efficient">çœé›»</string>
 
-    <string name="automix_mode_efficient_subtitle">1 å€‹åŸ·è¡Œç·’ Â· ç™¼ç†±å’Œè€—é›»æœ€ä½Ž Â· åˆ†æžè€—æ™‚è¼ƒé•·</string>
+    <string name="automix_mode_efficient_subtitle">1 å€‹åŸ·è¡Œç·’ · ç™¼ç†±å’Œè€—é›»æœ€ä½Ž · åˆ†æžè€—æ™‚è¼ƒé•·</string>
 
     <string name="automix_mode_performance">é«˜æ•ˆèƒ½</string>
 
-    <string name="automix_mode_performance_subtitle">4 å€‹åŸ·è¡Œç·’ Â· åˆ†æžæœ€å¿« Â· ç™¼ç†±å’Œè€—é›»è¼ƒé«˜</string>
+    <string name="automix_mode_performance_subtitle">4 å€‹åŸ·è¡Œç·’ · åˆ†æžæœ€å¿« · ç™¼ç†±å’Œè€—é›»è¼ƒé«˜</string>
 
 
     <string name="automix_performance">Automix æ•ˆèƒ½</string>
 
     <string name="automix_performance_subtitle">è¨­å®šå¾Œè‡ºåˆ†æžå¯ä½¿ç”¨çš„ CPU ä¸Šé™</string>
 
-    <string name="automix_performance_warning">æ•ˆèƒ½è¶Šé«˜åˆ†æžè¶Šå¿«ï¼Œä½†å¯èƒ½æœƒæ›´è€—é›»ä¸¦ä½¿è£ç½®ç™¼ç†±ã€‚</string>
+    <string name="automix_performance_warning">æ•ˆèƒ½è¶Šé«˜åˆ†æžè¶Šå¿«，但可能æœƒæ›´è€—é›»ä¸¦ä½¿è£ç½®ç™¼ç†±ã€‚</string>
 
     <string name="blur_unfocused_lyrics">è™›åŒ–éžç„¦é»žæ­Œè©ž</string>
 
@@ -824,9 +824,9 @@
 
     <string name="card_views_format">%1$s æ¬¡è§€çœ‹</string>
 
-    <string name="channel_session_unavailable">è©²é é¢æš«ç„¡æœƒè©± â€” è«‹å…ˆé–‹å•Ÿ YouTube Music</string>
+    <string name="channel_session_unavailable">è©²é é¢æš«ç„¡æœƒè©± — è«‹å…ˆé–‹å•Ÿ YouTube Music</string>
 
-    <string name="channel_switch_instructions">é€éŽé ­åƒåˆ‡æ›ï¼Œç„¶å¾Œé»žé¸ä½¿ç”¨æ­¤é »é“</string>
+    <string name="channel_switch_instructions">é€éŽé ­åƒåˆ‡æ›，然後點é¸ä½¿ç”¨æ­¤é »é“</string>
 
     <string name="choose_a_channel">é¸æ“‡é »é“</string>
 
@@ -835,7 +835,7 @@
     <string name="convert_to_audio">è½‰æ›ç‚ºéŸ³è¨Š</string>
     <string name="convert_to_video">è½‰æ›ç‚ºå½±ç‰‡</string>
 
-    <string name="converting_to_audio">æ­£åœ¨è½‰æ›ç‚ºéŸ³è¨Šâ€¦</string>
+    <string name="converting_to_audio">æ­£åœ¨è½‰æ›ç‚ºéŸ³è¨Š…</string>
 
     <string name="current_account">ç•¶å‰è³¬è™Ÿ</string>
 
@@ -843,17 +843,17 @@
 
     <string name="default_youtube_profile">YouTube Music é è¨­å€‹äººè³‡æ–™</string>
 
-    <string name="dolby_atmos">æœæ¯”å…¨æ™¯è² ï¼ˆDolby Atmosï¼‰</string>
+    <string name="dolby_atmos">æœæ¯”å…¨æ™¯è² （Dolby Atmos）</string>
 
-    <string name="dolby_atmos_subtitle">å¦‚æžœæ­Œæ›²æœ‰æ›´æ²‰æµ¸çš„ç’°ç¹žè²ç‰ˆæœ¬ï¼Œå‰‡å„ªå…ˆæ’­æ”¾ã€‚</string>
+    <string name="dolby_atmos_subtitle">å¦‚æžœæ­Œæ›²æœ‰æ›´æ²‰æµ¸çš„ç’°ç¹žè²ç‰ˆæœ¬，則優先æ’­æ”¾ã€‚</string>
 
-    <string name="dolby_atmos_unavailable">æ­¤è£ç½®ä¸æ”¯æ´æœæ¯”å…¨æ™¯è²ï¼Œæ­Œæ›²å°‡ä»¥æ™®é€šç‰ˆæœ¬æ’­æ”¾</string>
+    <string name="dolby_atmos_unavailable">æ­¤è£ç½®ä¸æ”¯æ´æœæ¯”å…¨æ™¯è²，歌æ›²å°‡ä»¥æ™®é€šç‰ˆæœ¬æ’­æ”¾</string>
 
     <string name="export_compatible_downloads">åŒ¯å‡ºç›¸å®¹çš„ä¸‹è¼‰</string>
     <string name="sync_downloaded_playlists">ä¿æŒæ’­æ”¾æ¸…å–®æ›´æ–°</string>
-    <string name="sync_downloaded_playlists_subtitle">æ¯å¤©æª¢æŸ¥å…©æ¬¡ï¼Œä¸¦ä¸‹è¼‰å·²ä¸‹è¼‰æ’­æ”¾æ¸…å–®ä¸­æ–°åŠ å…¥çš„æ­Œæ›²</string>
+    <string name="sync_downloaded_playlists_subtitle">æ¯å¤©æª¢æŸ¥å…©æ¬¡，並下載å·²ä¸‹è¼‰æ’­æ”¾æ¸…å–®ä¸­æ–°åŠ å…¥çš„æ­Œæ›²</string>
     <string name="download_liked_songs">ä¸‹è¼‰å–œæ­¡çš„æ­Œæ›²</string>
-    <string name="download_liked_songs_subtitle">ä¸‹è¼‰ä½ å–œæ­¡çš„éŸ³æ¨‚ï¼Œä»¥åŠä¹‹å¾Œä½ å–œæ­¡çš„æ¯é¦–æ­Œæ›²</string>
+    <string name="download_liked_songs_subtitle">ä¸‹è¼‰ä½ å–œæ­¡çš„éŸ³æ¨‚，以及之å¾Œä½ å–œæ­¡çš„æ¯é¦–æ­Œæ›²</string>
     <string name="playlist_sync_ask_title">%1$s æœ‰æ–°æ­Œæ›²ï¼š%2$d</string>
     <string name="playlist_sync_ask_text">è¼•è§¸å³å¯ä¸‹è¼‰</string>
     <string name="playlist_sync_done_title">å·²æ–°å¢žè‡³ %1$sï¼š%2$d</string>
@@ -868,7 +868,7 @@
 
     <string name="player_theme_legacy_subtitle">æ¢å¾© v1.5 ä¸­æ’­æ”¾å™¨èƒŒå¾Œçš„æµå‹•è‰²å¡Šæ•ˆæžœ</string>
 
-    <string name="liquid_glass">æ¶²æ…‹çŽ»ç’ƒ ï¼ˆLiquid Glassï¼‰</string>
+    <string name="liquid_glass">æ¶²æ…‹çŽ»ç’ƒ （Liquid Glass）</string>
 
     <string name="liquid_glass_subtitle">æµ®å‹•å°Žèˆªæ¬„ä¸Šçš„æŠ˜å°„çŽ»ç’ƒæ•ˆæžœã€‚åƒ…é™ Android 12+ï¼›æœƒä½”ç”¨æ›´å¤š GPUã€‚</string>
 
@@ -900,7 +900,7 @@
     <string name="pipeline_loudness_gain">å¢žç›Š</string>
     <string name="pipeline_loudness_measured">æ¸¬é‡å€¼</string>
     <string name="pipeline_bit_exact">ä½å…ƒç²¾ç¢º</string>
-    <string name="loudness_measuring">æ­£åœ¨æ¸¬é‡â€¦</string>
+    <string name="loudness_measuring">æ­£åœ¨æ¸¬é‡…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -914,7 +914,7 @@
 
     <string name="scrobble_primary_artist_only">åƒ…è¨˜éŒ„ä¸»è¦è—äºº</string>
 
-    <string name="scrobble_primary_artist_only_subtitle">ç•¶æ›²ç›®åŒ…å«å¤šä½è—äººæ™‚ï¼Œåƒ…ä½¿ç”¨ç¬¬ä¸€ä½</string>
+    <string name="scrobble_primary_artist_only_subtitle">ç•¶æ›²ç›®åŒ…å«å¤šä½è—äººæ™‚，僅使用ç¬¬ä¸€ä½</string>
 
     <string name="select_all">å…¨é¸</string>
 
@@ -994,7 +994,7 @@
 
     <string name="shelf_youtube_charts">YouTube æŽ’è¡Œæ¦œ</string>
 
-    <string name="sort_date_added_oldest">æ–°å¢žæ—¥æœŸï¼ˆæœ€èˆŠå„ªå…ˆï¼‰</string>
+    <string name="sort_date_added_oldest">æ–°å¢žæ—¥æœŸ（最舊優å…ˆ）</string>
 
     <string name="sort_date_added_toggle">æ–°å¢žæ—¥æœŸ</string>
 
@@ -1007,7 +1007,7 @@
 
     <string name="source_already_added">å·²æ–°å¢žç‚º %1$s</string>
 
-    <string name="source_skipped_by_quality">æœªåœ¨ %1$s ä¸Šä½¿ç”¨ Â· éŸ³è³ªå·²è¨­ç‚º %2$s</string>
+    <string name="source_skipped_by_quality">æœªåœ¨ %1$s ä¸Šä½¿ç”¨ · éŸ³è³ªå·²è¨­ç‚º %2$s</string>
 
     <string name="source_unrecognised">Muse ç„¡æ³•è­˜åˆ¥è©²é€£çµ</string>
 
@@ -1019,7 +1019,7 @@
 
     <string name="switch_account">åˆ‡æ›è³¬è™Ÿ</string>
 
-    <string name="switch_profile_hint">é»žé¸é ­åƒåˆ‡æ›ï¼Œç„¶å¾Œä½¿ç”¨æ­¤å€‹äººè³‡æ–™ã€‚</string>
+    <string name="switch_profile_hint">é»žé¸é ­åƒåˆ‡æ›，然後使ç”¨æ­¤å€‹äººè³‡æ–™ã€‚</string>
 
     <string name="unsubscribe">å–æ¶ˆè¨‚é–±</string>
 
@@ -1072,7 +1072,7 @@
 
     <string name="settings_search_hint">Search settings</string>
 
-    <string name="settings_search_empty">No settings match â€œ%1$sâ€</string>
+    <string name="settings_search_empty">No settings match “%1$s”</string>
 
 
     <string name="content_preferences">Content Preferences</string>
@@ -1086,9 +1086,9 @@
     <string name="prefer_music_only">Prefer music-only version</string>
     <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">æ™ºæ…§éŸ³è¨Šå°é½Š</string>
-    <string name="smart_version_alignment_subtitle">åˆ†æžéŸ³è¨Šæ³¢å½¢ï¼Œç²¾ç¢ºåŒ¹é…å°æ‡‰çš„æ’­æ”¾æ™‚åˆ»</string>
+    <string name="smart_version_alignment_subtitle">åˆ†æžéŸ³è¨Šæ³¢å½¢，精確匹é…å°æ‡‰çš„æ’­æ”¾æ™‚åˆ»</string>
 
-    <string name="equalizer_footer">Shapes the sound inside Museï¼Œ before it reaches the system.</string>
+    <string name="equalizer_footer">Shapes the sound inside Muse， before it reaches the system.</string>
 
     <string name="equalizer_dynamic">Dynamic</string>
 
@@ -1104,9 +1104,9 @@
 
     <string name="equalizer_focused">Focused</string>
 
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter oneï¼› down scoops the middleï¼Œ up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter oneï¼› down scoops the middle， up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
 
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter oneï¼› down scoops the middleï¼Œ up brings it forward. Focused works on narrower stretchesï¼Œ so it changes less around what it moves.</string>
+    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter oneï¼› down scoops the middle， up brings it forward. Focused works on narrower stretches， so it changes less around what it moves.</string>
 
     <string name="equalizer_preset">Preset</string>
 
@@ -1125,13 +1125,13 @@
     <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
     <string name="equalizer_bitstream_title">ç•¶å‰æœªåŸ·è¡Œ</string>
     <string name="equalizer_bitstream_subtitle">æ­¤æ›²ç›®æœªç¶“è§£ç¢¼ç›´æŽ¥å‚³é€åˆ°è¼¸å‡º</string>
-    <string name="equalizer_bitstream_footer">å‡è¡¡å™¨ä½œç”¨æ–¼è§£ç¢¼å¾Œçš„éŸ³è¨Šã€‚æ­¤æ›²ç›®ä»¥ä½å…ƒæµå½¢å¼ç›´é€šï¼Œç”±ä½ çš„è£ç½®è§£ç¢¼ï¼Œå› æ­¤é€™è£¡æ²’æœ‰å¯ä¾›è™•ç†çš„å–æ¨£ã€‚</string>
+    <string name="equalizer_bitstream_footer">å‡è¡¡å™¨ä½œç”¨æ–¼è§£ç¢¼å¾Œçš„éŸ³è¨Šã€‚æ­¤æ›²ç›®ä»¥ä½å…ƒæµå½¢å¼ç›´é€š，由你çš„è£ç½®è§£ç¢¼，å› æ­¤é€™è£¡æ²’æœ‰å¯ä¾›è™•ç†çš„å–æ¨£ã€‚</string>
 
     <string name="system_equalizer">System equalizer</string>
 
     <string name="system_equalizer_subtitle">Your device\'s own panel</string>
 
-    <string name="system_equalizer_footer">Runs after Muse\'sï¼Œ on the whole audio session. Using both applies both.</string>
+    <string name="system_equalizer_footer">Runs after Muse\'s， on the whole audio session. Using both applies both.</string>
 
     <string name="eq_preset_flat">Flat</string>
 
@@ -1184,14 +1184,14 @@
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devicesâ€¦</string>
+    <string name="cast_searching">Looking for devices…</string>
     <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connectingâ€¦</string>
+    <string name="cast_device_connecting">Connecting…</string>
     <string name="cast_device_connected">Casting</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_track_unsupported">This track can\'t be cast</string>
     <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">å¯¦æ™‚è¨Šè™Ÿè·¯å¾‘ï¼Œå¾žè§£ç¢¼å™¨åˆ°è¼¸å‡º</string>
+    <string name="audio_pipeline_subtitle">å¯¦æ™‚è¨Šè™Ÿè·¯å¾‘，從解碼å™¨åˆ°è¼¸å‡º</string>
 
     <string name="pipeline_track_info">Track Info</string>
 
@@ -1252,7 +1252,7 @@
     <plurals name="added_to_playlists_notice">
         <item quantity="other">å·²æ–°å¢žåˆ° %1$d å€‹æ’­æ”¾åˆ—è¡¨</item>
     </plurals>
-    <string name="party_queue_full">ä½‡åˆ—å·²æ»¿ï¼ˆæ´¾å°æœ€å¤š %d é¦–æ­Œæ›²ï¼‰</string>
+    <string name="party_queue_full">ä½‡åˆ—å·²æ»¿（派對最å¤š %d é¦–æ­Œæ›²）</string>
 
 
 
@@ -1264,12 +1264,12 @@
 
 
 
-    <string name="source_needs_lossless_output">éœ€è¦ç„¡æè¼¸å‡º Â· è«‹ä½¿ç”¨æ”¯æ´ç„¡æçš„è£ç½®</string>
-    <string name="source_needs_lossless_bt_codec">éœ€è¦ç„¡æè¼¸å‡º Â· è—èŠ½ç•¶å‰ç‚º %1$sï¼›è«‹ä½¿ç”¨æ”¯æ´ç„¡æçš„è£ç½®</string>
-    <string name="source_needs_lossless_bt_unknown">éœ€è¦ç„¡æè¼¸å‡º Â· ç„¡æ³•è­˜åˆ¥æ­£åœ¨ä½¿ç”¨çš„è—èŠ½ç·¨è§£ç¢¼å™¨</string>
+    <string name="source_needs_lossless_output">éœ€è¦ç„¡æè¼¸å‡º · è«‹ä½¿ç”¨æ”¯æ´ç„¡æçš„è£ç½®</string>
+    <string name="source_needs_lossless_bt_codec">éœ€è¦ç„¡æè¼¸å‡º · è—èŠ½ç•¶å‰ç‚º %1$sï¼›è«‹ä½¿ç”¨æ”¯æ´ç„¡æçš„è£ç½®</string>
+    <string name="source_needs_lossless_bt_unknown">éœ€è¦ç„¡æè¼¸å‡º · ç„¡æ³•è­˜åˆ¥æ­£åœ¨ä½¿ç”¨çš„è—èŠ½ç·¨è§£ç¢¼å™¨</string>
     <string name="source_downloads_off">åƒ…é™ç·šä¸Šæ’­æ”¾</string>
     <string name="lossless_output_permission">æª¢æŸ¥è—èŠ½ç·¨è§£ç¢¼å™¨</string>
-    <string name="lossless_output_permission_detail">å…è¨±â€œé™„è¿‘çš„è£ç½®â€è¨±å¯æ¬Šï¼ŒLDAC æˆ– LHDC è€³æ©Ÿå³å¯è§£éŽ–åƒ…é™ç„¡æçš„å¤–æŽ›</string>
+    <string name="lossless_output_permission_detail">å…è¨±“附近çš„è£ç½®”許可權，LDAC æˆ– LHDC è€³æ©Ÿå³å¯è§£éŽ–åƒ…é™ç„¡æçš„å¤–æŽ›</string>
     <string name="cached_songs">å·²å¿«å–çš„æ­Œæ›²</string>
     <string name="cached_songs_subtitle">æ­Œæ›²å¿«å–ä¸­çš„ YouTube å’Œ JioSaavn æ­Œæ›²</string>
     <string name="cached_songs_empty">é‚„æ²’æœ‰å·²å¿«å–çš„æ­Œæ›²ã€‚ä½ å¾ž YouTube æˆ– JioSaavn æ’­æ”¾çš„æ­Œæ›²æœƒé¡¯ç¤ºåœ¨é€™è£¡ã€‚</string>
@@ -1278,16 +1278,16 @@
     <string name="cached_song_remove">ç§»é™¤</string>
     <string name="removed_from_cache">å·²å¾žæ­Œæ›²å¿«å–ä¸­ç§»é™¤</string>
     <string name="show_cache_folder">é¡¯ç¤ºå·²å¿«å–æ­Œæ›²è³‡æ–™å¤¾</string>
-    <string name="show_cache_folder_subtitle">åœ¨è³‡æ–™åº«ä¸­æ–°å¢žä¸€å€‹è³‡æ–™å¤¾ï¼Œåˆ—å‡ºæ­Œæ›²å¿«å–ä¸­å„²å­˜çš„ YouTube å’Œ JioSaavn æ­Œæ›²</string>
+    <string name="show_cache_folder_subtitle">åœ¨è³‡æ–™åº«ä¸­æ–°å¢žä¸€å€‹è³‡æ–™å¤¾，列出歌æ›²å¿«å–ä¸­å„²å­˜çš„ YouTube å’Œ JioSaavn æ­Œæ›²</string>
     <string name="song_cache_unlimited">ç„¡é™åˆ¶</string>
-    <string name="song_cache_unlimited_subtitle">ç„¡ä¸Šé™ã€‚å¿«å–çš„éŸ³è¨Šæœƒä¸€ç›´å¢žé•·ï¼Œç›´åˆ°å„²å­˜ç©ºé–“ç”¨å®Œã€‚</string>
-    <string name="clear_song_cache_title">æ¸…é™¤æ­Œæ›²å¿«å–ï¼Ÿ</string>
-    <string name="clear_song_cache_warning">æ‰€æœ‰å·²å¿«å–çš„æ­Œæ›²éƒ½å°‡è¢«åˆªé™¤ï¼Œå·²å¿«å–æ­Œæ›²è³‡æ–™å¤¾ä¹Ÿæœƒè¢«æ¸…ç©ºã€‚ä¸‹æ¬¡æ’­æ”¾æ™‚æœƒé‡æ–°ç·šä¸Šæ’­æ”¾ã€‚</string>
+    <string name="song_cache_unlimited_subtitle">ç„¡ä¸Šé™ã€‚å¿«å–çš„éŸ³è¨Šæœƒä¸€ç›´å¢žé•·，ç›´åˆ°å„²å­˜ç©ºé–“ç”¨å®Œã€‚</string>
+    <string name="clear_song_cache_title">æ¸…é™¤æ­Œæ›²å¿«å–？</string>
+    <string name="clear_song_cache_warning">æ‰€æœ‰å·²å¿«å–çš„æ­Œæ›²éƒ½å°‡è¢«åˆªé™¤，已快取æ­Œæ›²è³‡æ–™å¤¾ä¹Ÿæœƒè¢«æ¸…ç©ºã€‚ä¸‹æ¬¡æ’­æ”¾æ™‚æœƒé‡æ–°ç·šä¸Šæ’­æ”¾ã€‚</string>
     <string name="import_spotify">å¾ž Spotify åŒ¯å…¥</string>
     <string name="import_spotify_subtitle">å¾žæ’­æ”¾åˆ—è¡¨é€£çµ</string>
-    <string name="local_playlist_subtitle">%1$d é¦–æ­Œæ›² Â· æœ¬è£ç½®ä¸Š</string>
+    <string name="local_playlist_subtitle">%1$d é¦–æ­Œæ›² · æœ¬è£ç½®ä¸Š</string>
     <string name="lossless_output_permission_denied">é™„è¿‘è£ç½®è¨±å¯æ¬Šæœªé–‹å•Ÿ</string>
-    <string name="lossless_output_permission_denied_detail">é»žæŒ‰ä»¥é–‹å•Ÿè¨­å®šä¸¦å…è¨±ã€Œé™„è¿‘è£ç½®ã€â€”â€”æ²’æœ‰å®ƒå°±ç„¡æ³•è®€å–ä½ çš„è—èŠ½ç·¨è§£ç¢¼å™¨</string>
+    <string name="lossless_output_permission_denied_detail">é»žæŒ‰ä»¥é–‹å•Ÿè¨­å®šä¸¦å…è¨±ã€Œé™„è¿‘è£ç½®ã€——沒有å®ƒå°±ç„¡æ³•è®€å–ä½ çš„è—èŠ½ç·¨è§£ç¢¼å™¨</string>
     <string name="recent_album">æœ€è¿‘çš„å°ˆè¼¯</string>
     <string name="recent_ep">æœ€è¿‘çš„ EP</string>
     <string name="recent_single">æœ€è¿‘çš„å–®æ›²</string>
@@ -1299,13 +1299,13 @@
     <string name="spotify_import_button">åŒ¯å…¥</string>
     <string name="spotify_import_description">è²¼ä¸Šå…¬é–‹æ’­æ”¾åˆ—è¡¨é€£çµã€‚æ­Œæ›²å°‡åœ¨ YouTube Music ä¸ŠåŒ¹é…ã€‚</string>
     <string name="spotify_import_description_local">è²¼ä¸Šå…¬é–‹æ’­æ”¾åˆ—è¡¨é€£çµã€‚æ­Œæ›²å°‡åœ¨ YouTube Music ä¸ŠåŒ¹é…ä¸¦å„²å­˜åˆ°æœ¬è£ç½®ã€‚</string>
-    <string name="spotify_import_done">å·²åŒ¯å…¥â€œ%1$sâ€</string>
+    <string name="spotify_import_done">å·²åŒ¯å…¥“%1$s”</string>
     <string name="spotify_import_empty_playlist">æ­¤æ’­æ”¾åˆ—è¡¨ä¸­æ²’æœ‰æ­Œæ›²</string>
     <string name="spotify_import_failed">ç„¡æ³•åŒ¯å…¥æ’­æ”¾åˆ—è¡¨ï¼š%1$s</string>
-    <string name="spotify_import_fetching">æ­£åœ¨è®€å– Spotify æ’­æ”¾åˆ—è¡¨â€¦</string>
-    <string name="spotify_import_hint">open.spotify.com/playlist/â€¦</string>
+    <string name="spotify_import_fetching">æ­£åœ¨è®€å– Spotify æ’­æ”¾åˆ—è¡¨…</string>
+    <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">é€™ä¸æ˜¯ Spotify æ’­æ”¾åˆ—è¡¨é€£çµã€‚</string>
-    <string name="spotify_import_local_fallback">ç„¡æ³•åœ¨ YouTube Music ä¸Šå»ºç«‹ï¼Œå› æ­¤â€œ%1$sâ€å·²å„²å­˜åˆ°æœ¬è£ç½®ã€‚</string>
+    <string name="spotify_import_local_fallback">ç„¡æ³•åœ¨ YouTube Music ä¸Šå»ºç«‹，å› æ­¤“%1$s”已儲存åˆ°æœ¬è£ç½®ã€‚</string>
     <string name="spotify_import_matching">æ­£åœ¨åŒ¹é…æ­Œæ›² %1$d / %2$d</string>
     <string name="spotify_import_none">é€™äº›æ­Œæ›²éƒ½æœªåœ¨ YouTube Music ä¸Šæ‰¾åˆ°ã€‚</string>
     <string name="spotify_import_title">åŒ¯å…¥ Spotify æ’­æ”¾åˆ—è¡¨</string>
@@ -1325,7 +1325,7 @@
     <string name="saved_on_this_device">å·²å„²å­˜åœ¨é€™éƒ¨è£ç½®ä¸Š</string>
     <string name="direct_source_stream_in_party">åœ¨ Listen Together æ´¾å°ä¸­æ™‚é—œé–‰</string>
     <string name="search_source_addons">å¤–æŽ›</string>
-    <string name="search_addons_none">å°šæœªå•Ÿç”¨ä»»ä½•å¤–æŽ›ã€‚è«‹åœ¨ã€Œè¨­å®š â†’ ä¾†æºã€ä¸­æ–°å¢žã€‚</string>
+    <string name="search_addons_none">å°šæœªå•Ÿç”¨ä»»ä½•å¤–æŽ›ã€‚è«‹åœ¨ã€Œè¨­å®š → ä¾†æºã€ä¸­æ–°å¢žã€‚</string>
     <string name="direct_source_stream">ç›´æŽ¥å¾žä¾†æºä¸²æµ</string>
     <string name="spotify_use_spdc_token">ä½¿ç”¨ sp_dc æ¬Šæ–</string>
     <string name="app_icon">æ‡‰ç”¨ç¨‹å¼åœ–ç¤º</string>
@@ -1336,12 +1336,12 @@
     <string name="artist_signatures_subtitle">ç•¶ Apple Music æ²’æœ‰æ¨™é¡Œæ¨™èªŒæ™‚é¡¯ç¤ºæ‰‹å¯«ç°½å</string>
     <string name="artist_signatures_url">ç°½å API URL</string>
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
-    <string name="artist_signatures_unconfigured">å°šæœªè¨­å®š â€” é»žé¸è¨­å®š API URL</string>
+    <string name="artist_signatures_unconfigured">å°šæœªè¨­å®š — é»žé¸è¨­å®š API URL</string>
     <string name="artist_signatures_test_failed">ç„¡æ³•é€£æŽ¥è©² URL çš„ API</string>
     <string name="show_queue_history">é¡¯ç¤ºä½‡åˆ—è¨˜éŒ„</string>
     <string name="show_queue_history_subtitle">åœ¨ä½‡åˆ—ä¸­ã€Œæ­£åœ¨æ’­æ”¾ã€ä¸Šæ–¹é¡¯ç¤ºæœ€å¤š 25 é¦–å·²æ’­æ”¾çš„æ­Œæ›²</string>
     <string name="not_enough_this_week">æœ¬é€±å†å¤šæ’­æ”¾å¹¾é¦–æ­Œæ›²å³å¯è§£éŽ–ä½ çš„ Replayã€‚</string>
-    <string name="replay_artist_start_week">æ•´é€±è£¡ï¼Œ</string>
+    <string name="replay_artist_start_week">æ•´é€±è£¡，</string>
     <string name="replay_songs_end_week"> å¡«æ»¿äº†ä½ çš„é€™ä¸€é€±ã€‚</string>
     <string name="replay_summary_end_week">é€±</string>
     <string name="replay_this_week">æœ¬é€±</string>
@@ -1351,13 +1351,13 @@
     <string name="replay_period_lifetime">å…¨éƒ¨</string>
     <string name="remove_from_history">å¾žæ­·å²è¨˜éŒ„ä¸­ç§»é™¤</string>
     <string name="remove_from_history_failed">ç„¡æ³•å¾žæ­·å²è¨˜éŒ„ä¸­ç§»é™¤</string>
-    <string name="onboarding_title">æ•¸ç™¾è¬é¦–æ­Œæ›²ï¼Œåœ¨ Muse ä¸Šæš¢è½</string>
-    <string name="onboarding_name_prompt">æˆ‘å€‘è©²æ€Žéº¼ç¨±å‘¼ä½ ï¼Ÿ</string>
+    <string name="onboarding_title">æ•¸ç™¾è¬é¦–æ­Œæ›²，在 Muse ä¸Šæš¢è½</string>
+    <string name="onboarding_name_prompt">æˆ‘å€‘è©²æ€Žéº¼ç¨±å‘¼ä½ ？</string>
     <string name="onboarding_name_hint">ä½ çš„åå­—</string>
-    <string name="onboarding_name_footer">ä½¿ç”¨ã€Œä¸€èµ·è½ã€æ™‚ï¼Œå¥½å‹æœƒçœ‹åˆ°é€™å€‹åå­—ã€‚ä½ å¯ä»¥ç¨å¾Œåœ¨ã€Œè¨­å®šã€ä¸­ä¿®æ”¹ã€‚</string>
+    <string name="onboarding_name_footer">ä½¿ç”¨ã€Œä¸€èµ·è½ã€æ™‚，好友會çœ‹åˆ°é€™å€‹åå­—ã€‚ä½ å¯ä»¥ç¨å¾Œåœ¨ã€Œè¨­å®šã€ä¸­ä¿®æ”¹ã€‚</string>
     <string name="onboarding_next">ä¸‹ä¸€æ­¥</string>
     <string name="onboarding_connect_title">é€£çµä½ çš„ YouTube å¸³è™Ÿ</string>
-    <string name="onboarding_connect_body">å¸¶ä¸Šä½ çš„éŸ³æ¨‚åº«ã€æ’­æ”¾æ¸…å–®å’Œåˆè¼¯ï¼Œèˆ‡å¥½å‹é–‹å•Ÿã€Œä¸€èµ·è½ã€æ´¾å°ã€‚</string>
+    <string name="onboarding_connect_body">å¸¶ä¸Šä½ çš„éŸ³æ¨‚åº«ã€æ’­æ”¾æ¸…å–®å’Œåˆè¼¯，與好友é–‹å•Ÿã€Œä¸€èµ·è½ã€æ´¾å°ã€‚</string>
     <string name="onboarding_sign_in_google">ä½¿ç”¨ Google ç™»å…¥</string>
     <string name="onboarding_skip_sign_in">ç•¥éŽç™»å…¥</string>
     <string name="onboarding_back">è¿”å›ž</string>
@@ -1373,52 +1373,52 @@
     <string name="signed_by">ç”± %1$s ç°½å</string>
     <string name="find_your_mood">å°‹æ‰¾ä½ çš„å¿ƒæƒ…</string>
     <string name="show_listen_together_button">é¡¯ç¤ºã€Œä¸€èµ·è½ã€æŒ‰éˆ•</string>
-    <string name="show_listen_together_button_subtitle">é—œé–‰å¾Œï¼Œæ’­æ”¾å™¨åœ¨æ­Œè©žå’Œæ’­æ”¾ä½‡åˆ—ä¹‹é–“åªé¡¯ç¤ºéŸ³è¨Šè¼¸å‡ºæŒ‰éˆ•</string>
+    <string name="show_listen_together_button_subtitle">é—œé–‰å¾Œ，播放器åœ¨æ­Œè©žå’Œæ’­æ”¾ä½‡åˆ—ä¹‹é–“åªé¡¯ç¤ºéŸ³è¨Šè¼¸å‡ºæŒ‰éˆ•</string>
     <string name="font">å­—åž‹</string>
     <string name="font_default">é è¨­</string>
     <string name="font_legacy">èˆŠç‰ˆ</string>
-    <string name="font_default_subtitle">SF Pro Display Â· Apple Music å­—é‡</string>
-    <string name="font_legacy_subtitle">SF Pro Display Â· åŽŸå§‹ç²—å­—é‡</string>
+    <string name="font_default_subtitle">SF Pro Display · Apple Music å­—é‡</string>
+    <string name="font_legacy_subtitle">SF Pro Display · åŽŸå§‹ç²—å­—é‡</string>
     <string name="font_footer">èˆŠç‰ˆæœƒæ¢å¾©æ‡‰ç”¨ç¨‹å¼åœ¨é…åˆ Apple Music ä¹‹å‰ä½¿ç”¨çš„è¼ƒç²—ã€è¼ƒç·Šæ¹Šçš„å­—åž‹ã€‚</string>
     <string name="bit_perfect_output">ä½å…ƒå®Œç¾Žè¼¸å‡º</string>
-    <string name="bit_perfect_bypassed_footer">ä½å…ƒå®Œç¾Žè¼¸å‡ºå·²å°±ç·’ï¼Œå› æ­¤è®Šç°çš„è¨­å®šæœƒè¢«ç•¥éŽï¼Œä¹Ÿä¸æœƒè¦æ±‚ Dolby Atmos ç‰ˆæœ¬ã€‚ä¸­æ–· DAC é€£ç·šæˆ–é—œé–‰æ­¤æ¨¡å¼å¾Œï¼Œå®ƒå€‘æœƒæ¢å¾©é‹ä½œã€‚</string>
+    <string name="bit_perfect_bypassed_footer">ä½å…ƒå®Œç¾Žè¼¸å‡ºå·²å°±ç·’，å› æ­¤è®Šç°çš„è¨­å®šæœƒè¢«ç•¥éŽ，也不會è¦æ±‚ Dolby Atmos ç‰ˆæœ¬ã€‚ä¸­æ–· DAC é€£ç·šæˆ–é—œé–‰æ­¤æ¨¡å¼å¾Œ，它們會æ¢å¾©é‹ä½œã€‚</string>
     <string name="bit_perfect_sheet_warning">å°‡æ›²ç›®åŽŸæ¨£å‚³é€åˆ° DACã€‚å‡è¡¡å™¨ã€éŸ¿åº¦æ¨™æº–åŒ–ã€äº¤å‰æ·¡å…¥æ·¡å‡ºã€Automixã€æ’­æ”¾é€Ÿåº¦å’Œ Muse çš„éŸ³é‡éƒ½æœƒè¢«ç•¥éŽã€‚</string>
     <string name="bit_perfect_mode_off_subtitle">éŸ³è¨Šæœƒç¶“éŽ Android çš„æ··éŸ³å™¨å’Œ Muse çš„éŸ³æ•ˆã€‚</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 æœƒä»¥æ¯é¦–æ›²ç›®æœ¬èº«çš„å–æ¨£çŽ‡å’Œä½å…ƒæ·±åº¦é–‹å•Ÿ DACï¼Œä¸é€²è¡Œæ··éŸ³æˆ–é‡æ–°å–æ¨£ã€‚</string>
+    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 æœƒä»¥æ¯é¦–æ›²ç›®æœ¬èº«çš„å–æ¨£çŽ‡å’Œä½å…ƒæ·±åº¦é–‹å•Ÿ DAC，不進行æ··éŸ³æˆ–é‡æ–°å–æ¨£ã€‚</string>
     <string name="bit_perfect_requires_android_14">éœ€è¦ Android 14 æˆ–ä»¥ä¸Šç‰ˆæœ¬</string>
-    <string name="bit_perfect_mode_dap_exclusive">å…§å»º DACï¼ˆAAudio ç¨ä½”ï¼‰</string>
+    <string name="bit_perfect_mode_dap_exclusive">å…§å»º DAC（AAudio ç¨ä½”）</string>
     <string name="bit_perfect_mode_dap_exclusive_subtitle">é©ç”¨æ–¼å…§å»º DAC çš„éŸ³æ¨‚æ’­æ”¾å™¨ã€‚ä»¥æ¯é¦–æ›²ç›®æœ¬èº«çš„å–æ¨£çŽ‡ç¨ä½”é–‹å•Ÿè€³æ©Ÿæˆ–ç·šè·¯è¼¸å‡ºã€‚ä¸¦éžæ‰€æœ‰è£ç½®éƒ½å…è¨±ç¨ä½”æ¨¡å¼ã€‚</string>
     <string name="bit_perfect_requires_android_8_1">éœ€è¦ Android 8.1 æˆ–ä»¥ä¸Šç‰ˆæœ¬</string>
-    <string name="bit_perfect_mode_usb_direct">USB DACï¼ˆç›´æŽ¥é©…å‹•ï¼‰</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Muse å¯åœ¨ä»»ä½• Android ç‰ˆæœ¬ä¸Šç›´æŽ¥é©…å‹• DACï¼Œä¸¦åœ¨ DAC ä¸Šè¨­å®šéŸ³é‡ã€‚éœ€è¦ USB æ¬Šé™ã€‚è²éŸ³å¯èƒ½æ¯”ä¸€èˆ¬è¼¸å‡ºå¤§å¾—å¤šã€‚</string>
+    <string name="bit_perfect_mode_usb_direct">USB DAC（ç›´æŽ¥é©…å‹•）</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">Muse å¯åœ¨ä»»ä½• Android ç‰ˆæœ¬ä¸Šç›´æŽ¥é©…å‹• DAC，並在 DAC ä¸Šè¨­å®šéŸ³é‡ã€‚éœ€è¦ USB æ¬Šé™ã€‚è²éŸ³å¯èƒ½æ¯”ä¸€èˆ¬è¼¸å‡ºå¤§å¾—å¤šã€‚</string>
     <string name="dac_volume">DAC éŸ³é‡</string>
     <string name="dac_volume_subtitle">åœ¨ DAC æœ¬èº«è¨­å®šï¼›éŸ³æ¨‚è³‡æ–™ä¸æœƒè¢«ç¸®æ”¾</string>
     <string name="usb_allow_fixed_volume">å…è¨±æ²’æœ‰éŸ³é‡æŽ§åˆ¶çš„ DAC</string>
     <string name="usb_allow_fixed_volume_subtitle">å¦å‰‡é€™é¡ž DAC æœƒé€éŽä¸€èˆ¬è¼¸å‡ºæ’­æ”¾</string>
-    <string name="usb_allow_fixed_volume_confirm_title">ä»¥æ»¿åˆ»åº¦æ’­æ”¾ï¼Ÿ</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Muse ç„¡æ³•è¨­å®šé€™é¡ž DAC çš„éŸ³é‡ï¼Œå› æ­¤æœƒä»¥æ»¿åˆ»åº¦æ’­æ”¾ï¼Œåªæœ‰ DAC æœ¬èº«çš„æ—‹éˆ•ï¼ˆå¦‚æžœæœ‰ï¼‰æ‰èƒ½æŽ§åˆ¶éŸ¿åº¦ã€‚ä½¿ç”¨éˆæ•çš„è€³æ©Ÿæ™‚ï¼Œè²éŸ³å¯èƒ½å¤§åˆ°å±éšªã€‚</string>
+    <string name="usb_allow_fixed_volume_confirm_title">ä»¥æ»¿åˆ»åº¦æ’­æ”¾？</string>
+    <string name="usb_allow_fixed_volume_confirm_message">Muse ç„¡æ³•è¨­å®šé€™é¡ž DAC çš„éŸ³é‡，å› æ­¤æœƒä»¥æ»¿åˆ»åº¦æ’­æ”¾，只有 DAC æœ¬èº«çš„æ—‹éˆ•（如果有）才能控åˆ¶éŸ¿åº¦ã€‚ä½¿ç”¨éˆæ•çš„è€³æ©Ÿæ™‚，聲音可èƒ½å¤§åˆ°å±éšªã€‚</string>
     <string name="convert_for_limited_dac">ç‚ºä½Žè¦æ ¼ DAC è½‰æ›</string>
-    <string name="convert_for_limited_dac_subtitle">å°‡è¶…å‡º DAC ä¸Šé™çš„æ›²ç›®è½‰æ›ç‚ºå…¶æ”¯æ´çš„æœ€é«˜æ ¼å¼ã€‚æ›²ç›®å¯èƒ½éœ€è¦æ›´ä¹…æ‰èƒ½é–‹å§‹æ’­æ”¾ï¼Œä¸”ç›¸å°åŽŸå§‹éŸ³è¨Šä¸å†æ˜¯ä½å…ƒå®Œç¾Žã€‚</string>
-    <string name="bit_perfect_confirm_title">é–‹å•Ÿä½å…ƒå®Œç¾Žè¼¸å‡ºï¼Ÿ</string>
-    <string name="bit_perfect_confirm_message">DAC æœƒä»¥æ»¿åˆ»åº¦æŽ¥æ”¶éŸ³æ¨‚ï¼Œæ‰‹æ©Ÿçš„éŸ³é‡éµå¯èƒ½æœƒå¤±æ•ˆã€‚æ’­æ”¾å‰è«‹å…ˆèª¿ä½Ž DAC æˆ–æ“´å¤§æ©Ÿçš„éŸ³é‡ã€‚</string>
-    <string name="bit_perfect_status_active">%1$s Â· %2$s kHz Â· %3$d ä½å…ƒ</string>
-    <string name="bit_perfect_status_dac_limited">%1$s Â· %2$s kHz Â· %3$d ä½å…ƒ Â· DAC ä¸Šé™ï¼Œç”±æ­¤æ›²ç›®çš„æ ¼å¼è½‰æ›è€Œä¾†</string>
-    <string name="bit_perfect_status_inexact">%1$s Â· ä¸ç²¾ç¢ºï¼šæ­¤éŸ³æºä¸æ˜¯ç„¡æ PCM</string>
+    <string name="convert_for_limited_dac_subtitle">å°‡è¶…å‡º DAC ä¸Šé™çš„æ›²ç›®è½‰æ›ç‚ºå…¶æ”¯æ´çš„æœ€é«˜æ ¼å¼ã€‚æ›²ç›®å¯èƒ½éœ€è¦æ›´ä¹…æ‰èƒ½é–‹å§‹æ’­æ”¾，且ç›¸å°åŽŸå§‹éŸ³è¨Šä¸å†æ˜¯ä½å…ƒå®Œç¾Žã€‚</string>
+    <string name="bit_perfect_confirm_title">é–‹å•Ÿä½å…ƒå®Œç¾Žè¼¸å‡º？</string>
+    <string name="bit_perfect_confirm_message">DAC æœƒä»¥æ»¿åˆ»åº¦æŽ¥æ”¶éŸ³æ¨‚，手機çš„éŸ³é‡éµå¯èƒ½æœƒå¤±æ•ˆã€‚æ’­æ”¾å‰è«‹å…ˆèª¿ä½Ž DAC æˆ–æ“´å¤§æ©Ÿçš„éŸ³é‡ã€‚</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d ä½å…ƒ</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d ä½å…ƒ · DAC ä¸Šé™，由此æ›²ç›®çš„æ ¼å¼è½‰æ›è€Œä¾†</string>
+    <string name="bit_perfect_status_inexact">%1$s · ä¸ç²¾ç¢ºï¼šæ­¤éŸ³æºä¸æ˜¯ç„¡æ PCM</string>
     <string name="bit_perfect_status_waiting">æ­£åœ¨ç­‰å¾…å—æ”¯æ´è¼¸å‡ºä¸Šçš„ç„¡ææ›²ç›®</string>
-    <string name="bit_perfect_status_unavailable">æ­¤æ›²ç›®ç„¡æ³•ä½¿ç”¨ï¼ˆ%1$sï¼‰</string>
+    <string name="bit_perfect_status_unavailable">æ­¤æ›²ç›®ç„¡æ³•ä½¿ç”¨（%1$s）</string>
     <string name="addon_blocked_title">ç„¡æ³•æ’­æ”¾é€™é¦–æ­Œ</string>
-    <string name="addon_blocked_quality">%1$s ä¸‹çš„éŸ³è¨Šè³ªé‡è¨­ç‚º%2$sã€‚ä¾†è‡ª %3$s çš„æ­Œæ›²åƒ…ä»¥ç„¡ææ’­æ”¾â€”â€”è«‹åœ¨ è¨­å®š â†’ éŸ³è¨Šè³ªé‡ ä¸­è®Šæ›´å¾Œå†æ’­æ”¾ã€‚</string>
-    <string name="download_addon_left_out_title">æ­£åœ¨ä¸‹è¼‰ï¼ˆä¸ä½¿ç”¨ %1$sï¼‰</string>
-    <string name="download_addon_not_allowed">%1$s ä¸å…è¨±ä¸‹è¼‰ï¼Œå› æ­¤ä½ çš„æ­Œæ›²å°‡å¾žå…¶ä»–ä¾†æºå„²å­˜ã€‚</string>
-    <string name="download_addon_needs_lossless_output">%1$s åƒ…åœ¨é€£æŽ¥æœ‰ç·šã€USB æˆ– LDAC ç­‰ç´šè€³æ©Ÿæ™‚æä¾›éŸ³æ¨‚ã€‚åœ¨é€£æŽ¥æ­¤é¡žè€³æ©Ÿå‰ï¼Œä¸‹è¼‰æœƒç•¥éŽå®ƒï¼Œå› æ­¤ä½ çš„æ­Œæ›²å°‡å¾žå…¶ä»–ä¾†æºå„²å­˜ã€‚</string>
+    <string name="addon_blocked_quality">%1$s ä¸‹çš„éŸ³è¨Šè³ªé‡è¨­ç‚º%2$sã€‚ä¾†è‡ª %3$s çš„æ­Œæ›²åƒ…ä»¥ç„¡ææ’­æ”¾——請在 è¨­å®š → éŸ³è¨Šè³ªé‡ ä¸­è®Šæ›´å¾Œå†æ’­æ”¾ã€‚</string>
+    <string name="download_addon_left_out_title">æ­£åœ¨ä¸‹è¼‰（不使用 %1$s）</string>
+    <string name="download_addon_not_allowed">%1$s ä¸å…è¨±ä¸‹è¼‰，å› æ­¤ä½ çš„æ­Œæ›²å°‡å¾žå…¶ä»–ä¾†æºå„²å­˜ã€‚</string>
+    <string name="download_addon_needs_lossless_output">%1$s åƒ…åœ¨é€£æŽ¥æœ‰ç·šã€USB æˆ– LDAC ç­‰ç´šè€³æ©Ÿæ™‚æä¾›éŸ³æ¨‚ã€‚åœ¨é€£æŽ¥æ­¤é¡žè€³æ©Ÿå‰，下載會ç•¥éŽå®ƒ，å› æ­¤ä½ çš„æ­Œæ›²å°‡å¾žå…¶ä»–ä¾†æºå„²å­˜ã€‚</string>
     <string name="source_downloads_on">å…è¨±ä¸‹è¼‰</string>
     <string name="find_a_playlist">å°‹æ‰¾æ’­æ”¾åˆ—è¡¨</string>
     <string name="no_playlists_match">æ²’æœ‰ç¬¦åˆã€Œ%1$sã€çš„æ’­æ”¾åˆ—è¡¨</string>
     <string name="hide_lyrics_preview">éš±è—æ­Œè©ž</string>
     <string name="hide_lyrics_preview_subtitle">éš±è—æ’­æ”¾å™¨ä¸Šçš„æ­Œè©žè¡Œ</string>
     <string name="show_total_duration">é¡¯ç¤ºç¸½æ™‚é•·</string>
-    <string name="show_total_duration_subtitle">é¡¯ç¤ºæ­Œæ›²çš„å®Œæ•´é•·åº¦ï¼Œè€Œéžå‰©é¤˜æ™‚é–“</string>
+    <string name="show_total_duration_subtitle">é¡¯ç¤ºæ­Œæ›²çš„å®Œæ•´é•·åº¦，而非剩é¤˜æ™‚é–“</string>
     <string name="sleep_timer_fade_out">æš«åœå‰æ·¡å‡º</string>
     <string name="sleep_timer_fade_out_subtitle">åœ¨æœ€å¾Œ 30 ç§’å…§é€æ¼¸é™ä½ŽéŸ³é‡</string>
     <string name="disable_spotify_canvas">åœç”¨ Spotify Canvas</string>
@@ -1431,10 +1431,10 @@
     <string name="queue_cleared">å·²æ¸…ç©ºæ’­æ”¾ä½‡åˆ—</string>
     <string name="queue_selected_count">å·²é¸æ“‡ %1$d é …</string>
     <string name="queue_playlist_added">å·²æ–°å¢ž %1$d/%2$d é¦–æ­Œæ›²</string>
-    <string name="queue_playlist_partial">%1$sï¼ˆ%2$d é¦–ä¸ç›¸å®¹ï¼Œ%3$d é¦–å·²å­˜åœ¨ï¼Œ%4$d é¦–å¤±æ•—ï¼‰</string>
+    <string name="queue_playlist_partial">%1$s（%2$d é¦–ä¸ç›¸å®¹，%3$d é¦–å·²å­˜åœ¨，%4$d é¦–å¤±æ•—）</string>
     <!-- Google Drive backup (DriveBackupScreen) -->
     <string name="drive_backup_title">Google é›²ç«¯ç¡¬ç¢Ÿå‚™ä»½</string>
-    <string name="drive_backup_unavailable">Google é›²ç«¯ç¡¬ç¢Ÿå‚™ä»½éœ€è¦ Google Play æœå‹™ï¼Œä½†é€™éƒ¨è£ç½®æ²’æœ‰ã€‚</string>
+    <string name="drive_backup_unavailable">Google é›²ç«¯ç¡¬ç¢Ÿå‚™ä»½éœ€è¦ Google Play æœå‹™，但這部è£ç½®æ²’æœ‰ã€‚</string>
     <string name="drive_backup_never">å¾žæœª</string>
     <string name="drive_restore_failed">é‚„åŽŸå¤±æ•—ï¼š%1$s</string>
     <string name="drive_account_header">Google å¸³æˆ¶</string>
@@ -1444,66 +1444,66 @@
     <string name="drive_sign_in_again_subtitle">Google é›²ç«¯ç¡¬ç¢Ÿçš„å­˜å–æ¬Šå·²é­ç§»é™¤ã€‚è«‹é‡æ–°ç™»å…¥ä»¥ç¹¼çºŒå‚™ä»½ã€‚</string>
     <string name="drive_sign_in_again">ç™»å…¥</string>
     <string name="drive_restore_header">é‚„åŽŸ</string>
-    <string name="drive_backup_footer">å‚™ä»½æœƒå­˜æ”¾åœ¨ä½  Google é›²ç«¯ç¡¬ç¢Ÿä¸­çš„éš±è—æ‡‰ç”¨ç¨‹å¼è³‡æ–™å¤¾ï¼Œä¸¦ä½”ç”¨é›²ç«¯ç¡¬ç¢Ÿå„²å­˜ç©ºé–“ã€‚çµ•ä¸åŒ…å«å¯†ç¢¼å’Œç™»å…¥è³‡è¨Šã€‚å¦‚è¦åˆªé™¤ï¼Œè«‹é–‹å•Ÿé›²ç«¯ç¡¬ç¢Ÿ â†’ è¨­å®š â†’ ç®¡ç†æ‡‰ç”¨ç¨‹å¼ã€‚</string>
+    <string name="drive_backup_footer">å‚™ä»½æœƒå­˜æ”¾åœ¨ä½  Google é›²ç«¯ç¡¬ç¢Ÿä¸­çš„éš±è—æ‡‰ç”¨ç¨‹å¼è³‡æ–™å¤¾，並佔用é›²ç«¯ç¡¬ç¢Ÿå„²å­˜ç©ºé–“ã€‚çµ•ä¸åŒ…å«å¯†ç¢¼å’Œç™»å…¥è³‡è¨Šã€‚å¦‚è¦åˆªé™¤，請開啟é›²ç«¯ç¡¬ç¢Ÿ → è¨­å®š → ç®¡ç†æ‡‰ç”¨ç¨‹å¼ã€‚</string>
     <string name="drive_restore_connect_first">è«‹å…ˆé€£çµ Google å¸³æˆ¶</string>
     <string name="drive_restore_action">é‚„åŽŸ</string>
-    <string name="drive_disconnect_confirm_title">è¦ä¸­æ–· Google é›²ç«¯ç¡¬ç¢Ÿé€£çµå—Žï¼Ÿ</string>
-    <string name="drive_backup_restoring">æ­£åœ¨é‚„åŽŸâ€¦</string>
+    <string name="drive_disconnect_confirm_title">è¦ä¸­æ–· Google é›²ç«¯ç¡¬ç¢Ÿé€£çµå—Ž？</string>
+    <string name="drive_backup_restoring">æ­£åœ¨é‚„åŽŸ…</string>
     <string name="drive_frequency_daily">æ¯å¤©</string>
     <string name="drive_frequency_weekly">æ¯é€±</string>
     <string name="drive_frequency_monthly">æ¯æœˆ</string>
     <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
     <string name="drive_auto_sync_header">è‡ªå‹•åŒæ­¥</string>
-    <string name="drive_auto_sync_footer">åœ¨é›»é‡ä¸ä½Žæ™‚ï¼Œé€™æ”¯æ‰‹æ©Ÿæœƒåœ¨èƒŒæ™¯ä¸Šå‚³è‡ªå·±çš„æ”¶è½è¨˜éŒ„ï¼Œä¸¦ä¸‹è¼‰ä½ å…¶ä»–è£ç½®çš„è¨˜éŒ„ã€‚æ‰‹å‹•åŒæ­¥ä¹Ÿæœƒè¨ˆå…¥æŽ’ç¨‹ã€‚</string>
+    <string name="drive_auto_sync_footer">åœ¨é›»é‡ä¸ä½Žæ™‚，這支手æ©Ÿæœƒåœ¨èƒŒæ™¯ä¸Šå‚³è‡ªå·±çš„æ”¶è½è¨˜éŒ„，並下載ä½ å…¶ä»–è£ç½®çš„è¨˜éŒ„ã€‚æ‰‹å‹•åŒæ­¥ä¹Ÿæœƒè¨ˆå…¥æŽ’ç¨‹ã€‚</string>
     <string name="drive_choose_device">é¸æ“‡é€™æ”¯æ‰‹æ©Ÿçš„è£ç½®</string>
-    <string name="drive_choose_device_subtitle">ä»¥æ–°è£ç½®èº«åˆ†å‚™ä»½ï¼Œæˆ–é‚„åŽŸç‚ºé›²ç«¯ç¡¬ç¢Ÿä¸­å·²æœ‰çš„è£ç½®</string>
+    <string name="drive_choose_device_subtitle">ä»¥æ–°è£ç½®èº«åˆ†å‚™ä»½，或還原ç‚ºé›²ç«¯ç¡¬ç¢Ÿä¸­å·²æœ‰çš„è£ç½®</string>
     <string name="drive_device_not_set">é¸æ“‡è£ç½®</string>
     <string name="drive_device_synced">åŒæ­¥æ–¼ %1$s</string>
-    <string name="drive_devices_checking">æ­£åœ¨å°‹æ‰¾è£ç½®â€¦</string>
+    <string name="drive_devices_checking">æ­£åœ¨å°‹æ‰¾è£ç½®…</string>
     <string name="drive_devices_failed">ç„¡æ³•è¼‰å…¥è£ç½®ï¼š%1$s</string>
     <string name="drive_devices_footer">æ‰€æœ‰è£ç½®çš„æ”¶è½è¨˜éŒ„æœƒåœ¨ Replay ä¸­åŠ ç¸½ã€‚è¼•è§¸è£ç½®å³å¯åˆªé™¤å…¶å‚™ä»½ã€‚</string>
     <string name="drive_devices_header">è£ç½®</string>
     <string name="drive_devices_none">é€™å€‹å¸³æˆ¶é‚„æ²’æœ‰è£ç½®</string>
     <string name="drive_devices_none_other">é€™å€‹å¸³æˆ¶é‚„æ²’æœ‰å…¶ä»–è£ç½®</string>
     <string name="drive_devices_title">å‚™ä»½æˆ–é‚„åŽŸç‚º</string>
-    <string name="drive_forked_notice">å¦ä¸€æ”¯æ‰‹æ©Ÿå·²é‚„åŽŸç‚ºé€™å€‹è£ç½®ï¼Œå› æ­¤é€™æ”¯æ‰‹æ©Ÿç¾åœ¨ä»¥ %1$s çš„èº«åˆ†åŒæ­¥ã€‚</string>
+    <string name="drive_forked_notice">å¦ä¸€æ”¯æ‰‹æ©Ÿå·²é‚„åŽŸç‚ºé€™å€‹è£ç½®，å› æ­¤é€™æ”¯æ‰‹æ©Ÿç¾åœ¨ä»¥ %1$s çš„èº«åˆ†åŒæ­¥ã€‚</string>
     <string name="drive_new_device">ä»¥æ–°è£ç½®èº«åˆ†å‚™ä»½</string>
-    <string name="drive_new_device_footer">é€™æ”¯æ‰‹æ©Ÿçš„æ”¶è½è¨˜éŒ„æœƒä¿ç•™ç‚ºç¨ç«‹è£ç½®ï¼Œä½ å…¶ä»–è£ç½®çš„æ”¶è½è¨˜éŒ„æœƒåœ¨ Replay ä¸­ä¸€ä½µåŠ ç¸½ã€‚</string>
-    <string name="drive_remove_confirm_title">è¦åˆªé™¤ %1$s çš„å‚™ä»½å—Žï¼Ÿ</string>
-    <string name="drive_remove_confirm_body">å®ƒçš„å‚™ä»½æœƒå¾ž Google é›²ç«¯ç¡¬ç¢Ÿåˆªé™¤ï¼Œå…¶æ”¶è½è¨˜éŒ„ä¹Ÿæœƒå¾žä½ æ‰€æœ‰è£ç½®çš„ Replay ä¸­ç§»é™¤ã€‚æ­¤å‹•ä½œç„¡æ³•å¾©åŽŸã€‚</string>
-    <string name="drive_delete_mine_body">é€™æ”¯æ‰‹æ©Ÿçš„å‚™ä»½æœƒå¾ž Google é›²ç«¯ç¡¬ç¢Ÿåˆªé™¤ï¼Œä¸¦é—œé–‰è‡ªå‹•åŒæ­¥ã€‚é€™æ”¯æ‰‹æ©Ÿä¸Šçš„ Replay æœƒä¿ç•™æ‰€æœ‰è¨˜éŒ„ï¼Œè¼•è§¸ã€Œç«‹å³åŒæ­¥ã€å³å¯å»ºç«‹æ–°çš„å‚™ä»½ã€‚</string>
+    <string name="drive_new_device_footer">é€™æ”¯æ‰‹æ©Ÿçš„æ”¶è½è¨˜éŒ„æœƒä¿ç•™ç‚ºç¨ç«‹è£ç½®，你其他è£ç½®çš„æ”¶è½è¨˜éŒ„æœƒåœ¨ Replay ä¸­ä¸€ä½µåŠ ç¸½ã€‚</string>
+    <string name="drive_remove_confirm_title">è¦åˆªé™¤ %1$s çš„å‚™ä»½å—Ž？</string>
+    <string name="drive_remove_confirm_body">å®ƒçš„å‚™ä»½æœƒå¾ž Google é›²ç«¯ç¡¬ç¢Ÿåˆªé™¤，其收聽è¨˜éŒ„ä¹Ÿæœƒå¾žä½ æ‰€æœ‰è£ç½®çš„ Replay ä¸­ç§»é™¤ã€‚æ­¤å‹•ä½œç„¡æ³•å¾©åŽŸã€‚</string>
+    <string name="drive_delete_mine_body">é€™æ”¯æ‰‹æ©Ÿçš„å‚™ä»½æœƒå¾ž Google é›²ç«¯ç¡¬ç¢Ÿåˆªé™¤，並關閉è‡ªå‹•åŒæ­¥ã€‚é€™æ”¯æ‰‹æ©Ÿä¸Šçš„ Replay æœƒä¿ç•™æ‰€æœ‰è¨˜éŒ„，輕觸「ç«‹å³åŒæ­¥ã€å³å¯å»ºç«‹æ–°çš„å‚™ä»½ã€‚</string>
     <string name="drive_rename">é‡æ–°å‘½å</string>
     <string name="drive_rename_title">é‡æ–°å‘½åé€™æ”¯æ‰‹æ©Ÿ</string>
     <string name="drive_rename_message">ä½ çš„å…¶ä»–è£ç½®æœƒä»¥é€™å€‹åç¨±é¡¯ç¤ºé€™æ”¯æ‰‹æ©Ÿã€‚</string>
-    <string name="drive_restore_as_done">ç¾ä»¥ %1$s çš„èº«åˆ†åŒæ­¥ Â· %2$s</string>
+    <string name="drive_restore_as_done">ç¾ä»¥ %1$s çš„èº«åˆ†åŒæ­¥ · %2$s</string>
     <string name="drive_restore_as_footer">é€™æ”¯æ‰‹æ©Ÿæœƒæˆç‚ºä½ é¸æ“‡çš„è£ç½®ï¼šè©²è£ç½®çš„æ”¶è½è¨˜éŒ„å’Œè¨­å®šæœƒå–ä»£é€™æ”¯æ‰‹æ©Ÿä¸Šçš„ã€‚</string>
     <string name="drive_restore_as_header">é‚„åŽŸç‚º</string>
     <string name="drive_restore_as_subtitle">é¸æ“‡é›²ç«¯ç¡¬ç¢Ÿä¸­çš„è£ç½®ä»¥ç¹¼çºŒä½¿ç”¨</string>
     <string name="drive_restore_as_title">é‚„åŽŸç‚ºå…¶ä»–è£ç½®</string>
     <string name="drive_sync_done">å‰›å‰›å·²åŒæ­¥</string>
-    <string name="drive_sync_downloading">æ­£åœ¨å¾ž %1$s ä¸‹è¼‰ Â· ç¬¬ %2$d å€‹ï¼Œå…± %3$d å€‹</string>
+    <string name="drive_sync_downloading">æ­£åœ¨å¾ž %1$s ä¸‹è¼‰ · ç¬¬ %2$d å€‹，共 %3$d å€‹</string>
     <string name="drive_sync_failed">åŒæ­¥å¤±æ•—ï¼š%1$s</string>
     <string name="drive_sync_last">ä¸Šæ¬¡åŒæ­¥</string>
     <string name="drive_sync_now">ç«‹å³åŒæ­¥</string>
-    <string name="drive_sync_preparing">æ­£åœ¨æº–å‚™åŒæ­¥â€¦</string>
-    <string name="drive_sync_uploading">æ­£åœ¨ä¸Šå‚³ç¬¬ %1$d å€‹æœˆï¼Œå…± %2$d å€‹æœˆ</string>
+    <string name="drive_sync_preparing">æ­£åœ¨æº–å‚™åŒæ­¥…</string>
+    <string name="drive_sync_uploading">æ­£åœ¨ä¸Šå‚³ç¬¬ %1$d å€‹æœˆ，共 %2$d å€‹æœˆ</string>
     <string name="drive_this_phone">é€™æ”¯æ‰‹æ©Ÿ</string>
     <string name="drive_this_phone_header">é€™æ”¯æ‰‹æ©Ÿ</string>
     <string name="drive_this_phone_subtitle">é€™æ”¯æ‰‹æ©Ÿå‚™ä»½æ‰€ç”¨çš„è£ç½®</string>
-    <string name="drive_restore_confirm_title">è¦é‚„åŽŸç‚º %1$s å—Žï¼Ÿ</string>
-    <string name="drive_restore_confirm_body">é€™æ”¯æ‰‹æ©Ÿæœƒæˆç‚º %1$sã€‚è©²è£ç½®çš„æ”¶è½è¨˜éŒ„å’Œè¨­å®šæœƒå–ä»£é€™æ”¯æ‰‹æ©Ÿä¸Šçš„ï¼Œä¹‹å¾Œé€™æ”¯æ‰‹æ©Ÿå°‡ä»¥ %1$s çš„èº«åˆ†åŒæ­¥ã€‚ä¸åŒ…å«ç™»å…¥è³‡è¨Šã€‚</string>
-    <string name="drive_disconnect_confirm_body">åŒæ­¥æœƒåœæ­¢ã€‚é›²ç«¯ç¡¬ç¢Ÿä¸­çš„å…§å®¹æœƒä¿ç•™ï¼Œåœ¨é‡æ–°é€£çµä¹‹å‰ï¼Œé€™æ”¯æ‰‹æ©Ÿçš„ Replay å°‡ä¸å†åŒ…å«ä½ å…¶ä»–è£ç½®çš„æ”¶è½è¨˜éŒ„ã€‚</string>
+    <string name="drive_restore_confirm_title">è¦é‚„åŽŸç‚º %1$s å—Ž？</string>
+    <string name="drive_restore_confirm_body">é€™æ”¯æ‰‹æ©Ÿæœƒæˆç‚º %1$sã€‚è©²è£ç½®çš„æ”¶è½è¨˜éŒ„å’Œè¨­å®šæœƒå–ä»£é€™æ”¯æ‰‹æ©Ÿä¸Šçš„，之後這æ”¯æ‰‹æ©Ÿå°‡ä»¥ %1$s çš„èº«åˆ†åŒæ­¥ã€‚ä¸åŒ…å«ç™»å…¥è³‡è¨Šã€‚</string>
+    <string name="drive_disconnect_confirm_body">åŒæ­¥æœƒåœæ­¢ã€‚é›²ç«¯ç¡¬ç¢Ÿä¸­çš„å…§å®¹æœƒä¿ç•™，在重新é€£çµä¹‹å‰，這支手æ©Ÿçš„ Replay å°‡ä¸å†åŒ…å«ä½ å…¶ä»–è£ç½®çš„æ”¶è½è¨˜éŒ„ã€‚</string>
     <string name="drive_backup_row_subtitle">åœ¨ä½ çš„æ‰€æœ‰è£ç½®é–“å‚™ä»½ä¸¦åŒæ­¥ Replay</string>
     <string name="drive_over_cellular">ä½¿ç”¨è¡Œå‹•æ•¸æ“šåŒæ­¥</string>
-    <string name="drive_over_cellular_subtitle">é—œé–‰æ™‚ï¼Œè‡ªå‹•åŒæ­¥æœƒç­‰å¾… Wi-Fi</string>
+    <string name="drive_over_cellular_subtitle">é—œé–‰æ™‚，自動同æ­¥æœƒç­‰å¾… Wi-Fi</string>
     <string name="automix_art_transition">å°é¢è½‰å ´</string>
     <string name="automix_art_transition_subtitle">AutoMix æœŸé–“åœ¨æ›²ç›®ä¹‹é–“å¹³é †è½‰æ›å°é¢ã€‚</string>
     <string name="automix_mini_art_transition">è¿·ä½ æ’­æ”¾å™¨å°é¢è½‰å ´</string>
     <string name="automix_mini_art_transition_subtitle">AutoMix æœŸé–“åœ¨è¿·ä½ æ’­æ”¾å™¨ä¸­é¡¯ç¤ºå°é¢è½‰å ´ã€‚</string>
     <string name="show_best_part">ç²¾å½©ç‰‡æ®µæŒ‰éˆ•</string>
-    <string name="show_best_part_subtitle">å°é¢ä¸Šçš„æŒ‰éˆ•ï¼Œå¯è·³åˆ°æ­Œæ›²ä¸­æœ€å¸¸è¢«é‡æ’­çš„éƒ¨åˆ†</string>
+    <string name="show_best_part_subtitle">å°é¢ä¸Šçš„æŒ‰éˆ•，可跳到æ­Œæ›²ä¸­æœ€å¸¸è¢«é‡æ’­çš„éƒ¨åˆ†</string>
     <string name="replay_year_open">é–‹å•Ÿä½ çš„ %1$s å¹´åº¦å›žé¡§</string>
-    <string name="replay_year_building">æ­£åœ¨æ•´ç†ä½ çš„å¹´åº¦å›žé¡§â€¦</string>
+    <string name="replay_year_building">æ­£åœ¨æ•´ç†ä½ çš„å¹´åº¦å›žé¡§…</string>
     <string name="replay_year_opener_start">ä½ åœ¨ Muse çš„</string>
     <string name="replay_year_opener_end">å¹´</string>
     <string name="replay_year_opener_detail">ä¸€èµ·å›žé¡§ä½ è½éŽçš„éŸ³æ¨‚å§ã€‚</string>
@@ -1524,22 +1524,22 @@
     <string name="replay_year_early_bird">æ—©èµ·çš„é³¥å…’</string>
     <string name="replay_year_early_bird_detail">ä½ çš„ä¸€å¤©åœ¨æ—©ä¸Š 10 é»žå‰å°±ä»¥éŸ³æ¨‚å±•é–‹ã€‚</string>
     <string name="replay_year_golden_hour">é»ƒé‡‘æ™‚åˆ»</string>
-    <string name="replay_year_golden_hour_detail">æ¯åˆ°å‚æ™šï¼ŒéŸ³æ¨‚å°±éŸ¿èµ·ã€‚</string>
+    <string name="replay_year_golden_hour_detail">æ¯åˆ°å‚æ™š，音樂就éŸ¿èµ·ã€‚</string>
     <string name="replay_year_daytime">ç™½æ—¥æ¼«éŠè€…</string>
     <string name="replay_year_daytime_detail">ä½ æ•´å¤©éƒ½è®“éŸ³æ¨‚æ’­å€‹ä¸åœã€‚</string>
     <string name="replay_year_all_day">å…¨å¤©å€™</string>
-    <string name="replay_year_all_day_detail">ç„¡è«–æ—©ä¸Šã€ä¸­åˆæˆ–æ™šä¸Šï¼Œç¸½æœ‰éŸ³æ¨‚åœ¨æ’­æ”¾ã€‚</string>
+    <string name="replay_year_all_day_detail">ç„¡è«–æ—©ä¸Šã€ä¸­åˆæˆ–æ™šä¸Š，總有音æ¨‚åœ¨æ’­æ”¾ã€‚</string>
     <string name="replay_year_genres_start">ä½ ä»Šå¹´çš„è²éŸ³</string>
-    <string name="replay_year_artist_start">ä½ ä»Šå¹´æœ€å¸¸è½çš„è—äººæ˜¯â€¦</string>
+    <string name="replay_year_artist_start">ä½ ä»Šå¹´æœ€å¸¸è½çš„è—äººæ˜¯…</string>
     <string name="replay_year_minutes_together">ä¸€èµ·åº¦éŽ %1$s åˆ†é˜</string>
     <string name="replay_year_top_artists">ä½ çš„ç†±é–€è—äºº</string>
-    <string name="replay_year_song_start">é‚„æœ‰ä½ çš„å¹´åº¦æ­Œæ›²â€¦</string>
+    <string name="replay_year_song_start">é‚„æœ‰ä½ çš„å¹´åº¦æ­Œæ›²…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">æ’­æ”¾ %1$s æ¬¡</item>
     </plurals>
     <string name="replay_year_top_songs">ä½ çš„å…¶ä»–ç†±é–€æ­Œæ›²</string>
     <string name="replay_year_albums">ä½ æ²‰æµ¸å…¶ä¸­çš„å°ˆè¼¯</string>
-    <string name="replay_year_months">ä½ çš„ä¸€å¹´ï¼Œé€æœˆå›žé¡§</string>
+    <string name="replay_year_months">ä½ çš„ä¸€å¹´，逐月å›žé¡§</string>
     <string name="replay_year_discovery_start">ä»Šå¹´ä½ æŽ¢ç´¢äº†</string>
     <plurals name="replay_year_songs_word">
         <item quantity="other">é¦–æ­Œæ›²</item>
