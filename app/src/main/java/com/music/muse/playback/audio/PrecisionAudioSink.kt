@@ -182,6 +182,9 @@ class PrecisionAudioSink(
     private val loopScratch = FloatArray(AudioBlock.DEFAULT_CAPACITY_FRAMES * 2)
 
     override fun configure(audioSinkConfig: AudioSink.AudioSinkConfig) {
+        if (isAudible()) FluidRhythmFeed.clear()
+        fluidRhythmAnalyzer.reset()
+        fluidRhythmWasEnabled = false
         val format = audioSinkConfig.format
         activeFormat = format
 
