@@ -43,7 +43,7 @@ class SpatialAudioProcessor {
         delayRight = FloatArray(delaySamples)
         lowpassCoeff = lowPassCoefficientFor(sampleRate)
         if (outputMode == OutputMode.HEADPHONES) {
-            nativeHandle = NativeSpatialRenderer.create(sampleRate, AudioBlock.DEFAULT_CAPACITY_FRAMES, true)
+            nativeHandle = NativeSpatialRenderer.create(sampleRate, AudioBlock.DEFAULT_CAPACITY_FRAMES, false)
         }
     }
 
