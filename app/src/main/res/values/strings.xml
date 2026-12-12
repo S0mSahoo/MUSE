@@ -211,7 +211,7 @@
     <string name="dolby_atmos_subtitle">Play the more immersive, surround version of a song when there is one.</string>
     <string name="dolby_atmos_unavailable">This device can\'t play Atmos, so these songs play in their usual version</string>
     <string name="spatial_audio">Spatial audio</string>
-    <string name="spatial_audio_subtitle">Binaural audio on headphones; adaptive stereo on speakers</string>
+    <string name="spatial_audio_subtitle">Enhanced stereo processing on headphones and speakers</string>
     <string name="spatial_audio_atmos_subtitle">Paused for this track — Dolby Atmos is already spatial</string>
     <string name="animated_cover_cellular">Play animated cover over cellular</string>
     <string name="replay">Replay</string>
@@ -933,6 +933,7 @@
     <string name="version_cut_aligned">aligned</string>
     <string name="automix_enabled_subtitle">Times and blends every transition from the tracks themselves. Turn it off if the phone gets hot or playback stutters.</string>
     <string name="automix_disabled_subtitle">Times and blends transitions automatically, without a slider. Performance may vary on slower devices.</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Unavailable during exclusive USB DAC bit-perfect output. Turn off bit-perfect output to use AutoMix.</string>
     <string name="automix_models_downloading">Downloading Automix (%1$d MB)… %2$d%%. Songs crossfade normally until it finishes.</string>
     <string name="automix_model">Automix model</string>
     <string name="automix_model_missing">Not downloaded. Automix fetches it when you turn it on, or download it now.</string>
