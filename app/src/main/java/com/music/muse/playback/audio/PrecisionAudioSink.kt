@@ -848,10 +848,9 @@ class PrecisionAudioSink(
         }
     }
 
-    override fun setPlaybackParameters(playbackParameters: PlaybackParameters): PlaybackParameters {
-        val applied = super.setPlaybackParameters(playbackParameters)
-        playbackSpeed = applied.speed.coerceIn(0.25f, 4f)
-        return applied
+    override fun setPlaybackParameters(playbackParameters: PlaybackParameters) {
+        super.setPlaybackParameters(playbackParameters)
+        playbackSpeed = super.getPlaybackParameters().speed.coerceIn(0.25f, 4f)
     }
 
     override fun supportsFormat(format: Format): Boolean =
