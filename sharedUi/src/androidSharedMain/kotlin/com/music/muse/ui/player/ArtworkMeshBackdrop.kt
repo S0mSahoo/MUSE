@@ -759,6 +759,12 @@ private const val MESH_SAMPLE = 128
  * what a blur of the artwork would leave there, and a blur has no opinion about
  * which colour in the frame was the interesting one.
  */
+/**
+ * The sleeve's moving Canvas changes its grade independently of the still cover.
+ * Match BitChord: reject surface-start black frames, then update this small
+ * colour mesh on a worker and let ArtworkMeshBackdrop crossfade it over the
+ * last good mesh. The separate 36px live-blur overlay is intentionally not used.
+ */
 private fun meshOf(source: ImageBitmap, seed: Int): ArtworkMesh? {
     val width = source.width
     val height = source.height
