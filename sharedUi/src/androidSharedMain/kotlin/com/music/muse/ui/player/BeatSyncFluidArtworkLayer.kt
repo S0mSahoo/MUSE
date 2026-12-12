@@ -30,9 +30,6 @@ import androidx.compose.ui.graphics.BlurredEdgeTreatment
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.graphics.BlurredEdgeTreatment
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -128,7 +125,8 @@ internal fun BeatSyncFluidArtworkLayer(
         val targetHeightPx = with(density) { maxHeight.toPx() }
         // Render at roughly 100dp wide, preserving the player's aspect ratio.
         // Blur the small layer before scaling it to the screen, as in LastWave.
-        val lowResolutionHeight = 100.dp * (maxHeight / maxWidth).coerceAtLeast(1f)
+        val aspectRatio = if (maxWidth.value > 0f) (maxHeight / maxWidth).coerceAtLeast(1f) else 1f
+        val lowResolutionHeight = 100.dp * aspectRatio
         Canvas(
             Modifier
                 .size(width = 100.dp, height = lowResolutionHeight)
