@@ -1556,4 +1556,10 @@
     <string name="replay_year_summary_minutes">收听分钟数</string>
     <string name="replay_year_mute">将故事静音</string>
     <string name="replay_year_unmute">取消故事静音</string>
+    <string name="player_theme_fluid">流畅 BeatSync</string>
+    <string name="player_theme_fluid_subtitle">封面随实时低音和中频节奏流动；需要 Android 13 或更高版本</string>
+    <string name="beat_sync_canvas">节拍同步 Canvas</string>
+    <string name="beat_sync_canvas_subtitle">在节拍匹配的 Automix 过渡期间，为动态封面添加轻微脉动效果</string>
+    <string name="live_audio_visualizer">实时音频可视化</string>
+    <string name="live_audio_visualizer_subtitle">在受支持的标准输出上响应实时 PCM；无法监测输出路径时会自动淡出。</string>
 </resources>
