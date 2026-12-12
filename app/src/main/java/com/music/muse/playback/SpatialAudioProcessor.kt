@@ -4,12 +4,24 @@ import com.music.muse.playback.audio.AudioBlock
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.roundToInt
+import java.util.concurrent.atomic.AtomicInteger
 
 /** Route-aware stereo spatial processing with a native HRTF path and a cheap fallback. */
 class SpatialAudioProcessor {
     enum class OutputMode { HEADPHONES, EXTERNAL_SPEAKERS, MONO_SPEAKER, PLATFORM_SPATIALIZED }
 
-    @Volatile var enabled: Boolean = false
+    private val enabledControl = AtomicInteger(0)
+    private var processedEnabledGeneration = 0
+    var enabled: Boolean
+        get() = (enabledControl.get() and 1) != 0
+        set(value) {
+            while (true) {
+                val current = enabledControl.get()
+                if (((current and 1) != 0) == value) return
+                val next = (((current ushr 1) + 1) shl 1) + if (value) 1 else 0
+                if (enabledControl.compareAndSet(current, next)) return
+            }
+        }
     /** Decoder fact belongs to this physical player, not its active/spare role. */
     @Volatile var isDolbyAtmos: Boolean = false
     @Volatile var outputMode: OutputMode = OutputMode.HEADPHONES
@@ -23,15 +35,14 @@ class SpatialAudioProcessor {
     private var lowpassRight = 0f
     private var lowpassCoeff = 0f
     private var nativeHandle = 0L
-    private var wasEnabled = false
 
     /** Built-in MIT HRTF rates: 44.1, 48, 88.2 and 96 kHz. Other rates fall back. */
     fun configure(sampleRate: Int, channelCount: Int) {
         releaseNative()
         this.sampleRate = sampleRate
         this.channelCount = channelCount
-        wasEnabled = false
         resetFilterState()
+        processedEnabledGeneration = enabledControl.get() ushr 1
         if (sampleRate <= 0 || channelCount != 2) {
             delayLeft = FloatArray(0)
             delayRight = FloatArray(0)
@@ -49,15 +60,15 @@ class SpatialAudioProcessor {
 
     /** Processes interleaved Float32 audio in-place; no allocations on the steady-state path. */
     fun process(block: AudioBlock) {
-        if (!enabled) {
-            if (wasEnabled) resetProcessingState()
-            wasEnabled = false
-            return
-        }
-        if (!wasEnabled) {
+        val control = enabledControl.get()
+        val generation = control ushr 1
+        val currentlyEnabled = (control and 1) != 0
+        if (generation != processedEnabledGeneration) {
+            // Also catches an off/on toggle that happened between PCM blocks.
             resetProcessingState()
-            wasEnabled = true
+            processedEnabledGeneration = generation
         }
+        if (!currentlyEnabled) return
         if (block.frameCount == 0 || block.channelCount != 2 || channelCount != 2) return
         if (outputMode == OutputMode.MONO_SPEAKER || outputMode == OutputMode.PLATFORM_SPATIALIZED) return
 
@@ -71,7 +82,7 @@ class SpatialAudioProcessor {
 
     fun flush() {
         resetProcessingState()
-        wasEnabled = false
+        processedEnabledGeneration = enabledControl.get() ushr 1
     }
 
     fun reset() {
@@ -81,8 +92,8 @@ class SpatialAudioProcessor {
         delayLeft = FloatArray(0)
         delayRight = FloatArray(0)
         lowpassCoeff = 0f
-        wasEnabled = false
         resetFilterState()
+        processedEnabledGeneration = enabledControl.get() ushr 1
     }
 
     private fun processStereoEnhancement(block: AudioBlock, mode: OutputMode) {

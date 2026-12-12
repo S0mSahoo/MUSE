@@ -314,10 +314,9 @@ class FloatDspChainTest {
         for (frame in 0 until 1000) signal.samples[frame * 2] = if (frame % 2 == 0) 0.5f else -0.5f
         signal.reset(1000)
         spatial.process(signal)
+        // Toggle off and back on between PCM blocks; the next block must
+        // still clear the stale delay line even though no disabled block ran.
         spatial.enabled = false
-        val silent = AudioBlock(channelCount = 2, capacityFrames = 256)
-        silent.reset(256)
-        spatial.process(silent)
         spatial.enabled = true
         val after = AudioBlock(channelCount = 2, capacityFrames = 256)
         after.reset(256)

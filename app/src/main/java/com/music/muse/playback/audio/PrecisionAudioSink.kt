@@ -746,6 +746,9 @@ class PrecisionAudioSink(
         if (isAudible()) FluidRhythmFeed.clear()
         fluidRhythmAnalyzer.reset()
         fluidRhythmWasEnabled = false
+        // A seek/timestamp discontinuity must not carry the old track's
+        // crossfeed delay or HRTF convolution tail into the new playhead.
+        if (isPrecisionActive) dspChain.spatial.flush()
         delegate.handleDiscontinuity()
     }
 
