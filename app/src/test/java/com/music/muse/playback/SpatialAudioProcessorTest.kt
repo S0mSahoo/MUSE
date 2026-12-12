@@ -8,27 +8,31 @@ import org.junit.Test
 
 class SpatialAudioProcessorTest {
     @Test
-    fun `headphones use MUSE stereo enhancement without native binaural rendering`() {
+    fun `headphones use stateless stereo widening without interaural delay`() {
         val processor = SpatialAudioProcessor().apply {
             configure(48_000, 2)
             enabled = true
             outputMode = SpatialAudioProcessor.OutputMode.HEADPHONES
         }
-        val block = AudioBlock(channelCount = 2, capacityFrames = 1).apply {
-            reset(1)
+        val block = AudioBlock(channelCount = 2, capacityFrames = 2).apply {
+            reset(2)
             samples[0] = 1f
             samples[1] = 0f
+            samples[2] = 0f
+            samples[3] = 1f
         }
 
         processor.process(block)
 
         assertTrue(processor.isProcessingEnabled)
-        assertEquals(1.435f, block.samples[0], 0.0001f)
-        assertEquals(-0.615f, block.samples[1], 0.0001f)
+        assertEquals(1.012f, block.samples[0], 0.0001f)
+        assertEquals(-0.092f, block.samples[1], 0.0001f)
+        assertEquals(-0.092f, block.samples[2], 0.0001f)
+        assertEquals(1.012f, block.samples[3], 0.0001f)
     }
 
     @Test
-    fun `external speakers retain their MUSE route tuning`() {
+    fun `external speakers retain a gentler stereo width`() {
         val processor = SpatialAudioProcessor().apply {
             configure(48_000, 2)
             enabled = true
@@ -43,8 +47,8 @@ class SpatialAudioProcessorTest {
         processor.process(block)
 
         assertTrue(processor.isProcessingEnabled)
-        assertEquals(1.0246f, block.samples[0], 0.0001f)
-        assertEquals(-0.0846f, block.samples[1], 0.0001f)
+        assertEquals(0.9996f, block.samples[0], 0.0001f)
+        assertEquals(-0.0196f, block.samples[1], 0.0001f)
     }
 
     @Test
@@ -63,5 +67,23 @@ class SpatialAudioProcessorTest {
 
         assertFalse(processor.isProcessingEnabled)
         assertEquals(0.75f, block.samples[0], 0f)
+    }
+
+    @Test
+    fun `disabled processing leaves stereo samples unchanged`() {
+        val processor = SpatialAudioProcessor().apply {
+            configure(48_000, 2)
+            enabled = false
+        }
+        val block = AudioBlock(channelCount = 2, capacityFrames = 1).apply {
+            reset(1)
+            samples[0] = 0.75f
+            samples[1] = -0.25f
+        }
+
+        processor.process(block)
+
+        assertEquals(0.75f, block.samples[0], 0f)
+        assertEquals(-0.25f, block.samples[1], 0f)
     }
 }
