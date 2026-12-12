@@ -5,6 +5,10 @@
 -->
 <data-extraction-rules>
     <cloud-backup>
+        <exclude domain="sharedpref" path="muse_tester.xml" />
+        <exclude domain="sharedpref" path="muse_tester_secure.xml" />
+        <exclude domain="sharedpref" path="muse_addon_auth.xml" />
+        <exclude domain="sharedpref" path="muse_addon_auth_secure.xml" />
         <exclude domain="sharedpref" path="muse_auth.xml" />
         <exclude domain="sharedpref" path="muse_auth_plain.xml" />
         <exclude domain="sharedpref" path="muse_sources.xml" />
