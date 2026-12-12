@@ -82,7 +82,8 @@ internal fun BeatSyncFluidArtworkLayer(
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val renderer = remember { FluidArtworkRenderer() }
+    val renderer = remember { runCatching { FluidArtworkRenderer() }.getOrNull() }
+    if (renderer == null) return
     val appear = remember { Animatable(0f) }
     LaunchedEffect(artwork) {
         appear.snapTo(0f)
@@ -323,7 +324,8 @@ internal fun rememberFluidArtworkTextures(imageUrl: String?): FluidArtworkTextur
             .scale(Scale.FILL)
             .precision(Precision.INEXACT)
             .build()
-        val result = SingletonImageLoader.get(context).execute(request)
+        val result = runCatching { SingletonImageLoader.get(context).execute(request) }.getOrNull()
+            ?: return@LaunchedEffect
         val bitmap = (result as? SuccessResult)?.image
             ?.toImageBitmap()
             ?.asAndroidBitmap()
