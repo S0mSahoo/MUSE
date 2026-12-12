@@ -2,7 +2,7 @@
 <resources>
     <string name="analysis_complete">วิเคราะห์แล้ว</string>
     <string name="analysis_in_progress">à¸à¸³à¸¥à¸±à¸‡à¸§à¸´à¹€à¸„à¸£à¸²à¸°à¸«à¹Œ…</string>
-    <string name="analysis_refining">à¸§à¸´à¹€à¸„à¸£à¸²à¸°à¸«à¹Œà¹à¸¥à¹‰à¸§ à¸à¸³à¸¥à¸±à¸‡à¸›à¸£à¸±à¸šà¹à¸•à¹ˆà¸‡…</string>
+    <string name="analysis_refining">วิเคราะห์แล้ว à¸à¸³à¸¥à¸±à¸‡à¸›à¸£à¸±à¸šà¹à¸•à¹ˆà¸‡…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">ปิดเนื้อเพลง</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ à¸ˆà¸²à¸ %1$s</string>
+    <string name="downgraded_from">↓ à¸ˆาก %1$s</string>
     <string name="drag_to_reorder">ลากเพื่อจัดลำดับใหม่</string>
     <string name="failed">ล้มเหลว</string>
     <string name="hi_res_lossless">Hi-Res ไม่สูญเสียคุณภาพ</string>
@@ -36,14 +36,14 @@
     <string name="instrumental">บรรเลง</string>
     <string name="like">ถูกใจ</string>
     <string name="listen_together">ฟังด้วยกัน</string>
-    <string name="listen_together_away">à¹„à¸¡à¹ˆà¸­à¸¢à¸¹à¹ˆ — à¸—à¸µà¹ˆà¸™à¸±à¹ˆà¸‡à¸¢à¸±à¸‡à¸–à¸¹à¸à¸ˆà¸­à¸‡à¹„à¸§à¹‰</string>
+    <string name="listen_together_away">à¹„à¸¡à¹ˆà¸­à¸¢à¸¹à¹ˆ — à¸—à¸µà¹ˆà¸™à¸±à¹ˆà¸‡à¸¢à¸±à¸‡à¸–à¸¹à¸à¸ˆองไว้</string>
     <string name="listen_together_host">เจ้าของปาร์ตี้</string>
     <string name="listen_together_in_party">à¸­à¸¢à¸¹à¹ˆà¹ƒà¸™à¸›à¸²à¸£à¹Œà¸•à¸µà¹‰ · %1$s</string>
     <string name="listen_together_jam">แจมของ %1$s</string>
     <string name="listen_together_jam_unnamed">กำลังฟังด้วยกัน</string>
     <string name="listen_together_manage">จัดการ</string>
     <string name="listen_together_open">ฟังด้วยกัน</string>
-    <string name="listen_together_open_count">à¸à¸³à¸¥à¸±à¸‡à¸Ÿà¸±à¸‡à¸”à¹‰à¸§à¸¢à¸à¸±à¸™ · %1$d</string>
+    <string name="listen_together_open_count">กำลังฟังด้วยกัน · %1$d</string>
     <string name="listen_together_you">คุณ</string>
     <string name="mixing">กำลังมิกซ์</string>
     <string name="lossless">ไม่สูญเสียคุณภาพ</string>
@@ -84,7 +84,7 @@
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">ผู้ให้บริการปัจจุบัน</string>
     <string name="lyrics_provider_fetching">à¸à¸³à¸¥à¸±à¸‡à¸”à¸¶à¸‡à¹€à¸™à¸·à¹‰à¸­à¹€à¸žà¸¥à¸‡…</string>
-    <string name="lyrics_provider_found">à¸žà¸šà¹€à¸™à¸·à¹‰à¸­à¹€à¸žà¸¥à¸‡ · à¹à¸•à¸°à¹€à¸žà¸·à¹ˆà¸­à¹ƒà¸Šà¹‰</string>
+    <string name="lyrics_provider_found">พบเนื้อเพลง · à¹à¸•à¸°à¹€à¸žà¸·à¹ˆอใช้</string>
     <string name="lyrics_provider_not_fetched">แตะเพื่อดึงข้อมูล</string>
     <string name="lyrics_provider_not_found">ไม่พบเนื้อเพลง</string>
     <string name="lyrics_romanization_unavailable">ไม่สามารถแปลงเนื้อเพลงนี้เป็นอักษรโรมันได้</string>
@@ -120,7 +120,7 @@
     <string name="shuffle_on">เปิดสุ่มเล่น</string>
     <string name="stereo">สเตอริโอ</string>
     <string name="translate_lyrics">แปลเนื้อเพลง</string>
-    <string name="translating_lyrics_to">à¸à¸³à¸¥à¸±à¸‡à¹à¸›à¸¥à¹€à¸›à¹‡à¸™ %1$s…</string>
+    <string name="translating_lyrics_to">กำลังแปลเป็น %1$s…</string>
     <string name="up_next">กำลังจะเล่นต่อไป</string>
     <string name="upgrading_quality">กำลังอัปเกรดคุณภาพ</string>
     <string name="waiting">กำลังรอ</string>
@@ -149,8 +149,8 @@
     <string name="playlist">เพลย์ลิสต์</string>
     <string name="playlist_action">เพลย์ลิสต์</string>
     <string name="playlists">เพลย์ลิสต์</string>
-    <string name="recent_search_edit">à¹à¸à¹‰à¹„à¸‚ “%1$s”</string>
-    <string name="recent_search_remove">à¸™à¸³ “%1$s” à¸­à¸­à¸à¸ˆà¸²à¸à¸à¸²à¸£à¸„à¹‰à¸™à¸«à¸²à¸¥à¹ˆà¸²à¸ªà¸¸à¸”</string>
+    <string name="recent_search_edit">แก้ไข “%1$s”</string>
+    <string name="recent_search_remove">นำ “%1$s” à¸­à¸­à¸à¸ˆà¸²à¸à¸à¸²à¸£à¸„à¹‰à¸™à¸«à¸²à¸¥à¹ˆาสุด</string>
     <string name="recent_searches">การค้นหาล่าสุด</string>
     <string name="replay_subtitle">เพลง ศิลปิน อัลบั้ม และแนวเพลงยอดนิยมของคุณ</string>
     <string name="retry">ลองใหม่</string>
@@ -197,7 +197,7 @@
     <string name="import_spotify_subtitle">จากลิงก์เพลย์ลิสต์</string>
     <string name="search_library_empty">ค้นหาเพลงในโฟลเดอร์เพลงในเครื่องของคุณ</string>
     <string name="search_library_hint">เพลง ศิลปิน และอัลบั้ม</string>
-    <string name="search_library_no_results">à¹„à¸¡à¹ˆà¸¡à¸µà¸­à¸°à¹„à¸£à¹ƒà¸™à¹€à¸žà¸¥à¸‡à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡à¸•à¸£à¸‡à¸à¸±à¸š “%1$s”</string>
+    <string name="search_library_no_results">à¹„à¸¡à¹ˆà¸¡à¸µà¸­à¸°à¹„à¸£à¹ƒà¸™à¹€à¸žà¸¥à¸‡à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆองตรงกับ “%1$s”</string>
     <string name="add_to_queue">เพิ่มลงคิว</string>
     <string name="queue_selected_count">เลือก %1$d รายการ</string>
     <string name="queue_select_all">เลือกทั้งหมด</string>

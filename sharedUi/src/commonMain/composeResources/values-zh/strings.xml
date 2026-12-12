@@ -6,14 +6,14 @@
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">è‡ªåŠ¨æ··éŸ³ · å½“å‰æ­Œæ›²ï¼š%1$s · ä¸‹ä¸€é¦–ï¼š%2$s</string>
+    <string name="automix_analysis_status">自动混音 · 当前歌曲：%1$s · 下一首：%2$s</string>
     <string name="automix_not_supported_video">视频类歌曲不支持 Automix</string>
     <string name="automix_stopped_in_party">Automix：一起听期间已停止</string>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">相似音乐将继续播放</string>
     <string name="autoplay_off">AutoPlay 已关闭</string>
     <string name="autoplay_on">AutoPlay 已开启</string>
-    <string name="autoplay_queue_description">ç›¸ä¼¼éŸ³ä¹，已选å®šæŽ¥ä¸‹æ¥æ’­æ”¾</string>
+    <string name="autoplay_queue_description">相似音乐，已选定接下来播放</string>
     <string name="bit_depth">%1$d 位</string>
     <string name="cancel">取消</string>
     <string name="cast">Cast</string>
@@ -26,24 +26,24 @@
     <string name="close_lyrics">关闭歌词</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ æ¥è‡ª %1$s</string>
+    <string name="downgraded_from">↓ 来自 %1$s</string>
     <string name="drag_to_reorder">拖动以重新排序</string>
     <string name="failed">失败</string>
     <string name="hi_res_lossless">Hi-Res 无损</string>
     <string name="high_quality">高品质</string>
-    <string name="high_quality_upgrading">é«˜å“è´¨，升级中</string>
+    <string name="high_quality_upgrading">é«˜品质，升级中</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="instrumental">纯音乐</string>
     <string name="like">喜欢</string>
     <string name="listen_together">一起听</string>
-    <string name="listen_together_away">æš‚ç¦» — ä½ç½®ä¸ºå…¶ä¿ç•™</string>
+    <string name="listen_together_away">暂离 — 位置为其保留</string>
     <string name="listen_together_host">主持人</string>
     <string name="listen_together_in_party">æ´¾å¯¹ä¸­ · %1$s</string>
     <string name="listen_together_jam">%1$s 的同听</string>
     <string name="listen_together_jam_unnamed">一起听</string>
     <string name="listen_together_manage">管理</string>
     <string name="listen_together_open">一起听</string>
-    <string name="listen_together_open_count">ä¸€èµ·å¬ · %1$d</string>
+    <string name="listen_together_open_count">一起听 · %1$d</string>
     <string name="listen_together_you">你</string>
     <string name="mixing">混音中</string>
     <string name="lossless">无损</string>
@@ -55,7 +55,7 @@
         <item>歌曲开始啦</item>
         <item>热场中</item>
         <item>氛围调节中</item>
-        <item>å…ˆæ¥ä½ŽéŸ³，歌词éšåŽ</item>
+        <item>å…ˆ来低音，歌词随后</item>
         <item>稍等一下</item>
         <item>感受这段铺垫</item>
         <item>先感受节奏</item>
@@ -84,7 +84,7 @@
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">当前来源</string>
     <string name="lyrics_provider_fetching">æ­£åœ¨èŽ·å–æ­Œè¯…</string>
-    <string name="lyrics_provider_found">å·²æ‰¾åˆ°æ­Œè¯ · ç‚¹æŒ‰ä»¥ä½¿ç”¨</string>
+    <string name="lyrics_provider_found">å·²æ‰¾åˆ°æ­Œè¯ · 点按以使用</string>
     <string name="lyrics_provider_not_fetched">点按以获取</string>
     <string name="lyrics_provider_not_found">未找到歌词</string>
     <string name="lyrics_romanization_unavailable">这些歌词无法转换为罗马音</string>
@@ -208,5 +208,5 @@
     <string name="queue_selection_remove">移除</string>
     <string name="queue_add_all_to_playlist">全部添加到播放列表</string>
     <string name="mixes_yours">你的混音</string>
-    <string name="mixes_none">æš‚æ— æ··éŸ³ã€‚ç»§ç»­æ”¶å¬，YouTube Music ä¼šä¸ºä½ ç”Ÿæˆæ··éŸ³ã€‚</string>
+    <string name="mixes_none">暂无混音。继续收听，YouTube Music ä¼šä¸ºä½ ç”Ÿæˆæ··éŸ³ã€‚</string>
 </resources>

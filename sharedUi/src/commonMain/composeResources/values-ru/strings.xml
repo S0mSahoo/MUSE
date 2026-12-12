@@ -2,13 +2,13 @@
 <resources>
     <string name="analysis_complete">анализ завершён</string>
     <string name="analysis_in_progress">Ð°Ð½Ð°Ð»Ð¸Ð·Ð¸Ñ€ÑƒÐµÑ‚ÑÑ…</string>
-    <string name="analysis_refining">Ð°Ð½Ð°Ð»Ð¸Ð· Ð·Ð°Ð²ÐµÑ€ÑˆÑ‘Ð½, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ…</string>
+    <string name="analysis_refining">анализ Ð·Ð°Ð²ÐµÑ€Ñˆён, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">ÐÐ²Ñ‚Ð¾Ð¼Ð¸ÐºÑ · ÑÑ‚Ð° Ð¿ÐµÑÐ½Ñ: %1$s · ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð°Ñ: %2$s</string>
+    <string name="automix_analysis_status">Автомикс · эта песня: %1$s · следующая: %2$s</string>
     <string name="automix_not_supported_video">Automix не поддерживается для видео-треков</string>
-    <string name="automix_stopped_in_party">Automix: Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½ Ð² Ñ€ÐµÐ¶Ð¸Ð¼Ðµ «СлушаÑ‚ÑŒ Ð²Ð¼ÐµÑÑ‚Ðµ»</string>
+    <string name="automix_stopped_in_party">Automix: остановлен в режиме «Слушать Ð²Ð¼ÐµÑÑ‚Ðµ»</string>
     <string name="autoplay">Автовоспроизведение</string>
     <string name="autoplay_empty_description">Похожая музыка будет продолжать играть</string>
     <string name="autoplay_off">Автовоспроизведение выключено</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">Закрыть текст песни</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ Ñ %1$s</string>
+    <string name="downgraded_from">↓ с %1$s</string>
     <string name="drag_to_reorder">Перетащите, чтобы изменить порядок</string>
     <string name="failed">Ошибка</string>
     <string name="hi_res_lossless">Hi-Res Lossless</string>
@@ -36,14 +36,14 @@
     <string name="instrumental">Инструментал</string>
     <string name="like">Нравится</string>
     <string name="listen_together">Слушать вместе</string>
-    <string name="listen_together_away">ÐžÑ‚Ð¾ÑˆÑ‘Ð» — Ð¼ÐµÑÑ‚Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾</string>
+    <string name="listen_together_away">ÐžÑ‚Ð¾Ñˆёл — место сохранено</string>
     <string name="listen_together_host">Хост</string>
     <string name="listen_together_in_party">Ð’ Ð²ÐµÑ‡ÐµÑ€Ð¸Ð½ÐºÐµ · %1$s</string>
     <string name="listen_together_jam">Джем %1$s</string>
     <string name="listen_together_jam_unnamed">Слушаем вместе</string>
     <string name="listen_together_manage">Управление</string>
     <string name="listen_together_open">Слушать вместе</string>
-    <string name="listen_together_open_count">Ð¡Ð»ÑƒÑˆÐ°ÐµÐ¼ Ð²Ð¼ÐµÑÑ‚Ðµ · %1$d</string>
+    <string name="listen_together_open_count">Ð¡Ð»ÑƒÑˆаем вместе · %1$d</string>
     <string name="listen_together_you">Вы</string>
     <string name="mixing">Сведение</string>
     <string name="lossless">Без потерь</string>
@@ -83,8 +83,8 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">Текущий источник</string>
-    <string name="lyrics_provider_fetching">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ñ‚ÐµÐºÑÑ‚Ð°…</string>
-    <string name="lyrics_provider_found">Ð¢ÐµÐºÑÑ‚ Ð½Ð°Ð¹Ð´ÐµÐ½ · ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ</string>
+    <string name="lyrics_provider_fetching">Загрузка Ñ‚ÐµÐºÑÑ‚Ð°…</string>
+    <string name="lyrics_provider_found">Текст найден · Нажмите, чтобы использовать</string>
     <string name="lyrics_provider_not_fetched">Нажмите, чтобы загрузить</string>
     <string name="lyrics_provider_not_found">Текст не найден</string>
     <string name="lyrics_romanization_unavailable">Транслитерация недоступна для этого текста</string>
@@ -114,7 +114,7 @@
     <string name="repeat_off">Повтор выключен</string>
     <string name="repeat_one">Повтор одной песни</string>
     <string name="romanize_lyrics">Транслитерировать текст</string>
-    <string name="romanizing_lyrics">Ð¢Ñ€Ð°Ð½ÑÐ»Ð¸Ñ‚ÐµÑ€Ð°Ñ†Ð¸Ñ Ñ‚ÐµÐºÑÑ‚Ð°…</string>
+    <string name="romanizing_lyrics">Транслитерация Ñ‚ÐµÐºÑÑ‚Ð°…</string>
     <string name="show_original_lyrics">Показать оригинал</string>
     <string name="shuffle_off">Перемешивание выключено</string>
     <string name="shuffle_on">Перемешивание включено</string>
@@ -150,7 +150,7 @@
     <string name="playlist_action">Плейлист</string>
     <string name="playlists">Плейлисты</string>
     <string name="recent_search_edit">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ «%1$s»</string>
-    <string name="recent_search_remove">Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ «%1$s» Ð¸Ð· Ð½ÐµÐ´Ð°Ð²Ð½Ð¸Ñ… Ð·Ð°Ð¿Ñ€Ð¾ÑÐ¾Ð²</string>
+    <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="recent_searches">Недавние запросы</string>
     <string name="replay_subtitle">Ваши любимые песни, исполнители, альбомы и жанры</string>
     <string name="retry">Повторить</string>
@@ -197,7 +197,7 @@
     <string name="import_spotify_subtitle">Из ссылки на плейлист</string>
     <string name="search_library_empty">Поиск треков в папке локальной музыки.</string>
     <string name="search_library_hint">Треки, исполнители и альбомы</string>
-    <string name="search_library_no_results">Ð’ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¹ Ð¼ÑƒÐ·Ñ‹ÐºÐµ Ð½ÐµÑ‚ Ð½Ð¸Ñ‡ÐµÐ³Ð¾, ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÑŽÑ‰ÐµÐ³Ð¾ Ñ «%1$s».</string>
+    <string name="search_library_no_results">В локальной музыке нет ничего, совпадающего с «%1$s».</string>
     <string name="add_to_queue">Добавить в очередь</string>
     <string name="queue_selected_count">Выбрано: %1$d</string>
     <string name="queue_select_all">Выбрать все</string>
