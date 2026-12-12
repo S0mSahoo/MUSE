@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">วิเคราะห์แล้ว</string>
-    <string name="analysis_in_progress">à¸à¸³à¸¥à¸±à¸‡à¸§à¸´à¹€à¸„à¸£à¸²à¸°à¸«à¹Œ…</string>
-    <string name="analysis_refining">วิเคราะห์แล้ว à¸à¸³à¸¥à¸±à¸‡à¸›à¸£à¸±à¸šà¹à¸•à¹ˆà¸‡…</string>
+    <string name="analysis_in_progress">กำลังวิเคราะห์…</string>
+    <string name="analysis_refining">วิเคราะห์แล้ว กำลังปรับแต่ง…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">ผู้ให้บริการปัจจุบัน</string>
-    <string name="lyrics_provider_fetching">à¸à¸³à¸¥à¸±à¸‡à¸”à¸¶à¸‡à¹€à¸™à¸·à¹‰à¸­à¹€à¸žà¸¥à¸‡…</string>
+    <string name="lyrics_provider_fetching">กำลังดึงเนื้อเพลง…</string>
     <string name="lyrics_provider_found">พบเนื้อเพลง · แตะเพื่อใช้</string>
     <string name="lyrics_provider_not_fetched">แตะเพื่อดึงข้อมูล</string>
     <string name="lyrics_provider_not_found">ไม่พบเนื้อเพลง</string>
@@ -114,7 +114,7 @@
     <string name="repeat_off">ปิดวนซ้ำ</string>
     <string name="repeat_one">วนซ้ำเพลงเดียว</string>
     <string name="romanize_lyrics">แสดงเนื้อเพลงเป็นอักษรโรมัน</string>
-    <string name="romanizing_lyrics">à¸à¸³à¸¥à¸±à¸‡à¹à¸›à¸¥à¸‡à¹€à¸™à¸·à¹‰à¸­à¹€à¸žà¸¥à¸‡à¹€à¸›à¹‡à¸™à¸­à¸±à¸à¸©à¸£à¹‚à¸£à¸¡à¸±à¸™…</string>
+    <string name="romanizing_lyrics">กำลังแปลงเนื้อเพลงเป็นอักษรโรมัน…</string>
     <string name="show_original_lyrics">แสดงเนื้อเพลงต้นฉบับ</string>
     <string name="shuffle_off">ปิดสุ่มเล่น</string>
     <string name="shuffle_on">เปิดสุ่มเล่น</string>

@@ -116,7 +116,7 @@
     <string name="add_module_source">모듈 소스 추가</string>
     <string name="remove_source">이 소스 제거</string>
     <string name="test">시험</string>
-    <string name="testing">시험 ì¤‘…</string>
+    <string name="testing">시험 중…</string>
     <string name="connected">연결됨</string>
     <string name="account_integrations">계정 및 연동</string>
     <string name="youtube_premium_audio">YouTube Premium 오디오</string>
@@ -146,7 +146,7 @@
     <string name="update_available">업데이트 가능: v%1$s</string>
     <string name="software_update">소프트웨어 업데이트</string>
     <string name="update_available_body">Muse %1$s 버전을 다운로드할 수 있습니다.</string>
-    <string name="update_downloading_body">Muse %1$s 다운로드 ì¤‘…</string>
+    <string name="update_downloading_body">Muse %1$s 다운로드 중…</string>
     <string name="update_ready_body">Muse %1$s 버전을 설치할 준비가 되었습니다.</string>
     <string name="update_failed_body">Muse %1$s 버전을 다운로드할 수 없습니다.</string>
     <string name="download_now">지금 다운로드</string>
@@ -171,7 +171,7 @@
     <string name="source_setup_required">눌러서 설정을 마치세요</string>
     <string name="source_skipped_by_quality">%1$s 이용 안 함 · %2$s 품질 설정됨</string>
     <string name="source_unreachable">현재 접속 불가 · %1$s</string>
-    <string name="checking">확인 ì¤‘…</string>
+    <string name="checking">확인 중…</string>
     <string name="failed">실패함</string>
     <string name="widget_square_label">지금 재생 2×2</string>
     <string name="widget_wide_label">지금 재생 4×2</string>
@@ -193,7 +193,7 @@
     <string name="download_wifi_only">Wi-Fi에서만 다운로드</string>
     <string name="convert_to_audio">오디오로 변환</string>
     <string name="convert_to_video">비디오로 변환</string>
-    <string name="converting_to_audio">오디오로 변환 ì¤‘…</string>
+    <string name="converting_to_audio">오디오로 변환 중…</string>
     <string name="revert_to_original">원본으로 되돌리기</string>
     <string name="upgrade_quality">품질 향상</string>
     <string name="dolby_atmos">Dolby Atmos</string>
@@ -384,7 +384,7 @@
     <string name="hide_song_status">음악 상태 숨김</string>
     <string name="show_queue_history">대기열 기록 표시</string>
     <string name="show_queue_history_subtitle">이전에 재생한 최대 25곡을 대기열의 지금 재생 중인 곡 위에 표시합니다</string>
-    <string name="hide_song_status_subtitle">메인 플레이어에서 “—에서 ìž¬ìƒ”, “—님이 ìž¬ìƒí•¨” 등의 문구를 숨깁니다</string>
+    <string name="hide_song_status_subtitle">메인 플레이어에서 “—에서 재생”, “—님이 재생함” 등의 문구를 숨깁니다</string>
     <string name="off">끔</string>
     <string name="low">낮음</string>
     <string name="medium">보통</string>
@@ -478,9 +478,9 @@
     <string name="audio_pipeline">오디오 파이프라인</string>
     <string name="cast_dialog_title">캐스트</string>
     <string name="cast_dialog_subtitle">Chromecast나 Google Cast 스피커에서 재생</string>
-    <string name="cast_searching">기기 찾는 ì¤‘…</string>
+    <string name="cast_searching">기기 찾는 중…</string>
     <string name="cast_searching_hint">폰과 수신기가 같은 Wi-Fi 네트워크에 있어야 합니다.</string>
-    <string name="cast_device_connecting">연결 ì¤‘…</string>
+    <string name="cast_device_connecting">연결 중…</string>
     <string name="cast_device_connected">캐스팅 중</string>
     <string name="cast_stop">캐스팅 중단</string>
     <string name="cast_track_unsupported">이 음악은 캐스팅할 수 없습니다</string>
@@ -669,7 +669,7 @@
     <string name="sharing_listens">내가 듣는 음악 공유</string>
     <string name="show_what_playing">지금 듣는 곡 표시</string>
     <string name="signed_in_as">%1$s 계정으로 로그인함</string>
-    <string name="signing_in">로그인하는 ì¤‘…</string>
+    <string name="signing_in">로그인하는 중…</string>
     <string name="sleep_timer">수면 타이머</string>
     <string name="sources_no_lossless">켜진 소스 중 무손실 오디오를 지원하는 소스가 없습니다. 트랜스코딩 없이 무손실 파일을 재생하려면 애드온을 추가하세요.</string>
     <string name="sources_order_footer">해당 소스에 음악이 없거나 연결할 수 없으면, Muse에서 다음 소스 연결을 시도합니다. YouTube보다 상위에 있는 소스에서 더 나은 버전을 제공하는 경우 기존 음원을 교체할 수 있습니다.</string>
@@ -732,7 +732,7 @@
     <string name="lyrics_share_canvas">캔버스</string>
     <string name="lyrics_share_video">동영상</string>
     <string name="lyrics_share_image">이미지</string>
-    <string name="lyrics_share_saving">저장 ì¤‘…</string>
+    <string name="lyrics_share_saving">저장 중…</string>
     <string name="lyrics_share_gradient">그라데이션</string>
     <string name="lyrics_share_show_logo">Muse 로고 표시</string>
     <string name="listening_shape">내 감상 패턴</string>
@@ -936,7 +936,7 @@
     <string name="listen_together_server_online">온라인 · %1$d ms</string>
     <string name="listen_together_server_online_fallback">온라인 (기본 폴백) · %1$d ms</string>
     <string name="listen_together_server_offline">지금은 연결할 수 없습니다</string>
-    <string name="listen_together_server_checking">확인 ì¤‘…</string>
+    <string name="listen_together_server_checking">확인 중…</string>
     <string name="listen_together_server_unknown">눌러서 확인</string>
     <string name="listen_together_custom_server">내 서버 사용</string>
     <string name="listen_together_custom_server_footer">비워두면 기본 서버를 사용합니다. 자체 서버를 실행하는 경우, 파티의 모든 인원이 동일한 서버를 지정해야 합니다.</string>
@@ -986,8 +986,8 @@
     <string name="listen_together_create_action">파티 생성</string>
     <string name="listen_together_join_existing">기존 파티 참여</string>
     <string name="listen_together_create_sheet_subtitle">자신을 어떻게 표시할지, 얼마나 많은 인원을 받을지 선택하세요.</string>
-    <string name="listen_together_creating">생성 ì¤‘…</string>
-    <string name="listen_together_joining">참여 ì¤‘…</string>
+    <string name="listen_together_creating">생성 중…</string>
+    <string name="listen_together_joining">참여 중…</string>
     <string name="listen_together_full">파티가 꽉 찼습니다</string>
     <string name="listen_together_join_question">%1$s의 파티에 참여하시겠습니까?</string>
     <string name="listen_together_join_question_unnamed">이 파티에 참여하시겠습니까?</string>
@@ -1003,8 +1003,8 @@
     <string name="listen_together_host_only_notice">호스트만 음악을 제어할 수 있습니다</string>
     <string name="listen_together_leave">파티 나가기</string>
     <string name="listen_together_leave_subtitle">다른 이들은 계속해서 듣습니다</string>
-    <string name="listen_together_reconnecting">다시 연결 ì¤‘…</string>
-    <string name="listen_together_syncing_clock">시간 재는 ì¤‘…</string>
+    <string name="listen_together_reconnecting">다시 연결 중…</string>
+    <string name="listen_together_syncing_clock">시간 재는 중…</string>
     <string name="listen_together_in_sync">동기화됨 · 왕복 %1$d ms 소요</string>
     <string name="listen_together_custom_server_dialog_title">맞춤 서버의 파티에 참여하시겠습니까?</string>
     <string name="listen_together_custom_server_dialog_message">이 파티는 외부 서버에서 호스팅합니다.\n\n%1$s\n\n파티 서버를 전환하고 %2$s 파티에 참여하시겠습니까?</string>
@@ -1066,7 +1066,7 @@
 
     <string name="pipeline_bit_exact">비트 일치</string>
 
-    <string name="loudness_measuring">측정 ì¤‘…</string>
+    <string name="loudness_measuring">측정 중…</string>
 
     <string name="loudness_gain_db">%1$s dB</string>
 
@@ -1190,7 +1190,7 @@
     <string name="spotify_import_description_local">공개 플레이리스트 링크를 붙여넣으세요. 곡은 YouTube Music 또는 이 기기에 저장된 곡에 매칭합니다.</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Spotify 플레이리스트 링크가 아닙니다.</string>
-    <string name="spotify_import_fetching">Spotify 플레이리스트 읽는 ì¤‘…</string>
+    <string name="spotify_import_fetching">Spotify 플레이리스트 읽는 중…</string>
     <string name="spotify_import_matching">곡 %1$d / %2$d 매칭 중</string>
     <string name="spotify_import_none">이 곡들은 YouTube Music에서 찾을 수 없습니다.</string>
     <string name="spotify_import_failed">플레이리스트 가져오기 실패: %1$s</string>
@@ -1323,7 +1323,7 @@
     <string name="drive_restore_connect_first">먼저 Google 계정을 연결하세요</string>
     <string name="drive_restore_action">복원</string>
     <string name="drive_disconnect_confirm_title">Google 드라이브 연결을 해제할까요?</string>
-    <string name="drive_backup_restoring">복원 ì¤‘…</string>
+    <string name="drive_backup_restoring">복원 중…</string>
     <string name="drive_frequency_daily">매일</string>
     <string name="drive_frequency_weekly">매주</string>
     <string name="drive_frequency_monthly">매월</string>
@@ -1334,7 +1334,7 @@
     <string name="drive_choose_device_subtitle">새 기기로 백업하거나 드라이브에 있는 기기로 복원하세요</string>
     <string name="drive_device_not_set">기기 선택</string>
     <string name="drive_device_synced">%1$s에 동기화됨</string>
-    <string name="drive_devices_checking">기기를 찾는 ì¤‘…</string>
+    <string name="drive_devices_checking">기기를 찾는 중…</string>
     <string name="drive_devices_failed">기기를 불러올 수 없음: %1$s</string>
     <string name="drive_devices_footer">모든 기기의 감상 기록이 Replay에서 합산됩니다. 기기를 탭하면 백업을 삭제할 수 있습니다.</string>
     <string name="drive_devices_header">기기</string>
@@ -1360,7 +1360,7 @@
     <string name="drive_sync_failed">동기화 실패: %1$s</string>
     <string name="drive_sync_last">마지막 동기화</string>
     <string name="drive_sync_now">지금 동기화</string>
-    <string name="drive_sync_preparing">동기화 준비 ì¤‘…</string>
+    <string name="drive_sync_preparing">동기화 준비 중…</string>
     <string name="drive_sync_uploading">%2$d개월 중 %1$d번째 업로드 중</string>
     <string name="drive_this_phone">이 휴대전화</string>
     <string name="drive_this_phone_header">이 휴대전화</string>
@@ -1378,7 +1378,7 @@
     <string name="show_best_part">베스트 파트 버튼</string>
     <string name="show_best_part_subtitle">곡에서 가장 많이 다시 듣는 부분으로 이동하는 아트워크 위의 버튼</string>
     <string name="replay_year_open">%1$s Replay 열기</string>
-    <string name="replay_year_building">올해를 정리하는 ì¤‘…</string>
+    <string name="replay_year_building">올해를 정리하는 중…</string>
     <string name="replay_year_opener_start">Muse에서의</string>
     <string name="replay_year_opener_end">년</string>
     <string name="replay_year_opener_detail">들었던 음악을 돌아볼까요.</string>
@@ -1405,10 +1405,10 @@
     <string name="replay_year_all_day">하루 종일</string>
     <string name="replay_year_all_day_detail">아침이든 낮이든 밤이든, 늘 무언가가 재생 중이었어요.</string>
     <string name="replay_year_genres_start">올해의 사운드</string>
-    <string name="replay_year_artist_start">올해의 톱 ì•„í‹°ìŠ¤íŠ¸ëŠ”…</string>
+    <string name="replay_year_artist_start">올해의 톱 아티스트는…</string>
     <string name="replay_year_minutes_together">함께한 %1$s분</string>
     <string name="replay_year_top_artists">톱 아티스트</string>
-    <string name="replay_year_song_start">그리고 올해의 ê³¡ì€…</string>
+    <string name="replay_year_song_start">그리고 올해의 곡은…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">%1$s회 재생</item>
     </plurals>

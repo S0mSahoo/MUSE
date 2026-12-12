@@ -2,7 +2,7 @@
     <string name="app_name">Muse</string>
     <string name="playback_channel_name">Сейчас играет</string>
     <string name="download_channel_name">Загрузки</string>
-    <string name="download_channel_description">Песни сохраняются в папку «МузыкÐ°»</string>
+    <string name="download_channel_description">Песни сохраняются в папку «Музыка»</string>
     <string name="download_notification_title">Загрузка</string>
     <string name="download_notification_starting">Начало</string>
     <string name="download_notification_queued">%1$s · ещё %2$d в очереди</string>
@@ -81,7 +81,7 @@
     <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="storage_required_save">Для сохранения песен нужен доступ к хранилищу</string>
     <string name="storage_required_read">Для чтения локальных аудиофайлов нужно разрешение на доступ к хранилищу</string>
-    <string name="sharing_coming_soon">Функция «ПоделÐ¸Ñ‚ÑŒÑÑ» скоро появится</string>
+    <string name="sharing_coming_soon">Функция «Поделиться» скоро появится</string>
     <string name="already_downloaded">Уже загружено</string>
     <plurals name="downloading_song_count">
         <item quantity="one">Загрузка %1$d песни</item>
@@ -97,7 +97,7 @@
     <string name="add_module_source">Добавить источник-модуль</string>
     <string name="remove_source">Удалить этот источник</string>
     <string name="test">Проверить</string>
-    <string name="testing">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°…</string>
+    <string name="testing">Проверка…</string>
     <string name="connected">Подключено</string>
     <string name="account_integrations">Аккаунт и интеграции</string>
     <string name="youtube_premium_audio">Звук YouTube Premium</string>
@@ -136,7 +136,7 @@
     <string name="queue">Очередь</string>
     <string name="source_setup_required">Нажмите, чтобы завершить настройку</string>
     <string name="source_unreachable">Сейчас недоступно · %1$s</string>
-    <string name="checking">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°…</string>
+    <string name="checking">Проверка…</string>
     <string name="failed">Ошибка</string>
     <string name="widget_square_label">Сейчас играет 2×2</string>
     <string name="widget_wide_label">Сейчас играет 4×2</string>
@@ -247,7 +247,7 @@
     <string name="hide_status_bar_in_player">Скрывать строку состояния в плеере</string>
     <string name="hide_status_bar_in_player_subtitle">Скрывает часы, батарею и значки уведомлений, пока открыт главный плеер</string>
     <string name="hide_song_status">Скрыть статус песни</string>
-    <string name="hide_song_status_subtitle">Скрывает текст «Играет Ð¸Ð·» или «ВоспрÐ¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ñ‚» в основном плеере</string>
+    <string name="hide_song_status_subtitle">Скрывает текст «Играет из» или «Воспроизводит» в основном плеере</string>
     <string name="off">Выкл</string>
     <string name="low">Низкое</string>
     <string name="medium">Среднее</string>
@@ -272,10 +272,10 @@
     <string name="beta">Бета</string>
     <string name="refresh_rate">Частота обновления</string>
     <string name="high_performance_before_enabling">Перед включением</string>
-    <string name="high_performance_battery_warning">Сначала установите для использования батареи Muse значение «Без Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸Ð¹». Более высокая частота обновления расходует больше заряда батареи, ресурсов процессора и графического процессора и может нагревать устройство.</string>
+    <string name="high_performance_battery_warning">Сначала установите для использования батареи Muse значение «Без ограничений». Более высокая частота обновления расходует больше заряда батареи, ресурсов процессора и графического процессора и может нагревать устройство.</string>
     <string name="open_battery_settings">Открыть настройки батареи</string>
     <string name="enable_high_performance_title">Включить режим высокой производительности?</string>
-    <string name="enable_high_performance_confirmation">Включайте только если для использования батареи Muse установлено значение «Без Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸Ð¹». Android всё равно может ограничивать частоту обновления, если устройство нагревается или заряд низкий.</string>
+    <string name="enable_high_performance_confirmation">Включайте только если для использования батареи Muse установлено значение «Без ограничений». Android всё равно может ограничивать частоту обновления, если устройство нагревается или заряд низкий.</string>
     <string name="enable">Включить</string>
     <string name="not_yet">Не сейчас</string>
     <string name="activity">Активность</string>
@@ -477,7 +477,7 @@
     <string name="sharing_listens">Публикация ваших прослушиваний</string>
     <string name="show_what_playing">Показывать, что я сейчас слушаю</string>
     <string name="signed_in_as">Вход выполнен как %1$s</string>
-    <string name="signing_in">Выполняется Ð²Ñ…Ð¾Ð´…</string>
+    <string name="signing_in">Выполняется вход…</string>
     <string name="sleep_timer">Таймер сна</string>
     <string name="sleep_timer_custom">Свой</string>
     <string name="start_sleep_timer">Запустить таймер</string>
@@ -507,7 +507,7 @@
     <string name="status_dnd">Не беспокоить</string>
     <string name="status_dnd_detail">Красный значок. Также отключает уведомления.</string>
     <string name="status_idle">Нет на месте</string>
-    <string name="status_idle_detail">Янтарный полумесяц, отображается как «отошёÐ»»</string>
+    <string name="status_idle_detail">Янтарный полумесяц, отображается как «отошёл»</string>
     <string name="status_online">В сети</string>
     <string name="status_online_detail">Зелёная точка</string>
     <string name="subscribers">%1$s подписчиков</string>
@@ -516,7 +516,7 @@
     <string name="tap_to_sign_in_discord">Нажмите, чтобы войти через Discord</string>
     <string name="token">Токен</string>
     <string name="turn_off_timer">Выключить таймер</string>
-    <string name="undo_dislike">Отменить «не Ð½Ñ€Ð°Ð²Ð¸Ñ‚ÑÑ»</string>
+    <string name="undo_dislike">Отменить «не нравится»</string>
     <string name="verb_competing">Участвует в</string>
     <string name="verb_listening">Слушает</string>
     <string name="verb_playing">Играет</string>
@@ -543,7 +543,7 @@
     <string name="lyrics_share_canvas">Canvas</string>
     <string name="lyrics_share_video">Видео</string>
     <string name="lyrics_share_image">Изображение</string>
-    <string name="lyrics_share_saving">Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ…</string>
+    <string name="lyrics_share_saving">Сохранение…</string>
     <string name="lyrics_share_gradient">Градиент</string>
     <string name="lyrics_share_show_logo">Показывать логотип Muse</string>
     <string name="listening_shape">Ваша модель прослушивания</string>
@@ -595,7 +595,7 @@
     <string name="share_my_replay">Поделиться моим Replay</string>
     <string name="share_your_lyrics">Отправить карточку с текстом</string>
     <string name="share_your_replay">Поделиться своим Replay</string>
-    <string name="tap_share_for_picture">Нажмите «ПоделÐ¸Ñ‚ÑŒÑÑ», чтобы создать изображение</string>
+    <string name="tap_share_for_picture">Нажмите «Поделиться», чтобы создать изображение</string>
     <string name="top_album">Топ-альбом</string>
     <string name="top_artist">Топ-исполнитель</string>
     <string name="top_genre">Топ-жанр</string>
@@ -633,9 +633,9 @@
     <string name="artist">исполнитель</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">Музыка на вашем сервере</string>
-    <string name="webdav_not_configured">Подключите сервер в разделе «ИсточÐ½Ð¸ÐºÐ¸»</string>
+    <string name="webdav_not_configured">Подключите сервер в разделе «Источники»</string>
     <string name="webdav_empty">На сервере WebDAV не найдено аудиофайлов. Проверьте URL в настройках.</string>
-    <string name="webdav_description">Укажите Muse музыкальную папку WebDAV — каталог «МузыкÐ°» в Nextcloud или любой сервер с поддержкой WebDAV.</string>
+    <string name="webdav_description">Укажите Muse музыкальную папку WebDAV — каталог «Музыка» в Nextcloud или любой сервер с поддержкой WebDAV.</string>
     <string name="webdav_server_url">URL сервера</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">Отключить</string>
@@ -650,8 +650,8 @@
     <string name="webdav_upload_summary">Отправлено: %1$d · пропущено: %2$d · ошибок: %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">Музыка в общей папке</string>
-    <string name="smb_not_configured">Подключите общую папку в разделе «ИсточÐ½Ð¸ÐºÐ¸»</string>
-    <string name="smb_empty">В общей папке SMB не найдено аудиофайлов. Проверьте сервер в разделе «ИсточÐ½Ð¸ÐºÐ¸».</string>
+    <string name="smb_not_configured">Подключите общую папку в разделе «Источники»</string>
+    <string name="smb_empty">В общей папке SMB не найдено аудиофайлов. Проверьте сервер в разделе «Источники».</string>
     <string name="smb_description">Укажите Muse общую музыкальную папку — NAS или общую папку Windows по SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">Имя ресурса, например Music</string>
@@ -724,7 +724,7 @@
     <string name="listen_together_server_online">В сети · %1$d мс</string>
     <string name="listen_together_server_online_fallback">В сети (резервный по умолчанию) · %1$d мс</string>
     <string name="listen_together_server_offline">Сейчас недоступен</string>
-    <string name="listen_together_server_checking">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°…</string>
+    <string name="listen_together_server_checking">Проверка…</string>
     <string name="listen_together_server_unknown">Нажмите, чтобы проверить</string>
     <string name="listen_together_custom_server">Использовать свой сервер</string>
     <string name="listen_together_custom_server_footer">Оставьте пустым, чтобы использовать встроенный сервер. Если у вас своя копия, все участники должны указать один и тот же адрес.</string>
@@ -774,8 +774,8 @@
     <string name="listen_together_create_action">Создать вечеринку</string>
     <string name="listen_together_join_existing">Присоединиться к существующей</string>
     <string name="listen_together_create_sheet_subtitle">Выберите, как вы будете выглядеть и сколько людей смогут присоединиться.</string>
-    <string name="listen_together_creating">Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¸Ðµ…</string>
-    <string name="listen_together_joining">ÐŸÐ¾Ð´ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ…</string>
+    <string name="listen_together_creating">Создание…</string>
+    <string name="listen_together_joining">Подключение…</string>
     <string name="listen_together_full">Эта вечеринка заполнена</string>
     <string name="listen_together_join_question">Присоединиться к вечеринке %1$s?</string>
     <string name="listen_together_join_question_unnamed">Присоединиться к этой вечеринке?</string>
@@ -791,8 +791,8 @@
     <string name="listen_together_host_only_notice">Только хозяин может управлять музыкой</string>
     <string name="listen_together_leave">Покинуть вечеринку</string>
     <string name="listen_together_leave_subtitle">Остальные продолжат слушать</string>
-    <string name="listen_together_reconnecting">ÐŸÐµÑ€ÐµÐ¿Ð¾Ð´ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ…</string>
-    <string name="listen_together_syncing_clock">Сверяем Ñ‡Ð°ÑÑ‹…</string>
+    <string name="listen_together_reconnecting">Переподключение…</string>
+    <string name="listen_together_syncing_clock">Сверяем часы…</string>
     <string name="listen_together_in_sync">Синхронно · %1$d мс на круг</string>
     <string name="listen_together_custom_server_dialog_title">Присоединиться к вечеринке на своём сервере?</string>
     <string name="listen_together_custom_server_dialog_message">Эта вечеринка размещена на внешнем сервере:\n\n%1$s\n\nСменить сервер вечеринок и присоединиться к вечеринке %2$s?</string>
@@ -884,7 +884,7 @@
     <string name="convert_to_audio">Конвертировать в аудио</string>
     <string name="convert_to_video">Преобразовать в видео</string>
 
-    <string name="converting_to_audio">Конвертация в Ð°ÑƒÐ´Ð¸Ð¾…</string>
+    <string name="converting_to_audio">Конвертация в аудио…</string>
 
     <string name="current_account">Текущий аккаунт</string>
 
@@ -949,7 +949,7 @@
     <string name="pipeline_loudness_gain">Усиление</string>
     <string name="pipeline_loudness_measured">Измерено</string>
     <string name="pipeline_bit_exact">Бит в бит</string>
-    <string name="loudness_measuring">Ð˜Ð·Ð¼ÐµÑ€ÐµÐ½Ð¸Ðµ…</string>
+    <string name="loudness_measuring">Измерение…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -1342,8 +1342,8 @@
     <string name="import_spotify">Импорт из Spotify</string>
     <string name="import_spotify_subtitle">Из ссылки на плейлист</string>
     <string name="local_playlist_subtitle">%1$d треков · На этом устройстве</string>
-    <string name="lossless_output_permission_denied">Разрешение «Устройства Ð¿Ð¾Ð±Ð»Ð¸Ð·Ð¾ÑÑ‚Ð¸» выключено</string>
-    <string name="lossless_output_permission_denied_detail">Нажмите, чтобы открыть настройки и разрешить «Устройства Ð¿Ð¾Ð±Ð»Ð¸Ð·Ð¾ÑÑ‚Ð¸» — без него мы не сможем определить ваш кодек Bluetooth</string>
+    <string name="lossless_output_permission_denied">Разрешение «Устройства поблизости» выключено</string>
+    <string name="lossless_output_permission_denied_detail">Нажмите, чтобы открыть настройки и разрешить «Устройства поблизости» — без него мы не сможем определить ваш кодек Bluetooth</string>
     <string name="recent_album">Недавний альбом</string>
     <string name="recent_ep">Недавний EP</string>
     <string name="recent_single">Недавний сингл</string>
@@ -1394,10 +1394,10 @@
     <string name="onboarding_title">Миллионы треков в Muse</string>
     <string name="onboarding_name_prompt">Как к вам обращаться?</string>
     <string name="onboarding_name_hint">Ваше имя</string>
-    <string name="onboarding_name_footer">Друзья увидят его в режиме «Слушать Ð²Ð¼ÐµÑÑ‚Ðµ». Позже вы сможете изменить его в Настройках.</string>
+    <string name="onboarding_name_footer">Друзья увидят его в режиме «Слушать вместе». Позже вы сможете изменить его в Настройках.</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_connect_title">Подключите аккаунт YouTube</string>
-    <string name="onboarding_connect_body">Перенесите свою библиотеку, плейлисты и миксы и устройте сессию «Слушать Ð²Ð¼ÐµÑÑ‚Ðµ» с друзьями.</string>
+    <string name="onboarding_connect_body">Перенесите свою библиотеку, плейлисты и миксы и устройте сессию «Слушать вместе» с друзьями.</string>
     <string name="onboarding_sign_in_google">Войти через Google</string>
     <string name="onboarding_skip_sign_in">Пропустить вход</string>
     <string name="onboarding_back">Назад</string>
@@ -1406,7 +1406,7 @@
     <string name="song_info_album">Альбом</string>
     <string name="song_info_release_date">Дата выпуска</string>
     <string name="song_info_views">Прослушивания / просмотры</string>
-    <string name="song_info_likes">Отметки «НравиÑ‚ÑÑ»</string>
+    <string name="song_info_likes">Отметки «Нравится»</string>
     <string name="song_info_comments">Комментарии</string>
     <string name="song_info_unavailable">Недоступно</string>
     <string name="song_info_error">Не удалось загрузить часть информации.</string>
@@ -1433,14 +1433,14 @@
     <string name="download_addon_left_out_title">Загрузка без %1$s</string>
     <string name="download_addon_not_allowed">%1$s не разрешает загрузки, поэтому треки сохраняются из других ваших источников.</string>
     <string name="download_addon_needs_lossless_output">%1$s отдаёт музыку, только когда подключены проводные, USB или LDAC-наушники. Пока их нет, загрузки его пропускают, поэтому треки сохраняются из других ваших источников.</string>
-    <string name="show_listen_together_button">Показывать кнопку «Слушать Ð²Ð¼ÐµÑÑ‚Ðµ»</string>
+    <string name="show_listen_together_button">Показывать кнопку «Слушать вместе»</string>
     <string name="show_listen_together_button_subtitle">Если выключено, плеер показывает между текстом песни и очередью только кнопку аудиовыхода</string>
     <string name="font">Шрифт</string>
     <string name="font_default">По умолчанию</string>
     <string name="font_legacy">Прежний</string>
     <string name="font_default_subtitle">SF Pro Display · Начертания Apple Music</string>
     <string name="font_legacy_subtitle">SF Pro Display · Исходные жирные начертания</string>
-    <string name="font_footer">«ПрежнÐ¸Ð¹» возвращает более жирный и плотный шрифт, который приложение использовало до того, как его привели в соответствие с Apple Music.</string>
+    <string name="font_footer">«Прежний» возвращает более жирный и плотный шрифт, который приложение использовало до того, как его привели в соответствие с Apple Music.</string>
     <string name="bit_perfect_output">Вывод bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">Вывод bit-perfect готов, поэтому затенённые настройки не применяются, а версии Dolby Atmos не запрашиваются. Они снова заработают, когда ЦАП будет отключён или режим выключен.</string>
     <string name="bit_perfect_sheet_warning">Отправляет трек на ЦАП без изменений. Эквалайзер, нормализация громкости, кроссфейд, автомикс, скорость воспроизведения и громкость Muse не применяются.</string>
@@ -1506,7 +1506,7 @@
     <string name="drive_restore_connect_first">Сначала подключите аккаунт Google</string>
     <string name="drive_restore_action">Восстановить</string>
     <string name="drive_disconnect_confirm_title">Отключить Google Диск?</string>
-    <string name="drive_backup_restoring">Ð’Ð¾ÑÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ…</string>
+    <string name="drive_backup_restoring">Восстановление…</string>
     <string name="drive_frequency_daily">Ежедневно</string>
     <string name="drive_frequency_weekly">Еженедельно</string>
     <string name="drive_frequency_monthly">Ежемесячно</string>
@@ -1517,7 +1517,7 @@
     <string name="drive_choose_device_subtitle">Создайте копию как новое устройство или восстановите как устройство из Диска</string>
     <string name="drive_device_not_set">Выбрать устройство</string>
     <string name="drive_device_synced">Синхронизировано %1$s</string>
-    <string name="drive_devices_checking">Поиск ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²…</string>
+    <string name="drive_devices_checking">Поиск устройств…</string>
     <string name="drive_devices_failed">Не удалось загрузить устройства: %1$s</string>
     <string name="drive_devices_footer">Прослушивания со всех устройств суммируются в Replay. Нажмите на устройство, чтобы удалить его резервную копию.</string>
     <string name="drive_devices_header">Устройства</string>
@@ -1529,7 +1529,7 @@
     <string name="drive_new_device_footer">Прослушивания на этом телефоне остаются отдельным устройством. Прослушивания других ваших устройств добавляются к ним в Replay.</string>
     <string name="drive_remove_confirm_title">Удалить резервную копию %1$s?</string>
     <string name="drive_remove_confirm_body">Его копия будет удалена из Google Диска, а его прослушивания исчезнут из Replay на всех ваших устройствах. Это нельзя отменить.</string>
-    <string name="drive_delete_mine_body">Резервная копия этого телефона будет удалена из Google Диска, а автосинхронизация отключена. Replay на этом телефоне сохранит всё, а «СинхрÐ¾Ð½Ð¸Ð·Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ» создаст новую копию.</string>
+    <string name="drive_delete_mine_body">Резервная копия этого телефона будет удалена из Google Диска, а автосинхронизация отключена. Replay на этом телефоне сохранит всё, а «Синхронизировать» создаст новую копию.</string>
     <string name="drive_rename">Переименовать</string>
     <string name="drive_rename_title">Переименовать этот телефон</string>
     <string name="drive_rename_message">Другие ваши устройства будут показывать этот телефон под этим именем.</string>
@@ -1543,7 +1543,7 @@
     <string name="drive_sync_failed">Ошибка синхронизации: %1$s</string>
     <string name="drive_sync_last">Последняя синхронизация</string>
     <string name="drive_sync_now">Синхронизировать</string>
-    <string name="drive_sync_preparing">Подготовка ÑÐ¸Ð½Ñ…Ñ€Ð¾Ð½Ð¸Ð·Ð°Ñ†Ð¸Ð¸…</string>
+    <string name="drive_sync_preparing">Подготовка синхронизации…</string>
     <string name="drive_sync_uploading">Загрузка месяца %1$d из %2$d</string>
     <string name="drive_this_phone">Этот телефон</string>
     <string name="drive_this_phone_header">Этот телефон</string>
@@ -1558,10 +1558,10 @@
     <string name="automix_art_transition_subtitle">Плавно смешивает обложки между треками во время AutoMix.</string>
     <string name="automix_mini_art_transition">Переход обложек в мини-плеере</string>
     <string name="automix_mini_art_transition_subtitle">Показывает переходы обложек в мини-плеере во время AutoMix.</string>
-    <string name="show_best_part">Кнопка «Ð›ÑƒÑ‡ÑˆÐ¸Ð¹ Ð¼Ð¾Ð¼ÐµÐ½Ñ‚»</string>
+    <string name="show_best_part">Кнопка «Лучший момент»</string>
     <string name="show_best_part_subtitle">Кнопка на обложке, которая переходит к самому переслушиваемому моменту песни</string>
     <string name="replay_year_open">Открыть ваш Replay %1$s</string>
-    <string name="replay_year_building">Собираем ваш Ð³Ð¾Ð´…</string>
+    <string name="replay_year_building">Собираем ваш год…</string>
     <string name="replay_year_opener_start">Ваш</string>
     <string name="replay_year_opener_end">в Muse</string>
     <string name="replay_year_opener_detail">Давайте вспомним, что вы слушали.</string>
@@ -1591,10 +1591,10 @@
     <string name="replay_year_all_day">Круглые сутки</string>
     <string name="replay_year_all_day_detail">Утром, днём или ночью — что-то всегда играло.</string>
     <string name="replay_year_genres_start">Ваше звучание этого года</string>
-    <string name="replay_year_artist_start">Ваш главный исполнитель этого Ð³Ð¾Ð´Ð°…</string>
+    <string name="replay_year_artist_start">Ваш главный исполнитель этого года…</string>
     <string name="replay_year_minutes_together">%1$s минут вместе</string>
     <string name="replay_year_top_artists">Ваши лучшие исполнители</string>
-    <string name="replay_year_song_start">И ваша песня Ð³Ð¾Ð´Ð°…</string>
+    <string name="replay_year_song_start">И ваша песня года…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">Прослушано %1$s раз</item>
         <item quantity="few">Прослушано %1$s раза</item>

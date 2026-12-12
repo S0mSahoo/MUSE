@@ -82,7 +82,7 @@
     <string name="add_module_source">モジュールソースを追加</string>
     <string name="remove_source">このソースを削除</string>
     <string name="test">テスト</string>
-    <string name="testing">ãƒ†ã‚¹ãƒˆä¸­…</string>
+    <string name="testing">テスト中…</string>
     <string name="connected">接続済み</string>
     <string name="account_integrations">アカウントと連携</string>
     <string name="youtube_premium_audio">YouTube Premium オーディオ</string>
@@ -103,7 +103,7 @@
     <string name="update_available">アップデートが利用可能です：v%1$s</string>
     <string name="software_update">ソフトウェアアップデート</string>
     <string name="update_available_body">Muse %1$s がダウンロード可能です。</string>
-    <string name="update_downloading_body">Muse %1$s ã‚’ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ä¸­…</string>
+    <string name="update_downloading_body">Muse %1$s をダウンロード中…</string>
     <string name="update_ready_body">Muse %1$s のインストール準備ができました。</string>
     <string name="update_failed_body">Muse %1$s をダウンロードできませんでした。</string>
     <string name="download_now">今すぐダウンロード</string>
@@ -121,7 +121,7 @@
     <string name="queue">再生キュー</string>
     <string name="source_setup_required">タップして設定を完了</string>
     <string name="source_unreachable">現在アクセスできません · %1$s</string>
-    <string name="checking">ç¢ºèªä¸­…</string>
+    <string name="checking">確認中…</string>
     <string name="failed">失敗しました</string>
     <string name="widget_square_label">再生中 2×2</string>
     <string name="widget_wide_label">再生中 4×2</string>
@@ -444,7 +444,7 @@
     <string name="sharing_listens">再生履歴を共有中</string>
     <string name="show_what_playing">再生中の曲を表示する</string>
     <string name="signed_in_as">%1$sとしてログイン済み</string>
-    <string name="signing_in">ãƒ­ã‚°ã‚¤ãƒ³ä¸­…</string>
+    <string name="signing_in">ログイン中…</string>
     <string name="sleep_timer">スリープタイマー</string>
     <string name="sleep_timer_custom">カスタム</string>
     <string name="start_sleep_timer">タイマーを開始</string>
@@ -508,7 +508,7 @@
     <string name="lyrics_share_canvas">Canvas</string>
     <string name="lyrics_share_video">動画</string>
     <string name="lyrics_share_image">画像</string>
-    <string name="lyrics_share_saving">ä¿å­˜ä¸­…</string>
+    <string name="lyrics_share_saving">保存中…</string>
     <string name="lyrics_share_gradient">グラデーション</string>
     <string name="lyrics_share_show_logo">Museのロゴを表示</string>
     <string name="listening_shape">あなたの再生パターン</string>
@@ -678,7 +678,7 @@
     <string name="listen_together_server_online">オンライン · %1$d ms</string>
     <string name="listen_together_server_online_fallback">オンライン（既定のフォールバック） · %1$d ms</string>
     <string name="listen_together_server_offline">今は接続できません</string>
-    <string name="listen_together_server_checking">ç¢ºèªä¸­…</string>
+    <string name="listen_together_server_checking">確認中…</string>
     <string name="listen_together_server_unknown">タップして確認</string>
     <string name="listen_together_custom_server">自分のサーバーを使う</string>
     <string name="listen_together_custom_server_footer">空のままにすると内蔵サーバーを使います。自分でコピーを動かしている場合は、パーティーの全員が同じサーバーを指している必要があります。</string>
@@ -728,8 +728,8 @@
     <string name="listen_together_create_action">パーティーを作成</string>
     <string name="listen_together_join_existing">既存のパーティーに参加</string>
     <string name="listen_together_create_sheet_subtitle">表示のされ方と参加できる人数を選んでください。</string>
-    <string name="listen_together_creating">ä½œæˆä¸­…</string>
-    <string name="listen_together_joining">å‚åŠ ä¸­…</string>
+    <string name="listen_together_creating">作成中…</string>
+    <string name="listen_together_joining">参加中…</string>
     <string name="listen_together_full">このパーティーは満員です</string>
     <string name="listen_together_join_question">%1$sさんのパーティーに参加しますか？</string>
     <string name="listen_together_join_question_unnamed">このパーティーに参加しますか？</string>
@@ -745,8 +745,8 @@
     <string name="listen_together_host_only_notice">音楽を操作できるのはホストだけです</string>
     <string name="listen_together_leave">パーティーを出る</string>
     <string name="listen_together_leave_subtitle">ほかの人はそのまま聴き続けます</string>
-    <string name="listen_together_reconnecting">å†æŽ¥ç¶šä¸­…</string>
-    <string name="listen_together_syncing_clock">æ™‚åˆ»ã‚’è¨ˆæ¸¬ä¸­…</string>
+    <string name="listen_together_reconnecting">再接続中…</string>
+    <string name="listen_together_syncing_clock">時刻を計測中…</string>
     <string name="listen_together_in_sync">同期中 · 往復 %1$d ms</string>
     <string name="listen_together_custom_server_dialog_title">カスタムサーバーのパーティーに参加しますか？</string>
     <string name="listen_together_custom_server_dialog_message">このパーティーは外部サーバーでホストされています:\n\n%1$s\n\nパーティーサーバーを切り替えて、パーティー %2$s に参加しますか？</string>
@@ -833,7 +833,7 @@
     <string name="pipeline_loudness_gain">ゲイン</string>
     <string name="pipeline_loudness_measured">測定値</string>
     <string name="pipeline_bit_exact">ビットパーフェクト</string>
-    <string name="loudness_measuring">æ¸¬å®šä¸­…</string>
+    <string name="loudness_measuring">測定中…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -967,7 +967,7 @@
     <string name="convert_to_audio">音声に変換</string>
     <string name="convert_to_video">動画に変換</string>
 
-    <string name="converting_to_audio">éŸ³å£°ã«å¤‰æ›ä¸­…</string>
+    <string name="converting_to_audio">音声に変換中…</string>
 
     <string name="dolby_atmos">Dolby Atmos</string>
 
@@ -1304,7 +1304,7 @@
     <string name="spotify_import_done">「%1$s」をインポートしました</string>
     <string name="spotify_import_empty_playlist">このプレイリストに曲はありません</string>
     <string name="spotify_import_failed">プレイリストをインポートできませんでした: %1$s</string>
-    <string name="spotify_import_fetching">Spotify ã®ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆã‚’èª­ã¿è¾¼ã‚“ã§ã„ã¾ã™…</string>
+    <string name="spotify_import_fetching">Spotify のプレイリストを読み込んでいます…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Spotify のプレイリストのリンクではありません。</string>
     <string name="spotify_import_local_fallback">YouTube Music に作成できなかったため、「%1$s」をこの端末に保存しました。</string>
@@ -1449,7 +1449,7 @@
     <string name="drive_restore_connect_first">先に Google アカウントを接続してください</string>
     <string name="drive_restore_action">復元</string>
     <string name="drive_disconnect_confirm_title">Google ドライブの接続を解除しますか？</string>
-    <string name="drive_backup_restoring">å¾©å…ƒä¸­…</string>
+    <string name="drive_backup_restoring">復元中…</string>
     <string name="drive_frequency_daily">毎日</string>
     <string name="drive_frequency_weekly">毎週</string>
     <string name="drive_frequency_monthly">毎月</string>
@@ -1460,7 +1460,7 @@
     <string name="drive_choose_device_subtitle">新しいデバイスとしてバックアップするか、ドライブにあるデバイスとして復元します</string>
     <string name="drive_device_not_set">デバイスを選択</string>
     <string name="drive_device_synced">%1$s に同期</string>
-    <string name="drive_devices_checking">ãƒ‡ãƒã‚¤ã‚¹ã‚’æ¤œç´¢ä¸­…</string>
+    <string name="drive_devices_checking">デバイスを検索中…</string>
     <string name="drive_devices_failed">デバイスを読み込めませんでした: %1$s</string>
     <string name="drive_devices_footer">すべてのデバイスの再生履歴が Replay で合算されます。デバイスをタップするとそのバックアップを削除できます。</string>
     <string name="drive_devices_header">デバイス</string>
@@ -1486,7 +1486,7 @@
     <string name="drive_sync_failed">同期に失敗しました: %1$s</string>
     <string name="drive_sync_last">前回の同期</string>
     <string name="drive_sync_now">今すぐ同期</string>
-    <string name="drive_sync_preparing">åŒæœŸã‚’æº–å‚™ä¸­…</string>
+    <string name="drive_sync_preparing">同期を準備中…</string>
     <string name="drive_sync_uploading">%2$d か月中 %1$d か月目をアップロード中</string>
     <string name="drive_this_phone">このスマートフォン</string>
     <string name="drive_this_phone_header">このスマートフォン</string>
@@ -1504,7 +1504,7 @@
     <string name="show_best_part">ベストパートボタン</string>
     <string name="show_best_part_subtitle">曲の中で最もリピートされている部分にジャンプするアートワーク上のボタン</string>
     <string name="replay_year_open">%1$sのReplayを開く</string>
-    <string name="replay_year_building">あなたの1å¹´ã‚’ã¾ã¨ã‚ã¦ã„ã¾ã™…</string>
+    <string name="replay_year_building">あなたの1年をまとめています…</string>
     <string name="replay_year_opener_start">Museでの</string>
     <string name="replay_year_opener_end">年</string>
     <string name="replay_year_opener_detail">あなたが聴いた音楽を振り返りましょう。</string>
@@ -1531,10 +1531,10 @@
     <string name="replay_year_all_day">24時間</string>
     <string name="replay_year_all_day_detail">朝も昼も夜も、何かが流れていました。</string>
     <string name="replay_year_genres_start">今年のあなたのサウンド</string>
-    <string name="replay_year_artist_start">ä»Šå¹´ã®ãƒˆãƒƒãƒ—ã‚¢ãƒ¼ãƒ†ã‚£ã‚¹ãƒˆã¯…</string>
+    <string name="replay_year_artist_start">今年のトップアーティストは…</string>
     <string name="replay_year_minutes_together">一緒に%1$s分</string>
     <string name="replay_year_top_artists">トップアーティスト</string>
-    <string name="replay_year_song_start">そして今年の1æ›²ã¯…</string>
+    <string name="replay_year_song_start">そして今年の1曲は…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">%1$s回再生</item>
     </plurals>

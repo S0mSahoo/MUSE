@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">분석됨</string>
-    <string name="analysis_in_progress">분석 ì¤‘…</string>
-    <string name="analysis_refining">분석됨, 개선 ì¤‘…</string>
+    <string name="analysis_in_progress">분석 중…</string>
+    <string name="analysis_refining">분석됨, 개선 중…</string>
     <string name="audio_output">오디오 출력</string>
     <string name="audio_output_playing">여기서 재생</string>
     <string name="audio_pipeline">오디오 파이프라인</string>
@@ -18,7 +18,7 @@
     <string name="cancel">취소</string>
     <string name="cast">캐스트</string>
     <string name="cast_casting">캐스팅 중</string>
-    <string name="cast_connecting">연결 ì¤‘…</string>
+    <string name="cast_connecting">연결 중…</string>
     <string name="cast_row_subtitle">Chromecast 및 Google Cast 스피커</string>
     <string name="channel_count">%1$d 채널</string>
     <string name="choose_lyrics_provider">가사 제공자 선택</string>
@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">양수 값은 가사를 더 늦게 표시합니다</string>
     <string name="lyrics_offset_reset">재설정</string>
     <string name="lyrics_provider_current">현재 제공자</string>
-    <string name="lyrics_provider_fetching">가사를 가져오는 ì¤‘…</string>
+    <string name="lyrics_provider_fetching">가사를 가져오는 중…</string>
     <string name="lyrics_provider_found">가사 찾음 · 눌러서 사용</string>
     <string name="lyrics_provider_not_fetched">눌러서 가져오기</string>
     <string name="lyrics_provider_not_found">가사를 찾을 수 없음</string>
@@ -115,13 +115,13 @@
     <string name="repeat_off">반복 끔</string>
     <string name="repeat_one">한 곡 반복</string>
     <string name="romanize_lyrics">가사 로마자 표기</string>
-    <string name="romanizing_lyrics">가사 로마자 표기 ì¤‘…</string>
+    <string name="romanizing_lyrics">가사 로마자 표기 중…</string>
     <string name="show_original_lyrics">원본 가사 보기</string>
     <string name="shuffle_off">셔플 끔</string>
     <string name="shuffle_on">셔플 켬</string>
     <string name="stereo">스테레오</string>
     <string name="translate_lyrics">가사 번역</string>
-    <string name="translating_lyrics_to">%1$s 번역 ì¤‘…</string>
+    <string name="translating_lyrics_to">%1$s 번역 중…</string>
     <string name="up_next">다음 곡</string>
     <string name="upgrading_quality">음질 업그레이드 중</string>
     <string name="waiting">대기 중</string>

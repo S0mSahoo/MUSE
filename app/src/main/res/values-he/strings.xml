@@ -865,7 +865,7 @@
     <string name="convert_to_audio">המר לאודיו</string>
     <string name="convert_to_video">המרה לווידאו</string>
 
-    <string name="converting_to_audio">ממיר ×œ××•×“×™×•…</string>
+    <string name="converting_to_audio">ממיר לאודיו…</string>
 
     <string name="current_account">חשבון נוכחי</string>
 
@@ -1488,7 +1488,7 @@
     <string name="drive_choose_device_subtitle">גיבוי כמכשיר חדש, או שחזור כמכשיר שכבר נמצא ב-Drive</string>
     <string name="drive_device_not_set">בחירת מכשיר</string>
     <string name="drive_device_synced">סונכרן ב-%1$s</string>
-    <string name="drive_devices_checking">מחפש ×ž×›×©×™×¨×™×…</string>
+    <string name="drive_devices_checking">מחפש מכשירים…</string>
     <string name="drive_devices_failed">לא ניתן לטעון מכשירים: %1$s</string>
     <string name="drive_devices_footer">ההאזנה מכל המכשירים מצטברת ב-Replay. יש להקיש על מכשיר כדי למחוק את הגיבוי שלו.</string>
     <string name="drive_devices_header">מכשירים</string>

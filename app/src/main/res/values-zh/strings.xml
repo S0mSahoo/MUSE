@@ -65,8 +65,8 @@
     <string name="recent_searches">最近搜索</string>
     <string name="clear">清除</string>
     <string name="search_hint">艺人、歌曲、歌词等</string>
-    <string name="recent_search_edit">ç¼–è¾‘“%1$s”</string>
-    <string name="recent_search_remove">ä»Žæœ€è¿‘æœç´¢ä¸­ç§»é™¤“%1$s”</string>
+    <string name="recent_search_edit">编辑“%1$s”</string>
+    <string name="recent_search_remove">从最近搜索中移除“%1$s”</string>
     <string name="storage_required_save">需要存储访问权限才能保存歌曲</string>
     <string name="storage_required_read">需要存储权限才能读取本地音频文件</string>
     <string name="sharing_coming_soon">分享功能即将推出</string>
@@ -82,7 +82,7 @@
     <string name="add_module_source">添加模块来源</string>
     <string name="remove_source">移除此来源</string>
     <string name="test">测试</string>
-    <string name="testing">æµ‹è¯•ä¸­…</string>
+    <string name="testing">测试中…</string>
     <string name="connected">已连接</string>
     <string name="account_integrations">账号与集成</string>
     <string name="youtube_premium_audio">YouTube Premium 音频</string>
@@ -121,7 +121,7 @@
     <string name="queue">播放队列</string>
     <string name="source_setup_required">点按以完成设置</string>
     <string name="source_unreachable">目前无法访问 · %1$s</string>
-    <string name="checking">æ­£åœ¨æ£€æŸ¥…</string>
+    <string name="checking">正在检查…</string>
     <string name="failed">失败</string>
     <string name="widget_square_label">正在播放 2×2</string>
     <string name="widget_wide_label">正在播放 4×2</string>
@@ -232,7 +232,7 @@
     <string name="hide_status_bar_in_player">在播放器中隐藏状态栏</string>
     <string name="hide_status_bar_in_player_subtitle">主播放器打开时隐藏时钟、电量和通知图标</string>
     <string name="hide_song_status">隐藏歌曲状态</string>
-    <string name="hide_song_status_subtitle">éšè—ä¸»æ’­æ”¾å™¨ä¸­çš„“播放自”或“播放者”文字</string>
+    <string name="hide_song_status_subtitle">隐藏主播放器中的“播放自”或“播放者”文字</string>
     <string name="off">关闭</string>
     <string name="low">低</string>
     <string name="medium">中</string>
@@ -257,10 +257,10 @@
     <string name="beta">测试版</string>
     <string name="refresh_rate">刷新率</string>
     <string name="high_performance_before_enabling">启用前</string>
-    <string name="high_performance_battery_warning">请先将 Muse çš„ç”µé‡ä½¿ç”¨è®¾ç½®ä¸º“不受限åˆ¶”。更高的刷新率会消耗更多电量、CPU 和 GPU 资源，并可能使设备发热。</string>
+    <string name="high_performance_battery_warning">请先将 Muse 的电量使用设置为“不受限制”。更高的刷新率会消耗更多电量、CPU 和 GPU 资源，并可能使设备发热。</string>
     <string name="open_battery_settings">打开电量设置</string>
     <string name="enable_high_performance_title">要启用高性能模式吗？</string>
-    <string name="enable_high_performance_confirmation">仅当 Muse çš„ç”µé‡ä½¿ç”¨è®¾ç½®ä¸º“不受限åˆ¶”时才启用。设备发热或电量不足时，Android 仍可能限制刷新率。</string>
+    <string name="enable_high_performance_confirmation">仅当 Muse 的电量使用设置为“不受限制”时才启用。设备发热或电量不足时，Android 仍可能限制刷新率。</string>
     <string name="enable">启用</string>
     <string name="not_yet">暂不</string>
     <string name="activity">活动</string>
@@ -363,7 +363,7 @@
     <string name="who_can_see_it">谁可以看到</string>
     <string name="about_artist">关于这位艺人</string>
     <string name="about_album">关于这张专辑</string>
-    <string name="nothing_matches">è¿™é‡Œæ²¡æœ‰ä¸Ž“%1$s”匹配的内容</string>
+    <string name="nothing_matches">这里没有与“%1$s”匹配的内容</string>
     <string name="close_search">关闭搜索</string>
     <string name="less">收起</string>
     <string name="song_count_with_minutes">%1$s，%2$d 分钟</string>
@@ -444,7 +444,7 @@
     <string name="sharing_listens">正在分享你的收听记录</string>
     <string name="show_what_playing">显示我正在播放的内容</string>
     <string name="signed_in_as">已登录为 %1$s</string>
-    <string name="signing_in">æ­£åœ¨ç™»å½•…</string>
+    <string name="signing_in">正在登录…</string>
     <string name="sleep_timer">睡眠定时器</string>
     <string name="sleep_timer_custom">自定义</string>
     <string name="start_sleep_timer">开始计时</string>
@@ -464,7 +464,7 @@
     <string name="spdc_token">sp_dc 令牌</string>
     <string name="spotify_canvas_setup">设置 Spotify</string>
     <string name="spotify_canvas_setup_description">要使用 Spotify Canvas，请提供你的 Spotify sp_dc cookie。</string>
-    <string name="spotify_canvas_setup_steps">1. 在浏览器中登录 open.spotify.com。\n2. 打开开发者工具，然后è¿›å…¥“应用程åº”和“Cookie”。\n3. 复制 sp_dc cookie 的值。\n4. 将其粘贴到下方。</string>
+    <string name="spotify_canvas_setup_steps">1. 在浏览器中登录 open.spotify.com。\n2. 打开开发者工具，然后进入“应用程序”和“Cookie”。\n3. 复制 sp_dc cookie 的值。\n4. 将其粘贴到下方。</string>
     <string name="spotify_canvas_auto_hide">自动隐藏播放控件</string>
     <string name="spotify_canvas_auto_hide_subtitle">播放 Spotify Canvas 时，5 秒后收起半屏播放器</string>
     <string name="prioritize_spotify_canvas">优先使用 Spotify Canvas</string>
@@ -508,7 +508,7 @@
     <string name="lyrics_share_canvas">动态封面</string>
     <string name="lyrics_share_video">视频</string>
     <string name="lyrics_share_image">图片</string>
-    <string name="lyrics_share_saving">æ­£åœ¨ä¿å­˜…</string>
+    <string name="lyrics_share_saving">正在保存…</string>
     <string name="lyrics_share_gradient">渐变</string>
     <string name="lyrics_share_show_logo">显示 Muse 标志</string>
     <string name="listening_shape">你的收听规律</string>
@@ -589,7 +589,7 @@
     <string name="artist">艺人</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">你服务器上的音乐</string>
-    <string name="webdav_not_configured">è¯·åœ¨“来源”ä¸­è¿žæŽ¥æœåŠ¡å™¨</string>
+    <string name="webdav_not_configured">请在“来源”中连接服务器</string>
     <string name="webdav_empty">WebDAV 服务器上没有找到音频文件。请在设置中检查 URL。</string>
     <string name="webdav_description">将 Muse 指向一个 WebDAV 音乐文件夹 — 你的 Nextcloud 音乐目录或任何支持 WebDAV 的服务器。</string>
     <string name="webdav_server_url">服务器 URL</string>
@@ -606,8 +606,8 @@
     <string name="webdav_upload_summary">已上传 %1$d · 已跳过 %2$d · 失败 %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">共享文件夹中的音乐</string>
-    <string name="smb_not_configured">è¯·åœ¨“来源”ä¸­è¿žæŽ¥å…±äº«</string>
-    <string name="smb_empty">SMB å…±äº«ä¸­æ²¡æœ‰æ‰¾åˆ°éŸ³é¢‘æ–‡ä»¶ã€‚è¯·åœ¨“来源”ä¸­æ£€æŸ¥æœåŠ¡å™¨ã€‚</string>
+    <string name="smb_not_configured">请在“来源”中连接共享</string>
+    <string name="smb_empty">SMB 共享中没有找到音频文件。请在“来源”中检查服务器。</string>
     <string name="smb_description">将 Muse 指向一个共享音乐文件夹 — 支持 SMB 的 NAS 或 Windows 共享。</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">共享名称，例如 Music</string>
@@ -623,8 +623,8 @@
     <string name="downloading">正在下载</string>
     <string name="delete_playlist">删除播放列表</string>
     <string name="delete_download">删除下载内容</string>
-    <string name="delete_playlist_confirmation">åˆ é™¤“%1$s”？再次点按以确认。</string>
-    <string name="delete_download_confirmation">ä»Žæ­¤è®¾å¤‡ä¸­ç§»é™¤“%1$s”？再次点按以确认。</string>
+    <string name="delete_playlist_confirmation">删除“%1$s”？再次点按以确认。</string>
+    <string name="delete_download_confirmation">从此设备中移除“%1$s”？再次点按以确认。</string>
     <string name="running">运行中</string>
     <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">未获取</string>
@@ -678,7 +678,7 @@
     <string name="listen_together_server_online">在线 · %1$d 毫秒</string>
     <string name="listen_together_server_online_fallback">在线（默认备用）· %1$d 毫秒</string>
     <string name="listen_together_server_offline">目前无法连接</string>
-    <string name="listen_together_server_checking">æ­£åœ¨æ£€æŸ¥…</string>
+    <string name="listen_together_server_checking">正在检查…</string>
     <string name="listen_together_server_unknown">点按以检查</string>
     <string name="listen_together_custom_server">使用自己的服务器</string>
     <string name="listen_together_custom_server_footer">留空则使用内置服务器。如果你运行自己的副本，派对中的所有人都必须指向同一个。</string>
@@ -713,7 +713,7 @@
     <string name="listen_together_join_action">加入</string>
     <string name="listen_together_code_hint">六位字母或数字</string>
     <string name="listen_together_code">派对代码</string>
-    <string name="listen_together_code_footer">读出来或发出去。字母 O 和 I 不会用到，所以“æ¬§”永远是零。</string>
+    <string name="listen_together_code_footer">读出来或发出去。字母 O 和 I 不会用到，所以“欧”永远是零。</string>
     <string name="copy_code">复制代码</string>
     <string name="listen_together_share_text">在 Muse 上和我一起听 — 派对代码 %1$s</string>
     <string name="listen_together_now_playing">正在播放</string>
@@ -728,8 +728,8 @@
     <string name="listen_together_create_action">创建派对</string>
     <string name="listen_together_join_existing">加入现有派对</string>
     <string name="listen_together_create_sheet_subtitle">选择你的显示方式，以及可加入的人数。</string>
-    <string name="listen_together_creating">æ­£åœ¨åˆ›å»º…</string>
-    <string name="listen_together_joining">æ­£åœ¨åŠ å…¥…</string>
+    <string name="listen_together_creating">正在创建…</string>
+    <string name="listen_together_joining">正在加入…</string>
     <string name="listen_together_full">此派对已满</string>
     <string name="listen_together_join_question">加入 %1$s 的派对？</string>
     <string name="listen_together_join_question_unnamed">加入此派对？</string>
@@ -745,8 +745,8 @@
     <string name="listen_together_host_only_notice">只有主持人可以控制音乐</string>
     <string name="listen_together_leave">离开派对</string>
     <string name="listen_together_leave_subtitle">其他人继续收听</string>
-    <string name="listen_together_reconnecting">æ­£åœ¨é‡æ–°è¿žæŽ¥…</string>
-    <string name="listen_together_syncing_clock">æ­£åœ¨æ ¡å‡†æ—¶é’Ÿ…</string>
+    <string name="listen_together_reconnecting">正在重新连接…</string>
+    <string name="listen_together_syncing_clock">正在校准时钟…</string>
     <string name="listen_together_in_sync">已同步 · 往返 %1$d 毫秒</string>
     <string name="listen_together_custom_server_dialog_title">加入自定义服务器上的派对？</string>
     <string name="listen_together_custom_server_dialog_message">此派对托管在外部服务器上：\n\n%1$s\n\n要切换派对服务器并加入派对 %2$s 吗？</string>
@@ -835,7 +835,7 @@
     <string name="convert_to_audio">转换为音频</string>
     <string name="convert_to_video">转换为视频</string>
 
-    <string name="converting_to_audio">æ­£åœ¨è½¬æ¢ä¸ºéŸ³é¢‘…</string>
+    <string name="converting_to_audio">正在转换为音频…</string>
 
     <string name="current_account">当前账号</string>
 
@@ -900,7 +900,7 @@
     <string name="pipeline_loudness_gain">增益</string>
     <string name="pipeline_loudness_measured">测量值</string>
     <string name="pipeline_bit_exact">比特精确</string>
-    <string name="loudness_measuring">æ­£åœ¨æµ‹é‡…</string>
+    <string name="loudness_measuring">正在测量…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -1270,7 +1270,7 @@
     <string name="source_downloads_on">允许下载</string>
     <string name="source_downloads_off">仅限在线播放</string>
     <string name="lossless_output_permission">检查蓝牙编解码器</string>
-    <string name="lossless_output_permission_detail">å…è®¸“附近çš„è®¾å¤‡”权限，LDAC 或 LHDC 耳机即可解锁仅限无损的插件</string>
+    <string name="lossless_output_permission_detail">允许“附近的设备”权限，LDAC 或 LHDC 耳机即可解锁仅限无损的插件</string>
     <string name="cached_songs">已缓存的歌曲</string>
     <string name="cached_songs_subtitle">歌曲缓存中的 YouTube 和 JioSaavn 歌曲</string>
     <string name="cached_songs_empty">还没有已缓存的歌曲。你从 YouTube 或 JioSaavn 播放的歌曲会显示在这里。</string>
@@ -1288,7 +1288,7 @@
     <string name="import_spotify_subtitle">从播放列表链接</string>
     <string name="local_playlist_subtitle">%1$d 首歌曲 · 本设备上</string>
     <string name="lossless_output_permission_denied">附近设备权限未开启</string>
-    <string name="lossless_output_permission_denied_detail">ç‚¹æŒ‰ä»¥æ‰“å¼€è®¾ç½®å¹¶å…è®¸ã€Œé™„è¿‘è®¾å¤‡ã€——没有它就无法读取你的蓝牙编解码器</string>
+    <string name="lossless_output_permission_denied_detail">点按以打开设置并允许「附近设备」——没有它就无法读取你的蓝牙编解码器</string>
     <string name="recent_album">最近的专辑</string>
     <string name="recent_ep">最近的 EP</string>
     <string name="recent_single">最近的单曲</string>
@@ -1300,13 +1300,13 @@
     <string name="spotify_import_button">导入</string>
     <string name="spotify_import_description">粘贴公开播放列表链接。歌曲将在 YouTube Music 上匹配。</string>
     <string name="spotify_import_description_local">粘贴公开播放列表链接。歌曲将在 YouTube Music 上匹配并保存到本设备。</string>
-    <string name="spotify_import_done">å·²å¯¼å…¥“%1$s”</string>
+    <string name="spotify_import_done">已导入“%1$s”</string>
     <string name="spotify_import_empty_playlist">此播放列表中没有歌曲</string>
     <string name="spotify_import_failed">无法导入播放列表：%1$s</string>
-    <string name="spotify_import_fetching">正在读取 Spotify æ’­æ”¾åˆ—è¡¨…</string>
+    <string name="spotify_import_fetching">正在读取 Spotify 播放列表…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">这不是 Spotify 播放列表链接。</string>
-    <string name="spotify_import_local_fallback">无法在 YouTube Music 上创建，å› æ­¤“%1$s”已保存到本设备。</string>
+    <string name="spotify_import_local_fallback">无法在 YouTube Music 上创建，因此“%1$s”已保存到本设备。</string>
     <string name="spotify_import_matching">正在匹配歌曲 %1$d / %2$d</string>
     <string name="spotify_import_none">这些歌曲都未在 YouTube Music 上找到。</string>
     <string name="spotify_import_title">导入 Spotify 播放列表</string>
@@ -1316,11 +1316,11 @@
     <string name="spotify_use_spdc_token">使用 sp_dc 令牌</string>
     <string name="spotify_track_unavailable">在 YouTube Music 上找不到该歌曲</string>
     <string name="search_source_addons">插件</string>
-    <string name="search_addons_none">æœªå¯ç”¨ä»»ä½•æ’ä»¶ã€‚è¯·åœ¨“设置 → éŸ³æº”中添加。</string>
+    <string name="search_addons_none">未启用任何插件。请在“设置 → 音源”中添加。</string>
     <string name="app_icon">应用图标</string>
     <string name="app_icon_default">默认</string>
     <string name="show_queue_history">显示队列历史</string>
-    <string name="show_queue_history_subtitle">åœ¨é˜Ÿåˆ—ä¸­“正在播æ”¾”上方显示最多 25 首已播放的歌曲</string>
+    <string name="show_queue_history_subtitle">在队列中“正在播放”上方显示最多 25 首已播放的歌曲</string>
     <string name="not_enough_this_week">本周再多播放几首歌曲即可解锁你的 Replay。</string>
     <string name="replay_artist_start_week">整周里，</string>
     <string name="replay_songs_end_week"> 填满了你的这一周。</string>
@@ -1333,10 +1333,10 @@
     <string name="onboarding_title">数百万首歌曲，在 Muse 上畅听</string>
     <string name="onboarding_name_prompt">我们该怎么称呼你？</string>
     <string name="onboarding_name_hint">你的名字</string>
-    <string name="onboarding_name_footer">ä½¿ç”¨“一起听”时，好友ä¼šçœ‹åˆ°è¿™ä¸ªåå­—ã€‚ä½ å¯ä»¥ç¨åŽåœ¨“设置”ä¸­ä¿®æ”¹ã€‚</string>
+    <string name="onboarding_name_footer">使用“一起听”时，好友会看到这个名字。你可以稍后在“设置”中修改。</string>
     <string name="onboarding_next">下一步</string>
     <string name="onboarding_connect_title">连接你的 YouTube 账号</string>
-    <string name="onboarding_connect_body">带上你的音乐库、播放列表和合辑，与好友å¼€å¯“一起听”派对。</string>
+    <string name="onboarding_connect_body">带上你的音乐库、播放列表和合辑，与好友开启“一起听”派对。</string>
     <string name="onboarding_sign_in_google">使用 Google 登录</string>
     <string name="onboarding_skip_sign_in">跳过登录</string>
     <string name="onboarding_back">返回</string>
@@ -1374,11 +1374,11 @@
     <string name="remove_from_history">从历史记录中移除</string>
     <string name="remove_from_history_failed">无法从历史记录中移除</string>
     <string name="addon_blocked_title">无法播放这首歌</string>
-    <string name="addon_blocked_quality">%1$s 下的音频质量设为%2$s。来自 %3$s çš„æ­Œæ›²ä»…ä»¥æ— æŸæ’­æ”¾——请在 设置 → 音频质量 中更改后再播放。</string>
+    <string name="addon_blocked_quality">%1$s 下的音频质量设为%2$s。来自 %3$s 的歌曲仅以无损播放——请在 设置 → 音频质量 中更改后再播放。</string>
     <string name="download_addon_left_out_title">正在下载（不使用 %1$s）</string>
     <string name="download_addon_not_allowed">%1$s 不允许下载，因此你的歌曲将从其他来源保存。</string>
     <string name="download_addon_needs_lossless_output">%1$s 仅在连接有线、USB 或 LDAC 级耳机时提供音乐。在连接此类耳机前，下载会跳过它，因此你的歌曲将从其他来源保存。</string>
-    <string name="show_listen_together_button">æ˜¾ç¤º“一起听”按钮</string>
+    <string name="show_listen_together_button">显示“一起听”按钮</string>
     <string name="show_listen_together_button_subtitle">关闭后，播放器在歌词和播放队列之间只显示音频输出按钮</string>
     <string name="font">字体</string>
     <string name="font_default">默认</string>
@@ -1414,7 +1414,7 @@
     <string name="bit_perfect_status_waiting">正在等待受支持输出上的无损曲目</string>
     <string name="bit_perfect_status_unavailable">此曲目不可用（%1$s）</string>
     <string name="find_a_playlist">查找播放列表</string>
-    <string name="no_playlists_match">æ²¡æœ‰ä¸Ž“%1$s”匹配的播放列表</string>
+    <string name="no_playlists_match">没有与“%1$s”匹配的播放列表</string>
     <string name="hide_lyrics_preview">隐藏歌词</string>
     <string name="hide_lyrics_preview_subtitle">隐藏播放器上的歌词行</string>
     <string name="show_total_duration">显示总时长</string>
@@ -1448,7 +1448,7 @@
     <string name="drive_restore_connect_first">请先连接 Google 账号</string>
     <string name="drive_restore_action">恢复</string>
     <string name="drive_disconnect_confirm_title">要断开 Google 云端硬盘吗？</string>
-    <string name="drive_backup_restoring">æ­£åœ¨æ¢å¤…</string>
+    <string name="drive_backup_restoring">正在恢复…</string>
     <string name="drive_frequency_daily">每天</string>
     <string name="drive_frequency_weekly">每周</string>
     <string name="drive_frequency_monthly">每月</string>
@@ -1459,7 +1459,7 @@
     <string name="drive_choose_device_subtitle">作为新设备备份，或恢复为云端硬盘中已有的设备</string>
     <string name="drive_device_not_set">选择设备</string>
     <string name="drive_device_synced">同步于 %1$s</string>
-    <string name="drive_devices_checking">æ­£åœ¨æŸ¥æ‰¾è®¾å¤‡…</string>
+    <string name="drive_devices_checking">正在查找设备…</string>
     <string name="drive_devices_failed">无法加载设备：%1$s</string>
     <string name="drive_devices_footer">所有设备的收听记录会在 Replay 中合计。点按设备可删除其备份。</string>
     <string name="drive_devices_header">设备</string>
@@ -1471,7 +1471,7 @@
     <string name="drive_new_device_footer">此手机的收听记录将作为独立设备保存，你其他设备的收听记录会在 Replay 中一并合计。</string>
     <string name="drive_remove_confirm_title">要删除 %1$s 的备份吗？</string>
     <string name="drive_remove_confirm_body">它的备份将从 Google 云端硬盘中删除，其收听记录也会从你所有设备的 Replay 中移除。此操作无法撤消。</string>
-    <string name="drive_delete_mine_body">这部手机的备份将从 Google 云端硬盘中删除，并关闭自动同步。这部手机上的 Replay 会保留所有记录，点按“ç«‹å³åŒæ­¥”即可创建新的备份。</string>
+    <string name="drive_delete_mine_body">这部手机的备份将从 Google 云端硬盘中删除，并关闭自动同步。这部手机上的 Replay 会保留所有记录，点按“立即同步”即可创建新的备份。</string>
     <string name="drive_rename">重命名</string>
     <string name="drive_rename_title">重命名此手机</string>
     <string name="drive_rename_message">你的其他设备将以此名称显示此手机。</string>
@@ -1485,7 +1485,7 @@
     <string name="drive_sync_failed">同步失败：%1$s</string>
     <string name="drive_sync_last">上次同步</string>
     <string name="drive_sync_now">立即同步</string>
-    <string name="drive_sync_preparing">æ­£åœ¨å‡†å¤‡åŒæ­¥…</string>
+    <string name="drive_sync_preparing">正在准备同步…</string>
     <string name="drive_sync_uploading">正在上传第 %1$d 个月，共 %2$d 个月</string>
     <string name="drive_this_phone">此手机</string>
     <string name="drive_this_phone_header">此手机</string>
@@ -1503,7 +1503,7 @@
     <string name="show_best_part">精彩片段按钮</string>
     <string name="show_best_part_subtitle">封面上的按钮，可跳转到歌曲中被重复播放最多的部分</string>
     <string name="replay_year_open">打开你的 %1$s 年度回顾</string>
-    <string name="replay_year_building">æ­£åœ¨ç”Ÿæˆä½ çš„å¹´åº¦å›žé¡¾…</string>
+    <string name="replay_year_building">正在生成你的年度回顾…</string>
     <string name="replay_year_opener_start">你在 Muse 的</string>
     <string name="replay_year_opener_end">年</string>
     <string name="replay_year_opener_detail">一起回顾你听过的音乐吧。</string>
@@ -1530,10 +1530,10 @@
     <string name="replay_year_all_day">全天候</string>
     <string name="replay_year_all_day_detail">无论早晨、中午还是夜晚，总有音乐在播放。</string>
     <string name="replay_year_genres_start">你今年的声音</string>
-    <string name="replay_year_artist_start">ä½ ä»Šå¹´æœ€å¸¸å¬çš„è‰ºäººæ˜¯…</string>
+    <string name="replay_year_artist_start">你今年最常听的艺人是…</string>
     <string name="replay_year_minutes_together">共同度过 %1$s 分钟</string>
     <string name="replay_year_top_artists">你的热门艺人</string>
-    <string name="replay_year_song_start">è¿˜æœ‰ä½ çš„å¹´åº¦æ­Œæ›²…</string>
+    <string name="replay_year_song_start">还有你的年度歌曲…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">播放 %1$s 次</item>
     </plurals>

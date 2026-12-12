@@ -85,7 +85,7 @@
     <string name="add_module_source">เพิ่มแหล่งข้อมูลโมดูล</string>
     <string name="remove_source">นำแหล่งข้อมูลนี้ออก</string>
     <string name="test">ทดสอบ</string>
-    <string name="testing">à¸à¸³à¸¥à¸±à¸‡à¸—à¸”à¸ªà¸­à¸š…</string>
+    <string name="testing">กำลังทดสอบ…</string>
     <string name="connected">เชื่อมต่อแล้ว</string>
     <string name="account_integrations">บัญชีและการเชื่อมต่อ</string>
     <string name="youtube_premium_audio">เสียง YouTube Premium</string>
@@ -129,7 +129,7 @@
     <string name="queue">คิว</string>
     <string name="source_setup_required">แตะเพื่อตั้งค่าให้เสร็จสมบูรณ์</string>
     <string name="source_unreachable">ตอนนี้เชื่อมต่อไม่ได้ · %1$s</string>
-    <string name="checking">à¸à¸³à¸¥à¸±à¸‡à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸š…</string>
+    <string name="checking">กำลังตรวจสอบ…</string>
     <string name="failed">ล้มเหลว</string>
     <string name="widget_square_label">กำลังเล่น 2×2</string>
     <string name="widget_wide_label">กำลังเล่น 4×2</string>
@@ -151,7 +151,7 @@
     <string name="download_wifi_only">ดาวน์โหลดผ่าน Wi-Fi เท่านั้น</string>
     <string name="convert_to_audio">แปลงเป็นเสียง</string>
     <string name="convert_to_video">แปลงเป็นวิดีโอ</string>
-    <string name="converting_to_audio">à¸à¸³à¸¥à¸±à¸‡à¹à¸›à¸¥à¸‡à¹€à¸›à¹‡à¸™à¹€à¸ªà¸µà¸¢à¸‡…</string>
+    <string name="converting_to_audio">กำลังแปลงเป็นเสียง…</string>
     <string name="revert_to_original">กลับไปใช้ต้นฉบับ</string>
     <string name="spatial_audio">เสียงเชิงพื้นที่</string>
     <string name="spatial_audio_subtitle">ขยายแทร็กสเตอริโอให้ดื่มด่ำยิ่งขึ้น</string>
@@ -256,7 +256,7 @@
     <string name="hide_status_bar_in_player">ซ่อนแถบสถานะในเครื่องเล่น</string>
     <string name="hide_status_bar_in_player_subtitle">ซ่อนนาฬิกา แบตเตอรี่ และไอคอนการแจ้งเตือนขณะเปิดเครื่องเล่นหลัก</string>
     <string name="hide_song_status">ซ่อนสถานะเพลง</string>
-    <string name="hide_song_status_subtitle">ซ่อนข้อความ “กำลà¸±à¸‡à¹€à¸¥à¹ˆà¸™à¸ˆà¸²à¸” หรือ “เล่à¸™à¹‚à¸”à¸¢” ในเพลเยอร์หลัก</string>
+    <string name="hide_song_status_subtitle">ซ่อนข้อความ “กำลังเล่นจาก” หรือ “เล่นโดย” ในเพลเยอร์หลัก</string>
     <string name="off">ปิด</string>
     <string name="low">ต่ำ</string>
     <string name="medium">ปานกลาง</string>
@@ -472,7 +472,7 @@
     <string name="sharing_listens">กำลังแชร์การฟังของคุณ</string>
     <string name="show_what_playing">แสดงสิ่งที่ฉันกำลังเล่น</string>
     <string name="signed_in_as">ลงชื่อเข้าใช้ในชื่อ %1$s</string>
-    <string name="signing_in">à¸à¸³à¸¥à¸±à¸‡à¸¥à¸‡à¸Šà¸·à¹ˆà¸­à¹€à¸‚à¹‰à¸²à¹ƒà¸Šà¹‰…</string>
+    <string name="signing_in">กำลังลงชื่อเข้าใช้…</string>
     <string name="sleep_timer">ตัวจับเวลาปิดเพลง</string>
     <string name="sleep_timer_custom">กำหนดเอง</string>
     <string name="start_sleep_timer">เริ่มตั้งเวลา</string>
@@ -536,7 +536,7 @@
     <string name="lyrics_share_canvas">แคนวาส</string>
     <string name="lyrics_share_video">วิดีโอ</string>
     <string name="lyrics_share_image">รูปภาพ</string>
-    <string name="lyrics_share_saving">à¸à¸³à¸¥à¸±à¸‡à¸šà¸±à¸™à¸—à¸¶à¸…</string>
+    <string name="lyrics_share_saving">กำลังบันทึก…</string>
     <string name="lyrics_share_gradient">ไล่สี</string>
     <string name="lyrics_share_show_logo">แสดงโลโก้ Muse</string>
     <string name="listening_shape">รูปแบบการฟังของคุณ</string>
@@ -724,7 +724,7 @@
     <string name="listen_together_server_online">ออนไลน์ · %1$d มิลลิวินาที</string>
     <string name="listen_together_server_online_fallback">ออนไลน์ (สำรองเริ่มต้น) · %1$d มิลลิวินาที</string>
     <string name="listen_together_server_offline">ติดต่อไม่ได้ในตอนนี้</string>
-    <string name="listen_together_server_checking">à¸à¸³à¸¥à¸±à¸‡à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸š…</string>
+    <string name="listen_together_server_checking">กำลังตรวจสอบ…</string>
     <string name="listen_together_server_unknown">แตะเพื่อตรวจสอบ</string>
     <string name="listen_together_custom_server">ใช้เซิร์ฟเวอร์ของคุณเอง</string>
     <string name="listen_together_custom_server_footer">เว้นว่างไว้เพื่อใช้เซิร์ฟเวอร์ที่มีมาให้ ถ้าคุณรันสำเนาของตัวเอง ทุกคนในปาร์ตี้ต้องชี้ไปที่เซิร์ฟเวอร์เดียวกัน</string>
@@ -774,8 +774,8 @@
     <string name="listen_together_create_action">สร้างปาร์ตี้</string>
     <string name="listen_together_join_existing">เข้าร่วมปาร์ตี้ที่มีอยู่</string>
     <string name="listen_together_create_sheet_subtitle">เลือกว่าคุณจะแสดงตัวอย่างไร และให้เข้าร่วมได้กี่คน</string>
-    <string name="listen_together_creating">à¸à¸³à¸¥à¸±à¸‡à¸ªà¸£à¹‰à¸²à¸‡…</string>
-    <string name="listen_together_joining">à¸à¸³à¸¥à¸±à¸‡à¹€à¸‚à¹‰à¸²à¸£à¹ˆà¸§à¸¡…</string>
+    <string name="listen_together_creating">กำลังสร้าง…</string>
+    <string name="listen_together_joining">กำลังเข้าร่วม…</string>
     <string name="listen_together_full">ปาร์ตี้นี้เต็มแล้ว</string>
     <string name="listen_together_join_question">เข้าร่วมปาร์ตี้ของ %1$s ไหม</string>
     <string name="listen_together_join_question_unnamed">เข้าร่วมปาร์ตี้นี้ไหม</string>
@@ -791,8 +791,8 @@
     <string name="listen_together_host_only_notice">เฉพาะโฮสต์เท่านั้นที่ควบคุมเพลงได้</string>
     <string name="listen_together_leave">ออกจากปาร์ตี้</string>
     <string name="listen_together_leave_subtitle">คนอื่นยังฟังต่อไป</string>
-    <string name="listen_together_reconnecting">à¸à¸³à¸¥à¸±à¸‡à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­à¸­à¸µà¸à¸„à¸£à¸±à¹‰à¸‡…</string>
-    <string name="listen_together_syncing_clock">à¸à¸³à¸¥à¸±à¸‡à¸§à¸±à¸”à¹€à¸§à¸¥à¸²…</string>
+    <string name="listen_together_reconnecting">กำลังเชื่อมต่ออีกครั้ง…</string>
+    <string name="listen_together_syncing_clock">กำลังวัดเวลา…</string>
     <string name="listen_together_in_sync">ตรงกัน · ไปกลับ %1$d มิลลิวินาที</string>
     <string name="listen_together_custom_server_dialog_title">เข้าร่วมปาร์ตี้บนเซิร์ฟเวอร์ที่กำหนดเองไหม</string>
     <string name="listen_together_custom_server_dialog_message">ปาร์ตี้นี้โฮสต์อยู่บนเซิร์ฟเวอร์ภายนอก:\n\n%1$s\n\nต้องการเปลี่ยนเซิร์ฟเวอร์ปาร์ตี้และเข้าร่วมปาร์ตี้ %2$s หรือไม่</string>
@@ -1126,7 +1126,7 @@
     <string name="pipeline_loudness_gain">เกน</string>
     <string name="pipeline_loudness_measured">วัดได้</string>
     <string name="pipeline_bit_exact">บิตตรงต้นฉบับ</string>
-    <string name="loudness_measuring">à¸à¸³à¸¥à¸±à¸‡à¸§à¸±à¸”…</string>
+    <string name="loudness_measuring">กำลังวัด…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -1454,7 +1454,7 @@
     <string name="drive_restore_connect_first">เชื่อมต่อบัญชี Google ก่อน</string>
     <string name="drive_restore_action">กู้คืน</string>
     <string name="drive_disconnect_confirm_title">ยกเลิกการเชื่อมต่อ Google ไดรฟ์ไหม</string>
-    <string name="drive_backup_restoring">à¸à¸³à¸¥à¸±à¸‡à¸à¸¹à¹‰à¸„à¸·à¸™…</string>
+    <string name="drive_backup_restoring">กำลังกู้คืน…</string>
     <string name="drive_frequency_daily">ทุกวัน</string>
     <string name="drive_frequency_weekly">ทุกสัปดาห์</string>
     <string name="drive_frequency_monthly">ทุกเดือน</string>
@@ -1465,7 +1465,7 @@
     <string name="drive_choose_device_subtitle">สำรองข้อมูลเป็นอุปกรณ์ใหม่ หรือกู้คืนเป็นอุปกรณ์ที่มีอยู่ในไดรฟ์</string>
     <string name="drive_device_not_set">เลือกอุปกรณ์</string>
     <string name="drive_device_synced">ซิงค์เมื่อ %1$s</string>
-    <string name="drive_devices_checking">à¸à¸³à¸¥à¸±à¸‡à¸„à¹‰à¸™à¸«à¸²à¸­à¸¸à¸›à¸à¸£à¸“à¹Œ…</string>
+    <string name="drive_devices_checking">กำลังค้นหาอุปกรณ์…</string>
     <string name="drive_devices_failed">โหลดอุปกรณ์ไม่ได้: %1$s</string>
     <string name="drive_devices_footer">ประวัติการฟังจากทุกอุปกรณ์จะรวมกันใน Replay แตะอุปกรณ์เพื่อลบข้อมูลสำรองของอุปกรณ์นั้น</string>
     <string name="drive_devices_header">อุปกรณ์</string>
@@ -1491,7 +1491,7 @@
     <string name="drive_sync_failed">ซิงค์ไม่สำเร็จ: %1$s</string>
     <string name="drive_sync_last">ซิงค์ล่าสุด</string>
     <string name="drive_sync_now">ซิงค์เลย</string>
-    <string name="drive_sync_preparing">à¸à¸³à¸¥à¸±à¸‡à¹€à¸•à¸£à¸µà¸¢à¸¡à¸‹à¸´à¸‡à¸„à¹Œ…</string>
+    <string name="drive_sync_preparing">กำลังเตรียมซิงค์…</string>
     <string name="drive_sync_uploading">กำลังอัปโหลดเดือนที่ %1$d จาก %2$d</string>
     <string name="drive_this_phone">โทรศัพท์นี้</string>
     <string name="drive_this_phone_header">โทรศัพท์นี้</string>
@@ -1509,7 +1509,7 @@
     <string name="show_best_part">ปุ่มท่อนที่ดีที่สุด</string>
     <string name="show_best_part_subtitle">ปุ่มบนภาพปกที่ข้ามไปยังท่อนของเพลงที่คนเปิดซ้ำมากที่สุด</string>
     <string name="replay_year_open">เปิด Replay %1$s ของคุณ</string>
-    <string name="replay_year_building">à¸à¸³à¸¥à¸±à¸‡à¸ªà¸£à¹‰à¸²à¸‡à¸›à¸µà¸‚à¸­à¸‡à¸„à¸¸à¸“…</string>
+    <string name="replay_year_building">กำลังสร้างปีของคุณ…</string>
     <string name="replay_year_opener_start">ปี</string>
     <string name="replay_year_opener_end">ของคุณใน Muse</string>
     <string name="replay_year_opener_detail">มาย้อนดูสิ่งที่คุณฟังกัน</string>
@@ -1539,7 +1539,7 @@
     <string name="replay_year_artist_start">à¸¨à¸´à¸¥à¸›à¸´à¸™à¸­à¸±à¸™à¸”à¸±à¸šà¸«à¸™à¸¶à¹ˆà¸‡à¸‚à¸­à¸‡à¸„à¸¸à¸“à¹ƒà¸™à¸›à¸µà¸™à¸µà¹‰à¸„à¸·à¸­…</string>
     <string name="replay_year_minutes_together">อยู่ด้วยกัน %1$s นาที</string>
     <string name="replay_year_top_artists">ศิลปินยอดนิยมของคุณ</string>
-    <string name="replay_year_song_start">à¹à¸¥à¸°à¹€à¸žà¸¥à¸‡à¹à¸«à¹ˆà¸‡à¸›à¸µà¸‚à¸­à¸‡à¸„à¸¸à¸“…</string>
+    <string name="replay_year_song_start">และเพลงแห่งปีของคุณ…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">เล่น %1$s ครั้ง</item>
     </plurals>

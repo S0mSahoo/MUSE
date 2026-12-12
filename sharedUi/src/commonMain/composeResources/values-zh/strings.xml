@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">已分析</string>
-    <string name="analysis_in_progress">æ­£åœ¨åˆ†æž…</string>
-    <string name="analysis_refining">已分析，正在优åŒ–…</string>
+    <string name="analysis_in_progress">正在分析…</string>
+    <string name="analysis_refining">已分析，正在优化…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">当前来源</string>
-    <string name="lyrics_provider_fetching">æ­£åœ¨èŽ·å–æ­Œè¯…</string>
+    <string name="lyrics_provider_fetching">正在获取歌词…</string>
     <string name="lyrics_provider_found">已找到歌词 · 点按以使用</string>
     <string name="lyrics_provider_not_fetched">点按以获取</string>
     <string name="lyrics_provider_not_found">未找到歌词</string>
@@ -114,7 +114,7 @@
     <string name="repeat_off">循环已关闭</string>
     <string name="repeat_one">单曲循环</string>
     <string name="romanize_lyrics">罗马音歌词</string>
-    <string name="romanizing_lyrics">æ­£åœ¨è½¬æ¢ä¸ºç½—é©¬éŸ³…</string>
+    <string name="romanizing_lyrics">正在转换为罗马音…</string>
     <string name="show_original_lyrics">显示原歌词</string>
     <string name="shuffle_off">随机播放已关闭</string>
     <string name="shuffle_on">随机播放已开启</string>
@@ -149,8 +149,8 @@
     <string name="playlist">播放列表</string>
     <string name="playlist_action">播放列表</string>
     <string name="playlists">播放列表</string>
-    <string name="recent_search_edit">ç¼–è¾‘“%1$s”</string>
-    <string name="recent_search_remove">ä»Žæœ€è¿‘æœç´¢ä¸­ç§»é™¤“%1$s”</string>
+    <string name="recent_search_edit">编辑“%1$s”</string>
+    <string name="recent_search_remove">从最近搜索中移除“%1$s”</string>
     <string name="recent_searches">最近搜索</string>
     <string name="replay_subtitle">你的热门歌曲、艺人、专辑和流派</string>
     <string name="retry">重试</string>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">анализ завершён</string>
-    <string name="analysis_in_progress">Ð°Ð½Ð°Ð»Ð¸Ð·Ð¸Ñ€ÑƒÐµÑ‚ÑÑ…</string>
-    <string name="analysis_refining">анализ завершён, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ…</string>
+    <string name="analysis_in_progress">анализируется…</string>
+    <string name="analysis_refining">анализ завершён, уточняется…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="automix_analysis_status">Автомикс · эта песня: %1$s · следующая: %2$s</string>
     <string name="automix_not_supported_video">Automix не поддерживается для видео-треков</string>
-    <string name="automix_stopped_in_party">Automix: остановлен в режиме «Слушать Ð²Ð¼ÐµÑÑ‚Ðµ»</string>
+    <string name="automix_stopped_in_party">Automix: остановлен в режиме «Слушать вместе»</string>
     <string name="autoplay">Автовоспроизведение</string>
     <string name="autoplay_empty_description">Похожая музыка будет продолжать играть</string>
     <string name="autoplay_off">Автовоспроизведение выключено</string>
@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">Текущий источник</string>
-    <string name="lyrics_provider_fetching">Загрузка Ñ‚ÐµÐºÑÑ‚Ð°…</string>
+    <string name="lyrics_provider_fetching">Загрузка текста…</string>
     <string name="lyrics_provider_found">Текст найден · Нажмите, чтобы использовать</string>
     <string name="lyrics_provider_not_fetched">Нажмите, чтобы загрузить</string>
     <string name="lyrics_provider_not_found">Текст не найден</string>
@@ -114,7 +114,7 @@
     <string name="repeat_off">Повтор выключен</string>
     <string name="repeat_one">Повтор одной песни</string>
     <string name="romanize_lyrics">Транслитерировать текст</string>
-    <string name="romanizing_lyrics">Транслитерация Ñ‚ÐµÐºÑÑ‚Ð°…</string>
+    <string name="romanizing_lyrics">Транслитерация текста…</string>
     <string name="show_original_lyrics">Показать оригинал</string>
     <string name="shuffle_off">Перемешивание выключено</string>
     <string name="shuffle_on">Перемешивание включено</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">已分析</string>
-    <string name="analysis_in_progress">æ­£åœ¨åˆ†æž…</string>
-    <string name="analysis_refining">已分析，正在最ä½³åŒ–…</string>
+    <string name="analysis_in_progress">正在分析…</string>
+    <string name="analysis_refining">已分析，正在最佳化…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">當前來源</string>
-    <string name="lyrics_provider_fetching">æ­£åœ¨ç²å–æ­Œè©ž…</string>
+    <string name="lyrics_provider_fetching">正在獲取歌詞…</string>
     <string name="lyrics_provider_found">已找到歌詞 · 點按以使用</string>
     <string name="lyrics_provider_not_fetched">點按以獲取</string>
     <string name="lyrics_provider_not_found">未找到歌詞</string>
@@ -114,7 +114,7 @@
     <string name="repeat_off">迴圈已關閉</string>
     <string name="repeat_one">單曲迴圈</string>
     <string name="romanize_lyrics">羅馬音歌詞</string>
-    <string name="romanizing_lyrics">æ­£åœ¨è½‰æ›ç‚ºç¾…é¦¬éŸ³…</string>
+    <string name="romanizing_lyrics">正在轉換為羅馬音…</string>
     <string name="show_original_lyrics">顯示原歌詞</string>
     <string name="shuffle_off">隨機播放已關閉</string>
     <string name="shuffle_on">隨機播放已開啟</string>
@@ -149,8 +149,8 @@
     <string name="playlist">播放列表</string>
     <string name="playlist_action">播放列表</string>
     <string name="playlists">播放列表</string>
-    <string name="recent_search_edit">ç·¨è¼¯“%1$s”</string>
-    <string name="recent_search_remove">å¾žæœ€è¿‘æœå°‹ä¸­ç§»é™¤“%1$s”</string>
+    <string name="recent_search_edit">編輯“%1$s”</string>
+    <string name="recent_search_remove">從最近搜尋中移除“%1$s”</string>
     <string name="recent_searches">最近搜尋</string>
     <string name="replay_subtitle">你的熱門歌曲、藝人、專輯和流派</string>
     <string name="retry">重試</string>

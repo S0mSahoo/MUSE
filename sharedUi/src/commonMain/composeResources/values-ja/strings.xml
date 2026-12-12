@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">分析済み</string>
-    <string name="analysis_in_progress">åˆ†æžä¸­…</string>
-    <string name="analysis_refining">åˆ†æžæ¸ˆã¿ã€èª¿æ•´ä¸­…</string>
+    <string name="analysis_in_progress">分析中…</string>
+    <string name="analysis_refining">分析済み、調整中…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">現在の提供元</string>
-    <string name="lyrics_provider_fetching">æ­Œè©žã‚’å–å¾—ä¸­…</string>
+    <string name="lyrics_provider_fetching">歌詞を取得中…</string>
     <string name="lyrics_provider_found">歌詞が見つかりました · タップして使用</string>
     <string name="lyrics_provider_not_fetched">タップして取得</string>
     <string name="lyrics_provider_not_found">歌詞が見つかりません</string>
@@ -114,13 +114,13 @@
     <string name="repeat_off">リピート: オフ</string>
     <string name="repeat_one">1曲をリピート</string>
     <string name="romanize_lyrics">歌詞をローマ字化</string>
-    <string name="romanizing_lyrics">æ­Œè©žã‚’ãƒ­ãƒ¼ãƒžå­—åŒ–ã—ã¦ã„ã¾ã™…</string>
+    <string name="romanizing_lyrics">歌詞をローマ字化しています…</string>
     <string name="show_original_lyrics">元の歌詞を表示</string>
     <string name="shuffle_off">シャッフル: オフ</string>
     <string name="shuffle_on">シャッフル: オン</string>
     <string name="stereo">ステレオ</string>
     <string name="translate_lyrics">歌詞を翻訳</string>
-    <string name="translating_lyrics_to">%1$sã«ç¿»è¨³ä¸­…</string>
+    <string name="translating_lyrics_to">%1$sに翻訳中…</string>
     <string name="up_next">次の曲</string>
     <string name="upgrading_quality">音質をアップグレード中</string>
     <string name="waiting">待機中</string>

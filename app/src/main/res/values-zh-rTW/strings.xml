@@ -65,8 +65,8 @@
     <string name="recent_searches">最近搜尋</string>
     <string name="clear">清除</string>
     <string name="search_hint">藝人、歌曲、歌詞等</string>
-    <string name="recent_search_edit">ç·¨è¼¯“%1$s”</string>
-    <string name="recent_search_remove">å¾žæœ€è¿‘æœå°‹ä¸­ç§»é™¤“%1$s”</string>
+    <string name="recent_search_edit">編輯“%1$s”</string>
+    <string name="recent_search_remove">從最近搜尋中移除“%1$s”</string>
     <string name="storage_required_save">需要儲存訪問許可權才能儲存歌曲</string>
     <string name="storage_required_read">需要儲存許可權才能讀取本地音訊檔案</string>
     <string name="sharing_coming_soon">分享功能即將推出</string>
@@ -82,7 +82,7 @@
     <string name="add_module_source">新增模組來源</string>
     <string name="remove_source">移除此來源</string>
     <string name="test">測試</string>
-    <string name="testing">æ¸¬è©¦ä¸­…</string>
+    <string name="testing">測試中…</string>
     <string name="connected">已連線</string>
     <string name="account_integrations">賬號與整合</string>
     <string name="youtube_premium_audio">YouTube Premium 音訊</string>
@@ -121,7 +121,7 @@
     <string name="queue">播放佇列</string>
     <string name="source_setup_required">點按以完成設定</string>
     <string name="source_unreachable">目前無法訪問 · %1$s</string>
-    <string name="checking">æ­£åœ¨æª¢æŸ¥…</string>
+    <string name="checking">正在檢查…</string>
     <string name="failed">失敗</string>
     <string name="widget_square_label">正在播放 2×2</string>
     <string name="widget_wide_label">正在播放 4×2</string>
@@ -232,7 +232,7 @@
     <string name="hide_status_bar_in_player">在播放器中隱藏狀態列</string>
     <string name="hide_status_bar_in_player_subtitle">主播放器開啟時隱藏時鐘、電量和通知圖示</string>
     <string name="hide_song_status">隱藏歌曲狀態</string>
-    <string name="hide_song_status_subtitle">éš±è—ä¸»æ’­æ”¾å™¨ä¸­çš„“播放自”或“播放者”文字</string>
+    <string name="hide_song_status_subtitle">隱藏主播放器中的“播放自”或“播放者”文字</string>
     <string name="off">關閉</string>
     <string name="low">低</string>
     <string name="medium">中</string>
@@ -257,10 +257,10 @@
     <string name="beta">測試版</string>
     <string name="refresh_rate">重新整理率</string>
     <string name="high_performance_before_enabling">啟用前</string>
-    <string name="high_performance_battery_warning">請先將 Muse çš„é›»é‡ä½¿ç”¨è¨­å®šç‚º“不受限åˆ¶”。更高的重新整理率會消耗更多電量、CPU 和 GPU 資源，並可能使裝置發熱。</string>
+    <string name="high_performance_battery_warning">請先將 Muse 的電量使用設定為“不受限制”。更高的重新整理率會消耗更多電量、CPU 和 GPU 資源，並可能使裝置發熱。</string>
     <string name="open_battery_settings">開啟電量設定</string>
     <string name="enable_high_performance_title">要啟用高效能模式嗎？</string>
-    <string name="enable_high_performance_confirmation">僅當 Muse çš„é›»é‡ä½¿ç”¨è¨­å®šç‚º“不受限åˆ¶”時才啟用。裝置發熱或電量不足時，Android 仍可能限制重新整理率。</string>
+    <string name="enable_high_performance_confirmation">僅當 Muse 的電量使用設定為“不受限制”時才啟用。裝置發熱或電量不足時，Android 仍可能限制重新整理率。</string>
     <string name="enable">啟用</string>
     <string name="not_yet">暫不</string>
     <string name="activity">活動</string>
@@ -363,7 +363,7 @@
     <string name="who_can_see_it">誰可以看到</string>
     <string name="about_artist">關於這位藝人</string>
     <string name="about_album">關於這張專輯</string>
-    <string name="nothing_matches">é€™è£¡æ²’æœ‰èˆ‡“%1$s”匹配的內容</string>
+    <string name="nothing_matches">這裡沒有與“%1$s”匹配的內容</string>
     <string name="close_search">關閉搜尋</string>
     <string name="less">收起</string>
     <string name="song_count_with_minutes">%1$s，%2$d 分鐘</string>
@@ -444,7 +444,7 @@
     <string name="sharing_listens">正在分享你的收聽記錄</string>
     <string name="show_what_playing">顯示我正在播放的內容</string>
     <string name="signed_in_as">已登入為 %1$s</string>
-    <string name="signing_in">æ­£åœ¨ç™»å…¥…</string>
+    <string name="signing_in">正在登入…</string>
     <string name="sleep_timer">睡眠定時器</string>
     <string name="sleep_timer_custom">自訂</string>
     <string name="start_sleep_timer">開始計時</string>
@@ -464,7 +464,7 @@
     <string name="spdc_token">sp_dc 令牌</string>
     <string name="spotify_canvas_setup">Spotify Canvas 設定</string>
     <string name="spotify_canvas_setup_description">要使用 Spotify Canvas，請提供你的 Spotify sp_dc cookie。</string>
-    <string name="spotify_canvas_setup_steps">1. 在瀏覽器中登入 open.spotify.com。\n2. 開啟開發者工具，然後進å…¥“應用程å¼”和“Cookie”。\n3. 複製 sp_dc cookie 的值。\n4. 將其貼上到下方。</string>
+    <string name="spotify_canvas_setup_steps">1. 在瀏覽器中登入 open.spotify.com。\n2. 開啟開發者工具，然後進入“應用程式”和“Cookie”。\n3. 複製 sp_dc cookie 的值。\n4. 將其貼上到下方。</string>
     <string name="spotify_canvas_auto_hide">自動隱藏播放控制元件</string>
     <string name="spotify_canvas_auto_hide_subtitle">播放 Spotify Canvas 時，5 秒後收起半屏播放器</string>
     <string name="prioritize_spotify_canvas">優先使用 Spotify Canvas</string>
@@ -508,7 +508,7 @@
     <string name="lyrics_share_canvas">動態封面</string>
     <string name="lyrics_share_video">影片</string>
     <string name="lyrics_share_image">圖片</string>
-    <string name="lyrics_share_saving">æ­£åœ¨å„²å­˜…</string>
+    <string name="lyrics_share_saving">正在儲存…</string>
     <string name="lyrics_share_gradient">漸層</string>
     <string name="lyrics_share_show_logo">顯示 Muse 標誌</string>
     <string name="listening_shape">你的收聽規律</string>
@@ -589,7 +589,7 @@
     <string name="artist">藝人</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">你伺服器上的音樂</string>
-    <string name="webdav_not_configured">è«‹åœ¨“來源”ä¸­é€£ç·šä¼ºæœå™¨</string>
+    <string name="webdav_not_configured">請在“來源”中連線伺服器</string>
     <string name="webdav_empty">WebDAV 伺服器上沒有找到音訊檔案。請在設定中檢查 URL。</string>
     <string name="webdav_description">將 Muse 指向一個 WebDAV 音樂資料夾 — 你的 Nextcloud 音樂目錄或任何支援 WebDAV 的伺服器。</string>
     <string name="webdav_server_url">伺服器 URL</string>
@@ -606,8 +606,8 @@
     <string name="webdav_upload_summary">已上傳 %1$d · 已跳過 %2$d · 失敗 %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">共享資料夾中的音樂</string>
-    <string name="smb_not_configured">è«‹åœ¨“來源”ä¸­é€£ç·šå…±äº«</string>
-    <string name="smb_empty">SMB å…±äº«ä¸­æ²’æœ‰æ‰¾åˆ°éŸ³è¨Šæª”æ¡ˆã€‚è«‹åœ¨“來源”ä¸­æª¢æŸ¥ä¼ºæœå™¨ã€‚</string>
+    <string name="smb_not_configured">請在“來源”中連線共享</string>
+    <string name="smb_empty">SMB 共享中沒有找到音訊檔案。請在“來源”中檢查伺服器。</string>
     <string name="smb_description">將 Muse 指向一個共享音樂資料夾 — 支援 SMB 的 NAS 或 Windows 共享。</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">共享名稱，例如 Music</string>
@@ -623,8 +623,8 @@
     <string name="downloading">正在下載</string>
     <string name="delete_playlist">刪除播放列表</string>
     <string name="delete_download">刪除下載內容</string>
-    <string name="delete_playlist_confirmation">åˆªé™¤“%1$s”？再次點按以確認。</string>
-    <string name="delete_download_confirmation">å¾žæ­¤è£ç½®ä¸­ç§»é™¤“%1$s”？再次點按以確認。</string>
+    <string name="delete_playlist_confirmation">刪除“%1$s”？再次點按以確認。</string>
+    <string name="delete_download_confirmation">從此裝置中移除“%1$s”？再次點按以確認。</string>
     <string name="running">執行中</string>
     <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">未獲取</string>
@@ -678,7 +678,7 @@
     <string name="listen_together_server_online">線上 · %1$d 毫秒</string>
     <string name="listen_together_server_online_fallback">線上（預設備用）· %1$d 毫秒</string>
     <string name="listen_together_server_offline">目前無法連線</string>
-    <string name="listen_together_server_checking">æ­£åœ¨æª¢æŸ¥…</string>
+    <string name="listen_together_server_checking">正在檢查…</string>
     <string name="listen_together_server_unknown">點按以檢查</string>
     <string name="listen_together_custom_server">使用自己的伺服器</string>
     <string name="listen_together_custom_server_footer">留空則使用內建伺服器。如果你執行自己的副本，派對中的所有人都必須指向同一個。</string>
@@ -713,7 +713,7 @@
     <string name="listen_together_join_action">加入</string>
     <string name="listen_together_code_hint">六位字母或數字</string>
     <string name="listen_together_code">派對程式碼</string>
-    <string name="listen_together_code_footer">讀出來或發出去。字母 O 和 I 不會用到，所以“æ­”永遠是零。</string>
+    <string name="listen_together_code_footer">讀出來或發出去。字母 O 和 I 不會用到，所以“歐”永遠是零。</string>
     <string name="copy_code">複製程式碼</string>
     <string name="listen_together_share_text">在 Muse 上和我一起聽 — 派對程式碼 %1$s</string>
     <string name="listen_together_now_playing">正在播放</string>
@@ -728,8 +728,8 @@
     <string name="listen_together_create_action">建立派對</string>
     <string name="listen_together_join_existing">加入現有派對</string>
     <string name="listen_together_create_sheet_subtitle">選擇你的顯示方式，以及可加入的人數。</string>
-    <string name="listen_together_creating">æ­£åœ¨å»ºç«‹…</string>
-    <string name="listen_together_joining">æ­£åœ¨åŠ å…¥…</string>
+    <string name="listen_together_creating">正在建立…</string>
+    <string name="listen_together_joining">正在加入…</string>
     <string name="listen_together_full">此派對已滿</string>
     <string name="listen_together_join_question">加入 %1$s 的派對？</string>
     <string name="listen_together_join_question_unnamed">加入此派對？</string>
@@ -745,8 +745,8 @@
     <string name="listen_together_host_only_notice">只有主持人可以控制音樂</string>
     <string name="listen_together_leave">離開派對</string>
     <string name="listen_together_leave_subtitle">其他人繼續收聽</string>
-    <string name="listen_together_reconnecting">æ­£åœ¨é‡æ–°é€£ç·š…</string>
-    <string name="listen_together_syncing_clock">æ­£åœ¨æ ¡æº–æ™‚é˜…</string>
+    <string name="listen_together_reconnecting">正在重新連線…</string>
+    <string name="listen_together_syncing_clock">正在校準時鐘…</string>
     <string name="listen_together_in_sync">已同步 · 往返 %1$d 毫秒</string>
     <string name="listen_together_custom_server_dialog_title">加入自定義伺服器上的派對？</string>
     <string name="listen_together_custom_server_dialog_message">此派對託管在外部伺服器上：\n\n%1$s\n\n要切換派對伺服器並加入派對 %2$s 嗎？</string>
@@ -835,7 +835,7 @@
     <string name="convert_to_audio">轉換為音訊</string>
     <string name="convert_to_video">轉換為影片</string>
 
-    <string name="converting_to_audio">æ­£åœ¨è½‰æ›ç‚ºéŸ³è¨Š…</string>
+    <string name="converting_to_audio">正在轉換為音訊…</string>
 
     <string name="current_account">當前賬號</string>
 
@@ -900,7 +900,7 @@
     <string name="pipeline_loudness_gain">增益</string>
     <string name="pipeline_loudness_measured">測量值</string>
     <string name="pipeline_bit_exact">位元精確</string>
-    <string name="loudness_measuring">æ­£åœ¨æ¸¬é‡…</string>
+    <string name="loudness_measuring">正在測量…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -1270,7 +1270,7 @@
     <string name="source_downloads_on">允許下載</string>
     <string name="source_downloads_off">僅限線上播放</string>
     <string name="lossless_output_permission">檢查藍芽編解碼器</string>
-    <string name="lossless_output_permission_detail">å…è¨±“附近çš„è£ç½®”許可權，LDAC 或 LHDC 耳機即可解鎖僅限無損的外掛</string>
+    <string name="lossless_output_permission_detail">允許“附近的裝置”許可權，LDAC 或 LHDC 耳機即可解鎖僅限無損的外掛</string>
     <string name="cached_songs">已快取的歌曲</string>
     <string name="cached_songs_subtitle">歌曲快取中的 YouTube 和 JioSaavn 歌曲</string>
     <string name="cached_songs_empty">還沒有已快取的歌曲。你從 YouTube 或 JioSaavn 播放的歌曲會顯示在這裡。</string>
@@ -1288,7 +1288,7 @@
     <string name="import_spotify_subtitle">從播放列表連結</string>
     <string name="local_playlist_subtitle">%1$d 首歌曲 · 本裝置上</string>
     <string name="lossless_output_permission_denied">附近裝置許可權未開啟</string>
-    <string name="lossless_output_permission_denied_detail">é»žæŒ‰ä»¥é–‹å•Ÿè¨­å®šä¸¦å…è¨±ã€Œé™„è¿‘è£ç½®ã€——沒有它就無法讀取你的藍芽編解碼器</string>
+    <string name="lossless_output_permission_denied_detail">點按以開啟設定並允許「附近裝置」——沒有它就無法讀取你的藍芽編解碼器</string>
     <string name="recent_album">最近的專輯</string>
     <string name="recent_ep">最近的 EP</string>
     <string name="recent_single">最近的單曲</string>
@@ -1300,13 +1300,13 @@
     <string name="spotify_import_button">匯入</string>
     <string name="spotify_import_description">貼上公開播放列表連結。歌曲將在 YouTube Music 上匹配。</string>
     <string name="spotify_import_description_local">貼上公開播放列表連結。歌曲將在 YouTube Music 上匹配並儲存到本裝置。</string>
-    <string name="spotify_import_done">å·²åŒ¯å…¥“%1$s”</string>
+    <string name="spotify_import_done">已匯入“%1$s”</string>
     <string name="spotify_import_empty_playlist">此播放列表中沒有歌曲</string>
     <string name="spotify_import_failed">無法匯入播放列表：%1$s</string>
-    <string name="spotify_import_fetching">正在讀取 Spotify æ’­æ”¾åˆ—è¡¨…</string>
+    <string name="spotify_import_fetching">正在讀取 Spotify 播放列表…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">這不是 Spotify 播放列表連結。</string>
-    <string name="spotify_import_local_fallback">無法在 YouTube Music 上建立，å› æ­¤“%1$s”已儲存到本裝置。</string>
+    <string name="spotify_import_local_fallback">無法在 YouTube Music 上建立，因此“%1$s”已儲存到本裝置。</string>
     <string name="spotify_import_matching">正在匹配歌曲 %1$d / %2$d</string>
     <string name="spotify_import_none">這些歌曲都未在 YouTube Music 上找到。</string>
     <string name="spotify_import_title">匯入 Spotify 播放列表</string>
@@ -1374,7 +1374,7 @@
     <string name="remove_from_history">從歷史記錄中移除</string>
     <string name="remove_from_history_failed">無法從歷史記錄中移除</string>
     <string name="addon_blocked_title">無法播放這首歌</string>
-    <string name="addon_blocked_quality">%1$s 下的音訊質量設為%2$s。來自 %3$s çš„æ­Œæ›²åƒ…ä»¥ç„¡ææ’­æ”¾——請在 設定 → 音訊質量 中變更後再播放。</string>
+    <string name="addon_blocked_quality">%1$s 下的音訊質量設為%2$s。來自 %3$s 的歌曲僅以無損播放——請在 設定 → 音訊質量 中變更後再播放。</string>
     <string name="download_addon_left_out_title">正在下載（不使用 %1$s）</string>
     <string name="download_addon_not_allowed">%1$s 不允許下載，因此你的歌曲將從其他來源儲存。</string>
     <string name="download_addon_needs_lossless_output">%1$s 僅在連接有線、USB 或 LDAC 等級耳機時提供音樂。在連接此類耳機前，下載會略過它，因此你的歌曲將從其他來源儲存。</string>
@@ -1448,7 +1448,7 @@
     <string name="drive_restore_connect_first">請先連結 Google 帳戶</string>
     <string name="drive_restore_action">還原</string>
     <string name="drive_disconnect_confirm_title">要中斷 Google 雲端硬碟連結嗎？</string>
-    <string name="drive_backup_restoring">æ­£åœ¨é‚„åŽŸ…</string>
+    <string name="drive_backup_restoring">正在還原…</string>
     <string name="drive_frequency_daily">每天</string>
     <string name="drive_frequency_weekly">每週</string>
     <string name="drive_frequency_monthly">每月</string>
@@ -1459,7 +1459,7 @@
     <string name="drive_choose_device_subtitle">以新裝置身分備份，或還原為雲端硬碟中已有的裝置</string>
     <string name="drive_device_not_set">選擇裝置</string>
     <string name="drive_device_synced">同步於 %1$s</string>
-    <string name="drive_devices_checking">æ­£åœ¨å°‹æ‰¾è£ç½®…</string>
+    <string name="drive_devices_checking">正在尋找裝置…</string>
     <string name="drive_devices_failed">無法載入裝置：%1$s</string>
     <string name="drive_devices_footer">所有裝置的收聽記錄會在 Replay 中加總。輕觸裝置即可刪除其備份。</string>
     <string name="drive_devices_header">裝置</string>
@@ -1485,7 +1485,7 @@
     <string name="drive_sync_failed">同步失敗：%1$s</string>
     <string name="drive_sync_last">上次同步</string>
     <string name="drive_sync_now">立即同步</string>
-    <string name="drive_sync_preparing">æ­£åœ¨æº–å‚™åŒæ­¥…</string>
+    <string name="drive_sync_preparing">正在準備同步…</string>
     <string name="drive_sync_uploading">正在上傳第 %1$d 個月，共 %2$d 個月</string>
     <string name="drive_this_phone">這支手機</string>
     <string name="drive_this_phone_header">這支手機</string>
@@ -1503,7 +1503,7 @@
     <string name="show_best_part">精彩片段按鈕</string>
     <string name="show_best_part_subtitle">封面上的按鈕，可跳到歌曲中最常被重播的部分</string>
     <string name="replay_year_open">開啟你的 %1$s 年度回顧</string>
-    <string name="replay_year_building">æ­£åœ¨æ•´ç†ä½ çš„å¹´åº¦å›žé¡§…</string>
+    <string name="replay_year_building">正在整理你的年度回顧…</string>
     <string name="replay_year_opener_start">你在 Muse 的</string>
     <string name="replay_year_opener_end">年</string>
     <string name="replay_year_opener_detail">一起回顧你聽過的音樂吧。</string>
@@ -1530,10 +1530,10 @@
     <string name="replay_year_all_day">全天候</string>
     <string name="replay_year_all_day_detail">無論早上、中午或晚上，總有音樂在播放。</string>
     <string name="replay_year_genres_start">你今年的聲音</string>
-    <string name="replay_year_artist_start">ä½ ä»Šå¹´æœ€å¸¸è½çš„è—äººæ˜¯…</string>
+    <string name="replay_year_artist_start">你今年最常聽的藝人是…</string>
     <string name="replay_year_minutes_together">一起度過 %1$s 分鐘</string>
     <string name="replay_year_top_artists">你的熱門藝人</string>
-    <string name="replay_year_song_start">é‚„æœ‰ä½ çš„å¹´åº¦æ­Œæ›²…</string>
+    <string name="replay_year_song_start">還有你的年度歌曲…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">播放 %1$s 次</item>
     </plurals>

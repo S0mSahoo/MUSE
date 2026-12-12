@@ -83,7 +83,7 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">הספק הנוכחי</string>
-    <string name="lyrics_provider_fetching">מביא ×ž×™×œ×™×…</string>
+    <string name="lyrics_provider_fetching">מביא מילים…</string>
     <string name="lyrics_provider_found">נמצאו מילים · הקישו לשימוש</string>
     <string name="lyrics_provider_not_fetched">הקישו כדי להביא</string>
     <string name="lyrics_provider_not_found">לא נמצאו מילים</string>
@@ -114,7 +114,7 @@
     <string name="repeat_off">חזרה כבויה</string>
     <string name="repeat_one">חזור על אחד</string>
     <string name="romanize_lyrics">תעתיק לטיני למילים</string>
-    <string name="romanizing_lyrics">מתעתק את ×”×ž×™×œ×™×…</string>
+    <string name="romanizing_lyrics">מתעתק את המילים…</string>
     <string name="show_original_lyrics">הצג מילים מקוריות</string>
     <string name="shuffle_off">ערבוב כבוי</string>
     <string name="shuffle_on">ערבוב מופעל</string>
