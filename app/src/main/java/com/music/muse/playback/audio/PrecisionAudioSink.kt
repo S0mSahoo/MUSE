@@ -775,9 +775,8 @@ class PrecisionAudioSink(
     }
 
     /**
-     * Observes the audible, post-DSP PCM block for a lightweight live visualizer.
-     * A pair of one-pole low-pass filters split bass, midrange and treble energy.
-     * This is deliberately a read-only side path: no sample is changed, buffered,
+     * Observes audible post-DSP PCM for the waveform and optional fluid rhythm
+     * analyser. Both are read-only side paths: no sample is changed, buffered,
      * or delayed, and the exclusive bit-perfect sink never reaches this method.
      */
     private fun publishLiveAudioBands(block: AudioBlock, presentationTimeUs: Long) {
