@@ -1,5 +1,6 @@
 package com.music.muse.ui.player
 
+import android.os.Build
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
@@ -1172,6 +1173,11 @@ fun NowPlayingScreen(
     // Both meshes follow a playing clip's colours. The blurred still cover has
     // nothing to re-tint, and each read is a GPU readback.
     val tintsOffClip = playerTheme != PlayerTheme.SIMPLE
+    // Keep the existing artwork mesh as a ready fallback while the small
+    // software texture loads, and on devices without Android 13 AGSL.
+    val fluidArtworkBitmap = rememberFluidArtworkBitmap(
+        remoteArt.takeIf { playerTheme == PlayerTheme.FLUID && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU },
+    )
     // How often those colours are re-read — see CanvasArtworkPlayer's
     // refreshFrameEveryMs.
     val meshRefreshMs = MESH_REFRESH_MS.takeIf { tintsOffClip }
@@ -2741,7 +2747,8 @@ fun NowPlayingScreen(
                 // have no sleeve for a mesh to carry on from.
                 val legacyMeshBackdrop = !tabletArtworkBackdrop && !spotifyCanvasPresentation &&
                     playerTheme == PlayerTheme.LEGACY
-                val artworkMeshBackdrop = !tabletArtworkBackdrop && playerTheme == PlayerTheme.DEFAULT
+                val artworkMeshBackdrop = !tabletArtworkBackdrop &&
+                    (playerTheme == PlayerTheme.DEFAULT || playerTheme == PlayerTheme.FLUID)
                 val fullArtworkBackdropAlpha by animateFloatAsState(
                     targetValue = if (
                         !legacyMeshBackdrop &&
@@ -2814,6 +2821,20 @@ fun NowPlayingScreen(
                             alpha = {
                                 if (spotifyCanvasPresentation || fullArtworkBackdropAlpha >= 1f) 0f else 1f
                             },
+                        )
+                    }
+                    // The fluid shader is an optional top layer over the existing
+                    // artwork mesh. The mesh remains visible until its texture is
+                    // ready and is the fallback on pre-Android-13 devices.
+                    if (
+                        playerTheme == PlayerTheme.FLUID &&
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        fluidArtworkBitmap != null
+                    ) {
+                        BeatSyncFluidArtworkLayer(
+                            artwork = fluidArtworkBitmap,
+                            isPlaying = isPlaying,
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                     fullArtworkBlurContent(
