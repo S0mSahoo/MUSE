@@ -6,15 +6,15 @@
     <string name="download_channel_description">Utwory sÄ… zapisywane do folderu Muzyka</string>
     <string name="download_notification_title">Pobieranie</string>
     <string name="download_notification_starting">Rozpoczynanie</string>
-    <string name="download_notification_queued">%1$s Â· %2$d jeszcze w kolejce</string>
+    <string name="download_notification_queued">%1$s · %2$d jeszcze w kolejce</string>
     <string name="upload_channel_name">PrzesyÅ‚anie</string>
-    <string name="upload_channel_description">Utwory wysyÅ‚ane na twÃ³j serwer WebDAV</string>
+    <string name="upload_channel_description">Utwory wysyÅ‚ane na twój serwer WebDAV</string>
     <string name="upload_notification_title">PrzesyÅ‚anie</string>
-    <string name="upload_notification_queued">%1$s Â· jeszcze %2$d w kolejce</string>
+    <string name="upload_notification_queued">%1$s · jeszcze %2$d w kolejce</string>
     <plurals name="uploading_song_count">
         <item quantity="one">PrzesyÅ‚anie %1$d utworu</item>
-        <item quantity="few">PrzesyÅ‚anie %1$d utworÃ³w</item>
-        <item quantity="many">PrzesyÅ‚anie %1$d utworÃ³w</item>
+        <item quantity="few">PrzesyÅ‚anie %1$d utworów</item>
+        <item quantity="many">PrzesyÅ‚anie %1$d utworów</item>
         <item quantity="other">PrzesyÅ‚anie %1$d utworu</item>
     </plurals>
     <string name="cancel">Anuluj</string>
@@ -26,8 +26,8 @@
     <string name="clear_search">WyczyÅ›Ä‡ wyszukiwanie</string>
     <string name="library">Biblioteka</string>
     <string name="radio">Radio</string>
-    <string name="home">GÅ‚Ã³wna</string>
-    <string name="play">OdtwÃ³rz</string>
+    <string name="home">GÅ‚ówna</string>
+    <string name="play">Odtwórz</string>
     <string name="explore">Odkrywaj</string>
     <string name="listen_now">PosÅ‚uchaj teraz</string>
     <string name="downloads">Pobrane</string>
@@ -42,7 +42,7 @@
     <string name="sign_out">Wyloguj</string>
     <string name="signed_in">Zalogowano</string>
     <string name="not_signed_in">Nie zalogowano</string>
-    <string name="retry">SprÃ³buj ponownie</string>
+    <string name="retry">Spróbuj ponownie</string>
     <string name="shuffle">Losowo</string>
     <string name="more">WiÄ™cej</string>
     <string name="add_to_playlist">Dodaj do playlisty</string>
@@ -58,39 +58,39 @@
     </plurals>
     <plurals name="artist_count">
         <item quantity="one">%1$d artysta</item>
-        <item quantity="other">%1$d artystÃ³w</item>
+        <item quantity="other">%1$d artystów</item>
     </plurals>
     <plurals name="album_count">
         <item quantity="one">%1$d album</item>
-        <item quantity="other">%1$d albumÃ³w</item>
+        <item quantity="other">%1$d albumów</item>
     </plurals>
     <string name="songs">Piosenki</string>
     <string name="artists">ArtyÅ›ci</string>
     <string name="albums">Albumy</string>
-    <string name="no_album_metadata">Å»aden z tych utworÃ³w nie informuje z jakiego albumu pochodzi.</string>
-    <string name="search_empty">Szukaj milionÃ³w utworÃ³w na YouTube Music.</string>
+    <string name="no_album_metadata">Å»aden z tych utworów nie informuje z jakiego albumu pochodzi.</string>
+    <string name="search_empty">Szukaj milionów utworów na YouTube Music.</string>
     <string name="recent_searches">Ostatnie wyszukiwania</string>
     <string name="clear">WyczyÅ›Ä‡</string>
     <string name="search_hint">ArtyÅ›ci, Piosenki, Teksty i wiÄ™cej</string>
-    <string name="recent_search_edit">Edytuj â€œ%1$sâ€</string>
-    <string name="recent_search_remove">UsuÅ„ â€œ%1$sâ€ z ostatnich wyszukiwaÅ„</string>
+    <string name="recent_search_edit">Edytuj “%1$s”</string>
+    <string name="recent_search_remove">UsuÅ„ “%1$s” z ostatnich wyszukiwaÅ„</string>
     <string name="storage_required_save">Wymagany dostÄ™p do pamiÄ™ci, aby zapisaÄ‡ piosenki</string>
-    <string name="storage_required_read">Wymagane uprawnienia do odczytu plikÃ³w audio na urzÄ…dzeniu</string>
-    <string name="sharing_coming_soon">UdostÄ™pnianie juÅ¼ wkrÃ³tce</string>
+    <string name="storage_required_read">Wymagane uprawnienia do odczytu plików audio na urzÄ…dzeniu</string>
+    <string name="sharing_coming_soon">UdostÄ™pnianie juÅ¼ wkrótce</string>
     <string name="already_downloaded">JuÅ¼ pobrane</string>
     <plurals name="downloading_song_count">
         <item quantity="one">Pobieranie %1$d piosenki</item>
         <item quantity="other">Pobieranie %1$d piosenek</item>
     </plurals>
-    <string name="source">Å¹rÃ³dÅ‚a</string>
+    <string name="source">Å¹ródÅ‚a</string>
     <string name="lossless_audio">Bezstratna jakoÅ›Ä‡ dÅºwiÄ™ku</string>
     <string name="prefer_lossless">Preferuj bezstratnÄ… jakoÅ›Ä‡ dÅºwiÄ™ku</string>
-    <string name="lossless_source_subtitle">FLAC i ALAC prosto ze ÅºrÃ³dÅ‚a</string>
+    <string name="lossless_source_subtitle">FLAC i ALAC prosto ze ÅºródÅ‚a</string>
     <string name="overridden">Nadpisano</string>
-    <string name="add_module_source">Dodaj ÅºrÃ³dÅ‚o moduÅ‚u</string>
-    <string name="remove_source">UsuÅ„ to ÅºrÃ³dÅ‚o</string>
+    <string name="add_module_source">Dodaj ÅºródÅ‚o moduÅ‚u</string>
+    <string name="remove_source">UsuÅ„ to ÅºródÅ‚o</string>
     <string name="test">Test</string>
-    <string name="testing">Testowanieâ€¦</string>
+    <string name="testing">Testowanie…</string>
     <string name="connected">PoÅ‚Ä…czono</string>
     <string name="account_integrations">Konto i integracje</string>
     <string name="youtube_premium_audio">DÅºwiÄ™k YouTube Premium</string>
@@ -111,28 +111,28 @@
     <string name="update_available">DostÄ™pna aktualizacja: v%1$s</string>
     <string name="software_update">Aktualizacja oprogramowania</string>
     <string name="update_available_body">Muse %1$s jest dostÄ™pny do pobrania.</string>
-    <string name="update_downloading_body">Pobieranie Muse %1$sâ€¦</string>
+    <string name="update_downloading_body">Pobieranie Muse %1$s…</string>
     <string name="update_ready_body">Muse %1$s jest gotowy do zainstalowania.</string>
     <string name="update_failed_body">Nie udaÅ‚o siÄ™ pobraÄ‡ Muse %1$s.</string>
     <string name="download_now">Pobierz teraz</string>
     <string name="install_now">Zainstaluj teraz</string>
-    <string name="later">PÃ³Åºniej</string>
-    <string name="remind_me_later">Przypomnij mi pÃ³Åºniej</string>
-    <string name="try_again">SprÃ³buj ponownie</string>
-    <string name="open_releases_page">OtwÃ³rz stronÄ™ wydaÅ„</string>
+    <string name="later">Później</string>
+    <string name="remind_me_later">Przypomnij mi później</string>
+    <string name="try_again">Spróbuj ponownie</string>
+    <string name="open_releases_page">Otwórz stronÄ™ wydaÅ„</string>
     <string name="whats_new">Co nowego</string>
-    <string name="log_copied">Logi zostaÅ‚y skopiowane Â· %1$d lines</string>
+    <string name="log_copied">Logi zostaÅ‚y skopiowane · %1$d lines</string>
     <string name="sign_in_youtube_music">Zaloguj siÄ™ do YouTube Music</string>
     <string name="sign_in_discord">Zaloguj siÄ™ do Discorda</string>
     <string name="personalized_recommendations">Otrzymuj spersonalizowane rekomendacje</string>
     <string name="play_next">Odtwarzaj dalej</string>
     <string name="queue">Kolejka</string>
     <string name="source_setup_required">Dotknij, aby zakoÅ„czyÄ‡ konfiguracjÄ™</string>
-    <string name="source_unreachable">Nie moÅ¼na siÄ™ teraz poÅ‚Ä…czyÄ‡ Â· %1$s</string>
-    <string name="checking">Sprawdzanieâ€¦</string>
+    <string name="source_unreachable">Nie moÅ¼na siÄ™ teraz poÅ‚Ä…czyÄ‡ · %1$s</string>
+    <string name="checking">Sprawdzanie…</string>
     <string name="failed">BÅ‚Ä…d</string>
-    <string name="widget_square_label">Now playing 2Ã—2</string>
-    <string name="widget_wide_label">Now playing 4Ã—2</string>
+    <string name="widget_square_label">Now playing 2×2</string>
+    <string name="widget_wide_label">Now playing 4×2</string>
     <string name="widget_square_description">OkÅ‚adka albumu z kontrolkami odtwarzania, w kwadracie.</string>
     <string name="widget_wide_description">OkÅ‚adka albumu z utworem i kontrolkami odtwarzania, na peÅ‚nÄ… szerokoÅ›Ä‡.</string>
     <string name="widget_play">Graj</string>
@@ -144,15 +144,15 @@
     <string name="widget_open_muse">Open Muse</string>
     <string name="widget_preview_title">TytuÅ‚ utworu</string>
     <string name="widget_preview_artist">Artysta</string>
-    <string name="widget_pill_label">Now playing 4Ã—1</string>
-    <string name="widget_pill_description">UtwÃ³r z polubieniem, losowaniem i kontrolkami odtwarzania w jednym wierszu.</string>
+    <string name="widget_pill_label">Now playing 4×1</string>
+    <string name="widget_pill_description">Utwór z polubieniem, losowaniem i kontrolkami odtwarzania w jednym wierszu.</string>
     <string name="widget_preview_pill">TytuÅ‚ utworu - Artysta</string>
     <string name="download_quality">JakoÅ›Ä‡ pobierania</string>
     <string name="download_wifi_only">Pobieraj tylko przez Wi-Fi</string>
     <string name="spatial_audio">DÅºwiÄ™k przestrzenny</string>
-    <string name="spatial_audio_subtitle">WiÄ™ksza immersja dziÄ™ki poszerzeniu utworÃ³w stereo</string>
-    <string name="spatial_audio_atmos_subtitle">Wstrzymane dla tego utworu â€“ Dolby Atmos juÅ¼ jest przestrzenny</string>
-    <string name="animated_cover_cellular">Odtwarzaj animowanÄ… okÅ‚adkÄ™ w sieci komÃ³rkowej</string>
+    <string name="spatial_audio_subtitle">WiÄ™ksza immersja dziÄ™ki poszerzeniu utworów stereo</string>
+    <string name="spatial_audio_atmos_subtitle">Wstrzymane dla tego utworu – Dolby Atmos juÅ¼ jest przestrzenny</string>
+    <string name="animated_cover_cellular">Odtwarzaj animowanÄ… okÅ‚adkÄ™ w sieci komórkowej</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">Twoje top utwory, artyÅ›ci, albumy i gatunki</string>
     <string name="work_out_genres">Gatunki do Ä‡wiczeÅ„</string>
@@ -192,10 +192,10 @@
     <string name="appearance">WyglÄ…d</string>
     <string name="storage">PamiÄ™Ä‡ masowa</string>
     <string name="your_data">Kopia zapasowa i przywracanie</string>
-    <string name="miscellaneous">RÃ³Å¼ne</string>
+    <string name="miscellaneous">Różne</string>
     <string name="lossless_hq_audio">Lossless / HQ Audio</string>
     <string name="on_wifi">Na Wi-Fi</string>
-    <string name="on_mobile_data">Na danych komÃ³rkowych</string>
+    <string name="on_mobile_data">Na danych komórkowych</string>
     <string name="in_use">W uÅ¼yciu</string>
     <string name="blocking">Blokowanie</string>
     <string name="crossfade">Crossfade</string>
@@ -207,11 +207,11 @@
     <string name="skip_silence_float_subtitle">NiedostÄ™pne przy 32-bitowym wyjÅ›ciu float</string>
     <string name="equalizer">Equalizer</string>
     <string name="equalizer_subtitle">Panel systemowy Twojego urzÄ…dzenia</string>
-    <string name="show_nerd_stats">PokaÅ¼ statystyki dla nerdÃ³w</string>
+    <string name="show_nerd_stats">PokaÅ¼ statystyki dla nerdów</string>
     <string name="show_nerd_stats_subtitle">Kodek, bitrate i sample rate na odtwarzaczu</string>
     <string name="theme">Motyw</string>
     <string name="reduce_animation">Zmniejsz animacjÄ™</string>
-    <string name="reduce_animation_subtitle">Zatrzymuje gradient gÅ‚Ã³wnego odtwarzacza zamiast dryfowania</string>
+    <string name="reduce_animation_subtitle">Zatrzymuje gradient gÅ‚ównego odtwarzacza zamiast dryfowania</string>
     <string name="reduce_dynamic_blur">Zmniejsz rozmycie dynamiczne</string>
     <string name="reduce_dynamic_blur_subtitle">ZastÄ™puje matowe szkÅ‚o jednolitymi wypeÅ‚nieniami w caÅ‚ej aplikacji</string>
     <string name="disable_blend_effects">WyÅ‚Ä…cz efekty mieszania</string>
@@ -220,22 +220,22 @@
     <string name="animated_cover_art">Animowana okÅ‚adka</string>
     <string name="synced_lyrics">Zsynchronizowany tekst</string>
     <string name="synced_lyrics_subtitle">PodÅ›wietla sÅ‚owa na odtwarzaczu w miarÄ™ ich Å›piewania</string>
-    <string name="lyrics_sources">Å¹rÃ³dÅ‚a tekstÃ³w</string>
-    <string name="song_cache_limit">Limit pamiÄ™ci podrÄ™cznej utworÃ³w</string>
-    <string name="clear_song_cache">WyczyÅ›Ä‡ pamiÄ™Ä‡ podrÄ™cznÄ… utworÃ³w</string>
+    <string name="lyrics_sources">Å¹ródÅ‚a tekstów</string>
+    <string name="song_cache_limit">Limit pamiÄ™ci podrÄ™cznej utworów</string>
+    <string name="clear_song_cache">WyczyÅ›Ä‡ pamiÄ™Ä‡ podrÄ™cznÄ… utworów</string>
     <string name="clear_song_cache_subtitle">Zwalnia miejsce zajmowane przez pobrane pliki audio</string>
-    <string name="clear_image_cache">WyczyÅ›Ä‡ pamiÄ™Ä‡ podrÄ™cznÄ… obrazÃ³w</string>
-    <string name="clear_image_cache_subtitle">Zwalnia miejsce zajmowane przez okÅ‚adki albumÃ³w</string>
+    <string name="clear_image_cache">WyczyÅ›Ä‡ pamiÄ™Ä‡ podrÄ™cznÄ… obrazów</string>
+    <string name="clear_image_cache_subtitle">Zwalnia miejsce zajmowane przez okÅ‚adki albumów</string>
     <string name="play_next_on_swipe">Graj nastÄ™pny po przesuniÄ™ciu</string>
-    <string name="dont_repeat_songs">Nie powtarzaj utworÃ³w w bieÅ¼Ä…cej sesji</string>
+    <string name="dont_repeat_songs">Nie powtarzaj utworów w bieÅ¼Ä…cej sesji</string>
     <string name="stop_music_on_close">Zatrzymaj muzykÄ™ po wyjÅ›ciu z ostatnich</string>
     <string name="stop_music_on_close_subtitle">Zatrzymuje odtwarzanie po usuniÄ™ciu z listy ostatnich aplikacji</string>
     <string name="hide_volume_bar">Ukryj pasek gÅ‚oÅ›noÅ›ci</string>
-    <string name="hide_volume_bar_subtitle">Usuwa suwak gÅ‚oÅ›noÅ›ci z gÅ‚Ã³wnego odtwarzacza</string>
+    <string name="hide_volume_bar_subtitle">Usuwa suwak gÅ‚oÅ›noÅ›ci z gÅ‚ównego odtwarzacza</string>
     <string name="hide_status_bar_in_player">Ukryj pasek stanu w odtwarzaczu</string>
-    <string name="hide_status_bar_in_player_subtitle">Ukrywa zegar, bateriÄ™ i ikony powiadomieÅ„, gdy gÅ‚Ã³wny odtwarzacz jest otwarty</string>
+    <string name="hide_status_bar_in_player_subtitle">Ukrywa zegar, bateriÄ™ i ikony powiadomieÅ„, gdy gÅ‚ówny odtwarzacz jest otwarty</string>
     <string name="hide_song_status">Ukryj status utworu</string>
-    <string name="hide_song_status_subtitle">Ukrywa tekst â€žOdtwarzane zâ€ lub â€žOdtwarzane przezâ€ w gÅ‚Ã³wnym odtwarzaczu</string>
+    <string name="hide_song_status_subtitle">Ukrywa tekst „Odtwarzane z” lub „Odtwarzane przez” w gÅ‚ównym odtwarzaczu</string>
     <string name="off">WyÅ‚Ä…czone</string>
     <string name="low">Niskie</string>
     <string name="medium">Åšrednie</string>
@@ -247,12 +247,12 @@
     <string name="dark">Ciemny</string>
     <string name="full_screen_cover_art_subtitle">WyÅ›wietla okÅ‚adkÄ™ na caÅ‚ym ekranie odtwarzacza zamiast kwadratowej okÅ‚adki</string>
     <string name="full_screen_detail_cover">PeÅ‚noekranowa okÅ‚adka albumu/playlisty</string>
-    <string name="full_screen_detail_cover_subtitle">WyÅ›wietla okÅ‚adki albumÃ³w i playlist do krawÄ™dzi strony zamiast w ramce</string>
-    <string name="animated_cover_art_subtitle">Odtwarza animowanÄ… okÅ‚adkÄ™ dostÄ™pnÄ… w niektÃ³rych wydaniach zamiast statycznej</string>
-    <string name="dont_repeat_songs_subtitle">AutoPlay nie zaproponuje utworu, ktÃ³ry zostaÅ‚ juÅ¼ odtworzony lub zaproponowany w tej sesji</string>
-    <string name="download_quality_subtitle">%1$s na utwÃ³r, niezaleÅ¼nie od poÅ‚Ä…czenia</string>
+    <string name="full_screen_detail_cover_subtitle">WyÅ›wietla okÅ‚adki albumów i playlist do krawÄ™dzi strony zamiast w ramce</string>
+    <string name="animated_cover_art_subtitle">Odtwarza animowanÄ… okÅ‚adkÄ™ dostÄ™pnÄ… w niektórych wydaniach zamiast statycznej</string>
+    <string name="dont_repeat_songs_subtitle">AutoPlay nie zaproponuje utworu, który zostaÅ‚ juÅ¼ odtworzony lub zaproponowany w tej sesji</string>
+    <string name="download_quality_subtitle">%1$s na utwór, niezaleÅ¼nie od poÅ‚Ä…czenia</string>
     <string name="filter_non_music_audio">Filtruj dÅºwiÄ™k inny niÅ¼ muzyka</string>
-    <string name="filter_non_music_audio_subtitle">Ukrywa klipy krÃ³tsze niÅ¼ 30 sekund, pliki WAV, notatki gÅ‚osowe, nagrania i dÅºwiÄ™ki systemowe</string>
+    <string name="filter_non_music_audio_subtitle">Ukrywa klipy krótsze niÅ¼ 30 sekund, pliki WAV, notatki gÅ‚osowe, nagrania i dÅºwiÄ™ki systemowe</string>
     <string name="performance">WydajnoÅ›Ä‡</string>
     <string name="high_performance_mode">Tryb wysokiej wydajnoÅ›ci</string>
     <string name="high_performance_subtitle">UÅ¼ywa peÅ‚nych animacji i rozmycia oraz Å¼Ä…da wyÅ¼szej czÄ™stotliwoÅ›ci odÅ›wieÅ¼ania ekranu</string>
@@ -261,7 +261,7 @@
     <string name="refresh_rate">CzÄ™stotliwoÅ›Ä‡ odÅ›wieÅ¼ania</string>
     <string name="high_performance_before_enabling">Przed wÅ‚Ä…czeniem</string>
     <string name="high_performance_battery_warning">Najpierw ustaw uÅ¼ycie baterii przez Muse na Bez ograniczeÅ„. WyÅ¼sze czÄ™stotliwoÅ›ci odÅ›wieÅ¼ania zuÅ¼ywajÄ… wiÄ™cej baterii, procesora i ukÅ‚adu graficznego oraz mogÄ… nagrzewaÄ‡ urzÄ…dzenie.</string>
-    <string name="open_battery_settings">OtwÃ³rz ustawienia baterii</string>
+    <string name="open_battery_settings">Otwórz ustawienia baterii</string>
     <string name="enable_high_performance_title">WÅ‚Ä…czyÄ‡ tryb wysokiej wydajnoÅ›ci?</string>
     <string name="enable_high_performance_confirmation">WÅ‚Ä…cz tylko wtedy, gdy uÅ¼ycie baterii przez Muse jest ustawione na Bez ograniczeÅ„. Android nadal moÅ¼e ograniczyÄ‡ czÄ™stotliwoÅ›Ä‡ odÅ›wieÅ¼ania, gdy urzÄ…dzenie jest gorÄ…ce lub ma maÅ‚o energii.</string>
     <string name="enable">WÅ‚Ä…cz</string>
@@ -278,7 +278,7 @@
     <string name="always_on">Zawsze wÅ‚Ä…czone</string>
     <string name="api_token">Token API</string>
     <string name="audio_quality_connection">Gdy poÅ‚Ä…czono przez %1$s</string>
-    <string name="back_in_future_version">PowrÃ³ci w przyszÅ‚ej wersji</string>
+    <string name="back_in_future_version">Powróci w przyszÅ‚ej wersji</string>
     <string name="buttons">Przyciski</string>
     <string name="clear_name">WyczyÅ›Ä‡ nazwÄ™</string>
     <string name="connect_account_first">Najpierw poÅ‚Ä…cz konto</string>
@@ -286,7 +286,7 @@
     <string name="copy_log">Kopiuj log</string>
     <string name="couldnt_find">Nie znaleziono %1$s</string>
     <string name="couldnt_open_link">Nie udaÅ‚o siÄ™ otworzyÄ‡ tego linku</string>
-    <string name="create_playlist">UtwÃ³rz playlistÄ™</string>
+    <string name="create_playlist">Utwórz playlistÄ™</string>
     <string name="customize_card">Dostosuj kartÄ™</string>
     <string name="customize_card_subtitle">Status, treÅ›Ä‡ i oba przyciski</string>
     <string name="delete">UsuÅ„</string>
@@ -294,19 +294,19 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Konto Discord</string>
     <string name="discord_button_variables">{song_name}, {artist_name} i {album_name} sÄ… zastÄ™powane obecnym utworem.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name} i {album_name} sÄ… zastÄ™powane utworem. Pierwszy przycisk otwiera utwÃ³r w YouTube Music, a drugi otwiera ten projekt.</string>
-    <string name="discord_presence_footer">Karta aktualizuje siÄ™, gdy zmieni siÄ™ utwÃ³r, pozycja lub stan odtwarzania. Znika, gdy odtwarzanie siÄ™ zatrzyma.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name} i {album_name} sÄ… zastÄ™powane utworem. Pierwszy przycisk otwiera utwór w YouTube Music, a drugi otwiera ten projekt.</string>
+    <string name="discord_presence_footer">Karta aktualizuje siÄ™, gdy zmieni siÄ™ utwór, pozycja lub stan odtwarzania. Znika, gdy odtwarzanie siÄ™ zatrzyma.</string>
     <string name="discord_show_audio_quality">PokaÅ¼ jakoÅ›Ä‡ dÅºwiÄ™ku</string>
     <string name="discord_show_audio_quality_subtitle">Parametry Hi-Res, bezstratne i Dolby na karcie statusu</string>
     <string name="discord_sign_in_footer">Logowanie otwiera stronÄ™ logowania Discord. Nic nie jest wpisywane do Muse.</string>
     <string name="discord_token">Token Discord</string>
     <string name="discord_token_description">Wklej token swojego konta Discord. Pozostaje on zaszyfrowany na tym urzÄ…dzeniu i jest wysyÅ‚any tylko do Discorda.</string>
     <string name="discord_token_rejected">Discord odrzuciÅ‚ ten token.</string>
-    <string name="discord_token_warning">Discord nie oferuje API, ktÃ³re pozwala aplikacjom na ustawianie statusu aktywnoÅ›ci, wiÄ™c ta funkcja loguje siÄ™ na twoje konto i uÅ¼ywa protokoÅ‚u Discorda. TwÃ³j token pozostaje zaszyfrowany na tym urzÄ…dzeniu i jest wysyÅ‚any tylko do Discorda. Daje dostÄ™p do caÅ‚ego konta, a automatyzacja konta narusza regulamin Discorda. UÅ¼ywaj tylko jeÅ›li akceptujesz to ryzyko.</string>
+    <string name="discord_token_warning">Discord nie oferuje API, które pozwala aplikacjom na ustawianie statusu aktywnoÅ›ci, wiÄ™c ta funkcja loguje siÄ™ na twoje konto i uÅ¼ywa protokoÅ‚u Discorda. Twój token pozostaje zaszyfrowany na tym urzÄ…dzeniu i jest wysyÅ‚any tylko do Discorda. Daje dostÄ™p do caÅ‚ego konta, a automatyzacja konta narusza regulamin Discorda. UÅ¼ywaj tylko jeÅ›li akceptujesz to ryzyko.</string>
     <string name="dislike">Nie lubiÄ™</string>
     <string name="done">Gotowe</string>
     <string name="download">Pobierz</string>
-    <string name="download_quality_dialog_subtitle">Dla plikÃ³w trzymanych na tym urzÄ…dzeniu</string>
+    <string name="download_quality_dialog_subtitle">Dla plików trzymanych na tym urzÄ…dzeniu</string>
     <string name="downloaded">Pobrane</string>
     <string name="drag_to_reorder">PrzeciÄ…gnij, aby zmieniÄ‡ kolejnoÅ›Ä‡</string>
     <string name="enabled">WÅ‚Ä…czone</string>
@@ -321,37 +321,37 @@
     <string name="mono">Mono</string>
     <string name="stereo">Stereo</string>
     <string name="history">Historia</string>
-    <string name="sources">Å¹rÃ³dÅ‚a</string>
+    <string name="sources">Å¹ródÅ‚a</string>
     <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Dane komÃ³rkowe</string>
-    <string name="couldnt_load_tracks">Nie moÅ¼na zaÅ‚adowaÄ‡ tych utworÃ³w</string>
-    <string name="wifi_only_download_refusal">Pobieranie jest ograniczone do Wi-Fi. WyÅ‚Ä…cz to w Ustawieniach, aby korzystaÄ‡ z danych komÃ³rkowych.</string>
+    <string name="mobile_data">Dane komórkowe</string>
+    <string name="couldnt_load_tracks">Nie moÅ¼na zaÅ‚adowaÄ‡ tych utworów</string>
+    <string name="wifi_only_download_refusal">Pobieranie jest ograniczone do Wi-Fi. WyÅ‚Ä…cz to w Ustawieniach, aby korzystaÄ‡ z danych komórkowych.</string>
     <string name="pinned_playlist_limit">Tylko %1$d playlist moÅ¼e byÄ‡ przypiÄ™tych</string>
     <string name="downloaded_playlist">Pobrana playlista</string>
     <string name="library_sign_in_description">Zaloguj siÄ™ na swoje konto Google, aby zobaczyÄ‡ polubione piosenki, playlisty i historiÄ™ YouTube Music.</string>
-    <string name="downloads_progress">Pobieranie Â· %1$d%%</string>
-    <string name="downloads_finished">Pobieranie Â· zakoÅ„czone</string>
-    <string name="downloading_progress">Pobieranie Â· %1$d%%</string>
+    <string name="downloads_progress">Pobieranie · %1$d%%</string>
+    <string name="downloads_finished">Pobieranie · zakoÅ„czone</string>
+    <string name="downloading_progress">Pobieranie · %1$d%%</string>
     <string name="starting">Rozpoczynanie</string>
     <string name="saved_to_muse_folder">Zapisano w Music/Muse</string>
     <string name="nothing_downloading">Nic siÄ™ nie pobiera</string>
     <string name="nothing_to_explore">Nie ma teraz nic do odkrycia</string>
-    <string name="no_youtube_music_results">Brak wynikÃ³w z YouTube Music</string>
+    <string name="no_youtube_music_results">Brak wyników z YouTube Music</string>
     <string name="library_empty">Nie masz jeszcze nic w bibliotece</string>
     <string name="history_sign_in_required">Zaloguj siÄ™, aby zobaczyÄ‡, czego sÅ‚uchaÅ‚eÅ›</string>
     <string name="history_empty">Nie odtworzono jeszcze nic</string>
-    <string name="no_results">Brak wynikÃ³w</string>
+    <string name="no_results">Brak wyników</string>
     <string name="downloaded_playlist_empty">Nic z tej playlisty nie pozostaÅ‚o na tym urzÄ…dzeniu</string>
-    <string name="no_local_audio_found">Nie znaleziono plikÃ³w audio na tym urzÄ…dzeniu</string>
+    <string name="no_local_audio_found">Nie znaleziono plików audio na tym urzÄ…dzeniu</string>
     <string name="no_internet_connection">Brak poÅ‚Ä…czenia internetowego</string>
-    <string name="youtube_request_rejected">YouTube Music odrzuciÅ‚ Å¼Ä…danie. SprÃ³buj zalogowaÄ‡ siÄ™ ponownie.</string>
+    <string name="youtube_request_rejected">YouTube Music odrzuciÅ‚ Å¼Ä…danie. Spróbuj zalogowaÄ‡ siÄ™ ponownie.</string>
     <string name="something_went_wrong">CoÅ› poszÅ‚o nie tak</string>
     <string name="unknown_artist">Nieznany artysta</string>
     <string name="your_playlists">Twoje playlisty</string>
     <string name="who_can_see_it">Kto to widzi</string>
     <string name="about_artist">O artyÅ›cie</string>
     <string name="about_album">O albumie</string>
-    <string name="nothing_matches">Nic tu nie pasuje do â€ž%1$sâ€</string>
+    <string name="nothing_matches">Nic tu nie pasuje do „%1$s”</string>
     <string name="close_search">Zamknij wyszukiwanie</string>
     <string name="less">Mniej</string>
     <string name="song_count_with_minutes">%1$s, %2$d minut</string>
@@ -367,51 +367,51 @@
     <string name="listenbrainz_token">Token ListenBrainz</string>
     <string name="listenbrainz_token_description">Wklej token uÅ¼ytkownika ListenBrainz, aby wÅ‚Ä…czyÄ‡ scrobbling.</string>
     <string name="listening_history">Historia odtwarzania</string>
-    <string name="lyrics_sources_order">Å¹rÃ³dÅ‚a sÄ… sprawdzane w tej kolejnoÅ›ci. PrzeciÄ…gnij, aby zmieniÄ‡ ich kolejnoÅ›Ä‡. Pierwsze ÅºrÃ³dÅ‚o z tekstami wygrywa, chyba Å¼e preferowane sÄ… teksty zsynchronizowane do sylab.</string>
-    <string name="max_delay">Maksymalne opÃ³Åºnienie</string>
-    <string name="max_delay_subtitle">Maksymalne opÃ³Åºnienie scrobble w sekundach</string>
+    <string name="lyrics_sources_order">Å¹ródÅ‚a sÄ… sprawdzane w tej kolejnoÅ›ci. PrzeciÄ…gnij, aby zmieniÄ‡ ich kolejnoÅ›Ä‡. Pierwsze ÅºródÅ‚o z tekstami wygrywa, chyba Å¼e preferowane sÄ… teksty zsynchronizowane do sylab.</string>
+    <string name="max_delay">Maksymalne opóźnienie</string>
+    <string name="max_delay_subtitle">Maksymalne opóźnienie scrobble w sekundach</string>
     <string name="min_song_duration">Minimalny czas trwania piosenki</string>
-    <string name="min_song_duration_subtitle">KrÃ³tsze utwory nie bÄ™dÄ… scrobblowane</string>
+    <string name="min_song_duration_subtitle">Krótsze utwory nie bÄ™dÄ… scrobblowane</string>
     <string name="monthly_listeners">%1$s sÅ‚uchaczy miesiÄ™cznie</string>
     <string name="name">Nazwa</string>
     <string name="no_playlists_yet">Brak playlist. UÅ¼yj rzÄ™du powyÅ¼ej, by jednÄ… stworzyÄ‡.</string>
-    <string name="no_tracks_here">Nie ma tu utworÃ³w</string>
+    <string name="no_tracks_here">Nie ma tu utworów</string>
     <string name="not_connected">Nie poÅ‚Ä…czono</string>
     <string name="one_hour">1 godzina</string>
-    <string name="open_album">OtwÃ³rz album</string>
-    <string name="open_artist">OtwÃ³rz artystÄ™</string>
+    <string name="open_album">Otwórz album</string>
+    <string name="open_artist">Otwórz artystÄ™</string>
     <string name="pause_after_a_while">Zatrzymaj odtwarzanie po pewnym czasie</string>
     <string name="pause_after_song">Wstrzymanie po zakoÅ„czeniu tego utworu</string>
     <string name="pause_countdown">%1$s do wstrzymania odtwarzania</string>
-    <string name="play_to_preview">OdtwÃ³rz coÅ›, aby wypeÅ‚niÄ‡ podglÄ…d.</string>
+    <string name="play_to_preview">Odtwórz coÅ›, aby wypeÅ‚niÄ‡ podglÄ…d.</string>
     <string name="playlist_name">Nazwa playlisty</string>
     <string name="presence">AktywnoÅ›Ä‡</string>
     <string name="preview">PodglÄ…d</string>
     <string name="prioritize_syllable_lyrics">Preferuj teksty po sylabach</string>
-    <string name="prioritize_syllable_lyrics_subtitle">Kontynuuj wyszukiwanie w poszukiwaniu tekstÃ³w sÅ‚owo po sÅ‚owie</string>
-    <string name="quality_hourly">%1$s Â· %2$s</string>
-    <string name="quality_per_track">%1$s Â· %2$s na utwÃ³r</string>
+    <string name="prioritize_syllable_lyrics_subtitle">Kontynuuj wyszukiwanie w poszukiwaniu tekstów sÅ‚owo po sÅ‚owie</string>
+    <string name="quality_hourly">%1$s · %2$s</string>
+    <string name="quality_per_track">%1$s · %2$s na utwór</string>
     <string name="queued">W kolejce</string>
     <string name="remove">UsuÅ„</string>
-    <string name="remove_from_liked">UsuÅ„ z Polubionych UtworÃ³w</string>
+    <string name="remove_from_liked">UsuÅ„ z Polubionych Utworów</string>
     <string name="remove_from_playlist">UsuÅ„ z tej playlisty</string>
     <string name="rename_playlist">ZmieÅ„ nazwÄ™ playlisty</string>
-    <string name="reorder_songs">ZmieÅ„ kolejnoÅ›Ä‡ utworÃ³w</string>
+    <string name="reorder_songs">ZmieÅ„ kolejnoÅ›Ä‡ utworów</string>
     <string name="reorder_failed">Nie udaÅ‚o siÄ™ zapisaÄ‡ nowej kolejnoÅ›ci</string>
     <string name="playlist_reordered">Zapisano kolejnoÅ›Ä‡ playlisty</string>
     <string name="save_order">Zapisz</string>
-    <string name="reset_to_default">PrzywrÃ³Ä‡ domyÅ›lne</string>
+    <string name="reset_to_default">Przywróć domyÅ›lne</string>
     <string name="rich_presence_footer">PokaÅ¼ w co grasz na swoim profilu na Discordzie.</string>
     <string name="save_name">Zapisz nazwÄ™</string>
     <string name="saved_to_downloads">Zapisano w Pobranych</string>
     <string name="saved_to_youtube_music_account">Zapisano na twoim koncie YouTube Music</string>
-    <string name="scrobble_delay">OpÃ³Åºnienie scrobblingu</string>
+    <string name="scrobble_delay">Opóźnienie scrobblingu</string>
     <string name="scrobble_delay_subtitle">Jak daleko w piosence, aby to scrobblowaÄ‡</string>
     <string name="scrobble_timing">Czasowanie scrobblingu</string>
     <string name="scrobble_tracks">Scrobbluj utwory</string>
     <string name="scrobble_tracks_subtitle">Zapisuj odtworzenia na swojej osi czasu Last.fm</string>
     <string name="scrobbling_footer">Scrobbluj to, czego sÅ‚uchasz, do Last.fm i ListenBrainz.</string>
-    <string name="scrobbling_paused_footer">Last.fm i ListenBrainz sÄ… wstrzymane w tej wersji i powrÃ³cÄ… pÃ³Åºniej. IstniejÄ…ce poÅ‚Ä…czenia pozostajÄ… zapisane.</string>
+    <string name="scrobbling_paused_footer">Last.fm i ListenBrainz sÄ… wstrzymane w tej wersji i powrócÄ… później. IstniejÄ…ce poÅ‚Ä…czenia pozostajÄ… zapisane.</string>
     <string name="search_this_folder">Przeszukaj ten folder</string>
     <string name="search_this_list">Przeszukaj tÄ™ listÄ™</string>
     <string name="second_button">Drugi przycisk</string>
@@ -420,43 +420,43 @@
     <string name="sharing_listens">UdostÄ™pnianie tego, co sÅ‚uchasz</string>
     <string name="show_what_playing">PokaÅ¼ co odtwarzam</string>
     <string name="signed_in_as">Zalogowano jako %1$s</string>
-    <string name="signing_in">Logowanieâ€¦</string>
+    <string name="signing_in">Logowanie…</string>
     <string name="sleep_timer">WyÅ‚Ä…cznik czasowy</string>
     <string name="sleep_timer_custom">WÅ‚asny</string>
     <string name="start_sleep_timer">Uruchom minutnik</string>
-    <string name="sources_no_lossless">Å»adne wÅ‚Ä…czone ÅºrÃ³dÅ‚o nie moÅ¼e dostarczyÄ‡ bezstratnego dÅºwiÄ™ku. Dodaj moduÅ‚ niestandardowy, aby odtwarzaÄ‡ dostÄ™pne pliki bezstratne bez transkodowania.</string>
-    <string name="sources_order_footer">JeÅ›li ÅºrÃ³dÅ‚o nie ma utworu lub jest niedostÄ™pne, Muse prÃ³buje nastÄ™pne. Å¹rÃ³dÅ‚a przed YouTube mogÄ… je zastÄ…piÄ‡, gdy znajdÄ… lepszÄ… wersjÄ™.</string>
-    <string name="sources_order_header">Å¹rÃ³dÅ‚a, sprawdzane w tej kolejnoÅ›ci</string>
+    <string name="sources_no_lossless">Å»adne wÅ‚Ä…czone ÅºródÅ‚o nie moÅ¼e dostarczyÄ‡ bezstratnego dÅºwiÄ™ku. Dodaj moduÅ‚ niestandardowy, aby odtwarzaÄ‡ dostÄ™pne pliki bezstratne bez transkodowania.</string>
+    <string name="sources_order_footer">JeÅ›li ÅºródÅ‚o nie ma utworu lub jest niedostÄ™pne, Muse próbuje nastÄ™pne. Å¹ródÅ‚a przed YouTube mogÄ… je zastÄ…piÄ‡, gdy znajdÄ… lepszÄ… wersjÄ™.</string>
+    <string name="sources_order_header">Å¹ródÅ‚a, sprawdzane w tej kolejnoÅ›ci</string>
     <string name="sources_quality_capped">To poÅ‚Ä…czenie jest ustawione poniÅ¼ej Wysokiej jakoÅ›ci, wiÄ™c strumienie sÄ… transkodowane. Pobierania pozostajÄ… nienaruszone.</string>
     <string name="jiosaavn_mismatch_warning">MoÅ¼e dopasowaÄ‡ zÅ‚Ä… wersjÄ™ utworu. WÅ‚Ä…czasz na wÅ‚asne ryzyko.</string>
     <string name="enable_jiosaavn">WÅ‚Ä…czyÄ‡ JioSaavn?</string>
     <string name="enable_anyway">WÅ‚Ä…cz mimo to</string>
     <string name="sources_subtitle">SkÄ…d pochodzi dÅºwiÄ™k i uÅ¼ywana kolejnoÅ›Ä‡</string>
-    <string name="source_matching">Dopasowanie ÅºrÃ³deÅ‚</string>
+    <string name="source_matching">Dopasowanie ÅºródeÅ‚</string>
     <string name="upgrade_length_slack">Tolerancja dÅ‚ugoÅ›ci utworu</string>
-    <string name="upgrade_length_slack_subtitle">Maksymalna dozwolona rÃ³Å¼nica dÅ‚ugoÅ›ci dla strumienia zastÄ™pczego</string>
-    <string name="upgrade_length_slack_footer">WiÄ™ksza tolerancja akceptuje wiÄ™cej dopasowaÅ„ ze ÅºrÃ³deÅ‚; mniejsza jest bardziej rygorystyczna. DomyÅ›lnie 5 sekundy.</string>
+    <string name="upgrade_length_slack_subtitle">Maksymalna dozwolona różnica dÅ‚ugoÅ›ci dla strumienia zastÄ™pczego</string>
+    <string name="upgrade_length_slack_footer">WiÄ™ksza tolerancja akceptuje wiÄ™cej dopasowaÅ„ ze ÅºródeÅ‚; mniejsza jest bardziej rygorystyczna. DomyÅ›lnie 5 sekundy.</string>
     <string name="seconds_short">%1$d s</string>
     <string name="spdc_token">Token sp_dc</string>
     <string name="spotify_canvas_setup">Skonfiguruj Spotify</string>
     <string name="spotify_canvas_setup_description">Aby korzystaÄ‡ ze Spotify Canvas, podaj plik cookie sp_dc ze Spotify.</string>
     <string name="spotify_canvas_setup_steps">1. Zaloguj siÄ™ na open.spotify.com w przeglÄ…darce.
-2. OtwÃ³rz NarzÄ™dzia deweloperskie &gt; Application &gt; Cookies.
+2. Otwórz NarzÄ™dzia deweloperskie &gt; Application &gt; Cookies.
 3. Skopiuj wartoÅ›Ä‡ ciasteczka sp_dc.
 4. Wklej jÄ… poniÅ¼ej.</string>
     <string name="spotify_canvas_auto_hide">Automatycznie ukrywaj sterowanie</string>
     <string name="spotify_canvas_auto_hide_subtitle">Zwija poÅ‚owÄ™ odtwarzacza po 5 sekundach, gdy odtwarzany jest Spotify Canvas</string>
     <string name="prioritize_spotify_canvas">Preferuj Spotify Canvas</string>
-    <string name="prioritize_spotify_canvas_subtitle">PrÃ³buj Spotify przed Apple Music i innymi dostawcami animowanych okÅ‚adek</string>
+    <string name="prioritize_spotify_canvas_subtitle">Próbuj Spotify przed Apple Music i innymi dostawcami animowanych okÅ‚adek</string>
     <string name="status">Status</string>
     <string name="status_dialog_message">Co pokazuje twoje konto podczas aktywnoÅ›ci.</string>
     <string name="status_dnd">Nie przeszkadzaÄ‡</string>
-    <string name="status_dnd_detail">Czerwona kreska. Ukrywa rÃ³wnieÅ¼ powiadomienia.</string>
+    <string name="status_dnd_detail">Czerwona kreska. Ukrywa równieÅ¼ powiadomienia.</string>
     <string name="status_idle">Zaraz wracam</string>
-    <string name="status_idle_detail">Bursztynowy pÃ³Å‚ksiÄ™Å¼yc, pokazywany jako oddalony</string>
+    <string name="status_idle_detail">Bursztynowy półksiÄ™Å¼yc, pokazywany jako oddalony</string>
     <string name="status_online">DostÄ™pny</string>
     <string name="status_online_detail">Zielona kropka</string>
-    <string name="subscribers">%1$s subskrybentÃ³w</string>
+    <string name="subscribers">%1$s subskrybentów</string>
     <string name="tap_to_connect">Stuknij, by poÅ‚Ä…czyÄ‡</string>
     <string name="tap_to_sign_in">Stuknij, by zalogowaÄ‡</string>
     <string name="tap_to_sign_in_discord">Stuknij, aby zalogowaÄ‡ siÄ™ przez Discord</string>
@@ -467,16 +467,16 @@
     <string name="verb_listening">SÅ‚ucha</string>
     <string name="verb_playing">Gra w</string>
     <string name="verb_watching">OglÄ…da</string>
-    <string name="biggest_day_note">TwÃ³j najlepszy dzieÅ„ to %1$s z %2$s muzyki.</string>
+    <string name="biggest_day_note">Twój najlepszy dzieÅ„ to %1$s z %2$s muzyki.</string>
     <string name="close_replay">Zamknij Replay</string>
     <string name="couldnt_draw_picture">Nie moÅ¼na utworzyÄ‡ obrazka</string>
     <string name="default_replay_holder">SÅ‚uchacz Muse</string>
-    <string name="different_albums">RÃ³Å¼ne albumy</string>
+    <string name="different_albums">Różne albumy</string>
     <string name="genres_pending">Gatunki pojawiÄ… siÄ™ w miarÄ™ wzrostu historii sÅ‚uchania</string>
     <string name="hour_am">%1$d AM</string>
     <string name="hour_pm">%1$d PM</string>
     <string name="hours_minutes_short">%1$dh %2$dm</string>
-    <string name="listen_most_around">SÅ‚uchasz muzyki gÅ‚Ã³wnie okoÅ‚o %1$s.</string>
+    <string name="listen_most_around">SÅ‚uchasz muzyki gÅ‚ównie okoÅ‚o %1$s.</string>
     <string name="lyrics_share_title">UdostÄ™pnij tekst</string>
     <string name="lyrics_share_description">Wybrane wersy, uÅ‚oÅ¼one na karcie z okÅ‚adkÄ….</string>
     <string name="lyrics_share_story">ZmieÅ„ na relacjÄ™</string>
@@ -484,20 +484,20 @@
     <string name="lyrics_share_canvas">Canvas</string>
     <string name="lyrics_share_video">Wideo</string>
     <string name="lyrics_share_image">Obraz</string>
-    <string name="lyrics_share_saving">Zapisywanieâ€¦</string>
+    <string name="lyrics_share_saving">Zapisywanie…</string>
     <string name="lyrics_share_gradient">Gradient</string>
     <string name="lyrics_share_show_logo">PokaÅ¼ logo Muse</string>
-    <string name="listening_shape">TwÃ³j wzorzec sÅ‚uchania</string>
+    <string name="listening_shape">Twój wzorzec sÅ‚uchania</string>
     <string name="member_since">CzÅ‚onek od</string>
     <string name="member_since_value">CzÅ‚onek od %1$s</string>
     <string name="midday">poÅ‚udnie</string>
-    <string name="midnight">pÃ³Å‚noc</string>
+    <string name="midnight">północ</string>
     <string name="minutes">Minuty</string>
     <string name="minutes_grouped_short">%1$s min</string>
     <string name="minutes_listened">PrzesÅ‚uchane minuty</string>
     <string name="minutes_short">%1$d min</string>
     <string name="not_enough_listening">Brak wystarczajÄ…cej historii</string>
-    <string name="not_enough_this_month">Zagraj jeszcze kilka piosenek w tym miesiÄ…cu, aby odblokowaÄ‡ swÃ³j Replay.</string>
+    <string name="not_enough_this_month">Zagraj jeszcze kilka piosenek w tym miesiÄ…cu, aby odblokowaÄ‡ swój Replay.</string>
     <string name="pinned">PrzypiÄ™te</string>
     <string name="replay_across"> w </string>
     <string name="replay_album_end"> przykuÅ‚ twojÄ… uwagÄ™.</string>
@@ -514,7 +514,7 @@
     <string name="replay_habits_start">OdkrywaÅ‚eÅ› </string>
     <string name="replay_hours_across">%1$s godzin</string>
     <string name="replay_intro_end"> jest gotowy.</string>
-    <string name="replay_intro_start">TwÃ³j </string>
+    <string name="replay_intro_start">Twój </string>
     <string name="replay_minutes_end"> przy muzyce.</string>
     <string name="replay_minutes_start">SpÄ™dziÅ‚eÅ› </string>
     <string name="replay_minutes_value">%1$s</string>
@@ -524,28 +524,28 @@
         <item quantity="many">%1$s minut</item>
         <item quantity="other">%1$s minuty</item>
     </plurals>
-    <string name="replay_mostly_around">, w wiÄ™kszoÅ›ci wokÃ³Å‚ %1$s.</string>
+    <string name="replay_mostly_around">, w wiÄ™kszoÅ›ci wokół %1$s.</string>
     <string name="replay_private_counting">Zbudowane prywatnie na podstawie historii lokalnej</string>
-    <string name="replay_share_card_description">Dopracowana karta z gÅ‚Ã³wnymi wydarzeniami muzycznymi.</string>
-    <string name="replay_share_summary_description">PeÅ‚ny obraz piosenek, artystÃ³w i wiÄ™cej.</string>
-    <string name="replay_songs_end"> wypeÅ‚niÅ‚y twÃ³j miesiÄ…c.</string>
+    <string name="replay_share_card_description">Dopracowana karta z gÅ‚ównymi wydarzeniami muzycznymi.</string>
+    <string name="replay_share_summary_description">PeÅ‚ny obraz piosenek, artystów i wiÄ™cej.</string>
+    <string name="replay_songs_end"> wypeÅ‚niÅ‚y twój miesiÄ…c.</string>
     <string name="replay_songs_start">W sumie, </string>
-    <string name="replay_summary_start">TwÃ³j styl sÅ‚uchania miaÅ‚ </string>
+    <string name="replay_summary_start">Twój styl sÅ‚uchania miaÅ‚ </string>
     <string name="saved">Zapisano</string>
     <string name="saved_bang">Zapisano!</string>
-    <string name="share_my_replay">UdostÄ™pnij mÃ³j Replay</string>
+    <string name="share_my_replay">UdostÄ™pnij mój Replay</string>
     <string name="share_your_lyrics">WyÅ›lij kartÄ™ tekstu</string>
-    <string name="share_your_replay">UdostÄ™pnij swÃ³j Replay</string>
+    <string name="share_your_replay">UdostÄ™pnij swój Replay</string>
     <string name="tap_share_for_picture">Stuknij UdostÄ™pnij, aby utworzyÄ‡ obrazek</string>
     <string name="top_album">Najlepszy album</string>
     <string name="top_artist">Najlepszy artysta</string>
     <string name="top_genre">Najlepszy gatunek</string>
     <string name="top_song">Najlepsza piosenka</string>
     <string name="when_you_listen_the_most">Kiedy sÅ‚uchasz najwiÄ™cej</string>
-    <string name="your_biggest_day">TwÃ³j najlepszy dzieÅ„: %1$s</string>
+    <string name="your_biggest_day">Twój najlepszy dzieÅ„: %1$s</string>
     <string name="your_listening_experience">Twoje doÅ›wiadczenie ze sÅ‚uchaniem</string>
     <string name="your_lyrics_card">Twoja karta tekstu</string>
-    <string name="your_replay">TwÃ³j Replay</string>
+    <string name="your_replay">Twój Replay</string>
     <string name="all_audio_folders">Wszystkie foldery z dÅºwiÄ™kami</string>
     <string name="local_music_folder">Folder z lokalnÄ… muzykÄ…</string>
     <string name="sort_music">Sortuj muzykÄ™</string>
@@ -553,93 +553,93 @@
     <string name="sort_title_descending">Alfabetycznie (Z-A)</string>
     <string name="sort_date_added">Data dodania (najnowsze na poczÄ…tku)</string>
     <string name="sort_date_modified">Data modyfikacji (najnowsze na poczÄ…tku)</string>
-    <string name="use_all_audio_folders">UÅ¼yj wszystkich folderÃ³w audio</string>
-    <string name="use_all_audio_folders_subtitle">UsuniÄ™cie limitu folderÃ³w i skanowanie muzyki na caÅ‚ym urzÄ…dzeniu</string>
+    <string name="use_all_audio_folders">UÅ¼yj wszystkich folderów audio</string>
+    <string name="use_all_audio_folders_subtitle">UsuniÄ™cie limitu folderów i skanowanie muzyki na caÅ‚ym urzÄ…dzeniu</string>
     <string name="album">album</string>
     <string name="artist">artysta</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">Muzyka na twoim serwerze</string>
-    <string name="webdav_not_configured">PoÅ‚Ä…cz serwer w Å¹rÃ³dÅ‚ach</string>
-    <string name="webdav_empty">Nie znaleziono plikÃ³w audio na serwerze WebDAV. SprawdÅº adres URL w Ustawieniach.</string>
-    <string name="webdav_description">WskaÅ¼ Muse folder z muzykÄ… WebDAV â€“ katalog Muzyka w Nextcloud lub dowolny serwer obsÅ‚ugujÄ…cy WebDAV.</string>
+    <string name="webdav_not_configured">PoÅ‚Ä…cz serwer w Å¹ródÅ‚ach</string>
+    <string name="webdav_empty">Nie znaleziono plików audio na serwerze WebDAV. SprawdÅº adres URL w Ustawieniach.</string>
+    <string name="webdav_description">WskaÅ¼ Muse folder z muzykÄ… WebDAV – katalog Muzyka w Nextcloud lub dowolny serwer obsÅ‚ugujÄ…cy WebDAV.</string>
     <string name="webdav_server_url">Adres URL serwera</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">RozÅ‚Ä…cz</string>
     <string name="webdav_test_failed">Nie udaÅ‚o siÄ™ poÅ‚Ä…czyÄ‡: %1$s</string>
     <string name="upload_to_webdav">PrzeÅ›lij do WebDAV</string>
-    <string name="webdav_conflict_title">â€ž%1$sâ€ juÅ¼ jest na serwerze</string>
+    <string name="webdav_conflict_title">„%1$s” juÅ¼ jest na serwerze</string>
     <string name="webdav_conflict_message">NadpisaÄ‡ czy zachowaÄ‡ obie kopie?</string>
     <string name="webdav_overwrite">Nadpisz</string>
     <string name="webdav_keep_both">Zachowaj obie</string>
     <string name="webdav_skip">PomiÅ„</string>
     <string name="webdav_apply_to_all">Zastosuj do wszystkich</string>
-    <string name="webdav_upload_summary">PrzesÅ‚ano: %1$d Â· pominiÄ™to: %2$d Â· bÅ‚Ä™dy: %3$d</string>
+    <string name="webdav_upload_summary">PrzesÅ‚ano: %1$d · pominiÄ™to: %2$d · bÅ‚Ä™dy: %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">Muzyka w udziale sieciowym</string>
-    <string name="smb_not_configured">PoÅ‚Ä…cz udziaÅ‚ w Å¹rÃ³dÅ‚ach</string>
-    <string name="smb_empty">Nie znaleziono plikÃ³w audio w udziale SMB. SprawdÅº serwer w Å¹rÃ³dÅ‚ach.</string>
-    <string name="smb_description">WskaÅ¼ Muse udostÄ™pniony folder z muzykÄ… â€“ NAS lub udziaÅ‚ Windows przez SMB.</string>
+    <string name="smb_not_configured">PoÅ‚Ä…cz udziaÅ‚ w Å¹ródÅ‚ach</string>
+    <string name="smb_empty">Nie znaleziono plików audio w udziale SMB. SprawdÅº serwer w Å¹ródÅ‚ach.</string>
+    <string name="smb_description">WskaÅ¼ Muse udostÄ™pniony folder z muzykÄ… – NAS lub udziaÅ‚ Windows przez SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">Nazwa udziaÅ‚u, np. Music</string>
     <string name="smb_folder_hint">Folder (opcjonalnie)</string>
     <string name="smb_disconnect">RozÅ‚Ä…cz</string>
     <string name="smb_test_failed">Nie udaÅ‚o siÄ™ poÅ‚Ä…czyÄ‡: %1$s</string>
     <string name="playlist">playlista</string>
-    <string name="open">OtwÃ³rz</string>
-    <string name="open_playlist">OtwÃ³rz playlistÄ™</string>
+    <string name="open">Otwórz</string>
+    <string name="open_playlist">Otwórz playlistÄ™</string>
     <string name="pin">Przypnij</string>
     <string name="unpin">Odepnij</string>
     <string name="rename">ZmieÅ„ nazwÄ™</string>
     <string name="downloading">Pobieranie</string>
     <string name="delete_playlist">UsuÅ„ playlistÄ™</string>
     <string name="delete_download">UsuÅ„ pobrane pliki</string>
-    <string name="delete_playlist_confirmation">UsunÄ…Ä‡ â€ž%1$sâ€? Stuknij ponownie, by potwierdziÄ‡.</string>
-    <string name="delete_download_confirmation">UsunÄ…Ä‡ â€ž%1$sâ€ z urzÄ…dzenia? Stuknij ponownie, by potwierdziÄ‡.</string>
+    <string name="delete_playlist_confirmation">UsunÄ…Ä‡ „%1$s”? Stuknij ponownie, by potwierdziÄ‡.</string>
+    <string name="delete_download_confirmation">UsunÄ…Ä‡ „%1$s” z urzÄ…dzenia? Stuknij ponownie, by potwierdziÄ‡.</string>
     <string name="running">Uruchomiono</string>
-    <string name="version_alignment_status">%1$s Â· %2$s</string>
+    <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">nie pobrano</string>
     <string name="version_cut_fetching">pobieranie</string>
     <string name="version_cut_measuring">analiza</string>
-    <string name="version_cut_aligned">wyrÃ³wnano</string>
-    <string name="automix_enabled_subtitle">Dostosowuje czas i miesza przejÅ›cia kaÅ¼dego z utworÃ³w. WyÅ‚Ä…cz, jeÅ¼eli urzÄ…dzenie siÄ™ grzeje lub muzyka przycina.</string>
-    <string name="automix_disabled_subtitle">Dostosowuje czas i miesza przejÅ›cia automatycznie, bez suwaka. WydajnoÅ›Ä‡ moÅ¼e rÃ³Å¼niÄ‡ siÄ™ na wolniejszych urzÄ…dzeniach.</string>
-    <string name="automix_models_downloading">Pobieranie Automix (%1$d MB)â€¦ %2$d%%. Do koÅ„ca utwory przechodzÄ… zwykÅ‚ym przenikaniem.</string>
+    <string name="version_cut_aligned">wyrównano</string>
+    <string name="automix_enabled_subtitle">Dostosowuje czas i miesza przejÅ›cia kaÅ¼dego z utworów. WyÅ‚Ä…cz, jeÅ¼eli urzÄ…dzenie siÄ™ grzeje lub muzyka przycina.</string>
+    <string name="automix_disabled_subtitle">Dostosowuje czas i miesza przejÅ›cia automatycznie, bez suwaka. WydajnoÅ›Ä‡ moÅ¼e różniÄ‡ siÄ™ na wolniejszych urzÄ…dzeniach.</string>
+    <string name="automix_models_downloading">Pobieranie Automix (%1$d MB)… %2$d%%. Do koÅ„ca utwory przechodzÄ… zwykÅ‚ym przenikaniem.</string>
     <string name="automix_model">Model Automix</string>
     <string name="automix_model_missing">Nie pobrano. Automix pobierze go po wÅ‚Ä…czeniu albo pobierz go teraz.</string>
     <string name="automix_model_download">Pobierz (%1$d MB)</string>
     <string name="automix_model_ready">Pobrano, zajmuje %1$d MB na tym urzÄ…dzeniu.</string>
-    <string name="automix_models_failed">Nie udaÅ‚o siÄ™ pobraÄ‡ modelu. SprawdÅº poÅ‚Ä…czenie i sprÃ³buj ponownie.</string>
+    <string name="automix_models_failed">Nie udaÅ‚o siÄ™ pobraÄ‡ modelu. SprawdÅº poÅ‚Ä…czenie i spróbuj ponownie.</string>
     <string name="automix_model_delete_title">UsunÄ…Ä‡ model Automix?</string>
     <string name="automix_model_delete_warning">Zwolni to %1$d MB i wyÅ‚Ä…czy Automix. Ponowne wÅ‚Ä…czenie Automix pobierze model jeszcze raz.</string>
     <string name="advanced_automix">Zaawansowany Automix</string>
-    <string name="advanced_automix_subtitle">Miksuje jak DJ: utrzymuje zgrane bity, kaÅ¼dÄ… zmianÄ™ robi w rytm i tnie miÄ™dzy utworami, ktÃ³re do siebie nie pasujÄ…. Bez dodatkowego przetwarzania.</string>
+    <string name="advanced_automix_subtitle">Miksuje jak DJ: utrzymuje zgrane bity, kaÅ¼dÄ… zmianÄ™ robi w rytm i tnie miÄ™dzy utworami, które do siebie nie pasujÄ…. Bez dodatkowego przetwarzania.</string>
     <string name="no_lyrics_sources_enabled">Brak. Teksty nie zostanÄ… pobrane.</string>
     <string name="song_cache_large_subtitle">Zachowuje maksymalnie %1$s pobranego dÅºwiÄ™ku na dysku. To moÅ¼e zajÄ…Ä‡ znacznÄ… czÄ™Å›Ä‡ wolnego miejsca.</string>
     <string name="song_cache_limit_subtitle">Trzyma pobrany dÅºwiÄ™k na dysku do natychmiastowego przeglÄ…dania i odtwarzania</string>
     <string name="replay_genres_enabled_subtitle">Pobiera z Last.fm gatunki artysty. WysÅ‚ane zostaje tylko imiÄ™/nazwa artysty.</string>
-    <string name="replay_genres_disabled_subtitle">Wykres gatunkÃ³w Replay pozostaje ukryty z powodu wyÅ‚Ä…czonej funkcji</string>
+    <string name="replay_genres_disabled_subtitle">Wykres gatunków Replay pozostaje ukryty z powodu wyÅ‚Ä…czonej funkcji</string>
     <string name="swipe_plays_next">PrzeciÄ…gniÄ™cie utworu doda do odtworzenia na nastÄ™pnym miejscu</string>
     <string name="swipe_adds_to_queue">JeÅ¼eli jest wyÅ‚Ä…czone, przeciÄ…gniÄ™cie powoduje dodanie go na sam koniec kolejki</string>
     <string name="import_backup_warning">To zamieni te dane z danymi na tym urzÄ…dzeniu. Wyeksportuj istniejÄ…ce, jeÅ¼eli nie chcesz ich straciÄ‡.</string>
     <string name="youtube_music_account">Konto YouTube Music</string>
     <string name="tap_to_sign_in_google">Stuknij, aby zalogowaÄ‡ siÄ™ z kontem Google</string>
     <string name="export_succeeded">Ustawienia eksportu i %1$s</string>
-    <string name="export_failed">Eksport nie powiÃ³dÅ‚ siÄ™: %1$s</string>
+    <string name="export_failed">Eksport nie powiódÅ‚ siÄ™: %1$s</string>
     <string name="import_succeeded">Zaimportowano %1$s z wersji v%2$s</string>
-    <string name="import_failed">Import nie powiÃ³dÅ‚ siÄ™: %1$s</string>
+    <string name="import_failed">Import nie powiódÅ‚ siÄ™: %1$s</string>
     <string name="unknown_error">nieznany bÅ‚Ä…d</string>
     <string name="no_listening_history">brak historii odtwarzania</string>
     <string name="no_local_albums">Nic stÄ…d jeszcze nie naleÅ¼y do albumu ani playlisty. Pobierz caÅ‚y album lub playlistÄ™, a pojawi siÄ™ tutaj.</string>
-    <string name="play_your_replay">OdtwÃ³rz swÃ³j Replay</string>
+    <string name="play_your_replay">Odtwórz swój Replay</string>
     <string name="counted_on_device_with_muse">Obliczono na tym urzÄ…dzeniu z Muse</string>
     <string name="this_month">Ten miesiÄ…c</string>
     <string name="this_year">Ten rok</string>
     <string name="all_time">CaÅ‚y czas</string>
     <plurals name="downloads_failed_count">
-        <item quantity="one">Pobrania Â· %1$d zakoÅ„czone niepowodzeniem</item>
-        <item quantity="few">Pobrania Â· %1$d zakoÅ„czone niepowodzeniem</item>
-        <item quantity="many">Pobrania Â· %1$d zakoÅ„czonych niepowodzeniem</item>
-        <item quantity="other">Pobrania Â· %1$d zakoÅ„czonych niepowodzeniem</item>
+        <item quantity="one">Pobrania · %1$d zakoÅ„czone niepowodzeniem</item>
+        <item quantity="few">Pobrania · %1$d zakoÅ„czone niepowodzeniem</item>
+        <item quantity="many">Pobrania · %1$d zakoÅ„czonych niepowodzeniem</item>
+        <item quantity="other">Pobrania · %1$d zakoÅ„czonych niepowodzeniem</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="one">%1$d oczekuje</item>
@@ -684,10 +684,10 @@
         <item quantity="other">Dodano %1$d piosenek do kolejki</item>
     </plurals>
     <plurals name="log_copied_line_count">
-        <item quantity="one">Log skopiowany Â· %1$d linia</item>
-        <item quantity="few">Log skopiowany Â· %1$d linie</item>
-        <item quantity="many">Log skopiowany Â· %1$d linii</item>
-        <item quantity="other">Log skopiowany Â· %1$d linii</item>
+        <item quantity="one">Log skopiowany · %1$d linia</item>
+        <item quantity="few">Log skopiowany · %1$d linie</item>
+        <item quantity="many">Log skopiowany · %1$d linii</item>
+        <item quantity="other">Log skopiowany · %1$d linii</item>
     </plurals>
     <plurals name="minute_count">
         <item quantity="one">%1$d minuta</item>
@@ -697,9 +697,9 @@
     </plurals>
     <plurals name="replay_artist_count">
         <item quantity="one">%1$s artysta</item>
-        <item quantity="few">%1$s artystÃ³w</item>
-        <item quantity="many">%1$s artystÃ³w</item>
-        <item quantity="other">%1$s artystÃ³w</item>
+        <item quantity="few">%1$s artystów</item>
+        <item quantity="many">%1$s artystów</item>
+        <item quantity="other">%1$s artystów</item>
     </plurals>
     <plurals name="replay_play_count">
         <item quantity="one">%1$s odtworzenie</item>
@@ -727,14 +727,14 @@
 
     <!-- Listen together -->
     <string name="listen_together">SÅ‚uchajcie razem</string>
-    <string name="listen_together_subtitle">Podziel siÄ™ kodem i sÅ‚uchajcie tej samej muzyki, rÃ³wnoczeÅ›nie</string>
-    <string name="listen_together_in_party">W imprezie Â· %1$s</string>
-    <string name="listen_together_sign_in_footer">WspÃ³lne sÅ‚uchanie wymaga konta, Å¼eby kaÅ¼dy w imprezie widziaÅ‚, kto jeszcze sÅ‚ucha.</string>
+    <string name="listen_together_subtitle">Podziel siÄ™ kodem i sÅ‚uchajcie tej samej muzyki, równoczeÅ›nie</string>
+    <string name="listen_together_in_party">W imprezie · %1$s</string>
+    <string name="listen_together_sign_in_footer">Wspólne sÅ‚uchanie wymaga konta, Å¼eby kaÅ¼dy w imprezie widziaÅ‚, kto jeszcze sÅ‚ucha.</string>
     <string name="listen_together_server">Serwer imprezy</string>
-    <string name="listen_together_server_online">Online Â· %1$d ms</string>
-    <string name="listen_together_server_online_fallback">Online (domyÅ›lny zapasowy) Â· %1$d ms</string>
+    <string name="listen_together_server_online">Online · %1$d ms</string>
+    <string name="listen_together_server_online_fallback">Online (domyÅ›lny zapasowy) · %1$d ms</string>
     <string name="listen_together_server_offline">Teraz nieosiÄ…galny</string>
-    <string name="listen_together_server_checking">Sprawdzanieâ€¦</string>
+    <string name="listen_together_server_checking">Sprawdzanie…</string>
     <string name="listen_together_server_unknown">Dotknij, aby sprawdziÄ‡</string>
     <string name="listen_together_custom_server">UÅ¼yj wÅ‚asnego serwera</string>
     <string name="listen_together_custom_server_footer">Zostaw puste, aby uÅ¼yÄ‡ wbudowanego serwera. JeÅ›li prowadzisz wÅ‚asnÄ… kopiÄ™, wszyscy w imprezie muszÄ… wskazywaÄ‡ ten sam adres.</string>
@@ -742,24 +742,24 @@
     <string name="listen_together_remove_server">UsuÅ„ serwer</string>
     <string name="listen_together_switched_to_default">PrzeÅ‚Ä…czono na serwer domyÅ›lny</string>
     <string name="listen_together_custom_server_saved">Zapisano wÅ‚asny serwer</string>
-    <string name="listen_together_create">UtwÃ³rz imprezÄ™</string>
+    <string name="listen_together_create">Utwórz imprezÄ™</string>
     <string name="listen_together_create_subtitle">Odbierz kod do udostÄ™pnienia znajomym</string>
-    <string name="listen_together_create_footer">Otrzymasz szeÅ›cioznakowy kod. KaÅ¼dy, kto go ma, moÅ¼e siÄ™ doÅ‚Ä…czyÄ‡ â€” do %1$d urzÄ…dzeÅ„, liczÄ…c twoje.</string>
-    <string name="listen_together_profile">TwÃ³j profil na imprezie</string>
+    <string name="listen_together_create_footer">Otrzymasz szeÅ›cioznakowy kod. KaÅ¼dy, kto go ma, moÅ¼e siÄ™ doÅ‚Ä…czyÄ‡ — do %1$d urzÄ…dzeÅ„, liczÄ…c twoje.</string>
+    <string name="listen_together_profile">Twój profil na imprezie</string>
     <string name="listen_together_nickname_hint">Pseudonim na tÄ™ imprezÄ™</string>
     <string name="listen_together_party_size">Rozmiar imprezy</string>
     <string name="listen_together_party_size_subtitle">Wybierz od 2 do 10 sÅ‚uchaczy</string>
     <string name="listen_together_host_controls">Tylko ty moÅ¼esz zmieniÄ‡ limit lub usunÄ…Ä‡ sÅ‚uchaczy</string>
     <string name="listen_together_remove">UsuÅ„</string>
     <string name="listen_together_activity">Ostatnia aktywnoÅ›Ä‡</string>
-    <string name="listen_together_activity_footer">Tylko ta sesja Â· najnowsze na gÃ³rze Â· do 100 dziaÅ‚aÅ„</string>
+    <string name="listen_together_activity_footer">Tylko ta sesja · najnowsze na górze · do 100 dziaÅ‚aÅ„</string>
     <string name="listen_together_activity_played">RozpoczÄ™to odtwarzanie</string>
     <string name="listen_together_activity_paused">Wstrzymano odtwarzanie</string>
-    <string name="listen_together_activity_seeked">PrzewiniÄ™to utwÃ³r</string>
+    <string name="listen_together_activity_seeked">PrzewiniÄ™to utwór</string>
     <string name="listen_together_activity_skipped">Przeskoczono dalej</string>
     <string name="listen_together_activity_went_back">CofniÄ™to</string>
     <string name="listen_together_activity_added">Dodano do kolejki</string>
-    <string name="listen_together_activity_removed_track">UsuniÄ™to utwÃ³r z kolejki</string>
+    <string name="listen_together_activity_removed_track">UsuniÄ™to utwór z kolejki</string>
     <string name="listen_together_activity_cleared">Wyczyszczono nadchodzÄ…ce utwory</string>
     <string name="listen_together_activity_reordered">Zmieniono kolejnoÅ›Ä‡ kolejki</string>
     <string name="listen_together_activity_removed_member">UsuniÄ™to sÅ‚uchacza</string>
@@ -769,23 +769,23 @@
     <string name="listen_together_join_action">DoÅ‚Ä…cz</string>
     <string name="listen_together_code_hint">SzeÅ›Ä‡ liter lub cyfr</string>
     <string name="listen_together_code">Kod imprezy</string>
-    <string name="listen_together_code_footer">Przeczytaj go na gÅ‚os albo wyÅ›lij. Liter O i I nie uÅ¼ywamy, wiÄ™c â€žoâ€ to zawsze zero.</string>
+    <string name="listen_together_code_footer">Przeczytaj go na gÅ‚os albo wyÅ›lij. Liter O i I nie uÅ¼ywamy, wiÄ™c „o” to zawsze zero.</string>
     <string name="copy_code">Kopiuj kod</string>
-    <string name="listen_together_share_text">PosÅ‚uchaj ze mnÄ… w Muse â€” kod imprezy %1$s</string>
+    <string name="listen_together_share_text">PosÅ‚uchaj ze mnÄ… w Muse — kod imprezy %1$s</string>
     <string name="listen_together_now_playing">Teraz odtwarzane</string>
     <string name="listen_together_nothing_playing">Jeszcze nic nie gra</string>
-    <string name="listen_together_listening">SÅ‚ucha Â· %1$d z %2$d</string>
+    <string name="listen_together_listening">SÅ‚ucha · %1$d z %2$d</string>
     <string name="listen_together_members_footer">Impreza pomieÅ›ci %1$d urzÄ…dzeÅ„. KaÅ¼dy w niej moÅ¼e sterowaÄ‡ muzykÄ….</string>
     <string name="listen_together_you">Ty</string>
     <string name="listen_together_host">Gospodarz</string>
-    <string name="listen_together_away">Poza zasiÄ™giem â€” miejsce jest trzymane</string>
+    <string name="listen_together_away">Poza zasiÄ™giem — miejsce jest trzymane</string>
     <string name="listen_together_landing_title">Rozpocznij imprezÄ™</string>
     <string name="listen_together_landing_subtitle">Bo muzyka razem brzmi lepiej. ZaproÅ› znajomych, by sÅ‚uchali i dodawali utwory na Å¼ywo, gdziekolwiek sÄ….</string>
-    <string name="listen_together_create_action">UtwÃ³rz imprezÄ™</string>
+    <string name="listen_together_create_action">Utwórz imprezÄ™</string>
     <string name="listen_together_join_existing">DoÅ‚Ä…cz do istniejÄ…cej</string>
-    <string name="listen_together_create_sheet_subtitle">Wybierz, jak siÄ™ pokaÅ¼esz i ile osÃ³b moÅ¼e doÅ‚Ä…czyÄ‡.</string>
-    <string name="listen_together_creating">Tworzenieâ€¦</string>
-    <string name="listen_together_joining">DoÅ‚Ä…czanieâ€¦</string>
+    <string name="listen_together_create_sheet_subtitle">Wybierz, jak siÄ™ pokaÅ¼esz i ile osób moÅ¼e doÅ‚Ä…czyÄ‡.</string>
+    <string name="listen_together_creating">Tworzenie…</string>
+    <string name="listen_together_joining">DoÅ‚Ä…czanie…</string>
     <string name="listen_together_full">Ta impreza jest peÅ‚na</string>
     <string name="listen_together_join_question">DoÅ‚Ä…czyÄ‡ do imprezy %1$s?</string>
     <string name="listen_together_join_question_unnamed">DoÅ‚Ä…czyÄ‡ do tej imprezy?</string>
@@ -801,31 +801,31 @@
     <string name="listen_together_host_only_notice">Tylko gospodarz moÅ¼e sterowaÄ‡ muzykÄ…</string>
     <string name="listen_together_leave">OpuÅ›Ä‡ imprezÄ™</string>
     <string name="listen_together_leave_subtitle">Pozostali sÅ‚uchajÄ… dalej</string>
-    <string name="listen_together_reconnecting">Ponowne Å‚Ä…czenieâ€¦</string>
-    <string name="listen_together_syncing_clock">Mierzenie zegaraâ€¦</string>
-    <string name="listen_together_in_sync">Zsynchronizowano Â· %1$d ms w obie strony</string>
+    <string name="listen_together_reconnecting">Ponowne Å‚Ä…czenie…</string>
+    <string name="listen_together_syncing_clock">Mierzenie zegara…</string>
+    <string name="listen_together_in_sync">Zsynchronizowano · %1$d ms w obie strony</string>
     <string name="listen_together_custom_server_dialog_title">DoÅ‚Ä…czyÄ‡ do imprezy na wÅ‚asnym serwerze?</string>
     <string name="listen_together_custom_server_dialog_message">Ta impreza dziaÅ‚a na zewnÄ™trznym serwerze:\n\n%1$s\n\nCzy chcesz zmieniÄ‡ serwer imprez i doÅ‚Ä…czyÄ‡ do imprezy %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">ZmieÅ„ i doÅ‚Ä…cz</string>
     <string name="listen_together_official_server_dialog_title">PrzeÅ‚Ä…czyÄ‡ na oficjalny serwer?</string>
-    <string name="listen_together_official_server_dialog_message">Ta impreza dziaÅ‚a na oficjalnym serwerze Muse.\n\nCzy chcesz wrÃ³ciÄ‡ na oficjalny serwer i doÅ‚Ä…czyÄ‡ do imprezy %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">Ta impreza dziaÅ‚a na oficjalnym serwerze Muse.\n\nCzy chcesz wróciÄ‡ na oficjalny serwer i doÅ‚Ä…czyÄ‡ do imprezy %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Nie udaÅ‚o siÄ™ doÅ‚Ä…czyÄ‡ do imprezy: %1$s. Pozostajesz na imprezie %2$s.</string>
     <string name="listen_together_switch_failed">Nie udaÅ‚o siÄ™ doÅ‚Ä…czyÄ‡ do imprezy: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
-    <string name="listen_together_server_offline_dash">â€”</string>
+    <string name="listen_together_server_offline_dash">—</string>
     <string name="listen_together_invalid_server_url">NieprawidÅ‚owy adres serwera. Wpisz poprawny adres (np. https://your-server.com)</string>
     <string name="listen_together_err_whitespace">Adres serwera nie moÅ¼e zawieraÄ‡ spacji</string>
     <string name="listen_together_err_invalid_path">Adres serwera zawiera nieprawidÅ‚owÄ… Å›cieÅ¼kÄ™</string>
     <string name="listen_together_err_no_path">Adres serwera nie moÅ¼e zawieraÄ‡ Å›cieÅ¼ki</string>
-    <string name="listen_together_err_no_query">Adres serwera nie moÅ¼e zawieraÄ‡ parametrÃ³w zapytania</string>
-    <string name="listen_together_err_no_fragment">Adres serwera nie moÅ¼e zawieraÄ‡ fragmentÃ³w</string>
+    <string name="listen_together_err_no_query">Adres serwera nie moÅ¼e zawieraÄ‡ parametrów zapytania</string>
+    <string name="listen_together_err_no_fragment">Adres serwera nie moÅ¼e zawieraÄ‡ fragmentów</string>
     <string name="listen_together_err_invalid_port">Port serwera musi mieÅ›ciÄ‡ siÄ™ w zakresie od 1 do 65535</string>
     <string name="listen_together_custom_server_connected">PoÅ‚Ä…czono z wÅ‚asnym serwerem</string>
     <string name="listen_together_custom_server_unreachable_fallback">WÅ‚asny serwer jest niedostÄ™pny. UÅ¼ywany jest serwer domyÅ›lny.</string>
-    <string name="listen_together_status_custom_online">PoÅ‚Ä…czono z wÅ‚asnym serwerem Â· %1$d ms</string>
-    <string name="listen_together_status_custom_fallback">WÅ‚asny serwer niedostÄ™pny Â· UÅ¼ywany domyÅ›lny zapasowy (%1$d ms)</string>
-    <string name="listen_together_status_all_offline">ZarÃ³wno wÅ‚asny, jak i domyÅ›lny serwer sÄ… offline</string>
-    <string name="listen_together_top_bar_fallback">Zapasowy Â· %1$s</string>
+    <string name="listen_together_status_custom_online">PoÅ‚Ä…czono z wÅ‚asnym serwerem · %1$d ms</string>
+    <string name="listen_together_status_custom_fallback">WÅ‚asny serwer niedostÄ™pny · UÅ¼ywany domyÅ›lny zapasowy (%1$d ms)</string>
+    <string name="listen_together_status_all_offline">Zarówno wÅ‚asny, jak i domyÅ›lny serwer sÄ… offline</string>
+    <string name="listen_together_top_bar_fallback">Zapasowy · %1$s</string>
 
     <string name="vietnamese">Wietnamski</string>
 
@@ -833,10 +833,10 @@
 
 
     <plurals name="track_count_plural">
-        <item quantity="one">%1$d utwÃ³r</item>
+        <item quantity="one">%1$d utwór</item>
         <item quantity="few">%1$d utwory</item>
-        <item quantity="many">%1$d utworÃ³w</item>
-        <item quantity="other">%1$d utworÃ³w</item>
+        <item quantity="many">%1$d utworów</item>
+        <item quantity="other">%1$d utworów</item>
     </plurals>
 
     <string name="account_profiles_help">Konto Google moÅ¼e mieÄ‡ profile osobiste i marki, kaÅ¼dy z wÅ‚asnÄ… bibliotekÄ… i historiÄ….</string>
@@ -847,22 +847,22 @@
 
     <string name="add_addon">Dodaj wtyczkÄ™</string>
 
-    <string name="add_addon_detail">WskaÅ¼ serwer wtyczki, ktÃ³ry hostujesz lub do ktÃ³rego masz link</string>
+    <string name="add_addon_detail">WskaÅ¼ serwer wtyczki, który hostujesz lub do którego masz link</string>
 
-    <string name="addon_url_description">Wklej adres URL wtyczki â€” katalog gÅ‚Ã³wny lub manifest.json.</string>
+    <string name="addon_url_description">Wklej adres URL wtyczki — katalog gÅ‚ówny lub manifest.json.</string>
 
 
-    <string name="automix_mode_balanced">ZrÃ³wnowaÅ¼ony</string>
+    <string name="automix_mode_balanced">ZrównowaÅ¼ony</string>
 
-    <string name="automix_mode_balanced_subtitle">2 wÄ…tki Â· zalecana rÃ³wnowaga szybkoÅ›ci i baterii</string>
+    <string name="automix_mode_balanced_subtitle">2 wÄ…tki · zalecana równowaga szybkoÅ›ci i baterii</string>
 
     <string name="automix_mode_efficient">OszczÄ™dny</string>
 
-    <string name="automix_mode_efficient_subtitle">1 wÄ…tek Â· najmniejsze zuÅ¼ycie baterii Â· dÅ‚uÅ¼sza analiza</string>
+    <string name="automix_mode_efficient_subtitle">1 wÄ…tek · najmniejsze zuÅ¼ycie baterii · dÅ‚uÅ¼sza analiza</string>
 
     <string name="automix_mode_performance">WydajnoÅ›Ä‡</string>
 
-    <string name="automix_mode_performance_subtitle">4 wÄ…tki Â· najszybsza analiza Â· wiÄ™ksze zuÅ¼ycie baterii</string>
+    <string name="automix_mode_performance_subtitle">4 wÄ…tki · najszybsza analiza · wiÄ™ksze zuÅ¼ycie baterii</string>
 
 
     <string name="automix_performance">WydajnoÅ›Ä‡ Automix</string>
@@ -879,11 +879,11 @@
 
     <string name="card_plays_format">%1$s odtworzeÅ„</string>
 
-    <string name="card_songs_format">%1$s utworÃ³w</string>
+    <string name="card_songs_format">%1$s utworów</string>
 
     <string name="card_views_format">%1$s wyÅ›wietleÅ„</string>
 
-    <string name="channel_session_unavailable">Brak sesji â€” najpierw otwÃ³rz YouTube Music</string>
+    <string name="channel_session_unavailable">Brak sesji — najpierw otwórz YouTube Music</string>
 
     <string name="channel_switch_instructions">ZmieÅ„ za pomocÄ… awatara, a nastÄ™pnie naciÅ›nij UÅ¼yj tego kanaÅ‚u</string>
 
@@ -894,7 +894,7 @@
     <string name="convert_to_audio">Konwertuj na dÅºwiÄ™k</string>
     <string name="convert_to_video">Konwertuj na wideo</string>
 
-    <string name="converting_to_audio">Konwertowanie na dÅºwiÄ™kâ€¦</string>
+    <string name="converting_to_audio">Konwertowanie na dÅºwiÄ™k…</string>
 
     <string name="current_account">BieÅ¼Ä…ce konto</string>
 
@@ -912,7 +912,7 @@
     <string name="sync_downloaded_playlists">Aktualizuj playlisty</string>
     <string name="sync_downloaded_playlists_subtitle">Sprawdza dwa razy dziennie i pobiera utwory dodane do pobranych playlist</string>
     <string name="download_liked_songs">Pobieraj polubione utwory</string>
-    <string name="download_liked_songs_subtitle">Pobiera Twoje polubione utwory i kaÅ¼dy utwÃ³r, ktÃ³ry polubisz od teraz</string>
+    <string name="download_liked_songs_subtitle">Pobiera Twoje polubione utwory i kaÅ¼dy utwór, który polubisz od teraz</string>
     <string name="playlist_sync_ask_title">Nowe utwory w %1$s: %2$d</string>
     <string name="playlist_sync_ask_text">Dotknij, aby pobraÄ‡</string>
     <string name="playlist_sync_done_title">Dodano do %1$s: %2$d</string>
@@ -925,7 +925,7 @@
     <string name="player_theme_default_subtitle">Kolory okÅ‚adki ciÄ…gnÄ… siÄ™ pod niÄ…</string>
     <string name="player_theme_simple_subtitle">Rozmyta okÅ‚adka za caÅ‚ym odtwarzaczem</string>
 
-    <string name="player_theme_legacy_subtitle">Przywraca pÅ‚ynne plamy kolorÃ³w z wersji v1.5</string>
+    <string name="player_theme_legacy_subtitle">Przywraca pÅ‚ynne plamy kolorów z wersji v1.5</string>
 
     <string name="liquid_glass">PÅ‚ynne szkÅ‚o</string>
 
@@ -937,7 +937,7 @@
 
     <string name="lyrics_debug_logs">Dzienniki debugowania tekstu</string>
 
-    <string name="lyrics_debug_logs_subtitle">PokaÅ¼ zapytania API na Å¼ywo w panelu tekstÃ³w</string>
+    <string name="lyrics_debug_logs_subtitle">PokaÅ¼ zapytania API na Å¼ywo w panelu tekstów</string>
 
     <string name="manage_accounts">ZarzÄ…dzaj kontami</string>
 
@@ -950,7 +950,7 @@
 
     <string name="prefer_usb_dac">Preferuj USB DAC</string>
     <string name="loudness_normalization">Normalizacja gÅ‚oÅ›noÅ›ci</string>
-    <string name="loudness_normalization_subtitle">WyrÃ³wnuje gÅ‚oÅ›noÅ›Ä‡ wszystkich utworÃ³w</string>
+    <string name="loudness_normalization_subtitle">Wyrównuje gÅ‚oÅ›noÅ›Ä‡ wszystkich utworów</string>
     <string name="loudness_off_on_speaker">WyÅ‚Ä…cz na gÅ‚oÅ›niku telefonu</string>
     <string name="loudness_target">Docelowa gÅ‚oÅ›noÅ›Ä‡</string>
     <string name="loudness_target_subtitle">Ciszej pasuje do sÅ‚uchawek; gÅ‚oÅ›niej do samochodu lub gÅ‚oÅ›nika telefonu</string>
@@ -959,7 +959,7 @@
     <string name="pipeline_loudness_gain">Wzmocnienie</string>
     <string name="pipeline_loudness_measured">Zmierzona</string>
     <string name="pipeline_bit_exact">Bit-perfect</string>
-    <string name="loudness_measuring">Mierzenieâ€¦</string>
+    <string name="loudness_measuring">Mierzenie…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -969,9 +969,9 @@
 
     <string name="radio_started">Uruchomiono radio %1$s</string>
 
-    <string name="revert_to_original">PrzywrÃ³Ä‡ oryginaÅ‚</string>
+    <string name="revert_to_original">Przywróć oryginaÅ‚</string>
 
-    <string name="scrobble_primary_artist_only">Scrobbluj tylko gÅ‚Ã³wnego wykonawcÄ™</string>
+    <string name="scrobble_primary_artist_only">Scrobbluj tylko gÅ‚ównego wykonawcÄ™</string>
 
     <string name="scrobble_primary_artist_only_subtitle">UÅ¼yj pierwszego wykonawcy, gdy wymieniono kilku</string>
 
@@ -983,9 +983,9 @@
 
     <string name="shelf_artists_on_the_rise">WschodzÄ…cy artyÅ›ci</string>
 
-    <string name="shelf_chart">Listy przebojÃ³w</string>
+    <string name="shelf_chart">Listy przebojów</string>
 
-    <string name="shelf_charts">Listy przebojÃ³w</string>
+    <string name="shelf_charts">Listy przebojów</string>
 
     <string name="shelf_commute">W drodze</string>
 
@@ -1019,7 +1019,7 @@
 
     <string name="shelf_party">Impreza</string>
 
-    <string name="shelf_quick_picks">Szybki wybÃ³r</string>
+    <string name="shelf_quick_picks">Szybki wybór</string>
 
     <string name="shelf_recents">Ostatnie</string>
 
@@ -1039,7 +1039,7 @@
 
     <string name="shelf_sleep">Sen</string>
 
-    <string name="shelf_song_item">UtwÃ³r</string>
+    <string name="shelf_song_item">Utwór</string>
 
     <string name="shelf_top_music_videos">Najlepsze teledyski</string>
 
@@ -1051,7 +1051,7 @@
 
     <string name="shelf_workout">Trening</string>
 
-    <string name="shelf_youtube_charts">Listy przebojÃ³w YouTube</string>
+    <string name="shelf_youtube_charts">Listy przebojów YouTube</string>
 
     <string name="sort_date_added_oldest">Data dodania (najpierw najstarsze)</string>
 
@@ -1066,7 +1066,7 @@
 
     <string name="source_already_added">JuÅ¼ dodano jako %1$s</string>
 
-    <string name="source_skipped_by_quality">Nie uÅ¼ywane na %1$s Â· jakoÅ›Ä‡ ustawiona na %2$s</string>
+    <string name="source_skipped_by_quality">Nie uÅ¼ywane na %1$s · jakoÅ›Ä‡ ustawiona na %2$s</string>
 
     <string name="source_unrecognised">Muse nie rozpoznaÅ‚ tego linku</string>
 
@@ -1131,7 +1131,7 @@
 
     <string name="settings_search_hint">Search settings</string>
 
-    <string name="settings_search_empty">No settings match â€œ%1$sâ€</string>
+    <string name="settings_search_empty">No settings match “%1$s”</string>
 
 
 
@@ -1185,8 +1185,8 @@
 
     <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
     <string name="equalizer_bitstream_title">Teraz nieaktywny</string>
-    <string name="equalizer_bitstream_subtitle">Ten utwÃ³r trafia na wyjÅ›cie bez dekodowania</string>
-    <string name="equalizer_bitstream_footer">Korektor dziaÅ‚a na zdekodowanym dÅºwiÄ™ku. Ten utwÃ³r jest przekazywany jako bitstream do zdekodowania przez twoje urzÄ…dzenie, wiÄ™c nie ma tu prÃ³bek do filtrowania.</string>
+    <string name="equalizer_bitstream_subtitle">Ten utwór trafia na wyjÅ›cie bez dekodowania</string>
+    <string name="equalizer_bitstream_footer">Korektor dziaÅ‚a na zdekodowanym dÅºwiÄ™ku. Ten utwór jest przekazywany jako bitstream do zdekodowania przez twoje urzÄ…dzenie, wiÄ™c nie ma tu próbek do filtrowania.</string>
 
     <string name="system_equalizer">System equalizer</string>
 
@@ -1245,9 +1245,9 @@
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devicesâ€¦</string>
+    <string name="cast_searching">Looking for devices…</string>
     <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connectingâ€¦</string>
+    <string name="cast_device_connecting">Connecting…</string>
     <string name="cast_device_connected">Casting</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_track_unsupported">This track can\'t be cast</string>
@@ -1315,7 +1315,7 @@
         <item quantity="one">Dodano do %1$d playlisty</item>
         <item quantity="other">Dodano do %1$d playlist</item>
     </plurals>
-    <string name="party_queue_full">Kolejka jest peÅ‚na (maksymalnie %d utworÃ³w na imprezie)</string>
+    <string name="party_queue_full">Kolejka jest peÅ‚na (maksymalnie %d utworów na imprezie)</string>
 
 
 
@@ -1327,31 +1327,31 @@
 
 
 
-    <string name="source_needs_lossless_output">Wymaga wyjÅ›cia bezstratnego Â· uÅ¼yj urzÄ…dzenia obsÅ‚ugujÄ…cego dÅºwiÄ™k bezstratny</string>
-    <string name="source_needs_lossless_bt_codec">Wymaga wyjÅ›cia bezstratnego Â· Bluetooth uÅ¼ywa %1$s; uÅ¼yj urzÄ…dzenia obsÅ‚ugujÄ…cego dÅºwiÄ™k bezstratny</string>
-    <string name="source_needs_lossless_bt_unknown">Wymaga wyjÅ›cia bezstratnego Â· nie moÅ¼na ustaliÄ‡, jaki kodek Bluetooth jest uÅ¼ywany</string>
+    <string name="source_needs_lossless_output">Wymaga wyjÅ›cia bezstratnego · uÅ¼yj urzÄ…dzenia obsÅ‚ugujÄ…cego dÅºwiÄ™k bezstratny</string>
+    <string name="source_needs_lossless_bt_codec">Wymaga wyjÅ›cia bezstratnego · Bluetooth uÅ¼ywa %1$s; uÅ¼yj urzÄ…dzenia obsÅ‚ugujÄ…cego dÅºwiÄ™k bezstratny</string>
+    <string name="source_needs_lossless_bt_unknown">Wymaga wyjÅ›cia bezstratnego · nie moÅ¼na ustaliÄ‡, jaki kodek Bluetooth jest uÅ¼ywany</string>
     <string name="source_downloads_on">Pobieranie dozwolone</string>
     <string name="source_downloads_off">Tylko streaming</string>
     <string name="lossless_output_permission">SprawdÅº kodek Bluetooth</string>
-    <string name="lossless_output_permission_detail">ZezwÃ³l na UrzÄ…dzenia w pobliÅ¼u, by sÅ‚uchawki LDAC lub LHDC odblokowaÅ‚y dodatki bezstratne</string>
+    <string name="lossless_output_permission_detail">Zezwól na UrzÄ…dzenia w pobliÅ¼u, by sÅ‚uchawki LDAC lub LHDC odblokowaÅ‚y dodatki bezstratne</string>
     <string name="cached_songs">Utwory w pamiÄ™ci podrÄ™cznej</string>
-    <string name="cached_songs_subtitle">Utwory z YouTube i JioSaavn w pamiÄ™ci podrÄ™cznej utworÃ³w</string>
-    <string name="cached_songs_empty">Brak utworÃ³w w pamiÄ™ci podrÄ™cznej. Utwory odtwarzane z YouTube lub JioSaavn pojawiÄ… siÄ™ tutaj.</string>
+    <string name="cached_songs_subtitle">Utwory z YouTube i JioSaavn w pamiÄ™ci podrÄ™cznej utworów</string>
+    <string name="cached_songs_empty">Brak utworów w pamiÄ™ci podrÄ™cznej. Utwory odtwarzane z YouTube lub JioSaavn pojawiÄ… siÄ™ tutaj.</string>
     <string name="cached_song_partial">CzÄ™Å›ciowo</string>
     <string name="remove_from_cache">UsuÅ„ z pamiÄ™ci podrÄ™cznej</string>
     <string name="cached_song_remove">UsuÅ„</string>
-    <string name="removed_from_cache">UsuniÄ™to z pamiÄ™ci podrÄ™cznej utworÃ³w</string>
-    <string name="show_cache_folder">PokaÅ¼ folder utworÃ³w w pamiÄ™ci podrÄ™cznej</string>
+    <string name="removed_from_cache">UsuniÄ™to z pamiÄ™ci podrÄ™cznej utworów</string>
+    <string name="show_cache_folder">PokaÅ¼ folder utworów w pamiÄ™ci podrÄ™cznej</string>
     <string name="show_cache_folder_subtitle">Dodaje do Biblioteki folder z utworami z YouTube i JioSaavn przechowywanymi w pamiÄ™ci podrÄ™cznej</string>
     <string name="song_cache_unlimited">Bez limitu</string>
     <string name="song_cache_unlimited_subtitle">Bez limitu. DÅºwiÄ™k w pamiÄ™ci podrÄ™cznej moÅ¼e rosnÄ…Ä‡, aÅ¼ zapeÅ‚ni siÄ™ pamiÄ™Ä‡.</string>
-    <string name="clear_song_cache_title">WyczyÅ›ciÄ‡ pamiÄ™Ä‡ podrÄ™cznÄ… utworÃ³w?</string>
-    <string name="clear_song_cache_warning">Wszystkie utwory z pamiÄ™ci podrÄ™cznej zostanÄ… usuniÄ™te, a folder utworÃ³w w pamiÄ™ci podrÄ™cznej zostanie oprÃ³Å¼niony. Przy nastÄ™pnym odtworzeniu zostanÄ… ponownie przesÅ‚ane strumieniowo.</string>
+    <string name="clear_song_cache_title">WyczyÅ›ciÄ‡ pamiÄ™Ä‡ podrÄ™cznÄ… utworów?</string>
+    <string name="clear_song_cache_warning">Wszystkie utwory z pamiÄ™ci podrÄ™cznej zostanÄ… usuniÄ™te, a folder utworów w pamiÄ™ci podrÄ™cznej zostanie opróżniony. Przy nastÄ™pnym odtworzeniu zostanÄ… ponownie przesÅ‚ane strumieniowo.</string>
     <string name="import_spotify">Importuj z Spotify</string>
     <string name="import_spotify_subtitle">Z linku do playlisty</string>
-    <string name="local_playlist_subtitle">%1$d utworÃ³w Â· Na tym urzÄ…dzeniu</string>
+    <string name="local_playlist_subtitle">%1$d utworów · Na tym urzÄ…dzeniu</string>
     <string name="lossless_output_permission_denied">Uprawnienie UrzÄ…dzenia w pobliÅ¼u jest wyÅ‚Ä…czone</string>
-    <string name="lossless_output_permission_denied_detail">Dotknij, aby otworzyÄ‡ ustawienia i zezwoliÄ‡ na UrzÄ…dzenia w pobliÅ¼u â€” bez tego nie odczytamy Twojego kodeka Bluetooth</string>
+    <string name="lossless_output_permission_denied_detail">Dotknij, aby otworzyÄ‡ ustawienia i zezwoliÄ‡ na UrzÄ…dzenia w pobliÅ¼u — bez tego nie odczytamy Twojego kodeka Bluetooth</string>
     <string name="recent_album">Ostatni album</string>
     <string name="recent_ep">Ostatnia EP</string>
     <string name="recent_single">Ostatni singiel</string>
@@ -1359,53 +1359,53 @@
     <string name="spotify_connect_subtitle">Zaloguj siÄ™, aby wczytaÄ‡ swoje playlisty. Odtwarzanie korzysta z YouTube Music.</string>
     <string name="spotify_disconnect">RozÅ‚Ä…cz</string>
     <string name="spotify_empty_playlists">Brak playlist na tym koncie</string>
-    <string name="spotify_empty_tracks">Ta playlista nie ma utworÃ³w</string>
+    <string name="spotify_empty_tracks">Ta playlista nie ma utworów</string>
     <string name="spotify_import_button">Importuj</string>
     <string name="spotify_import_description">Wklej link do publicznej playlisty. Utwory sÄ… dopasowywane w YouTube Music.</string>
     <string name="spotify_import_description_local">Wklej link do publicznej playlisty. Utwory sÄ… dopasowywane w YouTube Music i zapisywane na tym urzÄ…dzeniu.</string>
-    <string name="spotify_import_done">Zaimportowano â€ž%1$sâ€</string>
-    <string name="spotify_import_empty_playlist">Brak utworÃ³w w tej playliÅ›cie</string>
+    <string name="spotify_import_done">Zaimportowano „%1$s”</string>
+    <string name="spotify_import_empty_playlist">Brak utworów w tej playliÅ›cie</string>
     <string name="spotify_import_failed">Nie udaÅ‚o siÄ™ zaimportowaÄ‡ playlisty: %1$s</string>
-    <string name="spotify_import_fetching">Odczytywanie playlisty Spotifyâ€¦</string>
-    <string name="spotify_import_hint">open.spotify.com/playlist/â€¦</string>
+    <string name="spotify_import_fetching">Odczytywanie playlisty Spotify…</string>
+    <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">To nie jest link do playlisty Spotify.</string>
-    <string name="spotify_import_local_fallback">Nie udaÅ‚o siÄ™ utworzyÄ‡ jej w YouTube Music, wiÄ™c â€ž%1$sâ€ zapisano na tym urzÄ…dzeniu.</string>
-    <string name="spotify_import_matching">Dopasowywanie utworÃ³w %1$d z %2$d</string>
-    <string name="spotify_import_none">Å»aden z tych utworÃ³w nie zostaÅ‚ znaleziony w YouTube Music.</string>
+    <string name="spotify_import_local_fallback">Nie udaÅ‚o siÄ™ utworzyÄ‡ jej w YouTube Music, wiÄ™c „%1$s” zapisano na tym urzÄ…dzeniu.</string>
+    <string name="spotify_import_matching">Dopasowywanie utworów %1$d z %2$d</string>
+    <string name="spotify_import_none">Å»aden z tych utworów nie zostaÅ‚ znaleziony w YouTube Music.</string>
     <string name="spotify_import_title">Importuj playlistÄ™ z Spotify</string>
-    <string name="spotify_import_unmatched">%1$d utworÃ³w nie znaleziono w YouTube Music</string>
+    <string name="spotify_import_unmatched">%1$d utworów nie znaleziono w YouTube Music</string>
     <string name="spotify_library_subtitle">Twoje playlisty Spotify</string>
     <string name="spotify_sign_in">Zaloguj siÄ™ przez Spotify</string>
     <string name="spotify_use_spdc_token">UÅ¼yj tokena sp_dc</string>
     <string name="spotify_track_unavailable">Nie znaleziono tego utworu w YouTube Music</string>
-    <string name="artist_signatures">Podpisy artystÃ³w</string>
+    <string name="artist_signatures">Podpisy artystów</string>
     <string name="artist_signatures_subtitle">Pokazuje wÅ‚asnorÄ™czny podpis, gdy Apple Music nie ma logo tytuÅ‚owego</string>
-    <string name="artist_signatures_url">Adres URL interfejsu API podpisÃ³w</string>
+    <string name="artist_signatures_url">Adres URL interfejsu API podpisów</string>
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
-    <string name="artist_signatures_unconfigured">Nieskonfigurowano â€” dotknij, aby ustawiÄ‡ adres URL interfejsu API</string>
+    <string name="artist_signatures_unconfigured">Nieskonfigurowano — dotknij, aby ustawiÄ‡ adres URL interfejsu API</string>
     <string name="artist_signatures_test_failed">Nie moÅ¼na poÅ‚Ä…czyÄ‡ siÄ™ z API pod tym adresem URL</string>
     <string name="search_source_addons">Dodatki</string>
-    <string name="search_addons_none">Brak wÅ‚Ä…czonych dodatkÃ³w. Dodaj jeden w Ustawienia â†’ Å¹rÃ³dÅ‚a.</string>
+    <string name="search_addons_none">Brak wÅ‚Ä…czonych dodatków. Dodaj jeden w Ustawienia → Å¹ródÅ‚a.</string>
     <string name="app_icon">Ikona aplikacji</string>
     <string name="app_icon_default">DomyÅ›lna</string>
     <string name="show_queue_history">PokaÅ¼ historiÄ™ kolejki</string>
-    <string name="show_queue_history_subtitle">Pokazuje do 25 wczeÅ›niej odtworzonych utworÃ³w nad pozycjÄ… â€žTeraz odtwarzaneâ€ w kolejce</string>
-    <string name="not_enough_this_week">PosÅ‚uchaj w tym tygodniu jeszcze kilku utworÃ³w, aby odblokowaÄ‡ swÃ³j Replay.</string>
+    <string name="show_queue_history_subtitle">Pokazuje do 25 wczeÅ›niej odtworzonych utworów nad pozycjÄ… „Teraz odtwarzane” w kolejce</string>
+    <string name="not_enough_this_week">PosÅ‚uchaj w tym tygodniu jeszcze kilku utworów, aby odblokowaÄ‡ swój Replay.</string>
     <string name="replay_artist_start_week">Przez caÅ‚y tydzieÅ„, </string>
-    <string name="replay_songs_end_week"> wypeÅ‚niÅ‚y twÃ³j tydzieÅ„.</string>
+    <string name="replay_songs_end_week"> wypeÅ‚niÅ‚y twój tydzieÅ„.</string>
     <string name="replay_summary_end_week">tydzieÅ„</string>
     <string name="replay_this_week">W tym tygodniu</string>
     <string name="replay_period_weekly">TydzieÅ„</string>
     <string name="replay_period_monthly">MiesiÄ…c</string>
     <string name="replay_period_yearly">Rok</string>
     <string name="replay_period_lifetime">CaÅ‚y czas</string>
-    <string name="onboarding_title">Miliony utworÃ³w w streamingu w Muse</string>
+    <string name="onboarding_title">Miliony utworów w streamingu w Muse</string>
     <string name="onboarding_name_prompt">Jak mamy siÄ™ do ciebie zwracaÄ‡?</string>
     <string name="onboarding_name_hint">Twoje imiÄ™</string>
-    <string name="onboarding_name_footer">Znajomi zobaczÄ… je podczas WspÃ³lnego sÅ‚uchania. MoÅ¼esz je pÃ³Åºniej zmieniÄ‡ w Ustawieniach.</string>
+    <string name="onboarding_name_footer">Znajomi zobaczÄ… je podczas Wspólnego sÅ‚uchania. MoÅ¼esz je później zmieniÄ‡ w Ustawieniach.</string>
     <string name="onboarding_next">Dalej</string>
     <string name="onboarding_connect_title">PoÅ‚Ä…cz swoje konto YouTube</string>
-    <string name="onboarding_connect_body">Zabierz ze sobÄ… bibliotekÄ™, playlisty i miksy oraz rozpocznij WspÃ³lne sÅ‚uchanie ze znajomymi.</string>
+    <string name="onboarding_connect_body">Zabierz ze sobÄ… bibliotekÄ™, playlisty i miksy oraz rozpocznij Wspólne sÅ‚uchanie ze znajomymi.</string>
     <string name="onboarding_sign_in_google">Zaloguj siÄ™ przez Google</string>
     <string name="onboarding_skip_sign_in">PomiÅ„ logowanie</string>
     <string name="onboarding_back">Wstecz</string>
@@ -1418,40 +1418,40 @@
     <string name="song_info_comments">Komentarze</string>
     <string name="song_info_unavailable">NiedostÄ™pne</string>
     <string name="song_info_error">Nie udaÅ‚o siÄ™ wczytaÄ‡ czÄ™Å›ci informacji.</string>
-    <string name="song_info_retry">SprÃ³buj ponownie</string>
+    <string name="song_info_retry">Spróbuj ponownie</string>
     <string name="no_audio_version">No audio version found for this video</string>
     <string name="no_video_version">No video version found for this song</string>
     <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>
     <string name="opened_file">Otwarty plik</string>
     <string name="folders">Foldery</string>
     <string name="folder">Folder</string>
-    <string name="no_local_folders">Brak folderÃ³w z muzykÄ…</string>
+    <string name="no_local_folders">Brak folderów z muzykÄ…</string>
     <string name="offline_playlist_empty">Ta playlista jest jeszcze pusta. Dodaj utwory z ich menu.</string>
     <string name="offline_liked_empty">Utwory polubione na tym urzÄ…dzeniu pojawiÄ… siÄ™ tutaj</string>
     <string name="saved_on_this_device">Zapisano na tym urzÄ…dzeniu</string>
     <string name="direct_source_stream_in_party">WyÅ‚Ä…czone podczas imprezy Listen Together</string>
-    <string name="direct_source_stream">BezpoÅ›redni strumieÅ„ ze ÅºrÃ³dÅ‚a</string>
-    <string name="find_your_mood">ZnajdÅº swÃ³j nastrÃ³j</string>
+    <string name="direct_source_stream">BezpoÅ›redni strumieÅ„ ze ÅºródÅ‚a</string>
+    <string name="find_your_mood">ZnajdÅº swój nastrój</string>
     <string name="progressive_blur">Stopniowe rozmycie</string>
     <string name="glass_performance">Lepsza wydajnoÅ›Ä‡ szkÅ‚a</string>
     <string name="remove_from_history">UsuÅ„ z historii</string>
     <string name="remove_from_history_failed">Nie udaÅ‚o siÄ™ usunÄ…Ä‡ z historii</string>
     <string name="addon_blocked_title">Nie moÅ¼na odtworzyÄ‡ tego utworu</string>
-    <string name="addon_blocked_quality">JakoÅ›Ä‡ audio przez %1$s jest ustawiona na %2$s. Utwory z %3$s grajÄ… tylko w jakoÅ›ci Lossless â€” zmieÅ„ to w Ustawienia â†’ JakoÅ›Ä‡ audio, aby odtworzyÄ‡ ten utwÃ³r.</string>
+    <string name="addon_blocked_quality">JakoÅ›Ä‡ audio przez %1$s jest ustawiona na %2$s. Utwory z %3$s grajÄ… tylko w jakoÅ›ci Lossless — zmieÅ„ to w Ustawienia → JakoÅ›Ä‡ audio, aby odtworzyÄ‡ ten utwór.</string>
     <string name="download_addon_left_out_title">Pobieranie bez %1$s</string>
-    <string name="download_addon_not_allowed">%1$s nie pozwala na pobieranie, wiÄ™c utwory sÄ… zapisywane z innych ÅºrÃ³deÅ‚.</string>
-    <string name="download_addon_needs_lossless_output">%1$s udostÄ™pnia muzykÄ™ tylko przy podÅ‚Ä…czonych sÅ‚uchawkach przewodowych, USB lub klasy LDAC. Pobieranie je pomija, dopÃ³ki takich nie podÅ‚Ä…czysz, wiÄ™c utwory sÄ… zapisywane z innych ÅºrÃ³deÅ‚.</string>
+    <string name="download_addon_not_allowed">%1$s nie pozwala na pobieranie, wiÄ™c utwory sÄ… zapisywane z innych ÅºródeÅ‚.</string>
+    <string name="download_addon_needs_lossless_output">%1$s udostÄ™pnia muzykÄ™ tylko przy podÅ‚Ä…czonych sÅ‚uchawkach przewodowych, USB lub klasy LDAC. Pobieranie je pomija, dopóki takich nie podÅ‚Ä…czysz, wiÄ™c utwory sÄ… zapisywane z innych ÅºródeÅ‚.</string>
     <string name="show_listen_together_button">PokaÅ¼ przycisk SÅ‚uchajcie razem</string>
     <string name="show_listen_together_button_subtitle">Gdy wyÅ‚Ä…czone, odtwarzacz pokazuje miÄ™dzy tekstem a kolejkÄ… tylko przycisk wyjÅ›cia audio</string>
     <string name="font">Czcionka</string>
     <string name="font_default">DomyÅ›lna</string>
     <string name="font_legacy">Klasyczna</string>
-    <string name="font_default_subtitle">SF Pro Display Â· GruboÅ›ci z Apple Music</string>
-    <string name="font_legacy_subtitle">SF Pro Display Â· Oryginalne grube odmiany</string>
-    <string name="font_footer">Klasyczna przywraca grubszÄ… i ciaÅ›niejszÄ… czcionkÄ™, ktÃ³rej aplikacja uÅ¼ywaÅ‚a przed dopasowaniem do Apple Music.</string>
+    <string name="font_default_subtitle">SF Pro Display · GruboÅ›ci z Apple Music</string>
+    <string name="font_legacy_subtitle">SF Pro Display · Oryginalne grube odmiany</string>
+    <string name="font_footer">Klasyczna przywraca grubszÄ… i ciaÅ›niejszÄ… czcionkÄ™, której aplikacja uÅ¼ywaÅ‚a przed dopasowaniem do Apple Music.</string>
     <string name="bit_perfect_output">WyjÅ›cie bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">WyjÅ›cie bit-perfect jest gotowe, wiÄ™c wyszarzone ustawienia sÄ… pomijane, a wersje Dolby Atmos nie sÄ… pobierane. ZadziaÅ‚ajÄ… ponownie po odÅ‚Ä…czeniu DAC lub wyÅ‚Ä…czeniu trybu.</string>
-    <string name="bit_perfect_sheet_warning">WysyÅ‚a utwÃ³r do DAC bez zmian. Equalizer, normalizacja gÅ‚oÅ›noÅ›ci, crossfade, Automix, szybkoÅ›Ä‡ odtwarzania i gÅ‚oÅ›noÅ›Ä‡ Muse sÄ… pomijane.</string>
+    <string name="bit_perfect_sheet_warning">WysyÅ‚a utwór do DAC bez zmian. Equalizer, normalizacja gÅ‚oÅ›noÅ›ci, crossfade, Automix, szybkoÅ›Ä‡ odtwarzania i gÅ‚oÅ›noÅ›Ä‡ Muse sÄ… pomijane.</string>
     <string name="bit_perfect_mode_off_subtitle">DÅºwiÄ™k przechodzi przez mikser Androida i efekty Muse.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 otwiera DAC z czÄ™stotliwoÅ›ciÄ… i gÅ‚Ä™biÄ… bitowÄ… kaÅ¼dego utworu, bez miksowania i resamplingu.</string>
@@ -1471,13 +1471,13 @@
     <string name="convert_for_limited_dac_subtitle">Konwertuje utwory powyÅ¼ej limitu Twojego DAC do jego najwyÅ¼szego formatu. Utwory mogÄ… uruchamiaÄ‡ siÄ™ dÅ‚uÅ¼ej i nie bÄ™dÄ… bit-perfect wzglÄ™dem oryginaÅ‚u.</string>
     <string name="bit_perfect_confirm_title">WÅ‚Ä…czyÄ‡ wyjÅ›cie bit-perfect?</string>
     <string name="bit_perfect_confirm_message">DAC otrzymuje muzykÄ™ w peÅ‚nej skali, a przyciski gÅ‚oÅ›noÅ›ci telefonu mogÄ… przestaÄ‡ dziaÅ‚aÄ‡. Przed odtwarzaniem Å›cisz DAC lub wzmacniacz.</string>
-    <string name="bit_perfect_status_active">%1$s Â· %2$s kHz Â· %3$d bitÃ³w</string>
-    <string name="bit_perfect_status_dac_limited">%1$s Â· %2$s kHz Â· %3$d bitÃ³w Â· maksimum DAC, przekonwertowano z formatu tego utworu</string>
-    <string name="bit_perfect_status_inexact">%1$s Â· niedokÅ‚adne: to ÅºrÃ³dÅ‚o nie jest bezstratnym PCM</string>
-    <string name="bit_perfect_status_waiting">Oczekiwanie na bezstratny utwÃ³r na obsÅ‚ugiwanym wyjÅ›ciu</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d bitów</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d bitów · maksimum DAC, przekonwertowano z formatu tego utworu</string>
+    <string name="bit_perfect_status_inexact">%1$s · niedokÅ‚adne: to ÅºródÅ‚o nie jest bezstratnym PCM</string>
+    <string name="bit_perfect_status_waiting">Oczekiwanie na bezstratny utwór na obsÅ‚ugiwanym wyjÅ›ciu</string>
     <string name="bit_perfect_status_unavailable">NiedostÄ™pne dla tego utworu (%1$s)</string>
     <string name="find_a_playlist">ZnajdÅº playlistÄ™</string>
-    <string name="no_playlists_match">Brak playlist pasujÄ…cych do â€ž%1$sâ€</string>
+    <string name="no_playlists_match">Brak playlist pasujÄ…cych do „%1$s”</string>
     <string name="hide_lyrics_preview">Ukryj tekst</string>
     <string name="hide_lyrics_preview_subtitle">Ukrywa wiersz tekstu w odtwarzaczu</string>
     <string name="show_total_duration">Pokazuj caÅ‚kowity czas</string>
@@ -1485,22 +1485,22 @@
     <string name="sleep_timer_fade_out">Wyciszanie przed pauzÄ…</string>
     <string name="sleep_timer_fade_out_subtitle">Stopniowo Å›cisza dÅºwiÄ™k przez ostatnie 30 sekund</string>
     <string name="disable_spotify_canvas">WyÅ‚Ä…cz Spotify Canvas</string>
-    <string name="disable_spotify_canvas_subtitle">Nigdy nie uÅ¼ywaj Spotify Canvas. Animowane okÅ‚adki pochodzÄ… z innych ÅºrÃ³deÅ‚</string>
+    <string name="disable_spotify_canvas_subtitle">Nigdy nie uÅ¼ywaj Spotify Canvas. Animowane okÅ‚adki pochodzÄ… z innych ÅºródeÅ‚</string>
     <plurals name="queue_removed_count">
-        <item quantity="one">UsuniÄ™to %1$d utwÃ³r</item>
+        <item quantity="one">UsuniÄ™to %1$d utwór</item>
         <item quantity="few">UsuniÄ™to %1$d utwory</item>
-        <item quantity="many">UsuniÄ™to %1$d utworÃ³w</item>
+        <item quantity="many">UsuniÄ™to %1$d utworów</item>
         <item quantity="other">UsuniÄ™to %1$d utworu</item>
     </plurals>
     <string name="queue_removed_song">UsuniÄ™to %1$s</string>
     <string name="queue_undo_action">Cofnij</string>
     <string name="queue_cleared">Kolejka wyczyszczona</string>
     <string name="queue_selected_count">Wybrano: %1$d</string>
-    <string name="queue_playlist_added">Dodano %1$d z %2$d utworÃ³w</string>
+    <string name="queue_playlist_added">Dodano %1$d z %2$d utworów</string>
     <string name="queue_playlist_partial">%1$s (niezgodne: %2$d, juÅ¼ dodane: %3$d, bÅ‚Ä™dy: %4$d)</string>
     <!-- Google Drive backup (DriveBackupScreen) -->
     <string name="drive_backup_title">Kopia zapasowa na Dysku Google</string>
-    <string name="drive_backup_unavailable">Kopia na Dysku Google wymaga UsÅ‚ug Google Play, ktÃ³rych nie ma na tym urzÄ…dzeniu.</string>
+    <string name="drive_backup_unavailable">Kopia na Dysku Google wymaga UsÅ‚ug Google Play, których nie ma na tym urzÄ…dzeniu.</string>
     <string name="drive_backup_never">Nigdy</string>
     <string name="drive_restore_failed">Przywracanie nie powiodÅ‚o siÄ™: %1$s</string>
     <string name="drive_account_header">Konto Google</string>
@@ -1510,11 +1510,11 @@
     <string name="drive_sign_in_again_subtitle">DostÄ™p do Dysku Google zostaÅ‚ cofniÄ™ty. Zaloguj siÄ™ ponownie, aby dalej tworzyÄ‡ kopie.</string>
     <string name="drive_sign_in_again">Zaloguj siÄ™</string>
     <string name="drive_restore_header">Przywracanie</string>
-    <string name="drive_backup_footer">Kopie sÄ… przechowywane w ukrytym folderze aplikacji na Twoim Dysku Google i wliczajÄ… siÄ™ do miejsca na Dysku. HasÅ‚a i logowania nigdy nie sÄ… doÅ‚Ä…czane. Aby jÄ… usunÄ…Ä‡, otwÃ³rz Dysk â†’ Ustawienia â†’ ZarzÄ…dzaj aplikacjami.</string>
+    <string name="drive_backup_footer">Kopie sÄ… przechowywane w ukrytym folderze aplikacji na Twoim Dysku Google i wliczajÄ… siÄ™ do miejsca na Dysku. HasÅ‚a i logowania nigdy nie sÄ… doÅ‚Ä…czane. Aby jÄ… usunÄ…Ä‡, otwórz Dysk → Ustawienia → ZarzÄ…dzaj aplikacjami.</string>
     <string name="drive_restore_connect_first">Najpierw poÅ‚Ä…cz konto Google</string>
-    <string name="drive_restore_action">PrzywrÃ³Ä‡</string>
+    <string name="drive_restore_action">Przywróć</string>
     <string name="drive_disconnect_confirm_title">OdÅ‚Ä…czyÄ‡ Dysk Google?</string>
-    <string name="drive_backup_restoring">Przywracanieâ€¦</string>
+    <string name="drive_backup_restoring">Przywracanie…</string>
     <string name="drive_frequency_daily">Codziennie</string>
     <string name="drive_frequency_weekly">Co tydzieÅ„</string>
     <string name="drive_frequency_monthly">Co miesiÄ…c</string>
@@ -1522,17 +1522,17 @@
     <string name="drive_auto_sync_header">Automatyczna synchronizacja</string>
     <string name="drive_auto_sync_footer">Ten telefon wysyÅ‚a swojÄ… historiÄ™ sÅ‚uchania i pobiera historiÄ™ innych Twoich urzÄ…dzeÅ„ w tle, gdy bateria nie jest sÅ‚aba. RÄ™czna synchronizacja liczy siÄ™ do harmonogramu.</string>
     <string name="drive_choose_device">Wybierz urzÄ…dzenie dla tego telefonu</string>
-    <string name="drive_choose_device_subtitle">UtwÃ³rz kopiÄ™ jako nowe urzÄ…dzenie lub przywrÃ³Ä‡ jako urzÄ…dzenie z Dysku</string>
+    <string name="drive_choose_device_subtitle">Utwórz kopiÄ™ jako nowe urzÄ…dzenie lub przywróć jako urzÄ…dzenie z Dysku</string>
     <string name="drive_device_not_set">Wybierz urzÄ…dzenie</string>
     <string name="drive_device_synced">Zsynchronizowano: %1$s</string>
-    <string name="drive_devices_checking">Szukanie urzÄ…dzeÅ„â€¦</string>
+    <string name="drive_devices_checking">Szukanie urzÄ…dzeÅ„…</string>
     <string name="drive_devices_failed">Nie moÅ¼na wczytaÄ‡ urzÄ…dzeÅ„: %1$s</string>
     <string name="drive_devices_footer">SÅ‚uchanie ze wszystkich urzÄ…dzeÅ„ sumuje siÄ™ w Replay. Dotknij urzÄ…dzenia, aby usunÄ…Ä‡ jego kopiÄ™ zapasowÄ….</string>
     <string name="drive_devices_header">UrzÄ…dzenia</string>
     <string name="drive_devices_none">Na tym koncie nie ma jeszcze urzÄ…dzeÅ„</string>
     <string name="drive_devices_none_other">Na tym koncie nie ma jeszcze innych urzÄ…dzeÅ„</string>
     <string name="drive_devices_title">Kopia lub przywracanie jako</string>
-    <string name="drive_forked_notice">Inny telefon zostaÅ‚ przywrÃ³cony jako to urzÄ…dzenie, wiÄ™c ten telefon synchronizuje siÄ™ teraz jako %1$s.</string>
+    <string name="drive_forked_notice">Inny telefon zostaÅ‚ przywrócony jako to urzÄ…dzenie, wiÄ™c ten telefon synchronizuje siÄ™ teraz jako %1$s.</string>
     <string name="drive_new_device">Kopia jako nowe urzÄ…dzenie</string>
     <string name="drive_new_device_footer">SÅ‚uchanie na tym telefonie pozostaje osobnym urzÄ…dzeniem. SÅ‚uchanie z innych urzÄ…dzeÅ„ dodaje siÄ™ do niego w Replay.</string>
     <string name="drive_remove_confirm_title">UsunÄ…Ä‡ kopiÄ™ zapasowÄ… %1$s?</string>
@@ -1541,38 +1541,38 @@
     <string name="drive_rename">ZmieÅ„ nazwÄ™</string>
     <string name="drive_rename_title">ZmieÅ„ nazwÄ™ tego telefonu</string>
     <string name="drive_rename_message">Inne Twoje urzÄ…dzenia bÄ™dÄ… pokazywaÄ‡ ten telefon pod tÄ… nazwÄ….</string>
-    <string name="drive_restore_as_done">Synchronizuje siÄ™ teraz jako %1$s Â· %2$s</string>
+    <string name="drive_restore_as_done">Synchronizuje siÄ™ teraz jako %1$s · %2$s</string>
     <string name="drive_restore_as_footer">Ten telefon staje siÄ™ wybranym urzÄ…dzeniem: jego historia sÅ‚uchania i ustawienia zastÄ™pujÄ… te z tego telefonu.</string>
-    <string name="drive_restore_as_header">PrzywrÃ³Ä‡ jako</string>
-    <string name="drive_restore_as_subtitle">Wybierz urzÄ…dzenie z Dysku, ktÃ³rym chcesz kontynuowaÄ‡</string>
-    <string name="drive_restore_as_title">PrzywrÃ³Ä‡ jako inne urzÄ…dzenie</string>
+    <string name="drive_restore_as_header">Przywróć jako</string>
+    <string name="drive_restore_as_subtitle">Wybierz urzÄ…dzenie z Dysku, którym chcesz kontynuowaÄ‡</string>
+    <string name="drive_restore_as_title">Przywróć jako inne urzÄ…dzenie</string>
     <string name="drive_sync_done">Zsynchronizowano przed chwilÄ…</string>
-    <string name="drive_sync_downloading">Pobieranie z %1$s Â· %2$d z %3$d</string>
+    <string name="drive_sync_downloading">Pobieranie z %1$s · %2$d z %3$d</string>
     <string name="drive_sync_failed">Synchronizacja nie powiodÅ‚a siÄ™: %1$s</string>
     <string name="drive_sync_last">Ostatnia synchronizacja</string>
     <string name="drive_sync_now">Synchronizuj teraz</string>
-    <string name="drive_sync_preparing">Przygotowywanie synchronizacjiâ€¦</string>
+    <string name="drive_sync_preparing">Przygotowywanie synchronizacji…</string>
     <string name="drive_sync_uploading">WysyÅ‚anie miesiÄ…ca %1$d z %2$d</string>
     <string name="drive_this_phone">Ten telefon</string>
     <string name="drive_this_phone_header">Ten telefon</string>
-    <string name="drive_this_phone_subtitle">UrzÄ…dzenie, jako ktÃ³re ten telefon tworzy kopiÄ™</string>
-    <string name="drive_restore_confirm_title">PrzywrÃ³ciÄ‡ jako %1$s?</string>
-    <string name="drive_restore_confirm_body">Ten telefon stanie siÄ™ %1$s. Jego historia sÅ‚uchania i ustawienia zastÄ…piÄ… te z tego telefonu, ktÃ³ry od teraz bÄ™dzie synchronizowaÅ‚ siÄ™ jako %1$s. Logowania nie sÄ… doÅ‚Ä…czone.</string>
+    <string name="drive_this_phone_subtitle">UrzÄ…dzenie, jako które ten telefon tworzy kopiÄ™</string>
+    <string name="drive_restore_confirm_title">PrzywróciÄ‡ jako %1$s?</string>
+    <string name="drive_restore_confirm_body">Ten telefon stanie siÄ™ %1$s. Jego historia sÅ‚uchania i ustawienia zastÄ…piÄ… te z tego telefonu, który od teraz bÄ™dzie synchronizowaÅ‚ siÄ™ jako %1$s. Logowania nie sÄ… doÅ‚Ä…czone.</string>
     <string name="drive_disconnect_confirm_body">Synchronizacja zostanie zatrzymana. Wszystko na Dysku zostaje, a sÅ‚uchanie z innych urzÄ…dzeÅ„ zniknie z Replay na tym telefonie do ponownego poÅ‚Ä…czenia.</string>
     <string name="drive_backup_row_subtitle">Kopia i synchronizacja Replay na wszystkich urzÄ…dzeniach</string>
-    <string name="drive_over_cellular">Synchronizuj przez dane komÃ³rkowe</string>
+    <string name="drive_over_cellular">Synchronizuj przez dane komórkowe</string>
     <string name="drive_over_cellular_subtitle">Gdy wyÅ‚Ä…czone, automatyczne synchronizacje czekajÄ… na Wi-Fi</string>
     <string name="automix_art_transition">PrzejÅ›cie okÅ‚adek</string>
     <string name="automix_art_transition_subtitle">PÅ‚ynnie przenika okÅ‚adki miÄ™dzy utworami podczas AutoMix.</string>
     <string name="automix_mini_art_transition">PrzejÅ›cie okÅ‚adek w miniodtwarzaczu</string>
     <string name="automix_mini_art_transition_subtitle">Pokazuje przejÅ›cia okÅ‚adek w miniodtwarzaczu podczas AutoMix.</string>
     <string name="show_best_part">Przycisk Najlepszy fragment</string>
-    <string name="show_best_part_subtitle">Przycisk na okÅ‚adce, ktÃ³ry przeskakuje do najczÄ™Å›ciej odtwarzanego fragmentu utworu</string>
-    <string name="replay_year_open">OtwÃ³rz swÃ³j Replay %1$s</string>
-    <string name="replay_year_building">Tworzymy TwÃ³j rokâ€¦</string>
-    <string name="replay_year_opener_start">TwÃ³j</string>
+    <string name="show_best_part_subtitle">Przycisk na okÅ‚adce, który przeskakuje do najczÄ™Å›ciej odtwarzanego fragmentu utworu</string>
+    <string name="replay_year_open">Otwórz swój Replay %1$s</string>
+    <string name="replay_year_building">Tworzymy Twój rok…</string>
+    <string name="replay_year_opener_start">Twój</string>
     <string name="replay_year_opener_end">w Muse</string>
-    <string name="replay_year_opener_detail">SpÃ³jrzmy wstecz na to, czego sÅ‚uchaÅ‚eÅ›.</string>
+    <string name="replay_year_opener_detail">Spójrzmy wstecz na to, czego sÅ‚uchaÅ‚eÅ›.</string>
     <string name="replay_year_minutes_start">W tym roku sÅ‚uchaÅ‚eÅ› przez</string>
     <plurals name="replay_year_minutes_word">
         <item quantity="one">minutÄ™</item>
@@ -1584,9 +1584,9 @@
     <string name="replay_year_minutes_days_value">%1$s dni</string>
     <string name="replay_year_minutes_hours_value">%1$s godz.</string>
     <string name="replay_year_minutes_days_end">muzyki.</string>
-    <string name="replay_year_busiest_start">TwÃ³j najbardziej muzyczny dzieÅ„ to</string>
+    <string name="replay_year_busiest_start">Twój najbardziej muzyczny dzieÅ„ to</string>
     <string name="replay_year_busiest_minutes">%1$s minut muzyki w jeden dzieÅ„</string>
-    <string name="replay_year_busiest_song">GÅ‚Ã³wnie %1$s</string>
+    <string name="replay_year_busiest_song">GÅ‚ównie %1$s</string>
     <string name="replay_year_clock_start">OÅ¼ywiaÅ‚eÅ› siÄ™ okoÅ‚o</string>
     <string name="replay_year_night_owl">Nocny marek</string>
     <string name="replay_year_night_owl_detail">WiÄ™kszoÅ›Ä‡ sÅ‚uchania przypadaÅ‚a po 22:00.</string>
@@ -1597,12 +1597,12 @@
     <string name="replay_year_daytime">Dzienny marzyciel</string>
     <string name="replay_year_daytime_detail">Muzyka graÅ‚a u Ciebie przez caÅ‚y dzieÅ„.</string>
     <string name="replay_year_all_day">Przez caÅ‚Ä… dobÄ™</string>
-    <string name="replay_year_all_day_detail">Rano, w poÅ‚udnie czy w nocy â€“ zawsze coÅ› graÅ‚o.</string>
+    <string name="replay_year_all_day_detail">Rano, w poÅ‚udnie czy w nocy – zawsze coÅ› graÅ‚o.</string>
     <string name="replay_year_genres_start">Twoje brzmienie tego roku</string>
-    <string name="replay_year_artist_start">TwÃ³j najczÄ™Å›ciej sÅ‚uchany wykonawca tego roku toâ€¦</string>
+    <string name="replay_year_artist_start">Twój najczÄ™Å›ciej sÅ‚uchany wykonawca tego roku to…</string>
     <string name="replay_year_minutes_together">%1$s minut razem</string>
     <string name="replay_year_top_artists">Twoi najlepsi wykonawcy</string>
-    <string name="replay_year_song_start">A TwÃ³j utwÃ³r roku toâ€¦</string>
+    <string name="replay_year_song_start">A Twój utwór roku to…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">Odtworzono %1$s raz</item>
         <item quantity="few">Odtworzono %1$s razy</item>
@@ -1610,28 +1610,28 @@
         <item quantity="other">Odtworzono %1$s razy</item>
     </plurals>
     <string name="replay_year_top_songs">PozostaÅ‚e Twoje najlepsze utwory</string>
-    <string name="replay_year_albums">Albumy, w ktÃ³rych mieszkaÅ‚eÅ›</string>
-    <string name="replay_year_months">TwÃ³j rok, miesiÄ…c po miesiÄ…cu</string>
+    <string name="replay_year_albums">Albumy, w których mieszkaÅ‚eÅ›</string>
+    <string name="replay_year_months">Twój rok, miesiÄ…c po miesiÄ…cu</string>
     <string name="replay_year_discovery_start">W tym roku odkryÅ‚eÅ›</string>
     <plurals name="replay_year_songs_word">
-        <item quantity="one">utwÃ³r</item>
+        <item quantity="one">utwór</item>
         <item quantity="few">utwory</item>
-        <item quantity="many">utworÃ³w</item>
+        <item quantity="many">utworów</item>
         <item quantity="other">utworu</item>
     </plurals>
     <plurals name="replay_year_artists_word">
         <item quantity="one">wykonawcÄ™</item>
-        <item quantity="few">wykonawcÃ³w</item>
-        <item quantity="many">wykonawcÃ³w</item>
+        <item quantity="few">wykonawców</item>
+        <item quantity="many">wykonawców</item>
         <item quantity="other">wykonawcy</item>
     </plurals>
     <plurals name="replay_year_albums_word">
         <item quantity="one">album</item>
         <item quantity="few">albumy</item>
-        <item quantity="many">albumÃ³w</item>
+        <item quantity="many">albumów</item>
         <item quantity="other">albumu</item>
     </plurals>
-    <string name="replay_year_summary_title">TwÃ³j %1$s</string>
+    <string name="replay_year_summary_title">Twój %1$s</string>
     <string name="replay_year_summary_artists">Najlepsi wykonawcy</string>
     <string name="replay_year_summary_songs">Najlepsze utwory</string>
     <string name="replay_year_summary_minutes">PrzesÅ‚uchane minuty</string>
