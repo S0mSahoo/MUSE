@@ -11,6 +11,10 @@ class CredentialBackupPolicyTest {
 
     /** Current credential, source-auth and party-identity preference stores. */
     private val excluded = listOf(
+        "muse_tester.xml",
+        "muse_tester_secure.xml",
+        "muse_addon_auth.xml",
+        "muse_addon_auth_secure.xml",
         "muse_auth.xml",
         "muse_auth_plain.xml",
         "muse_sources.xml",
