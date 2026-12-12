@@ -1585,4 +1585,10 @@
     <string name="replay_year_summary_minutes">सुने गए मिनट</string>
     <string name="replay_year_mute">स्टोरी म्यूट करें</string>
     <string name="replay_year_unmute">स्टोरी अनम्यूट करें</string>
+    <string name="player_theme_fluid">फ्लुइड BeatSync</string>
+    <string name="player_theme_fluid_subtitle">आर्टवर्क लाइव बास और मिड रिदम के साथ बदलता है; Android 13 या नया</string>
+    <string name="beat_sync_canvas">बीट-सिंक Canvas</string>
+    <string name="beat_sync_canvas_subtitle">बीट के अनुरूप Automix ट्रांज़िशन के दौरान एनिमेटेड आर्टवर्क में हल्की धड़कन जोड़ता है</string>
+    <string name="live_audio_visualizer">लाइव ऑडियो विज़ुअलाइज़र</string>
+    <string name="live_audio_visualizer_subtitle">समर्थित मानक आउटपुट पर लाइव PCM के प्रति प्रतिक्रिया देता है; आउटपुट पथ का पता न चलने पर अपने आप फीका पड़ जाता है।</string>
 </resources>
