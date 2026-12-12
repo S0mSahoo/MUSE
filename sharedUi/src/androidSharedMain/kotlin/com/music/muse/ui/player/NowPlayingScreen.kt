@@ -2069,21 +2069,21 @@ fun NowPlayingScreen(
 
     // Shared by portrait and landscape: these backdrop decisions must live
     // above the orientation branch so both layouts use the same prepared layers.
-        val legacyMeshBackdrop = !tabletArtworkBackdrop && !spotifyCanvasPresentation &&
-            playerTheme == PlayerTheme.LEGACY
-        val artworkMeshBackdrop = !tabletArtworkBackdrop &&
-            (playerTheme == PlayerTheme.DEFAULT || playerTheme == PlayerTheme.FLUID)
-        val fullArtworkBackdropAlpha by animateFloatAsState(
-            targetValue = if (
-                !legacyMeshBackdrop &&
-                (tabletArtworkBackdrop || blurAvailable) &&
-                (!spotifyCanvasPresentation || lyricsOpen || queueOpen) &&
-                (!artworkMeshBackdrop || lyricsOpen || queueOpen) &&
-                playerTheme != PlayerTheme.FLUID
-            ) 1f else 0f,
-            animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
-            label = "fullArtworkBackdropCrossfade",
-        )
+    val legacyMeshBackdrop = !tabletArtworkBackdrop && !spotifyCanvasPresentation &&
+        playerTheme == PlayerTheme.LEGACY
+    val artworkMeshBackdrop = !tabletArtworkBackdrop &&
+        (playerTheme == PlayerTheme.DEFAULT || playerTheme == PlayerTheme.FLUID)
+    val fullArtworkBackdropAlpha by animateFloatAsState(
+        targetValue = if (
+            !legacyMeshBackdrop &&
+            (tabletArtworkBackdrop || blurAvailable) &&
+            (!spotifyCanvasPresentation || lyricsOpen || queueOpen) &&
+            (!artworkMeshBackdrop || lyricsOpen || queueOpen) &&
+            playerTheme != PlayerTheme.FLUID
+        ) 1f else 0f,
+        animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
+        label = "fullArtworkBackdropCrossfade",
+    )
 
     // Docking into the mini player — see [PlayerDock]. Both shapes of the
     // player take part: the portrait sleeve morphs into the cover (see the
