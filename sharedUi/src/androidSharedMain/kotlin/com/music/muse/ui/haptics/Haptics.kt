@@ -27,22 +27,22 @@ enum class Haptic {
     /** A discrete choice landing: a tab, a filter pill, the end of a scrub. */
     Select,
 
-    /** Switching something on — a light lead-in *rising* into a firm beat. */
+    /** Switching something on — one restrained, positive pulse. */
     ToggleOn,
 
-    /** Switching it back off — the same pair mirrored, so it falls away. */
+    /** Switching something off — a lighter tick, distinct from enabling it. */
     ToggleOff,
 
-    /** Forward through the queue: an accelerating triplet. */
+    /** Forward through the queue: two light ticks. */
     SkipNext,
 
-    /** Backward: [SkipNext] reversed, which is what makes the pair legible. */
+    /** Backward through the queue: the paired ticks in reverse emphasis. */
     SkipPrevious,
 
-    /** Playback starting — swells into the beat that lands. */
+    /** Playback starting — one short, restrained click. */
     Resume,
 
-    /** Playback stopping — lands first, then releases. */
+    /** Playback stopping — one light tick. */
     Pause,
 
     /** Something growing to fill the screen, e.g. the mini player opening. */
