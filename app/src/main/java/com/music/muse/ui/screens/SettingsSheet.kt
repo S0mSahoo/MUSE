@@ -256,6 +256,7 @@ fun SettingsScreen(
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
     val animatedCanvas by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
     val beatSyncCanvas by AppSettings.beatSyncCanvas.collectAsStateWithLifecycle()
+    val liveAudioVisualizer by AppSettings.liveAudioVisualizer.collectAsStateWithLifecycle()
     val canvasOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val signatureApiEnabled by AppSettings.signatureApiEnabled.collectAsStateWithLifecycle()
     val signatureApiUrl by AppSettings.signatureApiUrl.collectAsStateWithLifecycle()
@@ -1306,12 +1307,34 @@ fun SettingsScreen(
             if (animatedCanvas) {
                 val beatSyncCanvasTitle = stringResource(R.string.beat_sync_canvas)
                 row(beatSyncCanvasTitle, "beat", "sync", "canvas", "pulse", divided = false) {
-                    SettingsSubRow(
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
                         title = beatSyncCanvasTitle,
-                        checked = beatSyncCanvas,
-                        onCheckedChange = AppSettings::setBeatSyncCanvas,
+                        subtitle = stringResource(R.string.beat_sync_canvas_subtitle),
+                        trailing = {
+                            IosSwitch(
+                                checked = beatSyncCanvas,
+                                onCheckedChange = AppSettings::setBeatSyncCanvas,
+                            )
+                        },
+                        onClick = { AppSettings.setBeatSyncCanvas(!beatSyncCanvas) },
                     )
                 }
+            }
+            val liveVisualizerTitle = stringResource(R.string.live_audio_visualizer)
+            row(liveVisualizerTitle, "audio", "visualizer", "spectrum", "waveform", "live") {
+                SettingsRow(
+                    icon = SfIcons.GraphicEq,
+                    title = liveVisualizerTitle,
+                    subtitle = stringResource(R.string.live_audio_visualizer_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = liveAudioVisualizer,
+                            onCheckedChange = AppSettings::setLiveAudioVisualizer,
+                        )
+                    },
+                    onClick = { AppSettings.setLiveAudioVisualizer(!liveAudioVisualizer) },
+                )
             }
             // Reads as part of the Animated cover art option above it, not
             // as a separate setting. Nothing to narrow while the clip itself
