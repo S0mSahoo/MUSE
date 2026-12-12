@@ -200,25 +200,6 @@ object CanvasRepository {
         }
     }
 
-    /**
-     * Artist-page Motion artwork. Apple is the provider with a distinct artist
-     * editorial-video resource; track providers do not have an equivalent
-     * artist lookup. Hits and misses use the same bounded cache and serialized
-     * lookup path as track and album artwork.
-     *
-     * As with [canvasFor], callers apply the metered-network policy before
-     * starting an online lookup.
-     */
-    suspend fun canvasForArtist(artist: String): CanvasArtwork? {
-        val name = artist.cleaned()
-        if (name.isBlank()) return null
-        val normalized = name.normalizeForMatch().ifBlank { name.lowercase() }
-        val key = "artist|$normalized"
-        return resolve(key, withAlbum = false) {
-            AppleMusicCanvas.searchArtist(name)?.takeIf { it.matches(name, name, null) }
-        }
-    }
-
     /** Provider settings are part of the question, not just the search order. */
     private fun cacheKey(base: String, spotifyFirst: Boolean, spotifyDisabled: Boolean): String =
         "$base|spotifyFirst=$spotifyFirst|spotifyDisabled=$spotifyDisabled"

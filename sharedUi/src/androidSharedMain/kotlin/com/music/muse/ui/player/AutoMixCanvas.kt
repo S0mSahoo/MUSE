@@ -286,7 +286,7 @@ internal fun rememberAutoMixCanvasPair(
                             // An incoming Spotify Canvas reveals as its cover; the ordinary
                             // selected-track path brings the clip in once the mix has promoted.
                             ?.takeUnless { it.retiresBeforeAutoMix }
-                            ?.nowPlayingRendition(fullWindow) ?: return@launch
+                            ?.nowPlayingRendition(fullWindow, landscape) ?: return@launch
                         if (sealed || active !== tracks || !tracks.beforeIncomingDeadline(feed.value)) return@launch
                         tracks.incomingClip = tracks.pinnedClip?.takeIf { it.url == clip.url } ?: clip
                         if (clip.url == tracks.pinnedClip?.url) tracks.incomingReady = true
@@ -345,9 +345,16 @@ internal fun sharesHeroRevealFootprint(
 /** Spotify's full-screen Canvas never takes part in an AutoMix reveal; see [AutoMixCanvasPair.beginMix]. */
 internal val CanvasArtwork.retiresBeforeAutoMix: Boolean get() = source == CanvasSource.SPOTIFY
 
-internal fun CanvasArtwork.nowPlayingRendition(fullWindow: Boolean): CanvasArtwork {
-    val tall = portraitUrl
-    return if (tall != null && fullWindow) copy(url = tall, fallbackUrl = url, portraitUrl = null) else this
+internal fun CanvasArtwork.nowPlayingRendition(
+    fullWindow: Boolean,
+    landscape: Boolean = false,
+): CanvasArtwork {
+    val rendition = when {
+        landscape -> wideUrl
+        fullWindow -> portraitUrl
+        else -> null
+    } ?: return this
+    return copy(url = rendition, fallbackUrl = url)
 }
 
 /** Both videos use one keyed call site within the same artwork layout. */

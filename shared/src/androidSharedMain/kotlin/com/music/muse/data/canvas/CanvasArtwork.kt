@@ -103,7 +103,7 @@ private val ARTIST_SEPARATORS = Regex(
 /** Only explicit trailing packaging qualifiers are ignored. Remix, live,
  * acoustic and radio edits remain distinct recordings. */
 private val RELEASE_PACKAGING_SUFFIX = Regex(
-    """(?i)\s*(?:\((?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?|clean|explicit)\)|\[(?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?|clean|explicit)\]|[-–—:]\s*(?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?|clean|explicit))\s*$""",
+    """(?i)\s*(?:\((?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?)\)|\[(?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?)\]|[-–—:]\s*(?:deluxe(?: edition)?|expanded(?: edition)?|anniversary(?: edition)?|remaster(?:ed)?(?: \d{4})?|bonus(?: track)?))\s*$""",
     RegexOption.IGNORE_CASE,
 )
 

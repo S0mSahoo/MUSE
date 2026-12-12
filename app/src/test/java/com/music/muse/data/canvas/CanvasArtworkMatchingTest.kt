@@ -70,5 +70,17 @@ class CanvasArtworkMatchingTest {
         )
         assertTrue(artwork.portraitUrl!!.endsWith("portrait.m3u8"))
         assertTrue(artwork.wideUrl!!.endsWith("wide.m3u8"))
+    } 
+    @Test
+    fun exactNonLatinArtistCreditsRemainMatchable() {
+        val artwork = CanvasArtwork(
+            url = "https://example.invalid/artist.m3u8",
+            title = "椎名林檎",
+            artist = "椎名林檎",
+        )
+        assertTrue(artwork.matches("椎名林檎", "椎名林檎", null))
+        assertFalse(artwork.matches("椎名林檎", "中島美嘉", null))
     }
+
 }
+
