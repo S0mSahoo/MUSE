@@ -2944,8 +2944,16 @@ private fun MuseApp(
     // so they can never disagree about what is on top.
     val canGoBack = navigator.entries.isNotEmpty() || detailStack.isNotEmpty() ||
         selectedMoodGenre != null || selectedTab != TAB_HOME
+    val navigationHaptics = rememberHaptics()
     val goBack: () -> Unit = {
-        if (!navigator.pop() && !viewModel.closeMoodGenre()) selectedTab = TAB_HOME
+        when {
+            navigator.pop() -> navigationHaptics.play(Haptic.Select)
+            viewModel.closeMoodGenre() -> navigationHaptics.play(Haptic.Select)
+            selectedTab != TAB_HOME -> {
+                selectedTab = TAB_HOME
+                navigationHaptics.play(Haptic.Select)
+            }
+        }
     }
 
     Box(
