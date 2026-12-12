@@ -127,6 +127,23 @@ class BitPerfectRoutingSinkTest {
         assertFalse("the old sink never received the new buffer", rig.normal.handleBufferCallCount > 0)
     }
 
+    @Test
+    fun `a failed direct flush falls back to normal output on the next buffer`() {
+        val rig = Rig()
+        rig.switchFromNormalToDirect(pending = false)
+        rig.routing.play()
+        assertTrue(rig.routing.handleBuffer(pcm16(frames = 4), 0L, 1))
+        rig.outputs.opened.single().failOnFlush = true
+
+        rig.routing.flush()
+        val seeked = pcm16(frames = 4, start = 100)
+        assertTrue("the seeked buffer continues through the fallback", rig.routing.handleBuffer(seeked, 5_000_000L, 1))
+
+        assertFalse("the failed direct route is no longer active", rig.routing.isBitPerfect)
+        assertEquals("the seeked audio reaches normal output", 1, rig.normal.handleBufferCallCount)
+        assertFalse("the buffer was consumed", seeked.hasRemaining())
+    }
+
     /** A switch with nothing pending resets the old sink and writes at once. */
     @Test
     fun `a switch with no pending audio does not hold the new sink`() {
