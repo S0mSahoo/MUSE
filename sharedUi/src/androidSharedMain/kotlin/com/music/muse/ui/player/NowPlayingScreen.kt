@@ -1151,7 +1151,7 @@ fun NowPlayingScreen(
     var canvasFrame by remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
     // Separate tiny frames for the Motion Canvas layer, keeping its 320ms
     // refreshes from invalidating the larger artwork-mesh colour sampling.
-    var motionCanvasFrame by remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
+    val motionCanvasFrame = remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
     val canvasOwnsAmbient = pair?.started != true
     val ambientCanvasKey = canvas?.url?.takeIf { canvasOwnsAmbient }?.let { Triple(coverEntry, remoteArt, it) }
     // Spotify's phone presentation starts with the full control deck over its
@@ -2823,7 +2823,7 @@ fun NowPlayingScreen(
                     )
                     if (canvas != null && canvasOwnsAmbient && !tabletArtworkBackdrop) {
                         CanvasMotionBackdrop(
-                            frame = motionCanvasFrame,
+                            frameState = motionCanvasFrame,
                             modifier = Modifier.fillMaxSize(),
                         )
                         // Keep controls legible over bright or rapidly changing clips.
@@ -2978,7 +2978,7 @@ fun NowPlayingScreen(
                             motionFrameCapturePx = if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) 36 else 0,
                             motionFrameRefreshEveryMs = if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) 320L else null,
                             onMotionFrameCaptured = {
-                                if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) motionCanvasFrame = it
+                                if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) motionCanvasFrame.value = it
                             },
                             onFrameCaptured = {
                                 if (!standby && canvasOwnsAmbient && !fullscreen && !tabletArtworkBackdrop &&
