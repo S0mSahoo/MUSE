@@ -589,20 +589,6 @@ internal fun adjustedLyricsSeekTarget(lineTimeMs: Long, offsetMs: Int): Long =
     (lineTimeMs + offsetMs.toLong()).coerceAtLeast(0L)
 
 /**
- * The compact lyric slot holds the previous track's actual line while the next
- * track arrives. Keying the content by track (rather than the lyric list) lets
- * lyrics load/update in place without repeatedly replaying the entrance.
- */
-private data class CurrentLyricStripState(
-    val lines: List<LyricLine>,
-    val trackKey: String,
-    val isPlaying: Boolean,
-    val durationMs: Long,
-    val lyricsUnavailable: Boolean,
-    val loadingText: String,
-)
-
-/**
  * The current lyric, one line, directly above the scrubber — or the line
  * saying why there isn't one.
  */
@@ -617,92 +603,68 @@ internal fun CurrentLyricStrip(
     loadingText: String,
     onClick: () -> Unit,
 ) {
-    AnimatedContent(
-        targetState = CurrentLyricStripState(
-            lines = lines,
-            trackKey = trackKey,
-            isPlaying = isPlaying,
-            durationMs = durationMs,
-            lyricsUnavailable = lyricsUnavailable,
-            loadingText = loadingText,
-        ),
-        contentKey = { it.trackKey },
-        transitionSpec = {
-            (
-                fadeIn(tween(240, easing = FastOutSlowInEasing)) +
-                    slideInVertically(tween(240, easing = FastOutSlowInEasing)) { height -> height / 6 }
-            ) togetherWith (
-                fadeOut(tween(170, easing = FastOutSlowInEasing)) +
-                    slideOutVertically(tween(170, easing = FastOutSlowInEasing)) { height -> -height / 8 }
-            ) using SizeTransform(clip = false)
-        },
-        label = "currentLyricTrackTransition",
-    ) { strip ->
-        val currentLines = strip.lines
-        val currentTrackKey = strip.trackKey
-        val currentIsPlaying = strip.isPlaying
-        val currentDurationMs = strip.durationMs
-        val currentLyricsUnavailable = strip.lyricsUnavailable
-        val currentLoadingText = strip.loadingText
-
-        // Compute the active lyric text so we can determine RTL direction at the
-        // strip level. This also lets the outgoing track retain its own direction
-        // while both lines briefly coexist during the handoff.
-        val isSynced = remember(currentLines) { currentLines.any { it.timeMs > 0L } }
-        var stripRtl by remember(currentTrackKey) { mutableStateOf(false) }
-        var activeText by remember(currentTrackKey) { mutableStateOf("") }
-        if (isSynced) {
-            val clock = rememberLyricClock(currentTrackKey, playhead, currentIsPlaying)
-            val index by remember(currentLines) {
-                derivedStateOf { currentLines.indexOfLast { it.timeMs <= clock.longValue } }
-            }
-            val current = currentLines.getOrNull(index)
-            val instrumental = current == null || current.isGap
-            val firstSung = remember(currentLines) { currentLines.indexOfFirst { !it.isGap } }
-            val intro = instrumental && firstSung >= 0 && index < firstSung
-            val introLines = stringArrayResource(Res.array.lyrics_intro_lines)
-            val introLine = remember(currentTrackKey) { introLines.random() }
-            activeText = when {
-                intro -> introLine
-                instrumental -> stringResource(Res.string.instrumental)
-                else -> current.text
-            }
-            stripRtl = isRtl(activeText)
+    // Compute the active lyric text so we can determine RTL direction at the
+    // strip level.  This lets us override the parent Column's forced
+    // CenterHorizontally alignment and flush RTL lines to the right edge.
+    val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
+    var stripRtl by remember { mutableStateOf(false) }
+    var activeText by remember { mutableStateOf("") }
+    if (isSynced) {
+        val clock = rememberLyricClock(trackKey, playhead, isPlaying)
+        val index by remember(lines) {
+            derivedStateOf { lines.indexOfLast { it.timeMs <= clock.longValue } }
         }
+        val current = lines.getOrNull(index)
+        val instrumental = current == null || current.isGap
+        val firstSung = remember(lines) { lines.indexOfFirst { !it.isGap } }
+        val intro = instrumental && firstSung >= 0 && index < firstSung
+        val introLines = stringArrayResource(Res.array.lyrics_intro_lines)
+        val introLine = remember(trackKey) { introLines.random() }
+        activeText = when {
+            intro -> introLine
+            instrumental -> stringResource(Res.string.instrumental)
+            else -> current.text
+        }
+        stripRtl = isRtl(activeText)
+    }
 
-        val align: Alignment = Alignment.CenterStart
+    val align: Alignment = if (stripRtl) Alignment.CenterStart else Alignment.CenterStart
 
-        CompositionLocalProvider(LocalLayoutDirection provides if (stripRtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    // The slider's touch target reaches ~13dp above the drawn bar, so
-                    // the strip reads as further off it than it is. Nudged down into
-                    // that dead space, the same way the timestamps below are pulled
-                    // back up into it.
-                    .offset(y = 6.dp),
-            ) {
-                if (currentLines.isNotEmpty()) {
-                    CurrentLyricLine(
-                        lines = currentLines,
-                        trackKey = currentTrackKey,
-                        playhead = playhead,
-                        isPlaying = currentIsPlaying,
-                        durationMs = currentDurationMs,
-                        onClick = onClick,
-                        modifier = Modifier.align(align),
-                    )
-                } else if (currentLyricsUnavailable) {
-                    LyricsUnavailableLine(
-                        trackKey = currentTrackKey,
-                        modifier = Modifier.fillMaxWidth().align(align),
-                    )
-                } else {
-                    LyricsLoadingLine(
-                        text = currentLoadingText,
-                        modifier = Modifier.fillMaxWidth().align(align),
-                    )
-                }
+    CompositionLocalProvider(LocalLayoutDirection provides if (stripRtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                // The slider's touch target reaches ~13dp above the drawn bar, so
+                // the strip reads as further off it than it is. Nudged down into
+                // that dead space, the same way the timestamps below are pulled
+                // back up into it.
+                .offset(y = 6.dp),
+        ) {
+            if (lines.isNotEmpty()) {
+                CurrentLyricLine(
+                    lines = lines,
+                    trackKey = trackKey,
+                    playhead = playhead,
+                    isPlaying = isPlaying,
+                    durationMs = durationMs,
+                    onClick = onClick,
+                    modifier = Modifier
+                        .align(align),
+                )
+            } else if (lyricsUnavailable) {
+                LyricsUnavailableLine(
+                    trackKey = trackKey,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(align),
+                )
+            } else {
+                LyricsLoadingLine(
+                    text = loadingText,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(align),
+                )
             }
         }
     }
