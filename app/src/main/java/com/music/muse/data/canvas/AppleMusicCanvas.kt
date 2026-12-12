@@ -414,7 +414,7 @@ object AppleMusicCanvas {
         )
     }
 
-    private fun link(video: JsonObject, key: String): String? = video[key]?.jsonObject?.let { asset ->
+    internal fun link(video: JsonObject, key: String): String? = video[key]?.jsonObject?.let { asset ->
         asset["video"]?.jsonPrimitive?.contentOrNull
             ?: asset["videoUrl"]?.jsonPrimitive?.contentOrNull
             ?: asset["hlsUrl"]?.jsonPrimitive?.contentOrNull
@@ -422,7 +422,7 @@ object AppleMusicCanvas {
     }?.takeIf { it.isNotBlank() }
 
     /** The 16:9 rendition for landscape player surfaces. */
-    private fun wideUrl(video: JsonObject): String? =
+    internal fun wideUrl(video: JsonObject): String? =
         link(video, "motionWideVideo")
             ?: link(video, "motionWideVideo16x9")
             ?: link(video, "motionDetailWide")
@@ -430,7 +430,7 @@ object AppleMusicCanvas {
             ?: link(video, "motionArtistWide")
 
     /** The 3:4 rendition Apple's own player runs under its whole phone screen. */
-    private fun tallUrl(video: JsonObject): String? =
+    internal fun tallUrl(video: JsonObject): String? =
         link(video, "motionDetailTall")
             ?: link(video, "motionTallVideo3x4")
             ?: link(video, "motionArtistFullscreen16x9")
@@ -443,7 +443,7 @@ object AppleMusicCanvas {
      * phone player takes it from [CanvasArtwork.portraitUrl], and it is the
      * retry everywhere else when the square won't play.
      */
-    private fun motionUrls(video: JsonObject): Pair<String, String?>? {
+    internal fun motionUrls(video: JsonObject): Pair<String, String?>? {
         val square = link(video, "motionDetailSquare")
             ?: link(video, "motionSquareVideo1x1")
             ?: link(video, "motionArtistSquare1x1")
