@@ -294,6 +294,8 @@ interface PlayerSettingsSource {
     val translationLanguage: StateFlow<String>
     val versionAlignmentInProgress: StateFlow<Boolean>
     val beatSyncCanvas: StateFlow<Boolean>
+    /** Optional live gradient blur behind full-bleed Canvas artwork. */
+    val canvasGradientBlurEnabled: StateFlow<Boolean>
 
     fun setLastPlayerScreen(value: LastPlayerScreen)
     fun setLyricsOffsetMs(value: Int)
