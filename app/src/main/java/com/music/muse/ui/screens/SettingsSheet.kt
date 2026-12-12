@@ -277,7 +277,7 @@ fun SettingsScreen(
     val bitPerfectMode by AppSettings.bitPerfectMode.collectAsStateWithLifecycle()
     val bitPerfectStatus by BitPerfectOutput.status.collectAsStateWithLifecycle()
     val bitPerfectReady by BitPerfectOutput.ready.collectAsStateWithLifecycle()
-    val dacVolume by BitPerfectOutput.hardwareVolume.collectAsStateWithLifecycle()
+    val dacVolumeAvailable by BitPerfectOutput.hardwareVolumeAvailable.collectAsStateWithLifecycle()
     val usbAllowFixedVolume by AppSettings.usbAllowFixedVolume.collectAsStateWithLifecycle()
     val convertForLimitedDac by AppSettings.convertForLimitedDac.collectAsStateWithLifecycle()
     val loudnessNormalization by AppSettings.loudnessNormalization.collectAsStateWithLifecycle()
@@ -730,19 +730,13 @@ fun SettingsScreen(
             // The DAC's own attenuator: the only volume direct USB has, since
             // nothing upstream may scale a sample. It and the row after it
             // belong to Bit-perfect output, so neither is divided from it.
-            dacVolume?.let { volume ->
+            if (dacVolumeAvailable) {
                 val dacVolumeTitle = stringResource(R.string.dac_volume)
                 row(dacVolumeTitle, "volume", "usb", "dac", divided = false) {
-                    SliderRow(
-                        icon = SfIcons.VolumeUp,
-                        title = dacVolumeTitle,
-                        subtitle = stringResource(R.string.dac_volume_subtitle),
-                        value = "%.1f dB".format(volume.currentDb),
-                        sliderValue = volume.currentDb.toFloat(),
-                        onSliderValue = { BitPerfectOutput.setHardwareVolume(it.toDouble()) },
-                        valueRange = volume.minDb.toFloat()..volume.maxDb.toFloat(),
-                        steps = 0,
-                    )
+                    // Keep rapidly changing DAC read-backs in this leaf composable.
+                    // The parent settings page only observes availability, so a
+                    // volume drag cannot recompose its full scroll content.
+                    DacVolumeSettingsSlider(dacVolumeTitle)
                 }
             }
             if (bitPerfectMode == BitPerfectMode.USB_DIRECT) {
@@ -2482,6 +2476,22 @@ private fun BypassedByBitPerfect(bypassed: Boolean, content: @Composable () -> U
     ) {
         content()
     }
+}
+
+@Composable
+private fun DacVolumeSettingsSlider(title: String) {
+    val volume by BitPerfectOutput.hardwareVolume.collectAsStateWithLifecycle()
+    val current = volume?.takeIf { it.available } ?: return
+    SliderRow(
+        icon = SfIcons.VolumeUp,
+        title = title,
+        subtitle = stringResource(R.string.dac_volume_subtitle),
+        value = "%.1f dB".format(current.currentDb),
+        sliderValue = current.currentDb.toFloat(),
+        onSliderValue = { BitPerfectOutput.setHardwareVolume(it.toDouble()) },
+        valueRange = current.minDb.toFloat()..current.maxDb.toFloat(),
+        steps = 0,
+    )
 }
 
 @Composable
