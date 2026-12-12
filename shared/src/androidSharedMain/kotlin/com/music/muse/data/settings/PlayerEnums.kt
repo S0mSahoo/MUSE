@@ -37,6 +37,9 @@ enum class PlayerTheme {
 
     /** The cover blurred across the whole screen, as the lyrics and queue are. */
     SIMPLE,
+
+    /** Artwork-derived fluid field that swells with the live bass and mid rhythm. */
+    FLUID,
 }
 
 /** The surface that was last open inside the expanded player. */
