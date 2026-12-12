@@ -1562,4 +1562,6 @@
     <string name="beat_sync_canvas_subtitle">在節拍匹配的 Automix 轉場期間，為動態封面加入細微的脈動效果</string>
     <string name="live_audio_visualizer">即時音訊視覺化</string>
     <string name="live_audio_visualizer_subtitle">在支援的標準輸出上回應即時 PCM；無法監測輸出路徑時會自動淡出。</string>
+    <string name="haptic_feedback">觸覺回饋</string>
+    <string name="haptic_feedback_subtitle">在 MUSE 中導覽及互動時震動。</string>
 </resources>

@@ -1563,4 +1563,6 @@
     <string name="beat_sync_canvas_subtitle">ビートに合わせた Automix の切り替え中に、アニメーションアートワークへ控えめな鼓動を加えます</string>
     <string name="live_audio_visualizer">ライブオーディオビジュアライザー</string>
     <string name="live_audio_visualizer_subtitle">対応する標準出力でライブ PCM に反応し、出力経路を確認できない場合は自動的にフェードします。</string>
+    <string name="haptic_feedback">触覚フィードバック</string>
+    <string name="haptic_feedback_subtitle">MUSEでのナビゲーションや操作時に振動します。</string>
 </resources>

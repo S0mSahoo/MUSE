@@ -1,8 +1,12 @@
 package com.music.muse.ui.player
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.database.ContentObserver
 import android.media.AudioManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -328,7 +332,8 @@ private class CastAwareVolume(
 
 /**
  * The music stream's volume. Hardware keys and the system panel change it
- * behind the app's back, so Settings is watched and the level follows.
+ * behind the app's back, so the platform volume broadcast is the primary
+ * signal; the Settings observer remains as an OEM and route-change fallback.
  */
 private class MusicStreamVolume(private val context: Context) : SystemVolume {
     private val manager = context.getSystemService(AudioManager::class.java)
@@ -336,6 +341,29 @@ private class MusicStreamVolume(private val context: Context) : SystemVolume {
     override val level: StateFlow<Float> = _level.asStateFlow()
 
     init {
+        // Android broadcasts the actual stream-volume change as soon as a
+        // hardware key or the system volume panel changes it. Watching the
+        // broad Settings provider is only a fallback: those notifications can
+        // arrive several frames after the user has already heard the change.
+        val volumeChanged = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val changedStream = intent.getIntExtra(
+                    "android.media.EXTRA_VOLUME_STREAM_TYPE",
+                    AudioManager.STREAM_MUSIC,
+                )
+                if (changedStream == AudioManager.STREAM_MUSIC) refresh()
+            }
+        }
+        val filter = IntentFilter("android.media.VOLUME_CHANGED_ACTION")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(volumeChanged, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            context.registerReceiver(volumeChanged, filter)
+        }
+
+        // Some OEM routes do not send the public volume broadcast consistently.
+        // Keep this observer as a secondary route-change / vendor fallback.
         context.contentResolver.registerContentObserver(
             Settings.System.CONTENT_URI,
             true,
@@ -352,6 +380,7 @@ private class MusicStreamVolume(private val context: Context) : SystemVolume {
 
     override fun set(level: Float) {
         manager?.setStreamVolume(AudioManager.STREAM_MUSIC, (level * max()).roundToInt(), 0)
+        refresh()
     }
 
     override fun refresh() {

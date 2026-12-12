@@ -1643,4 +1643,6 @@
     <string name="beat_sync_canvas_subtitle">Dodaje subtelne pulsowanie animowanej okładki podczas przejść Automix dopasowanych do rytmu</string>
     <string name="live_audio_visualizer">Wizualizator dźwięku na żywo</string>
     <string name="live_audio_visualizer_subtitle">Reaguje na sygnał PCM na obsługiwanych standardowych wyjściach; automatycznie wygasa, gdy ścieżka wyjściowa nie jest dostępna do obserwacji.</string>
+    <string name="haptic_feedback">Wibracje dotykowe</string>
+    <string name="haptic_feedback_subtitle">Wibracje podczas nawigacji i interakcji w MUSE.</string>
 </resources>

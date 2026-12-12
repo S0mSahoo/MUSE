@@ -1568,4 +1568,6 @@
     <string name="beat_sync_canvas_subtitle">Añade un pulso sutil a la ilustración animada durante las transiciones de Automix sincronizadas con el ritmo</string>
     <string name="live_audio_visualizer">Visualizador de audio en directo</string>
     <string name="live_audio_visualizer_subtitle">Reacciona al PCM en directo en las salidas estándar compatibles; se desvanece automáticamente cuando no se puede observar la ruta de salida.</string>
+    <string name="haptic_feedback">Respuesta háptica</string>
+    <string name="haptic_feedback_subtitle">Vibrar durante la navegación y las interacciones en MUSE.</string>
 </resources>

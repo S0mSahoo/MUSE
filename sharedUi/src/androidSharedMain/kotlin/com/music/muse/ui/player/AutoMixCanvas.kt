@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.unit.IntSize
 import com.music.muse.data.canvas.CanvasArtwork
@@ -250,6 +251,16 @@ internal fun rememberAutoMixCanvasPair(
                     ) {
                         resolve?.cancel()
                         timeout?.cancel()
+                        // Do not detach the outgoing Canvas/cover in the same
+                        // state update that reaches 100%. Publish a fully-open
+                        // reveal, let Compose present it, then retire the old
+                        // layer on the following frame. This avoids the brief
+                        // end-of-transition hold caused by a surface handoff
+                        // landing on the reveal's terminal frame.
+                        tracks.progress = 1f
+                        tracks.windowOpen = true
+                        withFrameNanos { }
+                        withFrameNanos { }
                         active = null
                         pair.finish(tracks)
                     } else if (tracks != null) clear()

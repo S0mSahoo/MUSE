@@ -1562,4 +1562,6 @@
     <string name="beat_sync_canvas_subtitle">Menambahkan denyut halus pada artwork animasi selama transisi Automix yang diselaraskan dengan ketukan</string>
     <string name="live_audio_visualizer">Visualisator audio langsung</string>
     <string name="live_audio_visualizer_subtitle">Merespons PCM langsung pada output standar yang didukung; memudar otomatis saat jalur output tidak dapat dipantau.</string>
+    <string name="haptic_feedback">Umpan balik haptik</string>
+    <string name="haptic_feedback_subtitle">Bergetar saat navigasi dan berinteraksi di MUSE.</string>
 </resources>
