@@ -1529,4 +1529,10 @@
     <string name="replay_year_summary_minutes">Minuti ascoltati</string>
     <string name="replay_year_mute">Disattiva l’audio della storia</string>
     <string name="replay_year_unmute">Riattiva l’audio della storia</string>
+    <string name="player_theme_fluid">BeatSync fluido</string>
+    <string name="player_theme_fluid_subtitle">La grafica segue i bassi e il ritmo medio in tempo reale; Android 13 o versioni successive</string>
+    <string name="beat_sync_canvas">Canvas sincronizzato al ritmo</string>
+    <string name="beat_sync_canvas_subtitle">Aggiunge un impulso delicato alla grafica animata durante le transizioni Automix sincronizzate al ritmo</string>
+    <string name="live_audio_visualizer">Visualizzatore audio in tempo reale</string>
+    <string name="live_audio_visualizer_subtitle">Risponde al PCM in tempo reale sulle uscite standard supportate; sfuma automaticamente quando il percorso di uscita non è osservabile.</string>
 </resources>
