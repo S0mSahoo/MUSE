@@ -143,7 +143,12 @@ object CanvasRepository {
             }
         }
         buildMap {
-            if (playing?.source == CanvasSource.OTHER) put(CanvasSource.OTHER, playing)
+            when (playing?.source) {
+                CanvasSource.TIDAL -> put(CanvasSource.TIDAL, playing)
+                CanvasSource.COMMUNITY -> put(CanvasSource.COMMUNITY, playing)
+                CanvasSource.OTHER -> put(CanvasSource.OTHER, playing)
+                else -> Unit
+            }
             apple.await()?.let { put(CanvasSource.APPLE, it) }
             spotify.await()?.let { put(CanvasSource.SPOTIFY, it) }
         }
