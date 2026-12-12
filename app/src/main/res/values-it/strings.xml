@@ -1084,7 +1084,7 @@
 
     <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
     <string name="equalizer_bitstream_title">Non attivo al momento</string>
-    <string name="equalizer_bitstream_subtitle">Questo brano viene inviato all\'uscita senza decodifica</string>
+    <string name="equalizer_bitstream_subtitle">Questo brano viene inviato all'uscita senza decodifica</string>
     <string name="equalizer_bitstream_footer">L\'equalizzatore lavora sull\'audio decodificato. Questo brano passa come bitstream che il tuo dispositivo decodifica da solo, quindi qui non ci sono campioni da filtrare.</string>
 
     <string name="system_equalizer">System equalizer</string>
