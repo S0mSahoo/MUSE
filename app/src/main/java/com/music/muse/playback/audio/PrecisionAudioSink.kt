@@ -750,6 +750,9 @@ class PrecisionAudioSink(
     }
 
     override fun handleDiscontinuity() {
+        if (isAudible()) FluidRhythmFeed.clear()
+        fluidRhythmAnalyzer.reset()
+        fluidRhythmWasEnabled = false
         delegate.handleDiscontinuity()
     }
 
