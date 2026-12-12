@@ -36,8 +36,8 @@ buildscript {
  * The Android app version, kept in one place. No "v" in the name — the in-app
  * updater reads it as a number; the "v" is the release tag's alone.
  */
-extra["museVersionCode"] = 44
-extra["museVersionName"] = "1.10"
+extra["museVersionCode"] = 45
+extra["museVersionName"] = "1.11.0"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
