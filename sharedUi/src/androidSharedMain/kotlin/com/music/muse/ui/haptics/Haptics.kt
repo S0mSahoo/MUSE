@@ -1,6 +1,9 @@
 package com.music.muse.ui.haptics
 
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 
 /**
  * What a touch *meant*, not what it should feel like — the shape of the buzz is
@@ -25,22 +28,22 @@ enum class Haptic {
     /** A discrete choice landing: a tab, a filter pill, the end of a scrub. */
     Select,
 
-    /** Switching something on — a light lead-in *rising* into a firm beat. */
+    /** Switching something on — one restrained, positive pulse. */
     ToggleOn,
 
-    /** Switching it back off — the same pair mirrored, so it falls away. */
+    /** Switching something off — a lighter tick, distinct from enabling it. */
     ToggleOff,
 
-    /** Forward through the queue: an accelerating triplet. */
+    /** Forward through the queue: two light ticks. */
     SkipNext,
 
-    /** Backward: [SkipNext] reversed, which is what makes the pair legible. */
+    /** Backward through the queue: the paired ticks in reverse emphasis. */
     SkipPrevious,
 
-    /** Playback starting — swells into the beat that lands. */
+    /** Playback starting — one short, restrained click. */
     Resume,
 
-    /** Playback stopping — lands first, then releases. */
+    /** Playback stopping — one light tick. */
     Pause,
 
     /** Something growing to fill the screen, e.g. the mini player opening. */
@@ -66,3 +69,19 @@ expect class Haptics {
 /** `val haptics = rememberHaptics()`, then `haptics.play(Haptic.Select)`. */
 @Composable
 expect fun rememberHaptics(): Haptics
+
+
+/** A single, preference-aware haptic for a deliberate user activation. */
+@Composable
+fun Modifier.hapticClickable(
+    enabled: Boolean = true,
+    haptic: Haptic = Haptic.Tap,
+    role: Role? = null,
+    onClick: () -> Unit,
+): Modifier {
+    val haptics = rememberHaptics()
+    return clickable(enabled = enabled, role = role) {
+        haptics.play(haptic)
+        onClick()
+    }
+}
