@@ -9,7 +9,7 @@ import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
-import coil3.request.forPixelAccess
+import com.music.muse.ui.graphics.forPixelAccess
 import coil3.size.Precision
 import coil3.size.Scale
 import com.music.muse.ui.graphics.toImageBitmap
