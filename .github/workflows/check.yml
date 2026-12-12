@@ -38,6 +38,9 @@ jobs:
           mkdir -p ~/.android
           echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
 
+      - name: Check text encoding integrity
+        run: python3 tools/check_text_encoding.py
+
       - run: chmod +x gradlew
 
       - name: Tests

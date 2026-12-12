@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">å·²åˆ†æž</string>
-    <string name="analysis_in_progress">æ­£åœ¨åˆ†æžâ€¦</string>
-    <string name="analysis_refining">å·²åˆ†æžï¼Œæ­£åœ¨ä¼˜åŒ–â€¦</string>
+    <string name="analysis_in_progress">æ­£åœ¨åˆ†æž…</string>
+    <string name="analysis_refining">å·²åˆ†æž，正在优åŒ–…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">è‡ªåŠ¨æ··éŸ³ Â· å½“å‰æ­Œæ›²ï¼š%1$s Â· ä¸‹ä¸€é¦–ï¼š%2$s</string>
+    <string name="automix_analysis_status">è‡ªåŠ¨æ··éŸ³ · å½“å‰æ­Œæ›²ï¼š%1$s · ä¸‹ä¸€é¦–ï¼š%2$s</string>
     <string name="automix_not_supported_video">è§†é¢‘ç±»æ­Œæ›²ä¸æ”¯æŒ Automix</string>
     <string name="automix_stopped_in_party">Automixï¼šä¸€èµ·å¬æœŸé—´å·²åœæ­¢</string>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">ç›¸ä¼¼éŸ³ä¹å°†ç»§ç»­æ’­æ”¾</string>
     <string name="autoplay_off">AutoPlay å·²å…³é—­</string>
     <string name="autoplay_on">AutoPlay å·²å¼€å¯</string>
-    <string name="autoplay_queue_description">ç›¸ä¼¼éŸ³ä¹ï¼Œå·²é€‰å®šæŽ¥ä¸‹æ¥æ’­æ”¾</string>
+    <string name="autoplay_queue_description">ç›¸ä¼¼éŸ³ä¹，已选å®šæŽ¥ä¸‹æ¥æ’­æ”¾</string>
     <string name="bit_depth">%1$d ä½</string>
     <string name="cancel">å–æ¶ˆ</string>
     <string name="cast">Cast</string>
     <string name="cast_casting">Casting</string>
-    <string name="cast_connecting">Connectingâ€¦</string>
+    <string name="cast_connecting">Connecting…</string>
     <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$d å£°é“</string>
     <string name="choose_lyrics_provider">é€‰æ‹©æ­Œè¯æ¥æº</string>
@@ -26,24 +26,24 @@
     <string name="close_lyrics">å…³é—­æ­Œè¯</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">â†“ æ¥è‡ª %1$s</string>
+    <string name="downgraded_from">↓ æ¥è‡ª %1$s</string>
     <string name="drag_to_reorder">æ‹–åŠ¨ä»¥é‡æ–°æŽ’åº</string>
     <string name="failed">å¤±è´¥</string>
     <string name="hi_res_lossless">Hi-Res æ— æŸ</string>
     <string name="high_quality">é«˜å“è´¨</string>
-    <string name="high_quality_upgrading">é«˜å“è´¨ï¼Œå‡çº§ä¸­</string>
+    <string name="high_quality_upgrading">é«˜å“è´¨，升级中</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="instrumental">çº¯éŸ³ä¹</string>
     <string name="like">å–œæ¬¢</string>
     <string name="listen_together">ä¸€èµ·å¬</string>
-    <string name="listen_together_away">æš‚ç¦» â€” ä½ç½®ä¸ºå…¶ä¿ç•™</string>
+    <string name="listen_together_away">æš‚ç¦» — ä½ç½®ä¸ºå…¶ä¿ç•™</string>
     <string name="listen_together_host">ä¸»æŒäºº</string>
-    <string name="listen_together_in_party">æ´¾å¯¹ä¸­ Â· %1$s</string>
+    <string name="listen_together_in_party">æ´¾å¯¹ä¸­ · %1$s</string>
     <string name="listen_together_jam">%1$s çš„åŒå¬</string>
     <string name="listen_together_jam_unnamed">ä¸€èµ·å¬</string>
     <string name="listen_together_manage">ç®¡ç†</string>
     <string name="listen_together_open">ä¸€èµ·å¬</string>
-    <string name="listen_together_open_count">ä¸€èµ·å¬ Â· %1$d</string>
+    <string name="listen_together_open_count">ä¸€èµ·å¬ · %1$d</string>
     <string name="listen_together_you">ä½ </string>
     <string name="mixing">æ··éŸ³ä¸­</string>
     <string name="lossless">æ— æŸ</string>
@@ -55,7 +55,7 @@
         <item>æ­Œæ›²å¼€å§‹å•¦</item>
         <item>çƒ­åœºä¸­</item>
         <item>æ°›å›´è°ƒèŠ‚ä¸­</item>
-        <item>å…ˆæ¥ä½ŽéŸ³ï¼Œæ­Œè¯éšåŽ</item>
+        <item>å…ˆæ¥ä½ŽéŸ³，歌词éšåŽ</item>
         <item>ç¨ç­‰ä¸€ä¸‹</item>
         <item>æ„Ÿå—è¿™æ®µé“ºåž«</item>
         <item>å…ˆæ„Ÿå—èŠ‚å¥</item>
@@ -83,8 +83,8 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">å½“å‰æ¥æº</string>
-    <string name="lyrics_provider_fetching">æ­£åœ¨èŽ·å–æ­Œè¯â€¦</string>
-    <string name="lyrics_provider_found">å·²æ‰¾åˆ°æ­Œè¯ Â· ç‚¹æŒ‰ä»¥ä½¿ç”¨</string>
+    <string name="lyrics_provider_fetching">æ­£åœ¨èŽ·å–æ­Œè¯…</string>
+    <string name="lyrics_provider_found">å·²æ‰¾åˆ°æ­Œè¯ · ç‚¹æŒ‰ä»¥ä½¿ç”¨</string>
     <string name="lyrics_provider_not_fetched">ç‚¹æŒ‰ä»¥èŽ·å–</string>
     <string name="lyrics_provider_not_found">æœªæ‰¾åˆ°æ­Œè¯</string>
     <string name="lyrics_romanization_unavailable">è¿™äº›æ­Œè¯æ— æ³•è½¬æ¢ä¸ºç½—é©¬éŸ³</string>
@@ -114,13 +114,13 @@
     <string name="repeat_off">å¾ªçŽ¯å·²å…³é—­</string>
     <string name="repeat_one">å•æ›²å¾ªçŽ¯</string>
     <string name="romanize_lyrics">ç½—é©¬éŸ³æ­Œè¯</string>
-    <string name="romanizing_lyrics">æ­£åœ¨è½¬æ¢ä¸ºç½—é©¬éŸ³â€¦</string>
+    <string name="romanizing_lyrics">æ­£åœ¨è½¬æ¢ä¸ºç½—é©¬éŸ³…</string>
     <string name="show_original_lyrics">æ˜¾ç¤ºåŽŸæ­Œè¯</string>
     <string name="shuffle_off">éšæœºæ’­æ”¾å·²å…³é—­</string>
     <string name="shuffle_on">éšæœºæ’­æ”¾å·²å¼€å¯</string>
     <string name="stereo">ç«‹ä½“å£°</string>
     <string name="translate_lyrics">ç¿»è¯‘æ­Œè¯</string>
-    <string name="translating_lyrics_to">æ­£åœ¨ç¿»è¯‘ä¸º%1$sâ€¦</string>
+    <string name="translating_lyrics_to">æ­£åœ¨ç¿»è¯‘ä¸º%1$s…</string>
     <string name="up_next">æŽ¥ä¸‹æ¥æ’­æ”¾</string>
     <string name="upgrading_quality">æ­£åœ¨å‡çº§éŸ³è´¨</string>
     <string name="waiting">ç­‰å¾…ä¸­</string>
@@ -129,7 +129,7 @@
     <string name="wired_headphones">Wired headphones</string>
     <string name="usb_audio">USB audio</string>
     <string name="hdmi_output">HDMI</string>
-    <string name="personal_phone">%1$sâ€™s Phone</string>
+    <string name="personal_phone">%1$s’s Phone</string>
     <string name="this_phone">This phone</string>
     <string name="albums">ä¸“è¾‘</string>
     <string name="artists">è‰ºäºº</string>
@@ -149,8 +149,8 @@
     <string name="playlist">æ’­æ”¾åˆ—è¡¨</string>
     <string name="playlist_action">æ’­æ”¾åˆ—è¡¨</string>
     <string name="playlists">æ’­æ”¾åˆ—è¡¨</string>
-    <string name="recent_search_edit">ç¼–è¾‘â€œ%1$sâ€</string>
-    <string name="recent_search_remove">ä»Žæœ€è¿‘æœç´¢ä¸­ç§»é™¤â€œ%1$sâ€</string>
+    <string name="recent_search_edit">ç¼–è¾‘“%1$s”</string>
+    <string name="recent_search_remove">ä»Žæœ€è¿‘æœç´¢ä¸­ç§»é™¤“%1$s”</string>
     <string name="recent_searches">æœ€è¿‘æœç´¢</string>
     <string name="replay_subtitle">ä½ çš„çƒ­é—¨æ­Œæ›²ã€è‰ºäººã€ä¸“è¾‘å’Œæµæ´¾</string>
     <string name="retry">é‡è¯•</string>
@@ -208,5 +208,5 @@
     <string name="queue_selection_remove">ç§»é™¤</string>
     <string name="queue_add_all_to_playlist">å…¨éƒ¨æ·»åŠ åˆ°æ’­æ”¾åˆ—è¡¨</string>
     <string name="mixes_yours">ä½ çš„æ··éŸ³</string>
-    <string name="mixes_none">æš‚æ— æ··éŸ³ã€‚ç»§ç»­æ”¶å¬ï¼ŒYouTube Music ä¼šä¸ºä½ ç”Ÿæˆæ··éŸ³ã€‚</string>
+    <string name="mixes_none">æš‚æ— æ··éŸ³ã€‚ç»§ç»­æ”¶å¬，YouTube Music ä¼šä¸ºä½ ç”Ÿæˆæ··éŸ³ã€‚</string>
 </resources>

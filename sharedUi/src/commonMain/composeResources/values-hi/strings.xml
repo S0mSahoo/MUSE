@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤¿à¤¤</string>
-    <string name="analysis_in_progress">à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤£ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆâ€¦</string>
-    <string name="analysis_refining">à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤¿à¤¤, à¤¸à¥à¤§à¤¾à¤° à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆâ€¦</string>
+    <string name="analysis_in_progress">à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤£ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="analysis_refining">à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤¿à¤¤, à¤¸à¥à¤§à¤¾à¤° à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">à¤‘à¤Ÿà¥‹à¤®à¤¿à¤•à¥à¤¸ Â· à¤¯à¤¹ à¤—à¤¾à¤¨à¤¾: %1$s Â· à¤…à¤—à¤²à¤¾: %2$s</string>
+    <string name="automix_analysis_status">à¤‘à¤Ÿà¥‹à¤®à¤¿à¤•à¥à¤¸ · à¤¯à¤¹ à¤—à¤¾à¤¨à¤¾: %1$s · à¤…à¤—à¤²à¤¾: %2$s</string>
     <string name="automix_not_supported_video">à¤µà¥€à¤¡à¤¿à¤¯à¥‹ à¤—à¤¾à¤¨à¥‹à¤‚ à¤ªà¤° Automix à¤¸à¤®à¤°à¥à¤¥à¤¿à¤¤ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆ</string>
     <string name="automix_stopped_in_party">Automix: à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¸à¥à¤¨à¥‡à¤‚ à¤•à¥‡ à¤¦à¥Œà¤°à¤¾à¤¨ à¤¬à¤‚à¤¦</string>
     <string name="autoplay">à¤‘à¤Ÿà¥‹à¤ªà¥à¤²à¥‡</string>
@@ -18,7 +18,7 @@
     <string name="cancel">à¤°à¤¦à¥à¤¦ à¤•à¤°à¥‡à¤‚</string>
     <string name="cast">Cast</string>
     <string name="cast_casting">Casting</string>
-    <string name="cast_connecting">Connectingâ€¦</string>
+    <string name="cast_connecting">Connecting…</string>
     <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$d ch</string>
     <string name="choose_lyrics_provider">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤ªà¥à¤°à¤¦à¤¾à¤¤à¤¾ à¤šà¥à¤¨à¥‡à¤‚</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤¬à¤‚à¤¦ à¤•à¤°à¥‡à¤‚</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">â†“ %1$s à¤¸à¥‡</string>
+    <string name="downgraded_from">↓ %1$s à¤¸à¥‡</string>
     <string name="drag_to_reorder">à¤•à¥à¤°à¤® à¤¬à¤¦à¤²à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤–à¥€à¤‚à¤šà¥‡à¤‚</string>
     <string name="failed">à¤µà¤¿à¤«à¤²</string>
     <string name="hi_res_lossless">à¤¹à¤¾à¤ˆ-à¤°à¥‡à¤¸ à¤²à¥‰à¤¸à¤²à¥‡à¤¸</string>
@@ -36,14 +36,14 @@
     <string name="instrumental">à¤‡à¤‚à¤¸à¥à¤Ÿà¥à¤°à¥‚à¤®à¥‡à¤‚à¤Ÿà¤²</string>
     <string name="like">à¤ªà¤¸à¤‚à¤¦</string>
     <string name="listen_together">à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¸à¥à¤¨à¥‡à¤‚</string>
-    <string name="listen_together_away">à¤¦à¥‚à¤° à¤¹à¥ˆà¤‚ â€” à¤‰à¤¨à¤•à¥€ à¤œà¤—à¤¹ à¤°à¤–à¥€ à¤¹à¥ˆ</string>
+    <string name="listen_together_away">à¤¦à¥‚à¤° à¤¹à¥ˆà¤‚ — à¤‰à¤¨à¤•à¥€ à¤œà¤—à¤¹ à¤°à¤–à¥€ à¤¹à¥ˆ</string>
     <string name="listen_together_host">à¤¹à¥‹à¤¸à¥à¤Ÿ</string>
-    <string name="listen_together_in_party">à¤ªà¤¾à¤°à¥à¤Ÿà¥€ à¤®à¥‡à¤‚ Â· %1$s</string>
+    <string name="listen_together_in_party">à¤ªà¤¾à¤°à¥à¤Ÿà¥€ à¤®à¥‡à¤‚ · %1$s</string>
     <string name="listen_together_jam">%1$s à¤•à¤¾ à¤œà¥ˆà¤®</string>
     <string name="listen_together_jam_unnamed">à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¸à¥à¤¨ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚</string>
     <string name="listen_together_manage">à¤®à¥ˆà¤¨à¥‡à¤œ à¤•à¤°à¥‡à¤‚</string>
     <string name="listen_together_open">à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¸à¥à¤¨à¥‡à¤‚</string>
-    <string name="listen_together_open_count">à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¸à¥à¤¨ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ Â· %1$d</string>
+    <string name="listen_together_open_count">à¤¸à¤¾à¤¥ à¤®à¥‡à¤‚ à¤¸à¥à¤¨ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ · %1$d</string>
     <string name="listen_together_you">à¤†à¤ª</string>
     <string name="mixing">à¤®à¤¿à¤•à¥à¤¸à¤¿à¤‚à¤—</string>
     <string name="lossless">à¤²à¥‰à¤¸à¤²à¥‡à¤¸</string>
@@ -83,8 +83,8 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">à¤®à¥Œà¤œà¥‚à¤¦à¤¾ à¤ªà¥à¤°à¤¦à¤¾à¤¤à¤¾</string>
-    <string name="lyrics_provider_fetching">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤²à¤¾à¤ à¤œà¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚â€¦</string>
-    <string name="lyrics_provider_found">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤®à¤¿à¤² à¤—à¤ Â· à¤‡à¤¸à¥à¤¤à¥‡à¤®à¤¾à¤² à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤Ÿà¥ˆà¤ª à¤•à¤°à¥‡à¤‚</string>
+    <string name="lyrics_provider_fetching">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤²à¤¾à¤ à¤œà¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚…</string>
+    <string name="lyrics_provider_found">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤®à¤¿à¤² à¤—à¤ · à¤‡à¤¸à¥à¤¤à¥‡à¤®à¤¾à¤² à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤Ÿà¥ˆà¤ª à¤•à¤°à¥‡à¤‚</string>
     <string name="lyrics_provider_not_fetched">à¤²à¤¾à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤Ÿà¥ˆà¤ª à¤•à¤°à¥‡à¤‚</string>
     <string name="lyrics_provider_not_found">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥‡</string>
     <string name="lyrics_romanization_unavailable">à¤‡à¤¨ à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤•à¥‡ à¤²à¤¿à¤ à¤°à¥‹à¤®à¤¨ à¤°à¥‚à¤ª à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆ</string>
@@ -114,13 +114,13 @@
     <string name="repeat_off">à¤¦à¥‹à¤¹à¤°à¤¾à¤¨à¤¾ à¤¬à¤‚à¤¦</string>
     <string name="repeat_one">à¤à¤• à¤—à¤¾à¤¨à¤¾ à¤¦à¥‹à¤¹à¤°à¤¾à¤à¤‚</string>
     <string name="romanize_lyrics">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤°à¥‹à¤®à¤¨ à¤®à¥‡à¤‚ à¤¦à¤¿à¤–à¤¾à¤à¤</string>
-    <string name="romanizing_lyrics">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤°à¥‹à¤®à¤¨ à¤®à¥‡à¤‚ à¤¬à¤¦à¤²à¥‡ à¤œà¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚â€¦</string>
+    <string name="romanizing_lyrics">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤°à¥‹à¤®à¤¨ à¤®à¥‡à¤‚ à¤¬à¤¦à¤²à¥‡ à¤œà¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚…</string>
     <string name="show_original_lyrics">à¤®à¥‚à¤² à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤¦à¤¿à¤–à¤¾à¤à¤</string>
     <string name="shuffle_off">à¤¶à¤«à¤¼à¤² à¤¬à¤‚à¤¦</string>
     <string name="shuffle_on">à¤¶à¤«à¤¼à¤² à¤šà¤¾à¤²à¥‚</string>
     <string name="stereo">à¤¸à¥à¤Ÿà¥€à¤°à¤¿à¤¯à¥‹</string>
     <string name="translate_lyrics">à¤²à¤¿à¤°à¤¿à¤•à¥à¤¸ à¤•à¤¾ à¤…à¤¨à¥à¤µà¤¾à¤¦ à¤•à¤°à¥‡à¤‚</string>
-    <string name="translating_lyrics_to">%1$s à¤®à¥‡à¤‚ à¤…à¤¨à¥à¤µà¤¾à¤¦ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆâ€¦</string>
+    <string name="translating_lyrics_to">%1$s à¤®à¥‡à¤‚ à¤…à¤¨à¥à¤µà¤¾à¤¦ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
     <string name="up_next">à¤†à¤—à¥‡ à¤¬à¤œà¥‡à¤—à¤¾</string>
     <string name="upgrading_quality">à¤•à¥à¤µà¤¾à¤²à¤¿à¤Ÿà¥€ à¤…à¤ªà¤—à¥à¤°à¥‡à¤¡ à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ</string>
     <string name="waiting">à¤ªà¥à¤°à¤¤à¥€à¤•à¥à¤·à¤¾ à¤®à¥‡à¤‚</string>
@@ -129,7 +129,7 @@
     <string name="wired_headphones">Wired headphones</string>
     <string name="usb_audio">USB audio</string>
     <string name="hdmi_output">HDMI</string>
-    <string name="personal_phone">%1$sâ€™s Phone</string>
+    <string name="personal_phone">%1$s’s Phone</string>
     <string name="this_phone">This phone</string>
     <string name="albums">à¤à¤²à¥à¤¬à¤®</string>
     <string name="artists">à¤•à¤²à¤¾à¤•à¤¾à¤°</string>
@@ -149,8 +149,8 @@
     <string name="playlist">à¤ªà¥à¤²à¥‡à¤²à¤¿à¤¸à¥à¤Ÿ</string>
     <string name="playlist_action">à¤ªà¥à¤²à¥‡à¤²à¤¿à¤¸à¥à¤Ÿ</string>
     <string name="playlists">à¤ªà¥à¤²à¥‡à¤²à¤¿à¤¸à¥à¤Ÿ</string>
-    <string name="recent_search_edit">â€œ%1$sâ€ à¤¸à¤‚à¤ªà¤¾à¤¦à¤¿à¤¤ à¤•à¤°à¥‡à¤‚</string>
-    <string name="recent_search_remove">à¤¹à¤¾à¤² à¤•à¥€ à¤–à¥‹à¤œà¥‹à¤‚ à¤¸à¥‡ â€œ%1$sâ€ à¤¹à¤Ÿà¤¾à¤à¤‚</string>
+    <string name="recent_search_edit">“%1$s” à¤¸à¤‚à¤ªà¤¾à¤¦à¤¿à¤¤ à¤•à¤°à¥‡à¤‚</string>
+    <string name="recent_search_remove">à¤¹à¤¾à¤² à¤•à¥€ à¤–à¥‹à¤œà¥‹à¤‚ à¤¸à¥‡ “%1$s” à¤¹à¤Ÿà¤¾à¤à¤‚</string>
     <string name="recent_searches">à¤¹à¤¾à¤² à¤•à¥€ à¤–à¥‹à¤œà¥‡à¤‚</string>
     <string name="replay_subtitle">à¤†à¤ªà¤•à¥‡ à¤Ÿà¥‰à¤ª à¤—à¤¾à¤¨à¥‡, à¤•à¤²à¤¾à¤•à¤¾à¤°, à¤à¤²à¥à¤¬à¤® à¤”à¤° à¤¶à¥ˆà¤²à¤¿à¤¯à¤¾à¤‚</string>
     <string name="retry">à¤«à¤¿à¤° à¤•à¥‹à¤¶à¤¿à¤¶ à¤•à¤°à¥‡à¤‚</string>
@@ -197,7 +197,7 @@
     <string name="import_spotify_subtitle">à¤ªà¥à¤²à¥‡à¤²à¤¿à¤¸à¥à¤Ÿ à¤²à¤¿à¤‚à¤• à¤¸à¥‡</string>
     <string name="search_library_empty">à¤†à¤ªà¤•à¥‡ à¤²à¥‹à¤•à¤² à¤®à¥à¤¯à¥‚à¤œà¤¼à¤¿à¤• à¤«à¤¼à¥‹à¤²à¥à¤¡à¤° à¤•à¥‡ à¤—à¤¾à¤¨à¥‡ à¤–à¥‹à¤œà¥‡à¤‚.</string>
     <string name="search_library_hint">à¤—à¤¾à¤¨à¥‡, à¤•à¤²à¤¾à¤•à¤¾à¤° à¤”à¤° à¤à¤²à¥à¤¬à¤®</string>
-    <string name="search_library_no_results">à¤²à¥‹à¤•à¤² à¤®à¥à¤¯à¥‚à¤œà¤¼à¤¿à¤• à¤®à¥‡à¤‚ â€œ%1$sâ€ à¤¸à¥‡ à¤®à¥‡à¤² à¤–à¤¾à¤¤à¤¾ à¤•à¥à¤› à¤¨à¤¹à¥€à¤‚.</string>
+    <string name="search_library_no_results">à¤²à¥‹à¤•à¤² à¤®à¥à¤¯à¥‚à¤œà¤¼à¤¿à¤• à¤®à¥‡à¤‚ “%1$s” à¤¸à¥‡ à¤®à¥‡à¤² à¤–à¤¾à¤¤à¤¾ à¤•à¥à¤› à¤¨à¤¹à¥€à¤‚.</string>
     <string name="add_to_queue">à¤•à¤¤à¤¾à¤° à¤®à¥‡à¤‚ à¤œà¥‹à¤¡à¤¼à¥‡à¤‚</string>
     <string name="queue_selected_count">%1$d à¤šà¥à¤¨à¥‡ à¤—à¤</string>
     <string name="queue_select_all">à¤¸à¤­à¥€ à¤šà¥à¤¨à¥‡à¤‚</string>
