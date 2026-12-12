@@ -10,7 +10,7 @@ import unicodedata
 from pathlib import Path
 
 # Express signatures as code points so this checker does not trigger its own scan.
-# The Windows-1252 range catches sequences such as â€™, â€œ, â€“ and â€¦.
+# The Windows-1252 range catches common smart-quote and punctuation corruption.
 SUSPICIOUS = (
     "\u00c3[\u0080-\u00ff]",  # UTF-8 bytes decoded as Latin-1
     "\u00c2[\u0080-\u00ff]",  # stray UTF-8 continuation prefix
