@@ -1647,4 +1647,5 @@
     <string name="haptic_feedback_subtitle">Wibracje podczas nawigacji i interakcji w MUSE.</string>
     <string name="canvas_gradient_blur">Gradientowe rozmycie Canvas</string>
     <string name="canvas_gradient_blur_subtitle">Zmiękcza dolną część animowanego Canvas i łączy ją z tłem odtwarzacza (Android 12 lub nowszy)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Niedostępne podczas wyłącznego odtwarzania bit-perfect przez USB DAC. Wyłącz tryb bit-perfect, aby używać AutoMix.</string>
 </resources>
