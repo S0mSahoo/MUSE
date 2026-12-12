@@ -255,6 +255,7 @@ fun SettingsScreen(
     val liquidGlassSupported = isGlassSupported()
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
     val animatedCanvas by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
+    val beatSyncCanvas by AppSettings.beatSyncCanvas.collectAsStateWithLifecycle()
     val canvasOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val signatureApiEnabled by AppSettings.signatureApiEnabled.collectAsStateWithLifecycle()
     val signatureApiUrl by AppSettings.signatureApiUrl.collectAsStateWithLifecycle()
@@ -1301,6 +1302,16 @@ fun SettingsScreen(
                     },
                     onClick = { AppSettings.setAnimatedCanvas(!animatedCanvas) },
                 )
+            }
+            if (animatedCanvas) {
+                val beatSyncCanvasTitle = stringResource(R.string.beat_sync_canvas)
+                row(beatSyncCanvasTitle, "beat", "sync", "canvas", "pulse", divided = false) {
+                    SettingsSubRow(
+                        title = beatSyncCanvasTitle,
+                        checked = beatSyncCanvas,
+                        onCheckedChange = AppSettings::setBeatSyncCanvas,
+                    )
+                }
             }
             // Reads as part of the Animated cover art option above it, not
             // as a separate setting. Nothing to narrow while the clip itself
