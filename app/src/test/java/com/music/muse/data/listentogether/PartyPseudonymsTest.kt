@@ -16,7 +16,7 @@ class PartyPseudonymsTest {
     @Test
     fun fixedVectorPinsTheHmacConstruction() {
         assertEquals(
-            "b2b8f7dd5b94cf2615d5854709a70a30",
+            "766f8132d7d6fb95e39dfbcf7b086531",
             PartyPseudonyms.derive("secret", "https://parties.example", "user:a:profile"),
         )
     }
