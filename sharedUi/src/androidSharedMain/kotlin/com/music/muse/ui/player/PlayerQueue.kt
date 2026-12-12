@@ -107,6 +107,8 @@ import com.music.muse.data.model.QueueTier
 import com.music.muse.data.model.Song
 import com.music.muse.playback.autoplaySectionStart
 import com.music.muse.ui.AppUi
+import com.music.muse.ui.haptics.Haptic
+import com.music.muse.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlin.math.abs
@@ -516,12 +518,12 @@ internal fun InlineQueue(
             )
             if (selectionState.active) {
                 TextButton(
-                    onClick = { selectionState.selectAll(allTracks) },
+                    onClick = { haptics.play(Haptic.Select); selectionState.selectAll(allTracks) },
                     enabled = !selectionState.busy && allTracks.isNotEmpty(),
                 ) {
                     Text(stringResource(Res.string.queue_select_all), color = Color.White)
                 }
-                IconButton(onClick = selectionState::clear) {
+                IconButton(onClick = { haptics.play(Haptic.Tap); selectionState.clear() }) {
                     Icon(Icons.Rounded.Close, contentDescription = stringResource(Res.string.queue_close_selection), tint = Color.White)
                 }
             } else if (selection != null) {
@@ -531,7 +533,7 @@ internal fun InlineQueue(
                     color = Color.White.copy(alpha = if (controlsLocked) 0.25f else 0.75f),
                     modifier = Modifier
                         .clip(RoundedCornerShape(percent = 50))
-                        .clickable(enabled = !controlsLocked, onClick = selectionState::start)
+                        .clickable(enabled = !controlsLocked) { haptics.play(Haptic.Select); selectionState.start() }
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
@@ -832,6 +834,7 @@ private fun QueueHeadingActions(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun QueueAddAllButton(locked: Boolean, onClick: () -> Unit) {
+    val haptics = rememberHaptics()
     val label = stringResource(Res.string.queue_add_all_to_playlist)
     TooltipBox(
         positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
@@ -844,7 +847,7 @@ private fun QueueAddAllButton(locked: Boolean, onClick: () -> Unit) {
         focusable = false,
         enableUserInput = !locked,
     ) {
-        IconButton(onClick = onClick, enabled = !locked) {
+        IconButton(onClick = { haptics.play(Haptic.Tap); onClick() }, enabled = !locked) {
             Icon(
                 Icons.AutoMirrored.Rounded.PlaylistAdd,
                 contentDescription = label,
@@ -857,13 +860,14 @@ private fun QueueAddAllButton(locked: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun QueueClearButton(style: TextStyle, locked: Boolean, onClear: () -> Unit) {
+    val haptics = rememberHaptics()
     Text(
         text = stringResource(Res.string.clear),
         style = style,
         color = Color.White.copy(alpha = if (locked) 0.25f else 0.75f),
         modifier = Modifier
             .clip(RoundedCornerShape(percent = 50))
-            .clickable(enabled = !locked, onClick = onClear)
+            .clickable(enabled = !locked) { haptics.play(Haptic.Tap); onClear() }
             .padding(horizontal = 8.dp, vertical = 4.dp),
     )
 }
@@ -1162,6 +1166,8 @@ private fun InlineQueueRow(
     onDragEnd: () -> Unit = {},
 ) {
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val haptics = rememberHaptics()
+    fun activateRow() { haptics.play(Haptic.Select); onClick() }
 
     val handle: @Composable () -> Unit = {
         if (draggable) {
@@ -1200,8 +1206,8 @@ private fun InlineQueueRow(
             // Disabled rather than ignored: a tap that ripples and then does
             // nothing reads as the app having missed it.
             .then(
-                if (selectionChecked != null) Modifier.clickable(enabled = !locked, onClick = onClick)
-                else Modifier.longPressMenuClickable(enabled = !locked, onClick = onClick, onLongClick = onLongPress),
+                if (selectionChecked != null) Modifier.clickable(enabled = !locked, onClick = ::activateRow)
+                else Modifier.longPressMenuClickable(enabled = !locked, onClick = ::activateRow, onLongClick = onLongPress),
             )
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1209,7 +1215,7 @@ private fun InlineQueueRow(
         if (selectionChecked != null) {
             Checkbox(
                 checked = selectionChecked,
-                onCheckedChange = { onClick() },
+                onCheckedChange = { activateRow() },
                 enabled = !locked,
                 modifier = Modifier.size(32.dp),
             )
