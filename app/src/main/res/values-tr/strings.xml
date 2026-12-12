@@ -1550,4 +1550,6 @@
     <string name="live_audio_visualizer_subtitle">Desteklenen standart çıkışlarda canlı PCM verisine tepki verir; çıkış yolu izlenemediğinde otomatik olarak solar.</string>
     <string name="haptic_feedback">Dokunsal geri bildirim</string>
     <string name="haptic_feedback_subtitle">MUSE içinde gezinirken ve etkileşim kurarken titreşim.</string>
+    <string name="canvas_gradient_blur">Canvas geçişli bulanıklığı</string>
+    <string name="canvas_gradient_blur_subtitle">Canlı Canvas'ın alt kısmını yumuşatarak oynatıcı arka planıyla harmanlar (Android 12 veya üzeri)</string>
 </resources>
