@@ -1593,4 +1593,6 @@
     <string name="live_audio_visualizer_subtitle">Reagiert auf Live-PCM bei unterstützten Standardausgängen; blendet sich automatisch aus, wenn der Ausgabepfad nicht erfasst werden kann.</string>
     <string name="haptic_feedback">Haptisches Feedback</string>
     <string name="haptic_feedback_subtitle">Bei Navigation und Interaktionen in MUSE vibrieren.</string>
+    <string name="canvas_gradient_blur">Canvas-Verlaufsunschärfe</string>
+    <string name="canvas_gradient_blur_subtitle">Weicht den unteren Bereich des Live-Canvas auf und lässt ihn in den Player-Hintergrund übergehen (Android 12 oder höher)</string>
 </resources>

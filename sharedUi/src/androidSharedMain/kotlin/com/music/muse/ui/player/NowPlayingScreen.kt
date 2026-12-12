@@ -127,6 +127,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
@@ -1064,6 +1065,9 @@ fun NowPlayingScreen(
     val fullCanvasWindow = playerFillsWindow(windowWidth)
     val sideways = landscapePlayerAvailable(windowWidth, windowHeight)
     val fullBleedArt by PlayerSettings.fullBleedArtwork.collectAsStateWithLifecycle()
+    val canvasGradientBlurEnabled by PlayerSettings.canvasGradientBlurEnabled.collectAsStateWithLifecycle()
+    val liveCanvasGradientBlur = canvasGradientBlurEnabled && fullBleedArt &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val sessionCanvas = rememberCanvasArtwork(song)?.takeUnless { videoMode }
         ?.nowPlayingRendition(fullCanvasWindow, sideways)
     val coverEntry = remember(song.videoId, song.queueEntryId, queue, queueIndex) {
@@ -2943,6 +2947,13 @@ fun NowPlayingScreen(
                         val fullscreen = fullCanvasWindow && clip.source == CanvasSource.SPOTIFY
                         val portrait = !fullscreen && slotAspect > 0f && slotAspect < 1f
                         val bottom = if (portrait) canvasBottom(slotAspect) else 0.dp
+                        val gradientHeightPx = if (fullscreen || portrait) playerBounds.height.toFloat()
+                            else with(density) { heroHeight.toPx() }
+                        val gradientEffect = remember(liveCanvasGradientBlur, gradientHeightPx, density) {
+                            if (liveCanvasGradientBlur && gradientHeightPx > 0f) {
+                                canvasGradientBlur(with(density) { 28.dp.toPx() }, gradientHeightPx)
+                            } else null
+                        }
 
                         CanvasArtworkPlayer(
                             canvas = clip,
@@ -3082,6 +3093,9 @@ fun NowPlayingScreen(
                                     if (fullscreen || portrait) Modifier.fillMaxSize()
                                     else Modifier.fillMaxWidth().height(heroHeight),
                                 )
+                                .graphicsLayer {
+                                    renderEffect = if (!standby && liveCanvasGradientBlur) gradientEffect else null
+                                }
                                 .beatSyncedCanvas(enabled = beatSyncCanvas && !standby, blend = beatMixBlend)
                                 .hazeSource(playerHaze),
                         )
@@ -4892,3 +4906,43 @@ private fun Modifier.beatSyncedCanvas(
     }
 }
 
+
+
+/**
+ * Live, masked blur for full-bleed Motion artwork. Only the lower portion is
+ * softened, leaving the upper image crisp while it blends into the player
+ * background. This runs on the live video layer rather than a delayed frame
+ * capture, so it does not add another TextureView readback cadence.
+ */
+@androidx.annotation.RequiresApi(Build.VERSION_CODES.S)
+private fun canvasGradientBlur(
+    radius: Float,
+    height: Float,
+): androidx.compose.ui.graphics.RenderEffect {
+    val mask = android.graphics.LinearGradient(
+        0f,
+        height * 0.20f,
+        0f,
+        height * 0.65f,
+        android.graphics.Color.TRANSPARENT,
+        android.graphics.Color.BLACK,
+        android.graphics.Shader.TileMode.CLAMP,
+    )
+    val maskEffect = android.graphics.RenderEffect.createShaderEffect(mask)
+    val blur = android.graphics.RenderEffect.createBlurEffect(
+        radius,
+        radius,
+        android.graphics.Shader.TileMode.CLAMP,
+    )
+    val blurredBand = android.graphics.RenderEffect.createBlendModeEffect(
+        blur,
+        maskEffect,
+        android.graphics.BlendMode.DST_IN,
+    )
+    val sharp = android.graphics.RenderEffect.createOffsetEffect(0f, 0f)
+    return android.graphics.RenderEffect.createBlendModeEffect(
+        sharp,
+        blurredBand,
+        android.graphics.BlendMode.SRC_OVER,
+    ).asComposeRenderEffect()
+}

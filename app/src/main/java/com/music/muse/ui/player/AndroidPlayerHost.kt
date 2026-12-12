@@ -120,6 +120,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val translationLanguage get() = AppSettings.translationLanguage
         override val versionAlignmentInProgress get() = AppSettings.versionAlignmentInProgress
         override val beatSyncCanvas get() = AppSettings.beatSyncCanvas
+        override val canvasGradientBlurEnabled get() = AppSettings.canvasGradientBlurEnabled
 
         override fun setLastPlayerScreen(value: LastPlayerScreen) = AppSettings.setLastPlayerScreen(value)
         override fun setLyricsOffsetMs(value: Int) = AppSettings.setLyricsOffsetMs(value)

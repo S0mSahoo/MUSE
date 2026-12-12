@@ -1537,4 +1537,6 @@
     <string name="live_audio_visualizer_subtitle">Risponde al PCM in tempo reale sulle uscite standard supportate; sfuma automaticamente quando il percorso di uscita non è osservabile.</string>
     <string name="haptic_feedback">Feedback aptico</string>
     <string name="haptic_feedback_subtitle">Vibra durante la navigazione e le interazioni in MUSE.</string>
+    <string name="canvas_gradient_blur">Sfocatura gradiente Canvas</string>
+    <string name="canvas_gradient_blur_subtitle">Ammorbidisce la parte inferiore del Canvas animato e la fonde con lo sfondo del lettore (Android 12 o successivo)</string>
 </resources>
