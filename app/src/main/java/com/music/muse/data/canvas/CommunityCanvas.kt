@@ -40,24 +40,8 @@ object CommunityCanvas {
     fun search(title: String, artist: String, album: String?): CanvasArtwork? {
         val index = manifest().ifEmpty { return null }
 
-        val wantTitle = title.normalizeForMatch()
-        val wantArtist = artist.normalizeForMatch()
-        val wantAlbum = album?.normalizeForMatch()
-
-        // Contributors write titles as they please — "Song" against "Song
-        // (Official Video)" — so this side matches on containment rather than
-        // equality. That is looser than the catalogue providers get, and the
-        // album check is what keeps it honest when we know one.
         val hit = index.firstOrNull { entry ->
-            val song = entry.song.normalizeForMatch()
-            val credited = entry.artist.normalizeForMatch()
-            val listed = entry.album.normalizeForMatch()
-            val titleOk = song.isNotBlank() &&
-                (wantTitle.contains(song) || song.contains(wantTitle))
-            val artistOk = credited.isNotBlank() &&
-                (wantArtist.contains(credited) || credited.contains(wantArtist))
-            val albumOk = listed.isBlank() || wantAlbum.isNullOrBlank() || listed == wantAlbum
-            titleOk && artistOk && albumOk
+            matchesTrack(entry.song, entry.artist, entry.album, title, artist, album)
         } ?: return null
 
         Log.d(TAG, "manifest hit for '${hit.song}' by '${hit.artist}'")
@@ -77,15 +61,10 @@ object CommunityCanvas {
     fun searchAlbum(album: String, artist: String): CanvasArtwork? {
         val index = manifest().ifEmpty { return null }
 
-        val wantAlbum = album.normalizeForMatch()
-        val wantArtist = artist.normalizeForMatch()
-        if (wantAlbum.isBlank()) return null
+        if (album.isBlank() || artist.isBlank()) return null
 
         val hit = index.firstOrNull { entry ->
-            val listed = entry.album.normalizeForMatch()
-            val credited = entry.artist.normalizeForMatch()
-            listed == wantAlbum && credited.isNotBlank() &&
-                (wantArtist.contains(credited) || credited.contains(wantArtist))
+            matchesAlbum(entry.album, entry.artist, album, artist)
         } ?: return null
 
         Log.d(TAG, "manifest hit for album '${hit.album}' by '${hit.artist}'")
@@ -96,6 +75,44 @@ object CommunityCanvas {
             album = hit.album,
         )
     }
+
+    /**
+     * Community entries may append editorial labels, but a partial title or
+     * artist substring is not enough to identify a recording. Strip only
+     * non-recording presentation labels, then use the shared strict matcher.
+     */
+    internal fun matchesTrack(
+        listedSong: String,
+        listedArtist: String,
+        listedAlbum: String,
+        wantedTitle: String,
+        wantedArtist: String,
+        wantedAlbum: String?,
+    ): Boolean {
+        val cleanTitle = listedSong.replace(COMMUNITY_TITLE_SUFFIX, "").trim()
+        return CanvasArtwork(
+            url = "https://community.invalid/canvas.mp4",
+            title = cleanTitle,
+            artist = listedArtist,
+            album = listedAlbum.takeIf { it.isNotBlank() },
+        ).matches(wantedTitle, wantedArtist, wantedAlbum)
+    }
+
+    internal fun matchesAlbum(
+        listedAlbum: String,
+        listedArtist: String,
+        wantedAlbum: String,
+        wantedArtist: String,
+    ): Boolean = CanvasArtwork(
+        url = "https://community.invalid/canvas.mp4",
+        title = listedAlbum,
+        artist = listedArtist,
+        album = listedAlbum,
+    ).matches(wantedAlbum, wantedArtist, wantedAlbum)
+
+    private val COMMUNITY_TITLE_SUFFIX = Regex(
+        """(?i)\s*(?:\((?:official video|official audio|lyrical video|lyrics|audio)\)|\[(?:official video|official audio|lyrical video|lyrics|audio)\]|[-–—]\s*(?:official video|official audio|lyrical video|lyrics|audio))\s*$""",
+    )
 
     @Synchronized
     private fun manifest(): List<Entry> {

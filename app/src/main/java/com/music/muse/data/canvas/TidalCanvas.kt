@@ -135,7 +135,7 @@ object TidalCanvas {
     }
 
     /** Exact on the name, and every credited artist we asked for present. */
-    private fun isMatch(
+    internal fun isMatch(
         gotName: String,
         gotArtists: List<String>,
         wantName: String,
@@ -153,9 +153,12 @@ object TidalCanvas {
      * the CDN. Anything shaped differently is a format we don't know how to
      * address, so treat it as no cover at all rather than build a 404.
      */
+    private val videoCoverId = Regex(
+        """(?i)^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$""",
+    )
+
     internal fun coverUrl(id: String): String? {
-        val parts = id.split("-")
-        if (parts.size != 5) return null
-        return "https://resources.tidal.com/videos/${parts.joinToString("/")}/1280x1280.mp4"
+        if (!videoCoverId.matches(id)) return null
+        return "https://resources.tidal.com/videos/${id.lowercase(Locale.ROOT).replace('-', '/')}/1280x1280.mp4"
     }
 }

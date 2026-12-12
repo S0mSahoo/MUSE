@@ -1,6 +1,7 @@
 package com.music.muse.ui.player
 
 import android.os.Build
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
@@ -180,6 +181,7 @@ import com.music.muse.data.model.PLAYER_ART_PX
 import com.music.muse.data.model.QueueEntryIdentity
 import com.music.muse.data.model.Song
 import com.music.muse.playback.BACK_RESTARTS_AFTER_MS
+import com.music.muse.playback.beatSyncCanvasScale
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeStyle
@@ -4881,26 +4883,39 @@ private suspend fun AwaitPointerEventScope.dragQueueIn(
     onSettle(open)
 }
 
+@Composable
 private fun Modifier.beatSyncedCanvas(
     enabled: Boolean,
     blend: State<com.music.muse.data.settings.MixBlend?>,
 ): Modifier {
+    val current = blend.value
+    var frameNanos by remember { mutableLongStateOf(0L) }
+
+    // Drive only the graphics layer while a beat clock is active. Reading
+    // frameNanos inside graphicsLayer invalidates that layer, not the player
+    // composition, so the Canvas pulse stays smooth without whole-screen work.
+    LaunchedEffect(enabled, current?.playing, current?.beatMs, current?.beatAnchorNanos) {
+        if (enabled && current != null && current.playing && current.beatMs.isFinite() && current.beatMs > 0f) {
+            while (true) {
+                withFrameNanos { frameNanos = System.nanoTime() }
+            }
+        } else {
+            frameNanos = 0L
+        }
+    }
+
     if (!enabled) return this
     return graphicsLayer {
-        // Read the beat clock in the layer phase, not composition: its frequent
-        // fade ticks should invalidate only this artwork layer, not the player.
-        val current = blend.value
-        if (current == null || !current.playing || current.beatMs <= 0f) {
-            scaleX = 1f
-            scaleY = 1f
-            return@graphicsLayer
-        }
-        val beatNanos = (current.beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
-        val elapsed = System.nanoTime() - current.beatAnchorNanos
-        val phase = Math.floorMod(elapsed, beatNanos).toDouble() / beatNanos.toDouble()
-        val attackWindow = phase.coerceIn(0.0, 0.22)
-        val pulse = if (attackWindow == phase) kotlin.math.exp(-phase * 11.0) else 0.0
-        val scale = 1f + (pulse * 0.022).toFloat()
+        val latest = blend.value
+        val now = frameNanos.takeIf { it > 0L } ?: System.nanoTime()
+        val scale = latest?.let {
+            beatSyncCanvasScale(
+                playing = it.playing,
+                beatMs = it.beatMs,
+                beatAnchorNanos = it.beatAnchorNanos,
+                nowNanos = now,
+            )
+        } ?: 1f
         scaleX = scale
         scaleY = scale
     }

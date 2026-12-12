@@ -16,7 +16,7 @@ import kotlinx.serialization.json.putJsonObject
  *
  * With a valid cookie the Spotify source had stopped finding canvases, even for tracks that show
  * one in Spotify's own apps; asking the way the current web player does finds them again.
- * `canvaz-cache` is kept as the fallback for when this query fails outright. This is the
+ * `canvaz-cache` is kept as a fallback whenever this query does not yield a playable MP4, including an explicit no-canvas response. This is the
  * request/response half of the new route, kept free of any HTTP client so Android and desktop
  * share it and it can be tested without a network; each app sends the request with its own client.
  *
@@ -65,6 +65,9 @@ object SpotifyCanvasQuery {
          */
         data class Failed(val reason: String, val staleHash: Boolean = false) : Answer
     }
+
+    /** The legacy protobuf endpoint is a fallback whenever Pathfinder has no playable URL. */
+    fun shouldTryLegacyFallback(answer: Answer): Boolean = answer !is Answer.Found
 
     /** Reads `data.trackUnion.canvas.url` out of an answer. */
     fun parse(body: String): Answer {
