@@ -13,7 +13,6 @@ internal object AutoMixVisualFeed {
     private var armedAtMs = 0L
     private var terminalAtMs = 0L
 
-
     fun arm(outgoing: AutoMixVisualTrack, incoming: AutoMixVisualTrack): Long {
         val id = ++generation
         armedAtMs = SystemClock.elapsedRealtime()
@@ -124,5 +123,4 @@ internal object AutoMixCanvasReleasePolicy {
                 terminalAtMs > 0L && nowMs - terminalAtMs >= CANCELLED_RELEASE_GRACE_MS
         }
     }
-}
 }
