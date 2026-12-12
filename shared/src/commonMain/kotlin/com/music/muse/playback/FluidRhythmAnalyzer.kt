@@ -55,6 +55,7 @@ class FluidRhythmAnalyzer {
     private var windowBassAccum = 0f
     private var windowMidAccum = 0f
     private var totalFramesSeen = 0L
+    private var pendingMonoSample: Float? = null
     private var streamStartTimeUs = TIME_UNSET
 
     /**
@@ -75,8 +76,7 @@ class FluidRhythmAnalyzer {
         nowNanos: Long,
     ): List<FluidRhythmEvent> {
         if (frameCount <= 0 || channelCount <= 0 || sampleRateHz < 8_000 ||
-            samples.size < frameCount * channelCount || presentationTimeUs == TIME_UNSET ||
-            audiblePositionUs == TIME_UNSET
+            samples.size < frameCount * channelCount || presentationTimeUs == TIME_UNSET
         ) return emptyList()
 
         ensureFormat(sampleRateHz, channelCount)
@@ -90,29 +90,35 @@ class FluidRhythmAnalyzer {
         }
 
         val output = ArrayList<FluidRhythmEvent>(frameCount / analysisWindowFrames + 2)
-        var frame = 0
-        while (frame + DECIMATION <= frameCount) {
-            var monoA = 0f
-            var monoB = 0f
-            val baseA = frame * channels
-            val baseB = (frame + 1) * channels
+        for (frame in 0 until frameCount) {
+            var mono = 0f
+            val base = frame * channels
             for (channel in 0 until channels) {
-                monoA += samples[baseA + channel]
-                monoB += samples[baseB + channel]
+                mono += samples[base + channel]
             }
-            monoA = (monoA / channels).coerceIn(-1f, 1f)
-            monoB = (monoB / channels).coerceIn(-1f, 1f)
-            val mono = (monoA + monoB) * 0.5f
+            mono = (mono / channels).coerceIn(-1f, 1f)
+            totalFramesSeen++
 
-            val lpY = lpB0 * mono + lpB1 * lpX1 + lpB2 * lpX2 - lpA1 * lpY1 - lpA2 * lpY2
+            // Keep decimation continuous across sink blocks. Dropping the last
+            // frame of every odd-sized block slowly shifts the analysis clock
+            // and changes the filter input compared with the same PCM in one block.
+            val first = pendingMonoSample
+            if (first == null) {
+                pendingMonoSample = mono
+                continue
+            }
+            pendingMonoSample = null
+            val decimated = (first + mono) * 0.5f
+
+            val lpY = lpB0 * decimated + lpB1 * lpX1 + lpB2 * lpX2 - lpA1 * lpY1 - lpA2 * lpY2
             lpX2 = lpX1
-            lpX1 = mono
+            lpX1 = decimated
             lpY2 = lpY1
             lpY1 = lpY
 
-            val bpY = bpB0 * mono + bpB1 * bpX1 + bpB2 * bpX2 - bpA1 * bpY1 - bpA2 * bpY2
+            val bpY = bpB0 * decimated + bpB1 * bpX1 + bpB2 * bpX2 - bpA1 * bpY1 - bpA2 * bpY2
             bpX2 = bpX1
-            bpX1 = mono
+            bpX1 = decimated
             bpY2 = bpY1
             bpY1 = bpY
 
@@ -121,8 +127,6 @@ class FluidRhythmAnalyzer {
             windowCount += DECIMATION
             framesSinceBassTrigger = (framesSinceBassTrigger + DECIMATION).coerceAtMost(COUNTER_CAP)
             framesSinceAnyTrigger = (framesSinceAnyTrigger + DECIMATION).coerceAtMost(COUNTER_CAP)
-            totalFramesSeen += DECIMATION
-            frame += DECIMATION
 
             if (windowCount >= analysisWindowFrames) {
                 val sampleCount = (windowCount / DECIMATION).coerceAtLeast(1)
@@ -169,7 +173,7 @@ class FluidRhythmAnalyzer {
         audiblePositionUs: Long,
         playbackSpeed: Float,
     ): Long? {
-        if (streamStartTimeUs == TIME_UNSET) return null
+        if (streamStartTimeUs == TIME_UNSET || audiblePositionUs == TIME_UNSET) return null
         val pulseUs = streamStartTimeUs + onsetFrame * 1_000_000L / sampleRate
         val mediaLeadMs = (pulseUs - audiblePositionUs) / 1_000L
         val speed = playbackSpeed.coerceIn(0.25f, 4f)
@@ -278,6 +282,7 @@ class FluidRhythmAnalyzer {
         windowCount = 0
         windowBassAccum = 0f
         windowMidAccum = 0f
+        pendingMonoSample = null
     }
 
     private companion object {
