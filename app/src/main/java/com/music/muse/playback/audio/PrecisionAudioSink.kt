@@ -11,9 +11,14 @@ import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
 import com.music.muse.BuildConfig
 import com.music.muse.playback.AudioOutputStatus
+import com.music.muse.playback.LiveAudioVisualFeed
+import com.music.muse.data.settings.AppSettings
 import com.music.muse.playback.loopmix.LoopMixPort
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import kotlin.math.PI
+import kotlin.math.exp
+import kotlin.math.sqrt
 
 /**
  * Precision audio sink intercepting decoder PCM buffers before Media3's internal
@@ -94,6 +99,12 @@ class PrecisionAudioSink(
         private set
 
     private var processCounter: Long = 0L
+
+    // Passive three-band observer. It only reads the post-DSP Float32 block and
+    // never writes into it, so the audio handed to the delegate is unchanged.
+    private var visualLowState = 0.0
+    private var visualHighState = 0.0
+    private var visualLastPublishNanos = 0L
 
     /** Sample rate of the configured format, for timestamping split sub-blocks. */
     private var configuredSampleRate: Int = 0
@@ -410,6 +421,7 @@ class PrecisionAudioSink(
 
             // Process normalized Float32 samples through custom DSP chain
             dspChain.process(audioBlock)
+            publishLiveAudioBands(audioBlock)
 
             // Encode processed samples to target PCM output buffer (Float32 or PCM16)
             outputByteBuffer.clear()
@@ -748,6 +760,61 @@ class PrecisionAudioSink(
         return delegate.hasPendingData()
     }
 
+    /**
+     * Observes the audible, post-DSP PCM block for a lightweight live visualizer.
+     * A pair of one-pole low-pass filters split bass, midrange and treble energy.
+     * This is deliberately a read-only side path: no sample is changed, buffered,
+     * or delayed, and the exclusive bit-perfect sink never reaches this method.
+     */
+    private fun publishLiveAudioBands(block: AudioBlock) {
+        if (!isAudible()) return
+        if (!AppSettings.liveAudioVisualizer.value) {
+            if (visualLastPublishNanos != 0L) LiveAudioVisualFeed.clear()
+            visualLastPublishNanos = 0L
+            visualLowState = 0.0
+            visualHighState = 0.0
+            return
+        }
+        val sampleRate = configuredSampleRate
+        val frames = block.frameCount
+        val channels = block.channelCount
+        if (sampleRate <= 0 || frames <= 0 || channels <= 0) return
+
+        val lowAlpha = 1.0 - exp(-2.0 * PI * 180.0 / sampleRate)
+        val highAlpha = 1.0 - exp(-2.0 * PI * 2_500.0 / sampleRate)
+        var lowEnergy = 0.0
+        var midEnergy = 0.0
+        var highEnergy = 0.0
+        val samples = block.samples
+        var index = 0
+        repeat(frames) {
+            var mono = 0.0
+            repeat(channels) { mono += samples[index++].toDouble() }
+            mono /= channels
+            visualLowState += lowAlpha * (mono - visualLowState)
+            visualHighState += highAlpha * (mono - visualHighState)
+            val low = visualLowState
+            val mid = visualHighState - visualLowState
+            val high = mono - visualHighState
+            lowEnergy += low * low
+            midEnergy += mid * mid
+            highEnergy += high * high
+        }
+
+        val now = System.nanoTime()
+        if (now - visualLastPublishNanos < LIVE_VISUALIZER_PUBLISH_INTERVAL_NANOS) return
+        visualLastPublishNanos = now
+        val divisor = frames.toDouble()
+        // RMS-to-display gain is intentionally conservative; the Compose layer
+        // smooths the bands and clamps them again before drawing.
+        LiveAudioVisualFeed.publish(
+            low = (sqrt(lowEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
+            mid = (sqrt(midEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
+            high = (sqrt(highEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
+            sampledAtNanos = now,
+        )
+    }
+
     override fun supportsFormat(format: Format): Boolean =
         getFormatSupport(format) != AudioSink.SINK_FORMAT_UNSUPPORTED
 
@@ -932,6 +999,9 @@ class PrecisionAudioSink(
     }
 
     companion object {
+        private const val LIVE_VISUALIZER_PUBLISH_INTERVAL_NANOS = 50_000_000L
+        private const val LIVE_VISUALIZER_GAIN = 3.2
+
         private const val TAG = "PrecisionAudioSink"
         const val DEFAULT_CAPACITY_FRAMES: Int = 4096
 
