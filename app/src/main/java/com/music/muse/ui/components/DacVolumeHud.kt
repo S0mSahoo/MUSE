@@ -222,8 +222,10 @@ fun DacVolumeHud(hazeState: HazeState) {
         }
     }
 
-    val current = level ?: return
-    if (!present || VolumeHud.suppressed) return
+    // Keep composition and the pulse collector alive through a brief null snapshot.
+    // Zero is only a placeholder for the hidden HUD; visibility still requires a real level.
+    val current = level ?: 0f
+    if (level == null || !present || VolumeHud.suppressed) return
 
     val reduceBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val offscreenPx = with(density) { (EXPANDED_WIDTH + EDGE_GAP * 2).roundToPx() }
