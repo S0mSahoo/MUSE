@@ -29,8 +29,9 @@ object AutoMixArtworkTuning {
     const val MAX_PROGRESS_EXTRAPOLATION_SECONDS = 0.12
     // Leave one audio-clock sample of margin so a late UI callback cannot join the window.
     const val CANVAS_READY_MARGIN_SECONDS = 0.05
-    // Start the already-prepared standby video just before its first reveal frame.
-    const val CANVAS_PREROLL_LEAD_SECONDS = 0.5
+    // Give the standby video time to advance several frames before its reveal.
+    // A short lead still exposes cold decoder and surface startup in the transition.
+    const val CANVAS_PREROLL_LEAD_SECONDS = 1.0
 
     fun shouldPreRollCanvas(
         audioSeconds: Double,

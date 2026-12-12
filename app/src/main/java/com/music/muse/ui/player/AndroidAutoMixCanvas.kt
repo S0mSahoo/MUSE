@@ -36,35 +36,32 @@ internal object NowPlayingCanvasDecoders {
             private set
 
         /**
-         * stop() hands the codec back on the player's own thread, so the slot is free
-         * straight away. release() blocks the main thread until that thread quits, which
-         * landed on the reveal's final frames (outgoing promotion) or mid-reveal (a
-         * sealed-out standby), so it runs later, off the transition.
+         * Do not stop or release an ExoPlayer from Compose disposal. Even stop()
+         * can synchronously wait on its playback thread and consume several UI
+         * frames. Keep the decoder lease occupied until the deferred teardown is
+         * complete; this also prevents a replacement decoder being opened while
+         * the old player still owns its TextureView surface.
          */
         fun close(afterRelease: () -> Unit = {}) {
             if (closed) return
             closed = true
-            try {
-                runCatching { player.stop() }
-            } finally {
-                returnSlot()
-            }
             pendingRelease = afterRelease
-            mainHandler.postDelayed(::releaseWhenIdle, DEFERRED_RELEASE_MS)
+            mainHandler.postDelayed(::stopWhenIdle, DEFERRED_RELEASE_MS)
         }
 
         private var pendingRelease: () -> Unit = {}
 
-        // A retired Spotify Canvas or sealed-out standby can close as the audio
-        // mix completes, just before the final reveal frame is presented. Keep
-        // the blocking release() off the entire terminal handoff as well.
-        private fun releaseWhenIdle() {
+        private fun stopWhenIdle() {
             if (!AutoMixVisualFeed.canReleaseCanvasDecoders()) {
-                mainHandler.postDelayed(::releaseWhenIdle, DEFERRED_RELEASE_MS)
+                mainHandler.postDelayed(::stopWhenIdle, DEFERRED_RELEASE_MS)
                 return
             }
+            // The slot is returned only after stop/release has finished. Doing
+            // both together avoids a replacement racing the old surface teardown.
+            runCatching { player.stop() }
             runCatching { player.release() }
             released = true
+            returnSlot()
             pendingRelease()
         }
     }
