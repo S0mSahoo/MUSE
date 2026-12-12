@@ -85,7 +85,7 @@ object VolumeHud {
      * True while the full player is open: its own volume bar already shows
      * the level, and two of them would be one too many.
      */
-    @Volatile var suppressed = false
+    var suppressed by mutableStateOf(false)
 
     fun pulse(direction: Int, atLimit: Boolean) {
         _pulses.tryEmit(Pulse(direction, atLimit))
@@ -160,7 +160,6 @@ private val EDGE_GAP = 10.dp
 @Composable
 fun DacVolumeHud(hazeState: HazeState) {
     val level by DacVolume.level.collectAsStateWithLifecycle()
-    val current = level ?: return
 
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
@@ -213,6 +212,9 @@ fun DacVolumeHud(hazeState: HazeState) {
         }
     }
 
+    // Keep listening while the DAC briefly hands the interface between
+    // tracks. The HUD itself remains hidden while no direct-volume snapshot
+    // exists, but a pulse is not lost merely because that snapshot is null.
     LaunchedEffect(Unit) {
         VolumeHud.pulses.collect { pulse ->
             show()
@@ -220,6 +222,7 @@ fun DacVolumeHud(hazeState: HazeState) {
         }
     }
 
+    val current = level ?: return
     if (!present || VolumeHud.suppressed) return
 
     val reduceBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
