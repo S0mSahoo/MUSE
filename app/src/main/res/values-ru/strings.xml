@@ -1635,4 +1635,6 @@
     <string name="beat_sync_canvas_subtitle">Добавляет лёгкую пульсацию анимированной обложке во время переходов Automix, синхронизированных с ритмом</string>
     <string name="live_audio_visualizer">Визуализатор звука в реальном времени</string>
     <string name="live_audio_visualizer_subtitle">Реагирует на PCM в реальном времени на поддерживаемых стандартных выходах; автоматически затухает, если путь вывода нельзя отслеживать.</string>
+    <string name="haptic_feedback">Тактильная отдача</string>
+    <string name="haptic_feedback_subtitle">Вибрация при навигации и взаимодействии с MUSE.</string>
 </resources>

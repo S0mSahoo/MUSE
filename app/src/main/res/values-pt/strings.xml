@@ -1601,4 +1601,6 @@
     <string name="beat_sync_canvas_subtitle">Adiciona um pulso sutil à arte animada durante transições do Automix sincronizadas com a batida</string>
     <string name="live_audio_visualizer">Visualizador de áudio ao vivo</string>
     <string name="live_audio_visualizer_subtitle">Responde ao PCM ao vivo em saídas padrão compatíveis; desaparece automaticamente quando não é possível observar o caminho de saída.</string>
+    <string name="haptic_feedback">Resposta tátil</string>
+    <string name="haptic_feedback_subtitle">Vibrar durante a navegação e as interações no MUSE.</string>
 </resources>

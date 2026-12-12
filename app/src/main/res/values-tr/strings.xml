@@ -1548,4 +1548,6 @@
     <string name="beat_sync_canvas_subtitle">Ritimle eşleşen Automix geçişleri sırasında animasyonlu görsele hafif bir nabız efekti ekler</string>
     <string name="live_audio_visualizer">Canlı ses görselleştiricisi</string>
     <string name="live_audio_visualizer_subtitle">Desteklenen standart çıkışlarda canlı PCM verisine tepki verir; çıkış yolu izlenemediğinde otomatik olarak solar.</string>
+    <string name="haptic_feedback">Dokunsal geri bildirim</string>
+    <string name="haptic_feedback_subtitle">MUSE içinde gezinirken ve etkileşim kurarken titreşim.</string>
 </resources>
