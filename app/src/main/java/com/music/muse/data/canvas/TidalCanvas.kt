@@ -77,7 +77,7 @@ object TidalCanvas {
             val videoUrl = coverUrl(videoCover) ?: continue
 
             Log.d(TAG, "video cover for '$trackTitle' by ${artists.joinToString()}")
-            return CanvasArtwork(
+            return createArtwork(
                 url = videoUrl,
                 title = trackTitle,
                 artist = artists.joinToString(", ").ifBlank { null },
@@ -124,7 +124,7 @@ object TidalCanvas {
             val videoUrl = coverUrl(videoCover) ?: continue
 
             Log.d(TAG, "video cover for album '$recordTitle' by ${artists.joinToString()}")
-            return CanvasArtwork(
+            return createArtwork(
                 url = videoUrl,
                 title = recordTitle,
                 artist = artists.joinToString(", ").ifBlank { null },
@@ -133,6 +133,20 @@ object TidalCanvas {
         }
         return null
     }
+
+    /** Construct a TIDAL result with its own provider identity. */
+    internal fun createArtwork(
+        url: String,
+        title: String,
+        artist: String?,
+        album: String?,
+    ): CanvasArtwork = CanvasArtwork(
+        url = url,
+        title = title,
+        artist = artist,
+        album = album,
+        source = CanvasSource.TIDAL,
+    )
 
     /** Exact on the name, and every credited artist we asked for present. */
     internal fun isMatch(

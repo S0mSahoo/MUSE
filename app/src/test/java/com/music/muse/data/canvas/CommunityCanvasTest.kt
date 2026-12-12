@@ -1,10 +1,24 @@
 package com.music.muse.data.canvas
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CommunityCanvasTest {
+    @Test
+    fun communityArtworkCarriesDistinctCommunitySource() {
+        val artwork = CommunityCanvas.createArtwork(
+            url = "https://example.invalid/community.mp4",
+            title = "Song",
+            artist = "Artist",
+            album = "Album",
+        )
+        assertEquals(CanvasSource.COMMUNITY, artwork.source)
+        assertFalse(artwork.source == CanvasSource.TIDAL)
+    }
+
+
     @Test
     fun stripsOnlyEditorialVideoLabelsBeforeExactTrackMatching() {
         assertTrue(

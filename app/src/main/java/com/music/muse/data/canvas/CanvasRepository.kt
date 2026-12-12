@@ -118,9 +118,9 @@ object CanvasRepository {
      * which is what lets Apple's search land. Searching again here without it
      * was turning the player's own clip down. Whatever source the player's
      * clip didn't come from is then looked up on its own, Apple and Spotify
-     * each, rather than first-hit-wins. A clip from Tidal or the community
-     * index comes back under [CanvasSource.OTHER]. Each search is held to
-     * [CanvasArtwork.matches].
+     * each, rather than first-hit-wins. TIDAL and Community retain distinct
+     * source identities when the playing clip came from either provider.
+     * Each search is held to [CanvasArtwork.matches].
      */
     suspend fun shareClipsFor(song: Song): Map<CanvasSource, CanvasArtwork> = coroutineScope {
         val playing = cached(song)
@@ -143,7 +143,12 @@ object CanvasRepository {
             }
         }
         buildMap {
-            if (playing?.source == CanvasSource.OTHER) put(CanvasSource.OTHER, playing)
+            when (playing?.source) {
+                CanvasSource.TIDAL -> put(CanvasSource.TIDAL, playing)
+                CanvasSource.COMMUNITY -> put(CanvasSource.COMMUNITY, playing)
+                CanvasSource.OTHER -> put(CanvasSource.OTHER, playing)
+                else -> Unit
+            }
             apple.await()?.let { put(CanvasSource.APPLE, it) }
             spotify.await()?.let { put(CanvasSource.SPOTIFY, it) }
         }
