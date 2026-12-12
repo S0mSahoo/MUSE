@@ -9,7 +9,6 @@ import androidx.compose.ui.unit.Constraints
 import com.music.muse.ui.graphics.FADE_CURVE_STOPS
 import com.music.muse.ui.graphics.smootherStep
 import com.music.muse.playback.PlaybackPosition
-import com.music.muse.playback.LiveAudioBands
 import com.music.muse.playback.LiveAudioVisualFeed
 import com.music.muse.sharedui.resources.*
 
