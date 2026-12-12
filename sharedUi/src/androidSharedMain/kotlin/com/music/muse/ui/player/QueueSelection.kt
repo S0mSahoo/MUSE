@@ -196,7 +196,7 @@ private fun RowScope.BulkActionButton(icon: ImageVector, label: String, enabled:
         modifier = Modifier
             .weight(1f)
             .clip(RoundedCornerShape(12.dp))
-            .hapticClickable(enabled = enabled, haptic = Haptic.Tap, onClick = onClick)
+            .hapticClickable(enabled = enabled, haptic = Haptic.Tap, role = Role.Button, onClick = onClick)
             .alpha(if (enabled) 1f else 0.38f)
             .padding(horizontal = 4.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

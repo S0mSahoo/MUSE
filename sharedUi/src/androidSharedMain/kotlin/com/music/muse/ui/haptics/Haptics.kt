@@ -3,6 +3,7 @@ package com.music.muse.ui.haptics
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 
 /**
  * What a touch *meant*, not what it should feel like — the shape of the buzz is
@@ -75,10 +76,11 @@ expect fun rememberHaptics(): Haptics
 fun Modifier.hapticClickable(
     enabled: Boolean = true,
     haptic: Haptic = Haptic.Tap,
+    role: Role? = null,
     onClick: () -> Unit,
 ): Modifier {
     val haptics = rememberHaptics()
-    return clickable(enabled = enabled) {
+    return clickable(enabled = enabled, role = role) {
         haptics.play(haptic)
         onClick()
     }

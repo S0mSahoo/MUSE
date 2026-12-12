@@ -2787,7 +2787,7 @@ internal fun SettingsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (onClick != null && enabled) Modifier.hapticClickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null && enabled && trailing == null) Modifier.hapticClickable(onClick = onClick) else Modifier)
             .alpha(if (enabled) 1f else 0.45f)
             .heightIn(min = 52.dp)
             .padding(horizontal = ROW_INSET, vertical = 12.dp),
