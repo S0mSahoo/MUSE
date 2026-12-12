@@ -185,6 +185,9 @@ internal fun AndroidCanvasArtworkPlayer(
      * fade-in.
      */
     frameCapturePx: Int = FRAME_CAPTURE_PX,
+    onMotionFrameCaptured: (ImageBitmap) -> Unit = {},
+    motionFrameRefreshEveryMs: Long? = null,
+    motionFrameCapturePx: Int = 0,
     /**
      * How much of whatever is behind the clip it is currently hiding: 0 while
      * nothing is drawn, ramping to 1 as the first frame fades in, and back down
@@ -441,6 +444,7 @@ internal fun AndroidCanvasArtworkPlayer(
         reportRendered(rendered)
     }
     val reportFrame by rememberUpdatedState(onFrameCaptured)
+    val reportMotionFrame by rememberUpdatedState(onMotionFrameCaptured)
     LaunchedEffect(rendered, frameCapturePx) {
         if (!rendered) return@LaunchedEffect
         // Let the surface actually paint the frame that just triggered this
@@ -471,6 +475,31 @@ internal fun AndroidCanvasArtworkPlayer(
             val view = textureView ?: continue
             view.captureAt(frameCapturePx, clipAspect, contentMode, alignPortraitTop)
                 ?.let { reportFrame(it.asImageBitmap()) }
+        }
+    }
+
+    // Motion Canvas has its own small readback so the existing 128px palette
+    // capture can retain its cadence and quality. The 36px frame is cheap to
+    // copy from the TextureView and is blurred off the main thread by the UI.
+    LaunchedEffect(rendered, motionFrameCapturePx, clipAspect, contentMode, alignPortraitTop) {
+        if (!rendered || motionFrameCapturePx <= 0) return@LaunchedEffect
+        withFrameMillis { }
+        val view = textureView ?: return@LaunchedEffect
+        view.captureAt(motionFrameCapturePx, clipAspect, contentMode, alignPortraitTop)
+            ?.let { reportMotionFrame(it.asImageBitmap()) }
+    }
+
+    LaunchedEffect(
+        rendered, motionFrameRefreshEveryMs, motionFrameCapturePx, clipAspect, contentMode,
+        alignPortraitTop, isPlaying, pausedForTransition,
+    ) {
+        val interval = motionFrameRefreshEveryMs ?: return@LaunchedEffect
+        if (motionFrameCapturePx <= 0 || !rendered || !isPlaying || pausedForTransition) return@LaunchedEffect
+        while (isActive) {
+            delay(interval)
+            val view = textureView ?: continue
+            view.captureAt(motionFrameCapturePx, clipAspect, contentMode, alignPortraitTop)
+                ?.let { reportMotionFrame(it.asImageBitmap()) }
         }
     }
 
@@ -1160,6 +1189,9 @@ private fun AndroidCanvasVideoContents(spec: CanvasVideoSpec, modifier: Modifier
         onFrameCaptured = spec.onFrameCaptured,
         refreshFrameEveryMs = spec.refreshFrameEveryMs,
         frameCapturePx = spec.frameCapturePx,
+        onMotionFrameCaptured = spec.onMotionFrameCaptured,
+        motionFrameRefreshEveryMs = spec.motionFrameRefreshEveryMs,
+        motionFrameCapturePx = spec.motionFrameCapturePx,
         onCoverChanged = spec.onCoverChanged,
         bottomFade = spec.bottomFade,
         bottomFadeEndPx = spec.bottomFadeEndPx,

@@ -1149,6 +1149,9 @@ fun NowPlayingScreen(
     val canvasRendered = canvasSurfaceRendered && !staticCanvasMix
     RememberDisplayedAutoMixCanvas(canvasPair, coverEntry, canvas, canvasRendered)
     var canvasFrame by remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
+    // Separate tiny frames for the Motion Canvas layer, keeping its 320ms
+    // refreshes from invalidating the larger artwork-mesh colour sampling.
+    val motionCanvasFrame = remember(coverEntry, remoteArt, canvas?.url) { mutableStateOf<ImageBitmap?>(null) }
     val canvasOwnsAmbient = pair?.started != true
     val ambientCanvasKey = canvas?.url?.takeIf { canvasOwnsAmbient }?.let { Triple(coverEntry, remoteArt, it) }
     // Spotify's phone presentation starts with the full control deck over its
@@ -2818,6 +2821,14 @@ fun NowPlayingScreen(
                             .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier)
                             .graphicsLayer { alpha = fullArtworkBackdropAlpha },
                     )
+                    if (canvas != null && canvasOwnsAmbient && !tabletArtworkBackdrop) {
+                        CanvasMotionBackdrop(
+                            frameState = motionCanvasFrame,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        // Keep controls legible over bright or rapidly changing clips.
+                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
+                    }
                     LiveAudioVisualizerCanvas()
                 }
 
@@ -2961,6 +2972,13 @@ fun NowPlayingScreen(
                                 CANVAS_FRAME_CAPTURE_PX
                             } else {
                                 0
+                            },
+                            // Match LastWave: a dedicated 36px frame readback
+                            // refreshed every 320ms while the Canvas is moving.
+                            motionFrameCapturePx = if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) 36 else 0,
+                            motionFrameRefreshEveryMs = if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) 320L else null,
+                            onMotionFrameCaptured = {
+                                if (!standby && canvasOwnsAmbient && !tabletArtworkBackdrop) motionCanvasFrame.value = it
                             },
                             onFrameCaptured = {
                                 if (!standby && canvasOwnsAmbient && !fullscreen && !tabletArtworkBackdrop &&
