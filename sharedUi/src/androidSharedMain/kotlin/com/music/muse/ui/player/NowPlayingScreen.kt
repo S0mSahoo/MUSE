@@ -85,6 +85,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
@@ -4784,14 +4785,14 @@ private fun LiveAudioVisualizerCanvas() {
     val secondary = MaterialTheme.colorScheme.secondary
     val tertiary = MaterialTheme.colorScheme.tertiary
     var freshnessNow by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(bands?.sampledAtNanos) {
+    LaunchedEffect(bands != null) {
         if (bands == null) {
             freshnessNow = 0L
             return@LaunchedEffect
         }
-        // Keep invalidating briefly after the last PCM sample so the artwork
-        // fades away on pause, buffering, route changes, and bit-perfect output.
-        repeat(8) {
+        // Keep the small drawing layer invalidated while audio is active and
+        // briefly after the last PCM sample so it fades on pause/buffering.
+        while (kotlinx.coroutines.currentCoroutineContext().isActive) {
             delay(60L)
             freshnessNow = System.nanoTime()
         }
