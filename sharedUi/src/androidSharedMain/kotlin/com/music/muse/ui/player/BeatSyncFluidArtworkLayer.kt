@@ -1,18 +1,6 @@
 package com.music.muse.ui.player
 
 import android.graphics.Bitmap
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.asAndroidBitmap
-import coil3.SingletonImageLoader
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
-import coil3.request.SuccessResult
-import com.music.muse.ui.graphics.forPixelAccess
-import coil3.size.Precision
-import coil3.size.Scale
-import com.music.muse.ui.graphics.toImageBitmap
 import android.graphics.BitmapShader
 import android.graphics.Paint
 import android.graphics.RuntimeShader
@@ -27,18 +15,46 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.muse.playback.FluidRhythmEngine
-import com.music.muse.playback.FluidRhythmFeed
-import kotlinx.coroutines.delay
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.SingletonImageLoader
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.size.Precision
+import coil3.size.Scale
+import com.music.muse.playback.FluidRhythmEngine
+import com.music.muse.playback.FluidRhythmFeed
+import com.music.muse.ui.graphics.forPixelAccess
+import com.music.muse.ui.graphics.toImageBitmap
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+
+private const val FLOW_DIM = 0.70f
+private const val RHYTHM_STRENGTH = 0.85f
+private const val SPEED_BOOST = 1.8f
+private const val DILATION = 0.16f
+private const val DISPLACEMENT = 0.065f
+private const val LOBE_SCALE = 0.5f
+private const val RHYTHM_BRIGHTNESS = 0.14f
+private const val RHYTHM_CONTRAST = 0.32f
+private const val RHYTHM_SATURATION = 0.28f
+private const val RHYTHM_HIGHLIGHTS = 0.12f
+private const val TOP_ROTATION = 1.2
+private const val BOTTOM_ROTATION = 0.67
+private const val CONTAINER_ROTATION = -0.6
+private const val ROTATION_DENOMINATOR = 0.034
+private const val SHAPE_GAIN = 1.5f
+private const val COLOR_GAIN = 0.5f
 
 /**
  * Artwork-derived fluid field used by BeatSync. The caller owns artwork loading
@@ -61,8 +77,8 @@ internal fun BeatSyncFluidArtworkLayer(
     var animationClock by remember { mutableDoubleStateOf(0.0) }
     var frameToken by remember { mutableLongStateOf(0L) }
 
-    // A 30 Hz visual clock is enough for the blurred colour field. The rhythm
-    // envelope comes from the sink's passive post-DSP feed, not Automix timing.
+    // The frame clock is intentionally 30 Hz. The rhythm envelope comes from
+    // passive post-DSP telemetry, never from Automix's beat grid.
     LaunchedEffect(isPlaying) {
         var lastNanos = System.nanoTime()
         while (isPlaying || FluidRhythmEngine.currentRhythmValue > 0.005f) {
@@ -79,7 +95,9 @@ internal fun BeatSyncFluidArtworkLayer(
                 isPlaying = isPlaying && fresh,
             )
             rhythm = level
-            animationClock += dt * (1.0 + 1.8 * level * 0.85)
+            animationClock += dt * (
+                1.0 + SPEED_BOOST * level * RHYTHM_STRENGTH * SHAPE_GAIN
+            )
             frameToken = now
         }
         if (!isPlaying) {
@@ -94,12 +112,12 @@ internal fun BeatSyncFluidArtworkLayer(
         val frame = frameToken
         drawIntoCanvas { canvas ->
             renderer.draw(
-                canvas.nativeCanvas,
-                size.width,
-                size.height,
-                artwork,
-                rhythm.coerceIn(0f, 1f),
-                animationClock,
+                canvas = canvas.nativeCanvas,
+                width = size.width,
+                height = size.height,
+                bitmap = artwork,
+                rhythm = rhythm.coerceIn(0f, 1f),
+                seconds = animationClock,
             )
         }
     }
@@ -107,53 +125,69 @@ internal fun BeatSyncFluidArtworkLayer(
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 private class FluidArtworkRenderer {
-    private val source = RuntimeShader(
+    private val shader = RuntimeShader(
         """
-        uniform shader art;
-        uniform float2 artSize;
+        uniform shader curArt;
+        uniform shader prevArt;
+        uniform float2 curSize;
+        uniform float2 prevSize;
         uniform float2 viewSize;
         uniform float3 angles;
         uniform float3 motion;
         uniform float3 lobes;
-        uniform float rhythm;
+        uniform float morph;
+        uniform float dim;
+        uniform float2 tone;
+        uniform float2 light;
 
         float2 rotateAt(float2 p, float2 c, float a) {
             float co = cos(a), s = sin(a);
             p -= c;
             return float2(co * p.x + s * p.y, -s * p.x + co * p.y) + c;
         }
-        float2 crop(float2 p) {
-            p = (p - 0.5) * (min(artSize.x, artSize.y) / artSize) + 0.5;
-            return clamp(p * artSize, 0.5, artSize - 0.5);
+        float2 crop(float2 dims, float2 p, int q) {
+            float2 sourceSize = q > 0 ? max(float2(1.0), floor(dims * 0.5)) : dims;
+            float2 offset = q == 2 ? floor(dims * 0.5) : float2(0.0);
+            p = (p - 0.5) * (min(sourceSize.x, sourceSize.y) / sourceSize) + 0.5;
+            return clamp(offset + p * sourceSize, offset + 0.5, offset + sourceSize - 0.5);
+        }
+        half3 sampleArtwork(float2 p, int q) {
+            half3 c = curArt.eval(crop(curSize, p, q)).rgb;
+            if (morph < 0.999) c = mix(prevArt.eval(crop(prevSize, p, q)).rgb, c, half(morph));
+            half l = dot(c, half3(0.213, 0.715, 0.072));
+            return clamp(half3(l) + (c - half3(l)) * half(2.0), 0.0, 1.0);
         }
         bool inside(float2 p) {
             return all(greaterThanEqual(p, float2(0.0))) &&
-                   all(lessThanEqual(p, float2(1.0)));
+                   all(lessThan(p, float2(1.0)));
         }
         half4 main(float2 coord) {
             float side = max(viewSize.x, viewSize.y);
             float2 uv = (coord - (viewSize - side) * 0.5) / side;
             float2 field = (uv - 0.5) / (1.0 + motion.x) + 0.5 + motion.yz;
-            half3 c = art.eval(crop(field)).rgb;
+            half3 c = sampleArtwork(field, 0);
             float2 p = rotateAt(field, float2(0.5), angles.z);
             if (inside(p)) {
                 float2 top = rotateAt(p - motion.yz * 0.6, float2(0.25), angles.x) / 0.5;
                 top = (top - 0.5) / (1.0 + lobes.x + lobes.z) + 0.5;
-                if (inside(top)) c = art.eval(crop(top)).rgb;
+                if (inside(top)) c = sampleArtwork(top, 1);
                 float2 bottom = (rotateAt(p + motion.yz * 0.6, float2(0.75), angles.y) - 0.5) / 0.5;
                 bottom = (bottom - 0.5) / (1.0 + lobes.y - lobes.z) + 0.5;
-                if (inside(bottom)) c = art.eval(crop(bottom)).rgb;
+                if (inside(bottom)) c = sampleArtwork(bottom, 2);
             }
+            if (tone.x > 0.0) c += half(tone.x) * c * (1.0 - c) * (2.0 * c - 1.0);
+            if (tone.y > 0.0) {
+                half l = dot(c, half3(0.213, 0.715, 0.072));
+                c = clamp(half3(l) + (c - half3(l)) * half(1.0 + tone.y), 0.0, 1.0);
+            }
+            c *= half(dim);
             half l = dot(c, half3(0.213, 0.715, 0.072));
-            c = clamp(half3(l) + (c - half3(l)) * 2.0, 0.0, 1.0);
-            c *= 0.70;
-            half glow = half(rhythm * 0.12);
-            c += c * (1.0 - c) * glow;
+            c += c * (1.0 - c) * (half(light.x) + half(light.y) * smoothstep(0.02, 0.65, l));
             return half4(c, 1.0);
         }
         """.trimIndent()
     )
-    private val paint = Paint().apply { shader = source }
+    private val paint = Paint().apply { shader = this@FluidArtworkRenderer.shader }
     private var cachedBitmap: Bitmap? = null
     private var bitmapShader: BitmapShader? = null
 
@@ -170,40 +204,46 @@ private class FluidArtworkRenderer {
             cachedBitmap = bitmap
             bitmapShader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
         }
-        source.setInputShader("art", bitmapShader!!)
-        source.setFloatUniform("artSize", bitmap.width.toFloat(), bitmap.height.toFloat())
-        source.setFloatUniform("viewSize", width, height)
+        val artShader = bitmapShader ?: return
+        shader.setInputShader("curArt", artShader)
+        shader.setInputShader("prevArt", artShader)
+        shader.setFloatUniform("curSize", bitmap.width.toFloat(), bitmap.height.toFloat())
+        shader.setFloatUniform("prevSize", bitmap.width.toFloat(), bitmap.height.toFloat())
+        shader.setFloatUniform("viewSize", width, height)
 
-        val beat = rhythm * 0.85f
-        val push = 0.065f * beat
-        val top = turn(seconds, 1.2, 0)
-        val bottom = turn(seconds, 0.67, 1)
-        val container = turn(seconds, -0.6, 2)
-        source.setFloatUniform("angles", top, bottom, container)
-        source.setFloatUniform(
+        val r = rhythm * RHYTHM_STRENGTH * SHAPE_GAIN
+        val push = DISPLACEMENT * r
+        val top = turn(seconds, TOP_ROTATION, 0)
+        val bottom = turn(seconds, BOTTOM_ROTATION, 1)
+        val container = turn(seconds, CONTAINER_ROTATION, 2)
+        shader.setFloatUniform("angles", top, bottom, container)
+        shader.setFloatUniform(
             "motion",
-            0.16f * beat,
+            DILATION * r,
             push * cos(container),
             push * sin(container),
         )
-        val lobe = 0.5f * beat
-        source.setFloatUniform("lobes", lobe, lobe, lobe * sin(top - bottom))
-        source.setFloatUniform("rhythm", rhythm)
+        val lobe = LOBE_SCALE * r
+        val glow = rhythm * RHYTHM_STRENGTH * COLOR_GAIN
+        shader.setFloatUniform("lobes", lobe, lobe, lobe * sin(top - bottom))
+        shader.setFloatUniform("morph", 1f)
+        shader.setFloatUniform("dim", FLOW_DIM)
+        shader.setFloatUniform("tone", RHYTHM_CONTRAST * glow, RHYTHM_SATURATION * glow)
+        shader.setFloatUniform("light", RHYTHM_BRIGHTNESS * glow, RHYTHM_HIGHLIGHTS * glow)
         canvas.drawRect(0f, 0f, width, height, paint)
     }
 
-    private fun turn(seconds: Double, rate: Double, index: Int): Float {
-        val phase = (index * 0.173)
-        return ((seconds * rate / 0.034 / 360.0 + phase) % 1.0 * 2.0 * PI).toFloat()
+    private fun turn(clock: Double, rate: Double, index: Int): Float {
+        val phase = index * 0.173
+        return ((clock * rate / ROTATION_DENOMINATOR / 360.0 + phase) % 1.0 * 2.0 * PI).toFloat()
     }
 }
-
 
 /** Load a small software artwork copy for AGSL; keyed to the selected cover. */
 @Composable
 internal fun rememberFluidArtworkBitmap(imageUrl: String?): Bitmap? {
     val context = LocalPlatformContext.current
-    var loaded by remember(imageUrl) { mutableStateOf(imageUrl to null as Bitmap?) }
+    var loaded by remember(imageUrl) { mutableStateOf<Pair<String?, Bitmap?>>(imageUrl to null) }
     LaunchedEffect(imageUrl) {
         if (imageUrl.isNullOrBlank()) {
             loaded = imageUrl to null
