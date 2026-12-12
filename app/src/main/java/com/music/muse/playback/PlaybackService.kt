@@ -1313,9 +1313,9 @@ class PlaybackService : MediaLibraryService() {
                 "$audioFormatFor <- ${format.sampleMimeType} $khz $kbps $depth $channels",
                 about = audioFormatFor,
             )
-            activeSpatialProcessor().isDolbyAtmos =
-                NerdStats.isDolbyAtmosMime(format.sampleMimeType)
-            applySpatialAudioEnabled()
+            // The per-player analytics listener owns Atmos gating. This
+            // listener is transferred at handoff and must not reassign a
+            // decoder fact to whichever player happens to be active now.
             publishNerdStats()
             currentAudioInputFormat = format
             applyOutputRoute()
