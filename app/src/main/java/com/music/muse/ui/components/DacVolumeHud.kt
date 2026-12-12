@@ -173,6 +173,8 @@ fun DacVolumeHud(hazeState: HazeState) {
     val slide = remember { Animatable(1f) }
     val stretch = remember { Animatable(1f) }
     var stretchFromTop by remember { mutableStateOf(false) }
+    // Zero is only a placeholder while hidden; visibility still requires a real snapshot.
+    val current = level ?: 0f
 
     val fill by animateFloatAsState(
         targetValue = current,
@@ -223,8 +225,6 @@ fun DacVolumeHud(hazeState: HazeState) {
     }
 
     // Keep composition and the pulse collector alive through a brief null snapshot.
-    // Zero is only a placeholder for the hidden HUD; visibility still requires a real level.
-    val current = level ?: 0f
     if (level == null || !present || VolumeHud.suppressed) return
 
     val reduceBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
