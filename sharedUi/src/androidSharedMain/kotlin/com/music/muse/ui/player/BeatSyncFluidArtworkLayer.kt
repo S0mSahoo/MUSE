@@ -87,7 +87,8 @@ internal fun BeatSyncFluidArtworkLayer(
             val dt = ((now - lastNanos) / 1_000_000_000f).coerceIn(0.001f, 0.1f)
             lastNanos = now
             val current = latestSample
-            val fresh = current != null && now - current.sampledAtNanos < 500_000_000L
+            val dueAt = current?.let { it.sampledAtNanos + it.leadTimeMs * 1_000_000L } ?: Long.MAX_VALUE
+            val fresh = current != null && now >= dueAt && now - current.sampledAtNanos < 5_500_000_000L
             val level = FluidRhythmEngine.tick(
                 dtSeconds = dt,
                 low = if (fresh) current!!.low else 0f,
