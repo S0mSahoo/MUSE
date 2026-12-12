@@ -11,6 +11,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.RenderEffect
@@ -46,6 +47,9 @@ internal fun androidAutoMixIncomingReveal(
             cachedBlur?.takeIf { it.density == density } ?: BlurSteps(density).also { cachedBlur = it }
         }
     } else null
+    if (blur != null) {
+        LaunchedEffect(generation, blur) { blur.prewarm() }
+    }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         if (blur == null) return plain
         return Modifier.graphicsLayer {
@@ -67,16 +71,28 @@ private class BlurSteps(val density: Float) {
     // Immutable effects are safe to share. Only instantiate the radii actually drawn.
     private val effects = arrayOfNulls<RenderEffect>(Tuning.BLUR_RADIUS_STEPS + 1)
 
-    fun at(eased: Float): RenderEffect? {
-        if (eased <= 0f || eased >= Tuning.BLUR_END_PROGRESS) return null
-        val remaining = 1f - eased / Tuning.BLUR_END_PROGRESS
-        val step = (remaining * remaining * Tuning.BLUR_RADIUS_STEPS).roundToInt()
-        if (step == 0) return null
+    private fun effectFor(step: Int): RenderEffect? {
+        if (step <= 0) return null
         return effects[step] ?: runCatching {
             val radius = Tuning.BLUR_START_DP * density * step / Tuning.BLUR_RADIUS_STEPS
             PlatformRenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP)
                 .asComposeRenderEffect().also { effects[step] = it }
         }.onFailure { revealFailed = true }.getOrNull()
+    }
+
+    /** Spread the finite blur ladder across the mix's preparation lead, not its visible frames. */
+    suspend fun prewarm() {
+        for (step in Tuning.BLUR_RADIUS_STEPS downTo 1) {
+            if (effects[step] == null) effectFor(step)
+            withFrameNanos { }
+        }
+    }
+
+    fun at(eased: Float): RenderEffect? {
+        if (eased <= 0f || eased >= Tuning.BLUR_END_PROGRESS) return null
+        val remaining = 1f - eased / Tuning.BLUR_END_PROGRESS
+        val step = (remaining * remaining * Tuning.BLUR_RADIUS_STEPS).roundToInt()
+        return effectFor(step)
     }
 }
 
@@ -208,8 +224,6 @@ internal class LiveAutoMixMask {
     private var appliedBottomFade: Shader? = null
     private var appliedWidth = 0f
     private var appliedHeight = 0f
-    private var appliedProgress = -1f
-    private var cachedEffect: PlatformRenderEffect? = null
 
     fun effect(width: Float, height: Float, progress: Float, generation: Long, bottomFade: Shader?): PlatformRenderEffect {
         if (patternGeneration != generation) {
@@ -226,14 +240,8 @@ internal class LiveAutoMixMask {
             appliedWidth = width
             appliedHeight = height
         }
-        if (appliedProgress != progress) {
-            shader.setFloatUniform("progress", progress)
-            appliedProgress = progress
-        }
-        // Keep the RenderEffect/RenderNode binding stable. Recreating this wrapper
-        // for every audio-clock sample was forcing a layer rebuild mid-transition.
-        return cachedEffect ?: PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
-            .also { cachedEffect = it }
+        shader.setFloatUniform("progress", progress)
+        return PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
     }
 }
 
@@ -261,8 +269,6 @@ internal class OutgoingStillRevealMask {
     private var appliedGeneration: Long? = null
     private var appliedBottom: Shader? = null
     private var appliedStill: Shader? = null
-    private var appliedProgress = -1f
-    private var cachedEffect: PlatformRenderEffect? = null
 
     fun effect(
         width: Float,
@@ -286,11 +292,7 @@ internal class OutgoingStillRevealMask {
             shader.setFloatUniform("bounds", width, height)
             appliedStill = still
         }
-        if (appliedProgress != progress) {
-            shader.setFloatUniform("progress", progress)
-            appliedProgress = progress
-        }
-        return cachedEffect ?: PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
-            .also { cachedEffect = it }
+        shader.setFloatUniform("progress", progress)
+        return PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
     }
 }

@@ -99,6 +99,7 @@ internal class AutoMixCanvasTracks(
     var started by mutableStateOf(false)
     var incomingClip by mutableStateOf<CanvasArtwork?>(null)
     var incomingReady by mutableStateOf(false)
+    var preRollIncoming by mutableStateOf(false)
     var incomingAspect by mutableStateOf(0f)
     private var incomingAccepted by mutableStateOf(false)
     private var choiceSealed by mutableStateOf(false)
@@ -303,6 +304,12 @@ internal fun rememberAutoMixCanvasPair(
                 }
                 tracks.progress = state.artworkProgress
                 val window = state.artworkWindow
+                if (!tracks.preRollIncoming && AutoMixArtworkTuning.shouldPreRollCanvas(
+                        state.audioSeconds, window, tracks.incomingReady,
+                    )
+                ) {
+                    tracks.preRollIncoming = true
+                }
                 if (!tracks.freezeOutgoing && window != null &&
                     state.audioSeconds >= window.startSeconds - AutoMixArtworkTuning.CANVAS_READY_MARGIN_SECONDS
                 ) tracks.freezeOutgoing = true

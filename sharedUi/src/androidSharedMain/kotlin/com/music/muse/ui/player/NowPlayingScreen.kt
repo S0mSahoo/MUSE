@@ -2974,7 +2974,7 @@ fun NowPlayingScreen(
                             // screen, and keeps playing under them, blurred live.
                             pausedForTransition = lyricsOpen || queueOpen || queueDragging ||
                                 collapseStarted || dockMoving || (overlayOpen.value && !fullscreen) ||
-                                (standby && pair?.started != true) || (!standby && freezeOutgoingCanvas),
+                                (standby && (pair?.preRollIncoming != true || captureStandby(clip))) || (!standby && freezeOutgoingCanvas),
                             // Spotify's 9:16 Canvas is the phone background, so it
                             // covers every edge. Other providers retain the contained
                             // portrait treatment introduced for motion cover art.
@@ -4050,7 +4050,7 @@ fun NowPlayingScreen(
                                             // Pause as soon as the panels ask for the collapse.
                                             pausedForTransition = lyricsOpen || queueOpen || queueDragging ||
                                                 collapseStarted || dockMoving || overlayOpen.value ||
-                                                (standby && pair?.started != true) || (!standby && freezeOutgoingCanvas),
+                                                (standby && (pair?.preRollIncoming != true || captureStandby(clip))) || (!standby && freezeOutgoingCanvas),
                                             presentationAlpha = {
                                                 if (gesturePair != null || stillTakesOver()) 0f
                                                 else if (standby) 1f
