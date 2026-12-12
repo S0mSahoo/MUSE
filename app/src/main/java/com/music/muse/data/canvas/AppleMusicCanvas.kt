@@ -401,7 +401,7 @@ object AppleMusicCanvas {
         val wide = wideUrl(video)
         val tall = tallUrl(video)
         val chosen = wide ?: tall ?: primary
-        val fallback = listOfNotNull(alternate, primary, tall, wide).firstOrNull { it != chosen }
+        val fallback = listOfNotNull(primary, alternate, tall, wide).firstOrNull { it != chosen }
         return CanvasArtwork(
             url = chosen,
             fallbackUrl = fallback,
