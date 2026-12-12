@@ -45,7 +45,7 @@
     <string name="listen_together_open">Listen together</string>
     <string name="listen_together_open_count">Listening together · %1$d</string>
     <string name="listen_together_you">You</string>
-    <string name="mixing">Äang mix</string>
+    <string name="mixing">Đang mix</string>
     <string name="lossless">Lossless</string>
     <string name="lyrics_already_in_language">These lyrics are already in %1$s</string>
     <string name="lyrics_already_romanized">Lá»i bài hát này Ä‘ã dùng ký tá»± Latinh</string>
@@ -61,7 +61,7 @@
         <item>Chá»‰ có giai Ä‘iá»‡u lúc này</item>
         <item>Äiá»‡p khúc sáº¯p tá»›i rá»“i</item>
         <item>Cá»© thÆ° tháº£</item>
-        <item>Chuáº©n bá»‹ cáº¥t giá»ng</item>
+        <item>Chuẩn bị cất giọng</item>
         <item>Nhá»¯ng ná»‘t nháº¡c Ä‘áº§u tiên</item>
     </string-array>
     <string-array name="lyrics_loading_lines">
@@ -69,11 +69,11 @@
         <item>Äang tìm lá»i ca</item>
         <item>Äang tìm tá»«ng câu hát</item>
         <item>Lá»i bài hát Ä‘ang táº£i</item>
-        <item>Äang kiá»ƒm tra báº£n lá»i</item>
+        <item>Đang kiểm tra bản lời</item>
         <item>Äang tìm kiáº¿m táº­p bài hát</item>
         <item>Äang sáº¯p xáº¿p lá»i bài hát</item>
-        <item>Lá»i ca sáº¯p xuáº¥t hiá»‡n</item>
-        <item>Äang tra cá»©u kho lÆ°u trá»¯</item>
+        <item>Lời ca sắp xuất hiện</item>
+        <item>Đang tra cứu kho lưu trữ</item>
         <item>Äang tìm Ä‘úng câu chá»¯</item>
         <item>Lá»i bài hát Ä‘ang hoàn thiá»‡n</item>
         <item>Sáº¯p tìm tháº¥y lá»i bài hát</item>
@@ -123,7 +123,7 @@
     <string name="translating_lyrics_to">Translating to %1$s…</string>
     <string name="up_next">Tiáº¿p theo</string>
     <string name="upgrading_quality">Äang nâng cáº¥p cháº¥t lÆ°á»£ng</string>
-    <string name="waiting">Ä‘ang chá»</string>
+    <string name="waiting">đang chờ</string>
     <string name="widget_next">Tiáº¿p theo</string>
     <string name="widget_previous">TrÆ°á»›c</string>
     <string name="wired_headphones">Wired headphones</string>
@@ -173,12 +173,12 @@
     <string name="shelf_listen_again">Nghe láº¡i</string>
     <string name="shelf_mixed_for_you">Dành riêng cho báº¡n</string>
     <string name="shelf_new_releases">Báº£n phát hành má»›i</string>
-    <string name="shelf_quick_picks">Lá»±a chá»n nhanh</string>
+    <string name="shelf_quick_picks">Lựa chọn nhanh</string>
     <string name="shelf_recents">Gáº§n Ä‘ây</string>
     <string name="shelf_recommended_music_videos">Video âm nháº¡c Ä‘á» xuáº¥t</string>
     <string name="shelf_shorts">Shorts ná»•i báº­t</string>
     <string name="shelf_similar_to">TÆ°Æ¡ng tá»± nhÆ° %1$s</string>
-    <string name="shelf_single">ÄÄ©a Ä‘Æ¡n</string>
+    <string name="shelf_single">Đĩa đơn</string>
     <string name="shelf_song_item">Bài hát</string>
     <string name="shelf_top_music_videos">Video âm nháº¡c hàng Ä‘áº§u</string>
     <string name="shelf_top_tunes_right_now">Giai Ä‘iá»‡u hàng Ä‘áº§u hiá»‡n nay</string>
@@ -186,12 +186,12 @@
     <string name="shelf_trending_community_playlists">Danh sách phát cá»™ng Ä‘á»“ng thá»‹nh hành</string>
     <string name="shelf_youtube_charts">Báº£ng xáº¿p háº¡ng YouTube</string>
     <string name="show_all">Xem táº¥t cáº£</string>
-    <string name="sign_in">ÄÄƒng nháº­p</string>
+    <string name="sign_in">Đăng nhập</string>
     <string name="sign_in_youtube_music">ÄÄƒng nháº­p vào YouTube Music</string>
     <string name="subscriptions">Äã Ä‘Äƒng ký</string>
     <string name="your_replay">Muse Replay cá»§a báº¡n</string>
     <string name="your_listening_experience">Tráº£i nghiá»‡m nghe nháº¡c cá»§a báº¡n</string>
-    <string name="default_replay_holder">NgÆ°á»i nghe Muse</string>
+    <string name="default_replay_holder">Người nghe Muse</string>
     <string name="member_since">Thành viên tá»«</string>
     <string name="import_spotify">Nháº­p tá»« Spotify</string>
     <string name="import_spotify_subtitle">Tá»« liên káº¿t danh sách phát</string>
@@ -200,8 +200,8 @@
     <string name="search_library_no_results">Không có gì trong Nháº¡c cá»¥c bá»™ khá»›p vá»›i “%1$s”.</string>
     <string name="add_to_queue">Thêm vào hàng Ä‘á»£i</string>
     <string name="queue_selected_count">Äã chá»n %1$d</string>
-    <string name="queue_select_all">Chá»n táº¥t cáº£</string>
-    <string name="queue_select">Chá»n</string>
+    <string name="queue_select_all">Chọn tất cả</string>
+    <string name="queue_select">Chọn</string>
     <string name="queue_close_selection">Äóng cháº¿ Ä‘á»™ chá»n</string>
     <string name="queue_add_to_playlist">Danh sách phát</string>
     <string name="queue_download">Táº£i xuá»‘ng</string>

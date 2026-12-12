@@ -282,7 +282,7 @@ class DownloadStoreTest {
         )
         assertEquals(
             Downloader.Probe.Manifest(dash = false),
-            sniffed("﻿\n#EXTM3U\n".toByteArray()),
+            sniffed("\n#EXTM3U\n".toByteArray()),
         )
         assertEquals(
             Downloader.Probe.Manifest(dash = true),

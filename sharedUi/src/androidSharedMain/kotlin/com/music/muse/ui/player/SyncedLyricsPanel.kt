@@ -6,7 +6,7 @@ import com.music.muse.data.lyrics.LyricLine
 import com.music.muse.playback.PlaybackPosition
 
 /**
- * [LyricsPanel] for a screen in another module â€” the Android app's â€” that
+ * [LyricsPanel] for a screen in another module — the Android app's — that
  * only holds a [PlaybackPosition]: builds the lyric playhead from it, so the
  * internal playhead type never has to leave this module.
  */

@@ -1,212 +1,212 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="analysis_complete">× ×•×ª×—</string>
+    <string name="analysis_complete">נותח</string>
     <string name="analysis_in_progress">×ž× ×ª×—…</string>
     <string name="analysis_refining">× ×•×ª×—, ×ž×©×¤×¨…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="automix_analysis_status">Automix · ×”×©×™×¨ ×”×–×”: %1$s · ×”×‘×: %2$s</string>
-    <string name="automix_not_supported_video">Automix ××™× ×• × ×ª×ž×š ×‘×§×˜×¢×™ ×•×™×“××•</string>
-    <string name="automix_stopped_in_party">Automix: ×”×•×¤×¡×§ ×‘×”××–× ×” ×‘×™×—×“</string>
-    <string name="autoplay">×”×¤×¢×œ×” ××•×˜×•×ž×˜×™×ª</string>
-    <string name="autoplay_empty_description">×ž×•×–×™×§×” ×“×•×ž×” ×ª×ž×©×™×š ×œ×”×ª× ×’×Ÿ</string>
-    <string name="autoplay_off">×”×¤×¢×œ×” ××•×˜×•×ž×˜×™×ª ×›×‘×•×™×”</string>
-    <string name="autoplay_on">×”×¤×¢×œ×” ××•×˜×•×ž×˜×™×ª ×ž×•×¤×¢×œ×ª</string>
-    <string name="autoplay_queue_description">×ž×•×–×™×§×” ×“×•×ž×”, × ×‘×—×¨×” ×œ×”×ª× ×’×Ÿ ×‘×”×ž×©×š</string>
-    <string name="bit_depth">%1$d-×‘×™×˜</string>
-    <string name="cancel">×‘×™×˜×•×œ</string>
+    <string name="automix_not_supported_video">Automix אינו נתמך בקטעי וידאו</string>
+    <string name="automix_stopped_in_party">Automix: הופסק בהאזנה ביחד</string>
+    <string name="autoplay">הפעלה אוטומטית</string>
+    <string name="autoplay_empty_description">מוזיקה דומה תמשיך להתנגן</string>
+    <string name="autoplay_off">הפעלה אוטומטית כבויה</string>
+    <string name="autoplay_on">הפעלה אוטומטית מופעלת</string>
+    <string name="autoplay_queue_description">מוזיקה דומה, נבחרה להתנגן בהמשך</string>
+    <string name="bit_depth">%1$d-ביט</string>
+    <string name="cancel">ביטול</string>
     <string name="cast">Cast</string>
     <string name="cast_casting">Casting</string>
     <string name="cast_connecting">Connecting…</string>
     <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
-    <string name="channel_count">%1$d ×¢×¨×•×¦×™×</string>
-    <string name="choose_lyrics_provider">×‘×—×™×¨×ª ×¡×¤×§ ×ž×™×œ×™×</string>
-    <string name="clear">× ×™×§×•×™</string>
-    <string name="close_lyrics">×¡×’×•×¨ ×ž×™×œ×™×</string>
+    <string name="channel_count">%1$d ערוצים</string>
+    <string name="choose_lyrics_provider">בחירת ספק מילים</string>
+    <string name="clear">ניקוי</string>
+    <string name="close_lyrics">סגור מילים</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="downgraded_from">↓ ×ž-%1$s</string>
-    <string name="drag_to_reorder">×’×¨×•×¨ ×›×“×™ ×œ×©× ×•×ª ×¡×“×¨</string>
-    <string name="failed">× ×›×©×œ</string>
-    <string name="hi_res_lossless">×œ×œ× ××•×‘×“×Ÿ × ×ª×•× ×™× ×‘×¨×–×•×œ×•×¦×™×” ×’×‘×•×”×”</string>
-    <string name="high_quality">××™×›×•×ª ×’×‘×•×”×”</string>
-    <string name="high_quality_upgrading">××™×›×•×ª ×’×‘×•×”×”, ×ž×©×“×¨×’</string>
+    <string name="drag_to_reorder">גרור כדי לשנות סדר</string>
+    <string name="failed">נכשל</string>
+    <string name="hi_res_lossless">ללא אובדן נתונים ברזולוציה גבוהה</string>
+    <string name="high_quality">איכות גבוהה</string>
+    <string name="high_quality_upgrading">איכות גבוהה, משדרג</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
-    <string name="instrumental">××™× ×¡×˜×¨×•×ž× ×˜×œ×™</string>
-    <string name="like">×œ×™×™×§</string>
-    <string name="listen_together">×œ×”××–×™×Ÿ ×‘×™×—×“</string>
+    <string name="instrumental">אינסטרומנטלי</string>
+    <string name="like">לייק</string>
+    <string name="listen_together">להאזין ביחד</string>
     <string name="listen_together_away">×ž×¨×•×—×§ — ×”×ž×§×•× × ×©×ž×¨</string>
-    <string name="listen_together_host">×ž××¨×—</string>
+    <string name="listen_together_host">מארח</string>
     <string name="listen_together_in_party">×‘×ž×¡×™×‘×” · %1$s</string>
-    <string name="listen_together_jam">×”×’×³×× ×©×œ %1$s</string>
-    <string name="listen_together_jam_unnamed">×ž××–×™× ×™× ×‘×™×—×“</string>
-    <string name="listen_together_manage">× ×™×”×•×œ</string>
-    <string name="listen_together_open">×œ×”××–×™×Ÿ ×‘×™×—×“</string>
+    <string name="listen_together_jam">הג׳אם של %1$s</string>
+    <string name="listen_together_jam_unnamed">מאזינים ביחד</string>
+    <string name="listen_together_manage">ניהול</string>
+    <string name="listen_together_open">להאזין ביחד</string>
     <string name="listen_together_open_count">×ž××–×™× ×™× ×‘×™×—×“ · %1$d</string>
-    <string name="listen_together_you">××ª×</string>
-    <string name="mixing">×ž×™×§×¡</string>
+    <string name="listen_together_you">אתם</string>
+    <string name="mixing">מיקס</string>
     <string name="lossless">Lossless</string>
-    <string name="lyrics_already_in_language">×”×ž×™×œ×™× ×›×‘×¨ ×‘%1$s</string>
-    <string name="lyrics_already_romanized">×”×ž×™×œ×™× ×”××œ×” ×›×‘×¨ ×›×ª×•×‘×•×ª ×‘××•×ª×™×•×ª ×œ×˜×™× ×™×•×ª</string>
-    <string name="lyrics_by">×ž×™×œ×™× ×ž××ª %1$s</string>
+    <string name="lyrics_already_in_language">המילים כבר ב%1$s</string>
+    <string name="lyrics_already_romanized">המילים האלה כבר כתובות באותיות לטיניות</string>
+    <string name="lyrics_by">מילים מאת %1$s</string>
     <string-array name="lyrics_intro_lines">
-        <item>×”×§×¦×‘ ×ž×ª×§×¨×‘</item>
-        <item>×”×©×™×¨ ×ž×ª×—×™×œ</item>
-        <item>×ž×ª×—×ž×ž×™×</item>
-        <item>×§×•×‘×¢×™× ××ª ×”××•×•×™×¨×”</item>
-        <item>×§×•×“× ×‘×¡, ××—×¨ ×›×š ×ž×™×œ×™×</item>
-        <item>×—×›×” ×œ×–×”</item>
-        <item>×ª×¨×’×™×© ××ª ×”×”×ª×’×‘×¨×•×ª</item>
-        <item>×¨×§ ×”×’×¨×•×‘ ×‘×™× ×ª×™×™×</item>
-        <item>×”×¤×–×ž×•×Ÿ ×‘×“×¨×š</item>
-        <item>×ª×Ÿ ×œ×–×” ×œ× ×©×•×</item>
-        <item>×”×›×Ÿ ××ª ×”×©×™×¨×”</item>
-        <item>×ª×•×•×™× ×¨××©×•× ×™×</item>
+        <item>הקצב מתקרב</item>
+        <item>השיר מתחיל</item>
+        <item>מתחממים</item>
+        <item>קובעים את האווירה</item>
+        <item>קודם בס, אחר כך מילים</item>
+        <item>חכה לזה</item>
+        <item>תרגיש את ההתגברות</item>
+        <item>רק הגרוב בינתיים</item>
+        <item>הפזמון בדרך</item>
+        <item>תן לזה לנשום</item>
+        <item>הכן את השירה</item>
+        <item>תווים ראשונים</item>
     </string-array>
     <string-array name="lyrics_loading_lines">
-        <item>×ž×©×™×’ ××ª ×”×ž×™×œ×™×</item>
-        <item>×ž×•×¦× ××ª ×”×ž×™×œ×™×</item>
-        <item>×ž×‘×™× ××ª ×”×‘×ª×™×</item>
-        <item>×”×ž×™×œ×™× × ×˜×¢× ×•×ª</item>
-        <item>×‘×•×“×§ ××ª ×“×£ ×”×ž×™×œ×™×</item>
-        <item>×ž×—×¤×© ×‘×¡×¤×¨ ×”×©×™×¨×™×</item>
-        <item>×ž×¡×“×¨ ××ª ×”×ž×™×œ×™×</item>
-        <item>×ž×™×œ×™× ×‘×“×¨×š</item>
-        <item>×‘×•×“×§ ×‘××¨×›×™×•× ×™×</item>
-        <item>×ž×•×¦× ××ª ×”×ž×™×œ×™× ×”× ×›×•× ×•×ª</item>
-        <item>×”×ž×™×œ×™× ×ž×ª×—×‘×¨×•×ª</item>
-        <item>×›×ž×¢×˜ ×ž×¦××ª×™ ××ª ×”×ž×™×œ×™×</item>
+        <item>משיג את המילים</item>
+        <item>מוצא את המילים</item>
+        <item>מביא את הבתים</item>
+        <item>המילים נטענות</item>
+        <item>בודק את דף המילים</item>
+        <item>מחפש בספר השירים</item>
+        <item>מסדר את המילים</item>
+        <item>מילים בדרך</item>
+        <item>בודק בארכיונים</item>
+        <item>מוצא את המילים הנכונות</item>
+        <item>המילים מתחברות</item>
+        <item>כמעט מצאתי את המילים</item>
     </string-array>
-    <string name="lyrics_not_available">×ž×™×œ×™× ×œ× ×–×ž×™× ×•×ª</string>
+    <string name="lyrics_not_available">מילים לא זמינות</string>
     <string name="lyrics_offset">Lyrics offset</string>
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
-    <string name="lyrics_provider_current">×”×¡×¤×§ ×”× ×•×›×—×™</string>
+    <string name="lyrics_provider_current">הספק הנוכחי</string>
     <string name="lyrics_provider_fetching">×ž×‘×™× ×ž×™×œ×™×…</string>
     <string name="lyrics_provider_found">× ×ž×¦××• ×ž×™×œ×™× · ×”×§×™×©×• ×œ×©×™×ž×•×©</string>
-    <string name="lyrics_provider_not_fetched">×”×§×™×©×• ×›×“×™ ×œ×”×‘×™×</string>
-    <string name="lyrics_provider_not_found">×œ× × ×ž×¦××• ×ž×™×œ×™×</string>
-    <string name="lyrics_romanization_unavailable">×ª×¢×ª×™×§ ×œ×˜×™× ×™ ×œ× ×–×ž×™×Ÿ ×œ×ž×™×œ×™× ×”××œ×”</string>
-    <string name="lyrics_romanized">×”×’×™×™×” ×‘×ª×¢×ª×™×§ ×œ×˜×™× ×™</string>
-    <string name="lyrics_saved_with_download">×ž×™×œ×™× × ×©×ž×¨×• ×™×—×“ ×¢× ×”×”×•×¨×“×” ×”×–×•</string>
-    <string name="lyrics_share_pick_limit">×”×›×¨×˜×™×¡ ×ž×œ×</string>
-    <string name="lyrics_translated_to">×ª×•×¨×’× ×œ%1$s</string>
-    <string name="lyrics_translation_unavailable">×”×ª×¨×’×•× ××™× ×• ×–×ž×™×Ÿ ×›×¨×’×¢</string>
+    <string name="lyrics_provider_not_fetched">הקישו כדי להביא</string>
+    <string name="lyrics_provider_not_found">לא נמצאו מילים</string>
+    <string name="lyrics_romanization_unavailable">תעתיק לטיני לא זמין למילים האלה</string>
+    <string name="lyrics_romanized">הגייה בתעתיק לטיני</string>
+    <string name="lyrics_saved_with_download">מילים נשמרו יחד עם ההורדה הזו</string>
+    <string name="lyrics_share_pick_limit">הכרטיס מלא</string>
+    <string name="lyrics_translated_to">תורגם ל%1$s</string>
+    <string name="lyrics_translation_unavailable">התרגום אינו זמין כרגע</string>
     <string name="medium_quality">Medium Quality</string>
-    <string name="mono">×ž×•× ×•</string>
-    <string name="more">×¢×•×“</string>
-    <string name="next_from">×”×‘× ×ž×ª×•×š: %1$s</string>
-    <string name="next_in_queue">×”×‘× ×‘×ª×•×¨</string>
-    <string name="no_lyrics_for_track">××™×Ÿ ×ž×™×œ×™× ×œ×¨×¦×•×¢×” ×–×•</string>
-    <string name="no_lyrics_found">×œ× × ×ž×¦××• ×ž×™×œ×™×</string>
-    <string name="now_playing">×ž×ª× ×’×Ÿ ×›×¢×ª</string>
+    <string name="mono">מונו</string>
+    <string name="more">עוד</string>
+    <string name="next_from">הבא מתוך: %1$s</string>
+    <string name="next_in_queue">הבא בתור</string>
+    <string name="no_lyrics_for_track">אין מילים לרצועה זו</string>
+    <string name="no_lyrics_found">לא נמצאו מילים</string>
+    <string name="now_playing">מתנגן כעת</string>
     <string name="open_lyrics">Lyrics</string>
-    <string name="pause">×”×©×”×”</string>
-    <string name="play">×”×¤×¢×œ×”</string>
+    <string name="pause">השהה</string>
+    <string name="play">הפעלה</string>
     <string name="played_by">Played by %1$s</string>
     <string name="playing_from">Playing from %1$s</string>
-    <string name="playing_radio">×ž× ×’×Ÿ ×¨×“×™×• %1$s</string>
-    <string name="queue">×ª×•×¨ ×”×”×©×ž×¢×”</string>
-    <string name="remove_from_liked">×”×¡×¨ ×ž×ž×•×–×™×§×” ×©××”×‘×ª×™</string>
-    <string name="remove_from_queue">×”×¡×¨ ×ž×”×ª×•×¨</string>
-    <string name="repeat_all">×—×–×•×¨ ×¢×œ ×”×›×œ</string>
-    <string name="repeat_off">×—×–×¨×” ×›×‘×•×™×”</string>
-    <string name="repeat_one">×—×–×•×¨ ×¢×œ ××—×“</string>
-    <string name="romanize_lyrics">×ª×¢×ª×™×§ ×œ×˜×™× ×™ ×œ×ž×™×œ×™×</string>
+    <string name="playing_radio">מנגן רדיו %1$s</string>
+    <string name="queue">תור ההשמעה</string>
+    <string name="remove_from_liked">הסר ממוזיקה שאהבתי</string>
+    <string name="remove_from_queue">הסר מהתור</string>
+    <string name="repeat_all">חזור על הכל</string>
+    <string name="repeat_off">חזרה כבויה</string>
+    <string name="repeat_one">חזור על אחד</string>
+    <string name="romanize_lyrics">תעתיק לטיני למילים</string>
     <string name="romanizing_lyrics">×ž×ª×¢×ª×§ ××ª ×”×ž×™×œ×™×…</string>
-    <string name="show_original_lyrics">×”×¦×’ ×ž×™×œ×™× ×ž×§×•×¨×™×•×ª</string>
-    <string name="shuffle_off">×¢×¨×‘×•×‘ ×›×‘×•×™</string>
-    <string name="shuffle_on">×¢×¨×‘×•×‘ ×ž×•×¤×¢×œ</string>
-    <string name="stereo">×¡×˜×¨×™××•</string>
-    <string name="translate_lyrics">×ª×¨×’× ×ž×™×œ×™×</string>
+    <string name="show_original_lyrics">הצג מילים מקוריות</string>
+    <string name="shuffle_off">ערבוב כבוי</string>
+    <string name="shuffle_on">ערבוב מופעל</string>
+    <string name="stereo">סטריאו</string>
+    <string name="translate_lyrics">תרגם מילים</string>
     <string name="translating_lyrics_to">×ž×ª×¨×’× ×œ%1$s…</string>
-    <string name="up_next">×”×‘× ×‘×ª×•×¨</string>
-    <string name="upgrading_quality">×ž×©×“×¨×’ ××™×›×•×ª</string>
-    <string name="waiting">×ž×ž×ª×™×Ÿ</string>
-    <string name="widget_next">×”×‘×</string>
-    <string name="widget_previous">×”×§×•×“×</string>
+    <string name="up_next">הבא בתור</string>
+    <string name="upgrading_quality">משדרג איכות</string>
+    <string name="waiting">ממתין</string>
+    <string name="widget_next">הבא</string>
+    <string name="widget_previous">הקודם</string>
     <string name="wired_headphones">Wired headphones</string>
     <string name="usb_audio">USB audio</string>
     <string name="hdmi_output">HDMI</string>
     <string name="personal_phone">%1$s’s Phone</string>
     <string name="this_phone">This phone</string>
-    <string name="albums">××œ×‘×•×ž×™×</string>
-    <string name="artists">××ž× ×™×</string>
-    <string name="card_plays_format">%1$s ×”×©×ž×¢×•×ª</string>
-    <string name="card_songs_format">%1$s ×©×™×¨×™×</string>
-    <string name="card_views_format">%1$s ×¦×¤×™×•×ª</string>
-    <string name="clear_search">× ×™×§×•×™ ×—×™×¤×•×©</string>
-    <string name="downloaded">×”×•×¨×“</string>
-    <string name="explore">×’×œ×”</string>
-    <string name="library">×¡×¤×¨×™×™×”</string>
-    <string name="library_sign_in_description">×”×™×›× ×¡ ×œ×—×©×‘×•×Ÿ ×”×’×•×’×œ ×©×œ×š ×›×“×™ ×œ×¨××•×ª ××ª ×”×©×™×¨×™× ×©××”×‘×ª, ×¨×©×™×ž×•×ª ×”×”×©×ž×¢×” ×•×”×™×¡×˜×•×¨×™×™×ª ×”-YouTube Music.</string>
-    <string name="new_playlist">×¤×œ×™×™×œ×™×¡×˜ ×—×“×©</string>
-    <string name="on_device">×‘×ž×›×©×™×¨</string>
-    <string name="personalized_recommendations">×§×‘×œ ×”×ž×œ×¦×•×ª ×ž×•×ª××ž×•×ª ××™×©×™×ª ×¢×‘×•×¨×š</string>
-    <string name="pinned">× ×¢×•×¥</string>
-    <string name="play_next">× ×’×Ÿ ×”×‘×</string>
-    <string name="playlist">×¨×©×™×ž×ª ×”×©×ž×¢×”</string>
-    <string name="playlist_action">×¤×œ×™×™×œ×™×¡×˜</string>
-    <string name="playlists">×¤×œ×™×™×œ×™×¡×˜×™×</string>
+    <string name="albums">אלבומים</string>
+    <string name="artists">אמנים</string>
+    <string name="card_plays_format">%1$s השמעות</string>
+    <string name="card_songs_format">%1$s שירים</string>
+    <string name="card_views_format">%1$s צפיות</string>
+    <string name="clear_search">ניקוי חיפוש</string>
+    <string name="downloaded">הורד</string>
+    <string name="explore">גלה</string>
+    <string name="library">ספרייה</string>
+    <string name="library_sign_in_description">היכנס לחשבון הגוגל שלך כדי לראות את השירים שאהבת, רשימות ההשמעה והיסטוריית ה-YouTube Music.</string>
+    <string name="new_playlist">פלייליסט חדש</string>
+    <string name="on_device">במכשיר</string>
+    <string name="personalized_recommendations">קבל המלצות מותאמות אישית עבורך</string>
+    <string name="pinned">נעוץ</string>
+    <string name="play_next">נגן הבא</string>
+    <string name="playlist">רשימת השמעה</string>
+    <string name="playlist_action">פלייליסט</string>
+    <string name="playlists">פלייליסטים</string>
     <string name="recent_search_edit">×¢×¨×™×›×ª “%1$s”</string>
     <string name="recent_search_remove">×”×¡×¨×ª “%1$s” ×ž×”×—×™×¤×•×©×™× ×”××—×¨×•× ×™×</string>
-    <string name="recent_searches">×—×™×¤×•×©×™× ××—×¨×•× ×™×</string>
-    <string name="replay_subtitle">×”×©×™×¨×™×, ×”××ž× ×™×, ×”××œ×‘×•×ž×™× ×•×”×–\'×× ×¨×™× ×”×ž×•×‘×™×œ×™× ×©×œ×š</string>
-    <string name="retry">× ×™×¡×™×•×Ÿ ×—×•×–×¨</string>
-    <string name="saved_to_youtube_music">× ×©×ž×¨ ×œ-YouTube Music</string>
-    <string name="search">×—×™×¤×•×©</string>
-    <string name="search_empty">×—×¤×©×• ×ž×™×œ×™×•× ×™ ×©×™×¨×™× ×‘-YouTube Music.</string>
-    <string name="search_hint">××ž× ×™×, ×©×™×¨×™×, ×ž×™×œ×•×ª ×©×™×¨ ×•×¢×•×“</string>
-    <string name="selected">× ×‘×—×¨</string>
-    <string name="share">×©×ª×£</string>
-    <string name="shelf_artists_on_the_rise">××ž× ×™× ×‘×¦×ž×™×—×”</string>
-    <string name="shelf_chart">×ž×¦×¢×“</string>
-    <string name="shelf_charts">×ž×¦×¢×“×™×</string>
-    <string name="shelf_concerts">×”×•×¤×¢×•×ª</string>
-    <string name="shelf_featured_playlists_for_you">×¤×œ×™×™×œ×™×¡×˜×™× ×ž×•×ž×œ×¦×™× ×¢×‘×•×¨×š</string>
-    <string name="shelf_for_you">×¢×‘×•×¨×š</string>
-    <string name="shelf_forgotten_favorites">×ž×•×¢×“×¤×™× ×©× ×©×›×—×•</string>
-    <string name="shelf_from_the_community">×ž×”×§×”×™×œ×”</string>
-    <string name="shelf_from_your_library">×ž×”×¡×¤×¨×™×™×” ×©×œ×š</string>
-    <string name="shelf_hits_today">×”×œ×”×™×˜×™× ×©×œ ×”×™×•×</string>
-    <string name="shelf_listen_again">×”××–×Ÿ ×©×•×‘</string>
-    <string name="shelf_mixed_for_you">×ž×™×§×¡×™× ×¢×‘×•×¨×š</string>
-    <string name="shelf_new_releases">×™×¦×™××•×ª ×—×“×©×•×ª</string>
-    <string name="shelf_quick_picks">×‘×—×™×¨×•×ª ×ž×”×™×¨×•×ª</string>
-    <string name="shelf_recents">××—×¨×•× ×™×</string>
-    <string name="shelf_recommended_music_videos">×§×œ×™×¤×™× ×ž×•×ž×œ×¦×™×</string>
+    <string name="recent_searches">חיפושים אחרונים</string>
+    <string name="replay_subtitle">השירים, האמנים, האלבומים והז\'אנרים המובילים שלך</string>
+    <string name="retry">ניסיון חוזר</string>
+    <string name="saved_to_youtube_music">נשמר ל-YouTube Music</string>
+    <string name="search">חיפוש</string>
+    <string name="search_empty">חפשו מיליוני שירים ב-YouTube Music.</string>
+    <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
+    <string name="selected">נבחר</string>
+    <string name="share">שתף</string>
+    <string name="shelf_artists_on_the_rise">אמנים בצמיחה</string>
+    <string name="shelf_chart">מצעד</string>
+    <string name="shelf_charts">מצעדים</string>
+    <string name="shelf_concerts">הופעות</string>
+    <string name="shelf_featured_playlists_for_you">פלייליסטים מומלצים עבורך</string>
+    <string name="shelf_for_you">עבורך</string>
+    <string name="shelf_forgotten_favorites">מועדפים שנשכחו</string>
+    <string name="shelf_from_the_community">מהקהילה</string>
+    <string name="shelf_from_your_library">מהספרייה שלך</string>
+    <string name="shelf_hits_today">הלהיטים של היום</string>
+    <string name="shelf_listen_again">האזן שוב</string>
+    <string name="shelf_mixed_for_you">מיקסים עבורך</string>
+    <string name="shelf_new_releases">יציאות חדשות</string>
+    <string name="shelf_quick_picks">בחירות מהירות</string>
+    <string name="shelf_recents">אחרונים</string>
+    <string name="shelf_recommended_music_videos">קליפים מומלצים</string>
     <string name="shelf_shorts">Shorts</string>
-    <string name="shelf_similar_to">×“×•×ž×” ×œ-%1$s</string>
-    <string name="shelf_single">×¡×™× ×’×œ</string>
-    <string name="shelf_song_item">×©×™×¨</string>
-    <string name="shelf_top_music_videos">×§×œ×™×¤×™× ×ž×•×‘×™×œ×™×</string>
-    <string name="shelf_top_tunes_right_now">×”×©×™×¨×™× ×”×—×ž×™× ×¢×›×©×™×•</string>
-    <string name="shelf_trending">×¤×•×¤×•×œ×¨×™ ×¢×›×©×™×•</string>
-    <string name="shelf_trending_community_playlists">×¤×œ×™×™×œ×™×¡×˜×™× ×§×”×™×œ×ª×™×™× ×¤×•×¤×•×œ×¨×™×™×</string>
-    <string name="shelf_youtube_charts">×ž×¦×¢×“×™ YouTube</string>
-    <string name="show_all">×”×¦×’ ×”×›×•×œ</string>
-    <string name="sign_in">×”×ª×—×‘×¨×•×ª</string>
-    <string name="sign_in_youtube_music">×”×ª×—×‘×¨×•×ª ×œ-YouTube Music</string>
-    <string name="subscriptions">×ž× ×•×™×™×</string>
-    <string name="your_replay">×”-Replay ×©×œ×š</string>
-    <string name="your_listening_experience">×—×•×•×™×ª ×”×”××–× ×” ×©×œ×š</string>
-    <string name="default_replay_holder">×ž××–×™×Ÿ Muse</string>
-    <string name="member_since">×—×‘×¨ ×ž××–</string>
-    <string name="import_spotify">×™×™×‘×•× ×ž-Spotify</string>
-    <string name="import_spotify_subtitle">×ž×§×™×©×•×¨ ×œ×¤×œ×™×™×œ×™×¡×˜</string>
-    <string name="search_library_empty">×ž×—×¤×© ××ª ×”×©×™×¨×™× ×‘×ª×™×§×™×™×ª ×”×ž×•×–×™×§×” ×”×ž×§×•×ž×™×ª ×©×œ×›×.</string>
-    <string name="search_library_hint">×©×™×¨×™×, ××ž× ×™× ×•××œ×‘×•×ž×™×</string>
+    <string name="shelf_similar_to">דומה ל-%1$s</string>
+    <string name="shelf_single">סינגל</string>
+    <string name="shelf_song_item">שיר</string>
+    <string name="shelf_top_music_videos">קליפים מובילים</string>
+    <string name="shelf_top_tunes_right_now">השירים החמים עכשיו</string>
+    <string name="shelf_trending">פופולרי עכשיו</string>
+    <string name="shelf_trending_community_playlists">פלייליסטים קהילתיים פופולריים</string>
+    <string name="shelf_youtube_charts">מצעדי YouTube</string>
+    <string name="show_all">הצג הכול</string>
+    <string name="sign_in">התחברות</string>
+    <string name="sign_in_youtube_music">התחברות ל-YouTube Music</string>
+    <string name="subscriptions">מנויים</string>
+    <string name="your_replay">ה-Replay שלך</string>
+    <string name="your_listening_experience">חווית ההאזנה שלך</string>
+    <string name="default_replay_holder">מאזין Muse</string>
+    <string name="member_since">חבר מאז</string>
+    <string name="import_spotify">ייבוא מ-Spotify</string>
+    <string name="import_spotify_subtitle">מקישור לפלייליסט</string>
+    <string name="search_library_empty">מחפש את השירים בתיקיית המוזיקה המקומית שלכם.</string>
+    <string name="search_library_hint">שירים, אמנים ואלבומים</string>
     <string name="search_library_no_results">××™×Ÿ ×“×‘×¨ ×‘×ž×•×–×™×§×” ×”×ž×§×•×ž×™×ª ×©×ª×•×× ×œ-„%1$s”.</string>
-    <string name="queue_selected_count">%1$d × ×‘×—×¨×•</string>
-    <string name="queue_select_all">×‘×—×™×¨×ª ×”×›×•×œ</string>
-    <string name="queue_select">×‘×—×™×¨×”</string>
-    <string name="queue_close_selection">×¡×’×™×¨×ª ×ž×¦×‘ ×”×‘×—×™×¨×”</string>
-    <string name="queue_add_to_playlist">×¤×œ×™×™×œ×™×¡×˜</string>
-    <string name="queue_download">×”×•×¨×“×”</string>
-    <string name="queue_selection_remove">×”×¡×¨</string>
-    <string name="queue_add_all_to_playlist">×”×•×¡×¤×ª ×”×›×•×œ ×œ×¤×œ×™×™×œ×™×¡×˜</string>
-    <string name="add_to_queue">×”×•×¡×£ ×œ×ª×•×¨</string>
-    <string name="mixes_yours">×”×ž×™×§×¡×™× ×©×œ×š</string>
-    <string name="mixes_none">×¢×“×™×™×Ÿ ××™×Ÿ ×ž×™×§×¡×™×. ×”×ž×©×™×›×• ×œ×”××–×™×Ÿ ×•-YouTube Music ×™×™×¦×•×¨ ×¢×‘×•×¨×›× ×ž×™×§×¡×™×.</string>
+    <string name="queue_selected_count">%1$d נבחרו</string>
+    <string name="queue_select_all">בחירת הכול</string>
+    <string name="queue_select">בחירה</string>
+    <string name="queue_close_selection">סגירת מצב הבחירה</string>
+    <string name="queue_add_to_playlist">פלייליסט</string>
+    <string name="queue_download">הורדה</string>
+    <string name="queue_selection_remove">הסר</string>
+    <string name="queue_add_all_to_playlist">הוספת הכול לפלייליסט</string>
+    <string name="add_to_queue">הוסף לתור</string>
+    <string name="mixes_yours">המיקסים שלך</string>
+    <string name="mixes_none">עדיין אין מיקסים. המשיכו להאזין ו-YouTube Music ייצור עבורכם מיקסים.</string>
 </resources>

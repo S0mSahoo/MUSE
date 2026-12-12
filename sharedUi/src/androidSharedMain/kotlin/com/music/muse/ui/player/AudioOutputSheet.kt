@@ -64,7 +64,7 @@ import kotlin.math.roundToInt
  * Where the music is coming out, and how loud.
  *
  * Replaces two things that did not work. On Android 14 and up the headphones
- * glyph opened the *system* output switcher â€” a panel this app does not control,
+ * glyph opened the *system* output switcher — a panel this app does not control,
  * styled like nothing else here, and one that routes the whole phone rather than
  * this player. Below that it opened a stock [android.app.AlertDialog] driven by
  * [android.media.MediaRouter], whose `selectRoute` is a request the framework is
@@ -72,7 +72,7 @@ import kotlin.math.roundToInt
  *
  * This one switches by telling our own player which sink to render into, which
  * is the only routing decision the app owns and the one that actually takes
- * effect â€” see [AudioRouting].
+ * effect — see [AudioRouting].
  *
  * A [PlayerDrawer] off the bottom edge, as the rest of the app's sheets are.
  * Outputs come first and volume follows. Every available device stays visible:
@@ -113,7 +113,7 @@ internal fun AudioOutputSheet(
                 )
             }
             // One more place to send the music, listed with the others. The
-            // receivers behind it are chosen in a popup of their own â€” there
+            // receivers behind it are chosen in a popup of their own — there
             // can be any number of them, and they come and go while it is open.
             // The watch, when one with Muse on it is in reach: picked
             // directly, since there is only ever the one.
@@ -129,7 +129,7 @@ internal fun AudioOutputSheet(
 }
 
 /**
- * Drills into [com.music.muse.ui.components.AudioPipelineDialog] â€” the
+ * Drills into [com.music.muse.ui.components.AudioPipelineDialog] — the
  * subtitle is the negotiated output itself, read live off
  * [AudioOutputStatus], so the row states what's actually leaving the phone
  * before anyone taps in for the rest of the chain.
@@ -198,7 +198,7 @@ private fun AudioPipelineRow(onClick: () -> Unit) {
 
 /**
  * Opens the receiver picker. Lit like the playing output while the music is on
- * a receiver, with that receiver's name in place of the generic title â€” at that
+ * a receiver, with that receiver's name in place of the generic title — at that
  * point it *is* the output, and the rows above it are the way back.
  */
 @Composable
@@ -352,7 +352,7 @@ private fun OutputRow(
  * once at composition, as this was, the bar went on showing the level of the
  * device the listener had just moved away from.
  *
- * So [routeKey] â€” the outputs and the current choice â€” re-reads it, and re-reads
+ * So [routeKey] — the outputs and the current choice — re-reads it, and re-reads
  * it again a beat later, because the framework swaps the index a moment after
  * the device list changes rather than in the same breath.
  */
@@ -411,7 +411,7 @@ private fun iconFor(device: AudioOutputDevice): ImageVector = when (device.kind)
     AudioOutputKind.PHONE -> Icons.Rounded.PhoneAndroid
     AudioOutputKind.WIRED -> Icons.Rounded.Headphones
     AudioOutputKind.USB -> Icons.Rounded.Usb
-    // The same reading the output pill draws â€” see AudioOutputDevice.form.
+    // The same reading the output pill draws — see AudioOutputDevice.form.
     AudioOutputKind.BLUETOOTH -> when (device.form) {
         BluetoothForm.BUDS -> Icons.Rounded.Earbuds
         BluetoothForm.HEADPHONES -> Icons.Rounded.Headphones

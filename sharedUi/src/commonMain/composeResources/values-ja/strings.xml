@@ -1,212 +1,212 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="analysis_complete">åˆ†æžæ¸ˆã¿</string>
+    <string name="analysis_complete">分析済み</string>
     <string name="analysis_in_progress">åˆ†æžä¸­…</string>
     <string name="analysis_refining">åˆ†æžæ¸ˆã¿ã€èª¿æ•´ä¸­…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="automix_analysis_status">ã‚ªãƒ¼ãƒˆãƒŸãƒƒã‚¯ã‚¹ · ã“ã®æ›²ï¼š%1$s · æ¬¡ï¼š%2$s</string>
-    <string name="automix_not_supported_video">å‹•ç”»ã®æ›²ã§ã¯ Automix ã¯ã‚µãƒãƒ¼ãƒˆã•ã‚Œã¦ã„ã¾ã›ã‚“</string>
-    <string name="automix_stopped_in_party">Automix: ä¸€ç·’ã«è´ãä¸­ã¯åœæ­¢</string>
+    <string name="automix_not_supported_video">動画の曲では Automix はサポートされていません</string>
+    <string name="automix_stopped_in_party">Automix: 一緒に聴く中は停止</string>
     <string name="autoplay">AutoPlay</string>
-    <string name="autoplay_empty_description">ä¼¼ãŸæ›²ãŒå¼•ãç¶šãå†ç”Ÿã•ã‚Œã¾ã™</string>
-    <string name="autoplay_off">AutoPlay: ã‚ªãƒ•</string>
-    <string name="autoplay_on">AutoPlay: ã‚ªãƒ³</string>
-    <string name="autoplay_queue_description">æ¬¡ã«å†ç”Ÿã•ã‚Œã‚‹ã€ä¼¼ãŸæ›²</string>
-    <string name="bit_depth">%1$dãƒ“ãƒƒãƒˆ</string>
-    <string name="cancel">ã‚­ãƒ£ãƒ³ã‚»ãƒ«</string>
+    <string name="autoplay_empty_description">似た曲が引き続き再生されます</string>
+    <string name="autoplay_off">AutoPlay: オフ</string>
+    <string name="autoplay_on">AutoPlay: オン</string>
+    <string name="autoplay_queue_description">次に再生される、似た曲</string>
+    <string name="bit_depth">%1$dビット</string>
+    <string name="cancel">キャンセル</string>
     <string name="cast">Cast</string>
     <string name="cast_casting">Casting</string>
     <string name="cast_connecting">Connecting…</string>
     <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$dch</string>
-    <string name="choose_lyrics_provider">æ­Œè©žã®æä¾›å…ƒã‚’é¸æŠž</string>
-    <string name="clear">æ¶ˆåŽ»</string>
-    <string name="close_lyrics">æ­Œè©žã‚’é–‰ã˜ã‚‹</string>
+    <string name="choose_lyrics_provider">歌詞の提供元を選択</string>
+    <string name="clear">消去</string>
+    <string name="close_lyrics">歌詞を閉じる</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="downgraded_from">↓ %1$sã‹ã‚‰</string>
-    <string name="drag_to_reorder">ãƒ‰ãƒ©ãƒƒã‚°ã—ã¦ä¸¦ã¹æ›¿ãˆ</string>
-    <string name="failed">å¤±æ•—ã—ã¾ã—ãŸ</string>
-    <string name="hi_res_lossless">ãƒã‚¤ãƒ¬ã‚¾ãƒ­ã‚¹ãƒ¬ã‚¹</string>
-    <string name="high_quality">é«˜éŸ³è³ª</string>
-    <string name="high_quality_upgrading">é«˜éŸ³è³ªã€ã‚¢ãƒƒãƒ—ã‚°ãƒ¬ãƒ¼ãƒ‰ä¸­</string>
+    <string name="drag_to_reorder">ドラッグして並べ替え</string>
+    <string name="failed">失敗しました</string>
+    <string name="hi_res_lossless">ハイレゾロスレス</string>
+    <string name="high_quality">高音質</string>
+    <string name="high_quality_upgrading">高音質、アップグレード中</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
-    <string name="instrumental">ã‚¤ãƒ³ã‚¹ãƒˆã‚¥ãƒ«ãƒ¡ãƒ³ã‚¿ãƒ«</string>
-    <string name="like">é«˜è©•ä¾¡</string>
-    <string name="listen_together">ä¸€ç·’ã«è´ã</string>
+    <string name="instrumental">インストゥルメンタル</string>
+    <string name="like">高評価</string>
+    <string name="listen_together">一緒に聴く</string>
     <string name="listen_together_away">é›¢å¸­ä¸­ — æž ã¯ç¢ºä¿ã•ã‚Œã¦ã„ã¾ã™</string>
-    <string name="listen_together_host">ãƒ›ã‚¹ãƒˆ</string>
+    <string name="listen_together_host">ホスト</string>
     <string name="listen_together_in_party">ãƒ‘ãƒ¼ãƒ†ã‚£ãƒ¼ä¸­ · %1$s</string>
-    <string name="listen_together_jam">%1$s ã®ã‚¸ãƒ£ãƒ </string>
-    <string name="listen_together_jam_unnamed">ä¸€ç·’ã«è´ã„ã¦ã„ã¾ã™</string>
-    <string name="listen_together_manage">ç®¡ç†</string>
-    <string name="listen_together_open">ä¸€ç·’ã«è´ã</string>
+    <string name="listen_together_jam">%1$s のジャム</string>
+    <string name="listen_together_jam_unnamed">一緒に聴いています</string>
+    <string name="listen_together_manage">管理</string>
+    <string name="listen_together_open">一緒に聴く</string>
     <string name="listen_together_open_count">ä¸€ç·’ã«è´ã„ã¦ã„ã¾ã™ · %1$d</string>
-    <string name="listen_together_you">ã‚ãªãŸ</string>
-    <string name="mixing">ãƒŸã‚­ã‚·ãƒ³ã‚°</string>
-    <string name="lossless">ãƒ­ã‚¹ãƒ¬ã‚¹</string>
-    <string name="lyrics_already_in_language">ã“ã®æ­Œè©žã¯ã™ã§ã«%1$sã§ã™</string>
-    <string name="lyrics_already_romanized">ã“ã®æ­Œè©žã¯ã™ã§ã«ãƒ©ãƒ†ãƒ³æ–‡å­—ã§ã™</string>
-    <string name="lyrics_by">æ­Œè©žæä¾›ï¼š%1$s</string>
+    <string name="listen_together_you">あなた</string>
+    <string name="mixing">ミキシング</string>
+    <string name="lossless">ロスレス</string>
+    <string name="lyrics_already_in_language">この歌詞はすでに%1$sです</string>
+    <string name="lyrics_already_romanized">この歌詞はすでにラテン文字です</string>
+    <string name="lyrics_by">歌詞提供：%1$s</string>
     <string-array name="lyrics_intro_lines">
-        <item>ãƒ“ãƒ¼ãƒˆãŒç€åœ°ä¸­</item>
-        <item>æ›²ãŒã‚¹ã‚¿ãƒ¼ãƒˆ</item>
-        <item>ã‚¦ã‚©ãƒ¼ãƒŸãƒ³ã‚°ã‚¢ãƒƒãƒ—ä¸­</item>
-        <item>ãƒ ãƒ¼ãƒ‰ã‚’æ¼”å‡ºä¸­</item>
-        <item>ã¾ãšãƒ™ãƒ¼ã‚¹ã€è¨€è‘‰ã¯å¾Œã§</item>
-        <item>ãŠæ¥½ã—ã¿ã«</item>
-        <item>ç››ã‚Šä¸ŠãŒã‚Šã‚’æ„Ÿã˜ã¦</item>
-        <item>ä»Šã¯ã‚°ãƒ«ãƒ¼ãƒ´ã ã‘</item>
-        <item>ã‚µãƒ“ãŒè¿‘ã¥ã„ã¦ã„ã¾ã™</item>
-        <item>å°‘ã—é–“ã‚’ç½®ã„ã¦</item>
-        <item>ãƒœãƒ¼ã‚«ãƒ«ã®å‡ºç•ª</item>
-        <item>æœ€åˆã®éŸ³ãŒé³´ã£ãŸ</item>
+        <item>ビートが着地中</item>
+        <item>曲がスタート</item>
+        <item>ウォーミングアップ中</item>
+        <item>ムードを演出中</item>
+        <item>まずベース、言葉は後で</item>
+        <item>お楽しみに</item>
+        <item>盛り上がりを感じて</item>
+        <item>今はグルーヴだけ</item>
+        <item>サビが近づいています</item>
+        <item>少し間を置いて</item>
+        <item>ボーカルの出番</item>
+        <item>最初の音が鳴った</item>
     </string-array>
     <string-array name="lyrics_loading_lines">
-        <item>æ­Œè©žã‚’å–å¾—ä¸­</item>
-        <item>è¨€è‘‰ã‚’æŽ¢ã—ã¦ã„ã¾ã™</item>
-        <item>æ­Œè©žã‚’å‘¼ã³å‡ºã—ä¸­</item>
-        <item>æ­Œè©žã‚’èª­ã¿è¾¼ã¿ä¸­</item>
-        <item>æ­Œè©žã‚«ãƒ¼ãƒ‰ã‚’ç¢ºèªä¸­</item>
-        <item>æ­Œè©žé›†ã‚’æ¤œç´¢ä¸­</item>
-        <item>æ­Œè©žã‚’ä¸¦ã¹ã¦ã„ã¾ã™</item>
-        <item>è¨€è‘‰ãŒã‚‚ã†ã™ãå±Šãã¾ã™</item>
-        <item>ã‚¢ãƒ¼ã‚«ã‚¤ãƒ–ã‚’ç¢ºèªä¸­</item>
-        <item>ã´ã£ãŸã‚Šã®è¨€è‘‰ã‚’æŽ¢ã—ã¦ã„ã¾ã™</item>
-        <item>æ­Œè©žãŒã¾ã¨ã¾ã‚Šã¤ã¤ã‚ã‚Šã¾ã™</item>
-        <item>ã‚‚ã†å°‘ã—ã§è¨€è‘‰ãŒè¦‹ã¤ã‹ã‚Šãã†</item>
+        <item>歌詞を取得中</item>
+        <item>言葉を探しています</item>
+        <item>歌詞を呼び出し中</item>
+        <item>歌詞を読み込み中</item>
+        <item>歌詞カードを確認中</item>
+        <item>歌詞集を検索中</item>
+        <item>歌詞を並べています</item>
+        <item>言葉がもうすぐ届きます</item>
+        <item>アーカイブを確認中</item>
+        <item>ぴったりの言葉を探しています</item>
+        <item>歌詞がまとまりつつあります</item>
+        <item>もう少しで言葉が見つかりそう</item>
     </string-array>
-    <string name="lyrics_not_available">æ­Œè©žã¯åˆ©ç”¨ã§ãã¾ã›ã‚“</string>
+    <string name="lyrics_not_available">歌詞は利用できません</string>
     <string name="lyrics_offset">Lyrics offset</string>
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
-    <string name="lyrics_provider_current">ç¾åœ¨ã®æä¾›å…ƒ</string>
+    <string name="lyrics_provider_current">現在の提供元</string>
     <string name="lyrics_provider_fetching">æ­Œè©žã‚’å–å¾—ä¸­…</string>
     <string name="lyrics_provider_found">æ­Œè©žãŒè¦‹ã¤ã‹ã‚Šã¾ã—ãŸ · ã‚¿ãƒƒãƒ—ã—ã¦ä½¿ç”¨</string>
-    <string name="lyrics_provider_not_fetched">ã‚¿ãƒƒãƒ—ã—ã¦å–å¾—</string>
-    <string name="lyrics_provider_not_found">æ­Œè©žãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“</string>
-    <string name="lyrics_romanization_unavailable">ã“ã®æ­Œè©žã¯ãƒ­ãƒ¼ãƒžå­—åŒ–ã§ãã¾ã›ã‚“</string>
-    <string name="lyrics_romanized">ãƒ­ãƒ¼ãƒžå­—èª­ã¿</string>
-    <string name="lyrics_saved_with_download">ã“ã®ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã«æ­Œè©žã‚’ä¿å­˜æ¸ˆã¿</string>
-    <string name="lyrics_share_pick_limit">ã‚«ãƒ¼ãƒ‰ãŒã„ã£ã±ã„ã§ã™</string>
-    <string name="lyrics_translated_to">%1$sã«ç¿»è¨³æ¸ˆã¿</string>
-    <string name="lyrics_translation_unavailable">ç¾åœ¨ã€ç¿»è¨³ã‚’åˆ©ç”¨ã§ãã¾ã›ã‚“</string>
+    <string name="lyrics_provider_not_fetched">タップして取得</string>
+    <string name="lyrics_provider_not_found">歌詞が見つかりません</string>
+    <string name="lyrics_romanization_unavailable">この歌詞はローマ字化できません</string>
+    <string name="lyrics_romanized">ローマ字読み</string>
+    <string name="lyrics_saved_with_download">このダウンロードに歌詞を保存済み</string>
+    <string name="lyrics_share_pick_limit">カードがいっぱいです</string>
+    <string name="lyrics_translated_to">%1$sに翻訳済み</string>
+    <string name="lyrics_translation_unavailable">現在、翻訳を利用できません</string>
     <string name="medium_quality">Medium Quality</string>
-    <string name="mono">ãƒ¢ãƒŽãƒ©ãƒ«</string>
-    <string name="more">ãã®ä»–</string>
-    <string name="next_from">æ¬¡ã®å†ç”Ÿå…ƒ: %1$s</string>
-    <string name="next_in_queue">ã‚­ãƒ¥ãƒ¼ã®æ¬¡ã®æ›²</string>
-    <string name="no_lyrics_for_track">ã“ã®æ›²ã®æ­Œè©žã¯ã‚ã‚Šã¾ã›ã‚“</string>
-    <string name="no_lyrics_found">æ­Œè©žãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“</string>
-    <string name="now_playing">å†ç”Ÿä¸­</string>
+    <string name="mono">モノラル</string>
+    <string name="more">その他</string>
+    <string name="next_from">次の再生元: %1$s</string>
+    <string name="next_in_queue">キューの次の曲</string>
+    <string name="no_lyrics_for_track">この曲の歌詞はありません</string>
+    <string name="no_lyrics_found">歌詞が見つかりません</string>
+    <string name="now_playing">再生中</string>
     <string name="open_lyrics">Lyrics</string>
-    <string name="pause">ä¸€æ™‚åœæ­¢</string>
-    <string name="play">å†ç”Ÿ</string>
+    <string name="pause">一時停止</string>
+    <string name="play">再生</string>
     <string name="played_by">Played by %1$s</string>
     <string name="playing_from">Playing from %1$s</string>
-    <string name="playing_radio">%1$s ãƒ©ã‚¸ã‚ªã‚’å†ç”Ÿä¸­</string>
-    <string name="queue">å†ç”Ÿã‚­ãƒ¥ãƒ¼</string>
-    <string name="remove_from_liked">é«˜ãè©•ä¾¡ã—ãŸéŸ³æ¥½ã‹ã‚‰å‰Šé™¤</string>
-    <string name="remove_from_queue">å†ç”Ÿã‚­ãƒ¥ãƒ¼ã‹ã‚‰å‰Šé™¤</string>
-    <string name="repeat_all">ã™ã¹ã¦ãƒªãƒ”ãƒ¼ãƒˆ</string>
-    <string name="repeat_off">ãƒªãƒ”ãƒ¼ãƒˆ: ã‚ªãƒ•</string>
-    <string name="repeat_one">1æ›²ã‚’ãƒªãƒ”ãƒ¼ãƒˆ</string>
-    <string name="romanize_lyrics">æ­Œè©žã‚’ãƒ­ãƒ¼ãƒžå­—åŒ–</string>
+    <string name="playing_radio">%1$s ラジオを再生中</string>
+    <string name="queue">再生キュー</string>
+    <string name="remove_from_liked">高く評価した音楽から削除</string>
+    <string name="remove_from_queue">再生キューから削除</string>
+    <string name="repeat_all">すべてリピート</string>
+    <string name="repeat_off">リピート: オフ</string>
+    <string name="repeat_one">1曲をリピート</string>
+    <string name="romanize_lyrics">歌詞をローマ字化</string>
     <string name="romanizing_lyrics">æ­Œè©žã‚’ãƒ­ãƒ¼ãƒžå­—åŒ–ã—ã¦ã„ã¾ã™…</string>
-    <string name="show_original_lyrics">å…ƒã®æ­Œè©žã‚’è¡¨ç¤º</string>
-    <string name="shuffle_off">ã‚·ãƒ£ãƒƒãƒ•ãƒ«: ã‚ªãƒ•</string>
-    <string name="shuffle_on">ã‚·ãƒ£ãƒƒãƒ•ãƒ«: ã‚ªãƒ³</string>
-    <string name="stereo">ã‚¹ãƒ†ãƒ¬ã‚ª</string>
-    <string name="translate_lyrics">æ­Œè©žã‚’ç¿»è¨³</string>
+    <string name="show_original_lyrics">元の歌詞を表示</string>
+    <string name="shuffle_off">シャッフル: オフ</string>
+    <string name="shuffle_on">シャッフル: オン</string>
+    <string name="stereo">ステレオ</string>
+    <string name="translate_lyrics">歌詞を翻訳</string>
     <string name="translating_lyrics_to">%1$sã«ç¿»è¨³ä¸­…</string>
-    <string name="up_next">æ¬¡ã®æ›²</string>
-    <string name="upgrading_quality">éŸ³è³ªã‚’ã‚¢ãƒƒãƒ—ã‚°ãƒ¬ãƒ¼ãƒ‰ä¸­</string>
-    <string name="waiting">å¾…æ©Ÿä¸­</string>
-    <string name="widget_next">æ¬¡ã¸</string>
-    <string name="widget_previous">å‰ã¸</string>
+    <string name="up_next">次の曲</string>
+    <string name="upgrading_quality">音質をアップグレード中</string>
+    <string name="waiting">待機中</string>
+    <string name="widget_next">次へ</string>
+    <string name="widget_previous">前へ</string>
     <string name="wired_headphones">Wired headphones</string>
     <string name="usb_audio">USB audio</string>
     <string name="hdmi_output">HDMI</string>
     <string name="personal_phone">%1$s’s Phone</string>
     <string name="this_phone">This phone</string>
-    <string name="albums">ã‚¢ãƒ«ãƒãƒ </string>
-    <string name="artists">ã‚¢ãƒ¼ãƒ†ã‚£ã‚¹ãƒˆ</string>
-    <string name="card_plays_format">%1$s å›žå†ç”Ÿ</string>
-    <string name="card_songs_format">%1$s æ›²</string>
-    <string name="card_views_format">%1$s å›žè¦–è´</string>
-    <string name="clear_search">æ¤œç´¢ã‚’ã‚¯ãƒªã‚¢</string>
-    <string name="downloaded">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰æ¸ˆã¿</string>
-    <string name="explore">è¦‹ã¤ã‘ã‚‹</string>
-    <string name="library">ãƒ©ã‚¤ãƒ–ãƒ©ãƒª</string>
-    <string name="library_sign_in_description">Googleã‚¢ã‚«ã‚¦ãƒ³ãƒˆã«ãƒ­ã‚°ã‚¤ãƒ³ã™ã‚‹ã¨ã€é«˜è©•ä¾¡ã—ãŸæ›²ã€ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆã€YouTube Musicã®å±¥æ­´ãŒè¡¨ç¤ºã•ã‚Œã¾ã™ã€‚</string>
-    <string name="new_playlist">æ–°ã—ã„ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆ</string>
-    <string name="on_device">ãƒ‡ãƒã‚¤ã‚¹å†…</string>
-    <string name="personalized_recommendations">ã‚ãªãŸã«åˆã‚ã›ãŸãŠã™ã™ã‚ã‚’å—ã‘å–ã‚‹</string>
-    <string name="pinned">ãƒ”ãƒ³ç•™ã‚æ¸ˆã¿</string>
-    <string name="play_next">æ¬¡ã«å†ç”Ÿ</string>
-    <string name="playlist">ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆ</string>
-    <string name="playlist_action">ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆ</string>
-    <string name="playlists">ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆ</string>
-    <string name="recent_search_edit">ã€Œ%1$sã€ã‚’ç·¨é›†</string>
-    <string name="recent_search_remove">æœ€è¿‘ã®æ¤œç´¢ã‹ã‚‰ã€Œ%1$sã€ã‚’å‰Šé™¤</string>
-    <string name="recent_searches">æœ€è¿‘ã®æ¤œç´¢</string>
-    <string name="replay_subtitle">ã‚ˆãè´ã„ãŸæ›²ã€ã‚¢ãƒ¼ãƒ†ã‚£ã‚¹ãƒˆã€ã‚¢ãƒ«ãƒãƒ ã€ã‚¸ãƒ£ãƒ³ãƒ«</string>
-    <string name="retry">å†è©¦è¡Œ</string>
-    <string name="saved_to_youtube_music">YouTube Musicã«ä¿å­˜æ¸ˆã¿</string>
-    <string name="search">æ¤œç´¢</string>
-    <string name="search_empty">YouTube Musicã§ä½•ç™¾ä¸‡ã‚‚ã®æ›²ã‚’æ¤œç´¢ã§ãã¾ã™ã€‚</string>
-    <string name="search_hint">ã‚¢ãƒ¼ãƒ†ã‚£ã‚¹ãƒˆã€æ›²ã€æ­Œè©žãªã©</string>
-    <string name="selected">é¸æŠžæ¸ˆã¿</string>
-    <string name="share">å…±æœ‰</string>
-    <string name="shelf_artists_on_the_rise">æ³¨ç›®ã®ã‚¢ãƒ¼ãƒ†ã‚£ã‚¹ãƒˆ</string>
-    <string name="shelf_chart">ãƒãƒ£ãƒ¼ãƒˆ</string>
-    <string name="shelf_charts">ãƒãƒ£ãƒ¼ãƒˆ</string>
-    <string name="shelf_concerts">ã‚³ãƒ³ã‚µãƒ¼ãƒˆ</string>
-    <string name="shelf_featured_playlists_for_you">ãŠã™ã™ã‚ã®å†ç”Ÿãƒªã‚¹ãƒˆ</string>
-    <string name="shelf_for_you">ã‚ãªãŸã¸ã®ãŠã™ã™ã‚</string>
-    <string name="shelf_forgotten_favorites">ã‚ˆãè´ã„ãŸãŠæ°—ã«å…¥ã‚Šã®æ›²</string>
-    <string name="shelf_from_the_community">ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£ã‚ˆã‚Š</string>
-    <string name="shelf_from_your_library">ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã‹ã‚‰</string>
-    <string name="shelf_hits_today">ä»Šæ—¥ã®ãƒ’ãƒƒãƒˆæ›²</string>
-    <string name="shelf_listen_again">ã‚‚ã†ä¸€åº¦è´ã</string>
-    <string name="shelf_mixed_for_you">ãƒŸãƒƒã‚¯ã‚¹</string>
-    <string name="shelf_new_releases">æœ€æ–°ãƒªãƒªãƒ¼ã‚¹</string>
-    <string name="shelf_quick_picks">ã‚¯ã‚¤ãƒƒã‚¯ ãƒŸãƒƒã‚¯ã‚¹</string>
-    <string name="shelf_recents">æœ€è¿‘</string>
-    <string name="shelf_recommended_music_videos">ãŠã™ã™ã‚ã®ãƒŸãƒ¥ãƒ¼ã‚¸ãƒƒã‚¯ ãƒ“ãƒ‡ã‚ª</string>
-    <string name="shelf_shorts">ã‚·ãƒ§ãƒ¼ãƒˆ</string>
-    <string name="shelf_similar_to">%1$s ã«ä¼¼ã¦ã„ã‚‹æ›²</string>
-    <string name="shelf_single">ã‚·ãƒ³ã‚°ãƒ«</string>
-    <string name="shelf_song_item">æ›²</string>
-    <string name="shelf_top_music_videos">äººæ°—ã®ãƒŸãƒ¥ãƒ¼ã‚¸ãƒƒã‚¯ ãƒ“ãƒ‡ã‚ª</string>
-    <string name="shelf_top_tunes_right_now">æ³¨ç›®ã®æ›²</string>
-    <string name="shelf_trending">æ€¥ä¸Šæ˜‡</string>
-    <string name="shelf_trending_community_playlists">æ€¥ä¸Šæ˜‡ã®ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£å†ç”Ÿãƒªã‚¹ãƒˆ</string>
-    <string name="shelf_youtube_charts">YouTube ãƒãƒ£ãƒ¼ãƒˆ</string>
-    <string name="show_all">ã™ã¹ã¦è¡¨ç¤º</string>
-    <string name="sign_in">ãƒ­ã‚°ã‚¤ãƒ³</string>
-    <string name="sign_in_youtube_music">YouTube Musicã«ãƒ­ã‚°ã‚¤ãƒ³</string>
-    <string name="subscriptions">ç™»éŒ²ãƒãƒ£ãƒ³ãƒãƒ«</string>
-    <string name="your_replay">ã‚ãªãŸã®Replay</string>
-    <string name="your_listening_experience">ã‚ãªãŸã®å†ç”Ÿä½“é¨“</string>
-    <string name="default_replay_holder">Museãƒªã‚¹ãƒŠãƒ¼</string>
-    <string name="member_since">ç™»éŒ²æ—¥</string>
-    <string name="import_spotify">Spotify ã‹ã‚‰ã‚¤ãƒ³ãƒãƒ¼ãƒˆ</string>
-    <string name="import_spotify_subtitle">ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆã®ãƒªãƒ³ã‚¯ã‹ã‚‰</string>
-    <string name="search_library_empty">ãƒ­ãƒ¼ã‚«ãƒ«éŸ³æ¥½ãƒ•ã‚©ãƒ«ãƒ€å†…ã®æ›²ã‚’æ¤œç´¢ã—ã¾ã™ã€‚</string>
-    <string name="search_library_hint">æ›²ãƒ»ã‚¢ãƒ¼ãƒ†ã‚£ã‚¹ãƒˆãƒ»ã‚¢ãƒ«ãƒãƒ </string>
-    <string name="search_library_no_results">ãƒ­ãƒ¼ã‚«ãƒ«éŸ³æ¥½ã«ã€Œ%1$sã€ã«ä¸€è‡´ã™ã‚‹ã‚‚ã®ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚</string>
-    <string name="add_to_queue">å†ç”Ÿã‚­ãƒ¥ãƒ¼ã«è¿½åŠ </string>
-    <string name="queue_selected_count">%1$dä»¶é¸æŠž</string>
-    <string name="queue_select_all">ã™ã¹ã¦é¸æŠž</string>
-    <string name="queue_select">é¸æŠž</string>
-    <string name="queue_close_selection">é¸æŠžãƒ¢ãƒ¼ãƒ‰ã‚’çµ‚äº†</string>
-    <string name="queue_add_to_playlist">ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆ</string>
-    <string name="queue_download">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰</string>
-    <string name="queue_selection_remove">å‰Šé™¤</string>
-    <string name="queue_add_all_to_playlist">ã™ã¹ã¦ãƒ—ãƒ¬ã‚¤ãƒªã‚¹ãƒˆã«è¿½åŠ </string>
-    <string name="mixes_yours">ã‚ãªãŸã®ãƒŸãƒƒã‚¯ã‚¹</string>
-    <string name="mixes_none">ã¾ã ãƒŸãƒƒã‚¯ã‚¹ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚è´ãç¶šã‘ã‚‹ã¨ã€YouTube Music ãŒã‚ãªãŸå‘ã‘ã®ãƒŸãƒƒã‚¯ã‚¹ã‚’ä½œæˆã—ã¾ã™ã€‚</string>
+    <string name="albums">アルバム</string>
+    <string name="artists">アーティスト</string>
+    <string name="card_plays_format">%1$s 回再生</string>
+    <string name="card_songs_format">%1$s 曲</string>
+    <string name="card_views_format">%1$s 回視聴</string>
+    <string name="clear_search">検索をクリア</string>
+    <string name="downloaded">ダウンロード済み</string>
+    <string name="explore">見つける</string>
+    <string name="library">ライブラリ</string>
+    <string name="library_sign_in_description">Googleアカウントにログインすると、高評価した曲、プレイリスト、YouTube Musicの履歴が表示されます。</string>
+    <string name="new_playlist">新しいプレイリスト</string>
+    <string name="on_device">デバイス内</string>
+    <string name="personalized_recommendations">あなたに合わせたおすすめを受け取る</string>
+    <string name="pinned">ピン留め済み</string>
+    <string name="play_next">次に再生</string>
+    <string name="playlist">プレイリスト</string>
+    <string name="playlist_action">プレイリスト</string>
+    <string name="playlists">プレイリスト</string>
+    <string name="recent_search_edit">「%1$s」を編集</string>
+    <string name="recent_search_remove">最近の検索から「%1$s」を削除</string>
+    <string name="recent_searches">最近の検索</string>
+    <string name="replay_subtitle">よく聴いた曲、アーティスト、アルバム、ジャンル</string>
+    <string name="retry">再試行</string>
+    <string name="saved_to_youtube_music">YouTube Musicに保存済み</string>
+    <string name="search">検索</string>
+    <string name="search_empty">YouTube Musicで何百万もの曲を検索できます。</string>
+    <string name="search_hint">アーティスト、曲、歌詞など</string>
+    <string name="selected">選択済み</string>
+    <string name="share">共有</string>
+    <string name="shelf_artists_on_the_rise">注目のアーティスト</string>
+    <string name="shelf_chart">チャート</string>
+    <string name="shelf_charts">チャート</string>
+    <string name="shelf_concerts">コンサート</string>
+    <string name="shelf_featured_playlists_for_you">おすすめの再生リスト</string>
+    <string name="shelf_for_you">あなたへのおすすめ</string>
+    <string name="shelf_forgotten_favorites">よく聴いたお気に入りの曲</string>
+    <string name="shelf_from_the_community">コミュニティより</string>
+    <string name="shelf_from_your_library">ライブラリから</string>
+    <string name="shelf_hits_today">今日のヒット曲</string>
+    <string name="shelf_listen_again">もう一度聴く</string>
+    <string name="shelf_mixed_for_you">ミックス</string>
+    <string name="shelf_new_releases">最新リリース</string>
+    <string name="shelf_quick_picks">クイック ミックス</string>
+    <string name="shelf_recents">最近</string>
+    <string name="shelf_recommended_music_videos">おすすめのミュージック ビデオ</string>
+    <string name="shelf_shorts">ショート</string>
+    <string name="shelf_similar_to">%1$s に似ている曲</string>
+    <string name="shelf_single">シングル</string>
+    <string name="shelf_song_item">曲</string>
+    <string name="shelf_top_music_videos">人気のミュージック ビデオ</string>
+    <string name="shelf_top_tunes_right_now">注目の曲</string>
+    <string name="shelf_trending">急上昇</string>
+    <string name="shelf_trending_community_playlists">急上昇のコミュニティ再生リスト</string>
+    <string name="shelf_youtube_charts">YouTube チャート</string>
+    <string name="show_all">すべて表示</string>
+    <string name="sign_in">ログイン</string>
+    <string name="sign_in_youtube_music">YouTube Musicにログイン</string>
+    <string name="subscriptions">登録チャンネル</string>
+    <string name="your_replay">あなたのReplay</string>
+    <string name="your_listening_experience">あなたの再生体験</string>
+    <string name="default_replay_holder">Museリスナー</string>
+    <string name="member_since">登録日</string>
+    <string name="import_spotify">Spotify からインポート</string>
+    <string name="import_spotify_subtitle">プレイリストのリンクから</string>
+    <string name="search_library_empty">ローカル音楽フォルダ内の曲を検索します。</string>
+    <string name="search_library_hint">曲・アーティスト・アルバム</string>
+    <string name="search_library_no_results">ローカル音楽に「%1$s」に一致するものはありません。</string>
+    <string name="add_to_queue">再生キューに追加</string>
+    <string name="queue_selected_count">%1$d件選択</string>
+    <string name="queue_select_all">すべて選択</string>
+    <string name="queue_select">選択</string>
+    <string name="queue_close_selection">選択モードを終了</string>
+    <string name="queue_add_to_playlist">プレイリスト</string>
+    <string name="queue_download">ダウンロード</string>
+    <string name="queue_selection_remove">削除</string>
+    <string name="queue_add_all_to_playlist">すべてプレイリストに追加</string>
+    <string name="mixes_yours">あなたのミックス</string>
+    <string name="mixes_none">まだミックスはありません。聴き続けると、YouTube Music があなた向けのミックスを作成します。</string>
 </resources>
