@@ -20,6 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.BlurredEdgeTreatment
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -107,7 +110,13 @@ internal fun BeatSyncFluidArtworkLayer(
         }
     }
 
-    Canvas(modifier.fillMaxSize()) {
+    Canvas(
+        modifier
+            .fillMaxSize()
+            // The reference renders a small fluid field and heavily blurs it so
+            // only artwork colour and movement remain behind the controls.
+            .blur(39.7.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
+    ) {
         // Reading this token invalidates only this drawing layer at ~30 Hz.
         @Suppress("UNUSED_VARIABLE")
         val frame = frameToken
