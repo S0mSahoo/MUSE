@@ -4792,7 +4792,7 @@ private fun LiveAudioVisualizerCanvas() {
         }
         // Keep the small drawing layer invalidated while audio is active and
         // briefly after the last PCM sample so it fades on pause/buffering.
-        while (kotlinx.coroutines.currentCoroutineContext().isActive) {
+        while (true) {
             delay(60L)
             freshnessNow = System.nanoTime()
         }
