@@ -9,9 +9,12 @@ import androidx.compose.ui.unit.Constraints
 import com.music.muse.ui.graphics.FADE_CURVE_STOPS
 import com.music.muse.ui.graphics.smootherStep
 import com.music.muse.playback.PlaybackPosition
+import com.music.muse.playback.LiveAudioVisualFeed
 import com.music.muse.sharedui.resources.*
 
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -33,6 +36,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -81,6 +85,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
@@ -182,10 +187,10 @@ import com.music.muse.ui.components.optimizedHazeEffect
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
-import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.exp
+import kotlin.math.sin
 
 
 /** Collapsed-header geometry, shared by the layout and its animation. */
@@ -1028,7 +1033,7 @@ fun NowPlayingScreen(
     val hideLyricsPreview by PlayerSettings.hideLyricsPreview.collectAsStateWithLifecycle()
     val lyricsOffsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
     val beatSyncCanvas by PlayerSettings.beatSyncCanvas.collectAsStateWithLifecycle()
-    val beatMixBlend by PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
+    val beatMixBlend = PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
     // A lambda, not a value: read by the lyric strip and panel in scopes of
     // their own, so a tick recomposes them and not the player around them.
     val lyricsPlayhead = rememberLyricPlayhead(position)
@@ -2813,6 +2818,7 @@ fun NowPlayingScreen(
                             .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier)
                             .graphicsLayer { alpha = fullArtworkBackdropAlpha },
                     )
+                    LiveAudioVisualizerCanvas()
                 }
 
                 // Mount once, behind the controls. A known portrait aspect changes the
@@ -2857,6 +2863,7 @@ fun NowPlayingScreen(
                         CanvasArtworkPlayer(
                             canvas = clip,
                             isPlaying = isPlaying,
+                            modifier = Modifier.beatSyncedCanvas(enabled = beatSyncCanvas && !standby, blend = beatMixBlend),
                             // Paused for the whole collapse into the queue/lyrics panel
                             // and back, not just once it hands off to the still frame at
                             // p >= 0.5 — see [CanvasArtworkPlayer.pausedForTransition].
@@ -4726,20 +4733,6 @@ fun NowPlayingScreen(
  * @param onSettle the state the release decided on, which that animation then
  *   finishes reaching from wherever the finger left off.
  */
-private fun Modifier.beatSyncedCanvas(enabled: Boolean, blend: com.music.muse.data.settings.MixBlend?): Modifier {
-    if (!enabled || blend == null || !blend.playing || blend.beatMs <= 0f) return this
-    val beatNanos = (blend.beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
-    return graphicsLayer {
-        val elapsed = System.nanoTime() - blend.beatAnchorNanos
-        val phase = Math.floorMod(elapsed, beatNanos).toDouble() / beatNanos.toDouble()
-        val attackWindow = phase.coerceIn(0.0, 0.22)
-        val pulse = if (attackWindow == phase) kotlin.math.exp(-phase * 11.0) else 0.0
-        val scale = 1f + (pulse * 0.022).toFloat()
-        scaleX = scale
-        scaleY = scale
-    }
-}
-
 private suspend fun AwaitPointerEventScope.dragQueueIn(
     down: PointerInputChange,
     travel: Float,
@@ -4782,3 +4775,93 @@ private suspend fun AwaitPointerEventScope.dragQueueIn(
     onHold(false)
     onSettle(open)
 }
+
+@Composable
+private fun LiveAudioVisualizerCanvas() {
+    // Keep the 20Hz PCM feed local to this drawing layer; collecting it in
+    // NowPlayingScreen would recompose the entire player for every audio sample.
+    val bands by LiveAudioVisualFeed.state.collectAsStateWithLifecycle()
+    val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.secondary
+    val tertiary = MaterialTheme.colorScheme.tertiary
+    var freshnessNow by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(bands != null) {
+        if (bands == null) {
+            freshnessNow = 0L
+            return@LaunchedEffect
+        }
+        // Keep the small drawing layer invalidated while audio is active and
+        // briefly after the last PCM sample so it fades on pause/buffering.
+        while (true) {
+            delay(60L)
+            freshnessNow = System.nanoTime()
+        }
+    }
+    Canvas(Modifier.fillMaxSize()) {
+        val sample = bands ?: return@Canvas
+        val ageNanos = ((freshnessNow.takeIf { it > 0L } ?: System.nanoTime()) - sample.sampledAtNanos)
+            .coerceAtLeast(0L)
+        val freshness = (1f - ageNanos / 420_000_000f).coerceIn(0f, 1f)
+        if (freshness <= 0f || size.width <= 0f || size.height <= 0f) return@Canvas
+
+        val phase = sample.sampledAtNanos / 1_000_000_000.0
+        val baseline = size.height * 0.83f
+        val amplitudeScale = size.height * 0.052f
+        fun wave(level: Float, cycles: Double, phaseOffset: Double, verticalOffset: Float): Path {
+            val path = Path()
+            val points = 72
+            for (index in 0..points) {
+                val xRatio = index.toFloat() / points
+                val x = size.width * xRatio
+                val envelope = 0.30 + 0.70 * sin(xRatio * Math.PI).coerceAtLeast(0.0)
+                val y = baseline + verticalOffset +
+                    (sin(xRatio * cycles * Math.PI * 2.0 + phase * 0.62 + phaseOffset) * amplitudeScale *
+                        level * envelope).toFloat()
+                if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            return path
+        }
+
+        drawPath(
+            wave(sample.low, 1.8, 0.0, 0f),
+            color = primary.copy(alpha = 0.22f * freshness),
+            style = Stroke(width = 2.4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round),
+        )
+        drawPath(
+            wave(sample.mid, 2.7, 1.2, 3.dp.toPx()),
+            color = secondary.copy(alpha = 0.17f * freshness),
+            style = Stroke(width = 1.8.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round),
+        )
+        drawPath(
+            wave(sample.high, 4.1, 2.4, 6.dp.toPx()),
+            color = tertiary.copy(alpha = 0.13f * freshness),
+            style = Stroke(width = 1.4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round),
+        )
+    }
+}
+
+private fun Modifier.beatSyncedCanvas(
+    enabled: Boolean,
+    blend: State<com.music.muse.data.settings.MixBlend?>,
+): Modifier {
+    if (!enabled) return this
+    return graphicsLayer {
+        // Read the beat clock in the layer phase, not composition: its frequent
+        // fade ticks should invalidate only this artwork layer, not the player.
+        val current = blend.value
+        if (current == null || !current.playing || current.beatMs <= 0f) {
+            scaleX = 1f
+            scaleY = 1f
+            return@graphicsLayer
+        }
+        val beatNanos = (current.beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
+        val elapsed = System.nanoTime() - current.beatAnchorNanos
+        val phase = Math.floorMod(elapsed, beatNanos).toDouble() / beatNanos.toDouble()
+        val attackWindow = phase.coerceIn(0.0, 0.22)
+        val pulse = if (attackWindow == phase) kotlin.math.exp(-phase * 11.0) else 0.0
+        val scale = 1f + (pulse * 0.022).toFloat()
+        scaleX = scale
+        scaleY = scale
+    }
+}
+

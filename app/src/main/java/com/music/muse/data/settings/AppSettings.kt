@@ -589,6 +589,9 @@ object AppSettings {
     /** Pulses animated Canvas artwork against the active Automix beat grid. */
     val beatSyncCanvas = MutableStateFlow(false)
 
+    /** Drives the optional read-only live three-band player visualizer. */
+    val liveAudioVisualizer = MutableStateFlow(false)
+
     /**
      * Whether [animatedCanvas] is allowed to actually stream on a metered
      * connection, as distinct from the switch that turns the feature off
@@ -1116,6 +1119,7 @@ object AppSettings {
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
         animatedCanvas.value = prefs.getBoolean(KEY_ANIMATED_CANVAS, true)
         beatSyncCanvas.value = prefs.getBoolean(KEY_BEAT_SYNC_CANVAS, false)
+        liveAudioVisualizer.value = prefs.getBoolean(KEY_LIVE_AUDIO_VISUALIZER, false)
         canvasOverCellular.value = prefs.getBoolean(KEY_CANVAS_OVER_CELLULAR, false)
         disableSpotifyCanvas.value = prefs.getBoolean(KEY_DISABLE_SPOTIFY_CANVAS, false)
         spotifyCanvasAutoHide.value = prefs.getBoolean(KEY_SPOTIFY_CANVAS_AUTO_HIDE, true)
@@ -1784,6 +1788,11 @@ object AppSettings {
     fun setBeatSyncCanvas(value: Boolean) {
         beatSyncCanvas.value = value
         prefs.edit().putBoolean(KEY_BEAT_SYNC_CANVAS, value).apply()
+    }
+
+    fun setLiveAudioVisualizer(value: Boolean) {
+        liveAudioVisualizer.value = value
+        prefs.edit().putBoolean(KEY_LIVE_AUDIO_VISUALIZER, value).apply()
     }
 
     fun setCanvasOverCellular(value: Boolean) {
@@ -2455,6 +2464,7 @@ object AppSettings {
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
     private const val KEY_ANIMATED_CANVAS = "animated_canvas"
     private const val KEY_BEAT_SYNC_CANVAS = "beat_sync_canvas"
+    private const val KEY_LIVE_AUDIO_VISUALIZER = "live_audio_visualizer"
     private const val KEY_CANVAS_OVER_CELLULAR = "canvas_over_cellular"
     private const val KEY_DISABLE_SPOTIFY_CANVAS = "disable_spotify_canvas"
     private const val KEY_SPOTIFY_CANVAS_AUTO_HIDE = "spotify_canvas_auto_hide"
