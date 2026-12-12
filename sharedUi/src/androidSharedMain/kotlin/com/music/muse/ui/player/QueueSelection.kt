@@ -10,6 +10,8 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
+import com.music.muse.ui.haptics.Haptic
+import com.music.muse.ui.haptics.hapticClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.widthIn
@@ -194,7 +196,7 @@ private fun RowScope.BulkActionButton(icon: ImageVector, label: String, enabled:
         modifier = Modifier
             .weight(1f)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .hapticClickable(enabled = enabled, haptic = Haptic.Tap, onClick = onClick)
             .alpha(if (enabled) 1f else 0.38f)
             .padding(horizontal = 4.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

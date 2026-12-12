@@ -92,6 +92,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.music.muse.ui.components.longPressMenuClickable
+import com.music.muse.ui.haptics.Haptic
+import com.music.muse.ui.haptics.hapticClickable
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -531,7 +533,7 @@ internal fun InlineQueue(
                     color = Color.White.copy(alpha = if (controlsLocked) 0.25f else 0.75f),
                     modifier = Modifier
                         .clip(RoundedCornerShape(percent = 50))
-                        .clickable(enabled = !controlsLocked, onClick = selectionState::start)
+                        .hapticClickable(enabled = !controlsLocked, haptic = Haptic.Select, onClick = selectionState::start)
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
@@ -863,7 +865,7 @@ private fun QueueClearButton(style: TextStyle, locked: Boolean, onClear: () -> U
         color = Color.White.copy(alpha = if (locked) 0.25f else 0.75f),
         modifier = Modifier
             .clip(RoundedCornerShape(percent = 50))
-            .clickable(enabled = !locked, onClick = onClear)
+            .hapticClickable(enabled = !locked, onClick = onClear)
             .padding(horizontal = 8.dp, vertical = 4.dp),
     )
 }
@@ -1200,7 +1202,7 @@ private fun InlineQueueRow(
             // Disabled rather than ignored: a tap that ripples and then does
             // nothing reads as the app having missed it.
             .then(
-                if (selectionChecked != null) Modifier.clickable(enabled = !locked, onClick = onClick)
+                if (selectionChecked != null) Modifier.hapticClickable(enabled = !locked, haptic = Haptic.Select, onClick = onClick)
                 else Modifier.longPressMenuClickable(enabled = !locked, onClick = onClick, onLongClick = onLongPress),
             )
             .padding(vertical = 6.dp),
