@@ -771,6 +771,7 @@ class PrecisionAudioSink(
      * or delayed, and the exclusive bit-perfect sink never reaches this method.
      */
     private fun publishLiveAudioBands(block: AudioBlock) {
+        if (!isAudible()) return
         val sampleRate = configuredSampleRate
         val frames = block.frameCount
         val channels = block.channelCount
