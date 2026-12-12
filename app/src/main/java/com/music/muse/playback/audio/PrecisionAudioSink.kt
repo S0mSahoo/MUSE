@@ -110,7 +110,7 @@ class PrecisionAudioSink(
     private var visualLastPublishNanos = 0L
     private val fluidRhythmAnalyzer = FluidRhythmAnalyzer()
     private var fluidRhythmWasEnabled = false
-    private var playbackSpeed = 1f
+    @Volatile private var playbackSpeed = 1f
 
     /** Sample rate of the configured format, for timestamping split sub-blocks. */
     private var configuredSampleRate: Int = 0
