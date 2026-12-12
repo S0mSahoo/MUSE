@@ -1562,4 +1562,10 @@
     <string name="replay_year_summary_minutes">จำนวนนาทีที่ฟัง</string>
     <string name="replay_year_mute">ปิดเสียงสตอรี่</string>
     <string name="replay_year_unmute">เปิดเสียงสตอรี่</string>
+    <string name="player_theme_fluid">BeatSync แบบลื่นไหล</string>
+    <string name="player_theme_fluid_subtitle">ภาพปกเคลื่อนไหวตามเสียงเบสและจังหวะเสียงกลางแบบเรียลไทม์ ต้องใช้ Android 13 ขึ้นไป</string>
+    <string name="beat_sync_canvas">Canvas ซิงก์ตามจังหวะ</string>
+    <string name="beat_sync_canvas_subtitle">เพิ่มจังหวะเต้นเบา ๆ ให้ภาพปกเคลื่อนไหวระหว่างการเปลี่ยนเพลง Automix ที่ตรงกับจังหวะ</string>
+    <string name="live_audio_visualizer">ตัวแสดงภาพเสียงแบบเรียลไทม์</string>
+    <string name="live_audio_visualizer_subtitle">ตอบสนองต่อ PCM แบบเรียลไทม์บนเอาต์พุตมาตรฐานที่รองรับ และค่อย ๆ จางลงโดยอัตโนมัติเมื่อไม่สามารถตรวจสอบเส้นทางเอาต์พุตได้</string>
 </resources>
