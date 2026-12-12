@@ -1535,4 +1535,6 @@
     <string name="beat_sync_canvas_subtitle">Aggiunge un impulso delicato alla grafica animata durante le transizioni Automix sincronizzate al ritmo</string>
     <string name="live_audio_visualizer">Visualizzatore audio in tempo reale</string>
     <string name="live_audio_visualizer_subtitle">Risponde al PCM in tempo reale sulle uscite standard supportate; sfuma automaticamente quando il percorso di uscita non è osservabile.</string>
+    <string name="haptic_feedback">Feedback aptico</string>
+    <string name="haptic_feedback_subtitle">Vibra durante la navigazione e le interazioni in MUSE.</string>
 </resources>

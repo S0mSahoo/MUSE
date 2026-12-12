@@ -1437,4 +1437,6 @@
     <string name="beat_sync_canvas_subtitle">비트에 맞춘 Automix 전환 중 애니메이션 아트워크에 은은한 박동 효과를 더합니다</string>
     <string name="live_audio_visualizer">실시간 오디오 시각화</string>
     <string name="live_audio_visualizer_subtitle">지원되는 표준 출력에서 실시간 PCM에 반응하며 출력 경로를 감지할 수 없으면 자동으로 페이드아웃됩니다.</string>
+    <string name="haptic_feedback">햅틱 피드백</string>
+    <string name="haptic_feedback_subtitle">MUSE에서 탐색하거나 상호작용할 때 진동합니다.</string>
 </resources>
