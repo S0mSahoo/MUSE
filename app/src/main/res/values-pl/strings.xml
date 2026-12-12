@@ -1637,4 +1637,10 @@
     <string name="replay_year_summary_minutes">PrzesÅ‚uchane minuty</string>
     <string name="replay_year_mute">Wycisz historiÄ™</string>
     <string name="replay_year_unmute">WÅ‚Ä…cz dÅºwiÄ™k historii</string>
+    <string name="player_theme_fluid">Płynny BeatSync</string>
+    <string name="player_theme_fluid_subtitle">Okładka reaguje na bieżące basy i średnie tony; Android 13 lub nowszy</string>
+    <string name="beat_sync_canvas">Canvas zsynchronizowany z rytmem</string>
+    <string name="beat_sync_canvas_subtitle">Dodaje subtelne pulsowanie animowanej okładki podczas przejść Automix dopasowanych do rytmu</string>
+    <string name="live_audio_visualizer">Wizualizator dźwięku na żywo</string>
+    <string name="live_audio_visualizer_subtitle">Reaguje na sygnał PCM na obsługiwanych standardowych wyjściach; automatycznie wygasa, gdy ścieżka wyjściowa nie jest dostępna do obserwacji.</string>
 </resources>
