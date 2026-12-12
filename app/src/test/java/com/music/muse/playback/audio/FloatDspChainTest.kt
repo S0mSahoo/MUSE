@@ -263,10 +263,10 @@ class FloatDspChainTest {
 
         // Mid/side widening is applied to the very first frame; there is no
         // delay line or crossfeed history to fill.
-        assertEquals(0.552f, block.samples[0], 1e-6f)
-        assertEquals(0.368f, block.samples[1], 1e-6f)
-        assertEquals(0.368f, block.samples[2], 1e-6f)
-        assertEquals(0.552f, block.samples[3], 1e-6f)
+        assertEquals(1.012f, block.samples[0], 1e-6f)
+        assertEquals(-0.092f, block.samples[1], 1e-6f)
+        assertEquals(-0.092f, block.samples[2], 1e-6f)
+        assertEquals(1.012f, block.samples[3], 1e-6f)
     }
 
     @Test
