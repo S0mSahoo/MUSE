@@ -1321,7 +1321,6 @@ fun SettingsScreen(
                         onClick = { AppSettings.setBeatSyncCanvas(!beatSyncCanvas) },
                     )
                 }
-            }
                 if (fullBleedArtwork && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     val canvasGradientBlurTitle = stringResource(R.string.canvas_gradient_blur)
                     row(canvasGradientBlurTitle, "canvas", "gradient", "blur", "ambient", divided = false) {
@@ -1339,6 +1338,7 @@ fun SettingsScreen(
                         )
                     }
                 }
+            }
             // Reads as part of the Animated cover art option above it, not
             // as a separate setting. Nothing to narrow while the clip itself
             // is off. Defaults to off: a clip loops for as long as its track
