@@ -9,7 +9,7 @@ import java.util.Locale
  * caller, to decide whether the backdrop should keep re-tinting itself off
  * the clip as it loops rather than settling on its first frame. See that
  * call site for why Spotify's Canvas gets the periodic re-tint and the other
- * three don't.
+ * providers don't.
  */
 enum class CanvasSource { SPOTIFY, APPLE, TIDAL, COMMUNITY, OTHER }
 
