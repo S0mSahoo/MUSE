@@ -10,6 +10,8 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -70,6 +72,8 @@ private const val COLOR_GAIN = 0.5f
 @Composable
 internal fun BeatSyncFluidArtworkLayer(
     artwork: Bitmap,
+    previousArtwork: Bitmap,
+    artworkMorph: Float,
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -126,6 +130,8 @@ internal fun BeatSyncFluidArtworkLayer(
                 width = size.width,
                 height = size.height,
                 bitmap = artwork,
+                previousBitmap = previousArtwork,
+                morph = artworkMorph.coerceIn(0f, 1f),
                 rhythm = rhythm.coerceIn(0f, 1f),
                 seconds = animationClock,
             )
@@ -198,27 +204,36 @@ private class FluidArtworkRenderer {
         """.trimIndent()
     )
     private val paint = Paint().apply { shader = this@FluidArtworkRenderer.shader }
-    private var cachedBitmap: Bitmap? = null
-    private var bitmapShader: BitmapShader? = null
+    private var cachedCurrent: Bitmap? = null
+    private var currentShader: BitmapShader? = null
+    private var cachedPrevious: Bitmap? = null
+    private var previousShader: BitmapShader? = null
 
     fun draw(
         canvas: android.graphics.Canvas,
         width: Float,
         height: Float,
         bitmap: Bitmap,
+        previousBitmap: Bitmap,
+        morph: Float,
         rhythm: Float,
         seconds: Double,
     ) {
-        if (bitmap.isRecycled || width <= 0f || height <= 0f) return
-        if (cachedBitmap !== bitmap) {
-            cachedBitmap = bitmap
-            bitmapShader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        if (bitmap.isRecycled || previousBitmap.isRecycled || width <= 0f || height <= 0f) return
+        if (cachedCurrent !== bitmap) {
+            cachedCurrent = bitmap
+            currentShader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
         }
-        val artShader = bitmapShader ?: return
-        shader.setInputShader("curArt", artShader)
-        shader.setInputShader("prevArt", artShader)
+        if (cachedPrevious !== previousBitmap) {
+            cachedPrevious = previousBitmap
+            previousShader = BitmapShader(previousBitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        }
+        val cur = currentShader ?: return
+        val prev = previousShader ?: return
+        shader.setInputShader("curArt", cur)
+        shader.setInputShader("prevArt", prev)
         shader.setFloatUniform("curSize", bitmap.width.toFloat(), bitmap.height.toFloat())
-        shader.setFloatUniform("prevSize", bitmap.width.toFloat(), bitmap.height.toFloat())
+        shader.setFloatUniform("prevSize", previousBitmap.width.toFloat(), previousBitmap.height.toFloat())
         shader.setFloatUniform("viewSize", width, height)
 
         val r = rhythm * RHYTHM_STRENGTH * SHAPE_GAIN
@@ -236,7 +251,7 @@ private class FluidArtworkRenderer {
         val lobe = LOBE_SCALE * r
         val glow = rhythm * RHYTHM_STRENGTH * COLOR_GAIN
         shader.setFloatUniform("lobes", lobe, lobe, lobe * sin(top - bottom))
-        shader.setFloatUniform("morph", 1f)
+        shader.setFloatUniform("morph", morph)
         shader.setFloatUniform("dim", FLOW_DIM)
         shader.setFloatUniform("tone", RHYTHM_CONTRAST * glow, RHYTHM_SATURATION * glow)
         shader.setFloatUniform("light", RHYTHM_BRIGHTNESS * glow, RHYTHM_HIGHLIGHTS * glow)
@@ -249,14 +264,28 @@ private class FluidArtworkRenderer {
     }
 }
 
-/** Load a small software artwork copy for AGSL; keyed to the selected cover. */
+internal data class FluidArtworkTextures(
+    val current: Bitmap,
+    val previous: Bitmap,
+    val morph: Float,
+)
+
+/**
+ * Keep the last good texture on screen while the next cover loads, then morph
+ * between the two for the same 1.4s hand-off used by the reference renderer.
+ */
 @Composable
-internal fun rememberFluidArtworkBitmap(imageUrl: String?): Bitmap? {
+internal fun rememberFluidArtworkTextures(imageUrl: String?): FluidArtworkTextures? {
     val context = LocalPlatformContext.current
-    var loaded by remember(imageUrl) { mutableStateOf<Pair<String?, Bitmap?>>(imageUrl to null) }
+    var current by remember { mutableStateOf<Bitmap?>(null) }
+    var previous by remember { mutableStateOf<Bitmap?>(null) }
+    val morph = remember { Animatable(1f) }
+
     LaunchedEffect(imageUrl) {
         if (imageUrl.isNullOrBlank()) {
-            loaded = imageUrl to null
+            current = null
+            previous = null
+            morph.snapTo(1f)
             return@LaunchedEffect
         }
         val request = ImageRequest.Builder(context)
@@ -270,7 +299,23 @@ internal fun rememberFluidArtworkBitmap(imageUrl: String?): Bitmap? {
         val bitmap = (result as? SuccessResult)?.image
             ?.toImageBitmap()
             ?.asAndroidBitmap()
-        loaded = imageUrl to bitmap
+            ?.takeUnless { it.isRecycled }
+            ?: return@LaunchedEffect
+
+        val outgoing = current?.takeUnless { it.isRecycled }
+        current = bitmap
+        if (outgoing != null && outgoing !== bitmap) {
+            previous = outgoing
+            morph.snapTo(0f)
+            morph.animateTo(1f, tween(1_400))
+            previous = null
+        } else {
+            previous = null
+            morph.snapTo(1f)
+        }
     }
-    return loaded.second.takeIf { loaded.first == imageUrl && it?.isRecycled == false }
+
+    val selected = current?.takeUnless { it.isRecycled } ?: return null
+    val outgoing = previous?.takeUnless { it.isRecycled } ?: selected
+    return FluidArtworkTextures(selected, outgoing, morph.value)
 }
