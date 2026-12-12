@@ -16,7 +16,11 @@ import javax.xml.parsers.DocumentBuilderFactory
  */
 class LocaleResourceQualityTest {
 
-    private val projectRoot = File(".").canonicalFile
+    private val projectRoot: File = generateSequence(File(".").canonicalFile) { it.parentFile }
+        .first { root ->
+            File(root, "app/src/main/res").isDirectory &&
+                File(root, "sharedUi/src/commonMain/composeResources").isDirectory
+        }
     private val androidRes = File(projectRoot, "app/src/main/res")
     private val composeRes = File(projectRoot, "sharedUi/src/commonMain/composeResources")
 
