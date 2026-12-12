@@ -663,6 +663,9 @@ class PrecisionAudioSink(
         }
         audioBlock.reset(frames)
         audioBlock.samples.fill(0f, 0, frames * audioBlock.channelCount)
+        // Include inserted transition silence in the read-only rhythm analysis,
+        // so a previous swell releases instead of being held across a silent gap.
+        publishLiveAudioBands(audioBlock, trackBlockUs)
         outputByteBuffer.clear()
         PcmBoundary.encode(sourceBlock = audioBlock, encoding = outEncoding, outputBuffer = outputByteBuffer)
         outputByteBuffer.flip()
