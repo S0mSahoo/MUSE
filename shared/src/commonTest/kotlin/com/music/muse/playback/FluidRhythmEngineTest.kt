@@ -136,4 +136,76 @@ class FluidRhythmEngineTest {
         )
         assertTrue(events.isEmpty())
     }
+    @Test
+    fun analyzerPreservesDecimationAcrossOddSizedPcmBlocks() {
+        val rate = 48_000
+        val frames = 4_800
+        val samples = FloatArray(frames) { index ->
+            (0.8 * kotlin.math.sin(2.0 * kotlin.math.PI * 60.0 * index / rate)).toFloat()
+        }
+        val whole = FluidRhythmAnalyzer().analyze(
+            samples = samples,
+            frameCount = frames,
+            channelCount = 1,
+            sampleRateHz = rate,
+            presentationTimeUs = 1_000_000L,
+            audiblePositionUs = 0L,
+            playbackSpeed = 1f,
+            nowNanos = 5_000_000_000L,
+        )
+
+        val chunkedAnalyzer = FluidRhythmAnalyzer()
+        val chunked = mutableListOf<FluidRhythmEvent>()
+        var offset = 0
+        while (offset < frames) {
+            val count = minOf(101, frames - offset)
+            chunked += chunkedAnalyzer.analyze(
+                samples = samples.copyOfRange(offset, offset + count),
+                frameCount = count,
+                channelCount = 1,
+                sampleRateHz = rate,
+                presentationTimeUs = 1_000_000L + offset.toLong() * 1_000_000L / rate,
+                audiblePositionUs = 0L,
+                playbackSpeed = 1f,
+                nowNanos = 5_000_000_000L,
+            )
+            offset += count
+        }
+
+        assertEquals(whole, chunked)
+    }
+
+    @Test
+    fun analyzerKeepsWarmingWhenAudiblePositionIsUnavailable() {
+        val analyzer = FluidRhythmAnalyzer()
+        val rate = 48_000
+        val frames = 4_800
+        val samples = FloatArray(frames) { index ->
+            (0.8 * kotlin.math.sin(2.0 * kotlin.math.PI * 60.0 * index / rate)).toFloat()
+        }
+        val untimed = analyzer.analyze(
+            samples = samples,
+            frameCount = frames,
+            channelCount = 1,
+            sampleRateHz = rate,
+            presentationTimeUs = 1_000_000L,
+            audiblePositionUs = Long.MIN_VALUE,
+            playbackSpeed = 1f,
+            nowNanos = 5_000_000_000L,
+        )
+        assertTrue(untimed.isEmpty())
+
+        val timed = analyzer.analyze(
+            samples = samples,
+            frameCount = frames,
+            channelCount = 1,
+            sampleRateHz = rate,
+            presentationTimeUs = 1_100_000L,
+            audiblePositionUs = 1_100_000L,
+            playbackSpeed = 1f,
+            nowNanos = 5_100_000_000L,
+        )
+        assertTrue(timed.isNotEmpty(), "The analyser should retain its warmed filters and envelopes")
+    }
+
 }
