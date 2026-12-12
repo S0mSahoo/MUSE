@@ -45,7 +45,7 @@ object CommunityCanvas {
         } ?: return null
 
         Log.d(TAG, "manifest hit for '${hit.song}' by '${hit.artist}'")
-        return CanvasArtwork(
+        return createArtwork(
             url = hit.url,
             title = hit.song,
             artist = hit.artist,
@@ -68,13 +68,27 @@ object CommunityCanvas {
         } ?: return null
 
         Log.d(TAG, "manifest hit for album '${hit.album}' by '${hit.artist}'")
-        return CanvasArtwork(
+        return createArtwork(
             url = hit.url,
             title = hit.album,
             artist = hit.artist,
             album = hit.album,
         )
     }
+
+    /** Construct a community-index result with its own provider identity. */
+    internal fun createArtwork(
+        url: String,
+        title: String,
+        artist: String,
+        album: String?,
+    ): CanvasArtwork = CanvasArtwork(
+        url = url,
+        title = title,
+        artist = artist,
+        album = album,
+        source = CanvasSource.COMMUNITY,
+    )
 
     /**
      * Community entries may append editorial labels, but a partial title or
