@@ -1504,4 +1504,6 @@
     <string name="live_audio_visualizer_subtitle">Phản hồi PCM trực tiếp trên các đầu ra tiêu chuẩn được hỗ trợ; tự động mờ dần khi không thể theo dõi đường đầu ra.</string>
     <string name="haptic_feedback">Phản hồi xúc giác</string>
     <string name="haptic_feedback_subtitle">Rung khi điều hướng và tương tác trong MUSE.</string>
+    <string name="canvas_gradient_blur">Làm mờ chuyển sắc Canvas</string>
+    <string name="canvas_gradient_blur_subtitle">Làm mềm phần dưới của Canvas trực tiếp để hòa vào nền trình phát (Android 12 trở lên)</string>
 </resources>
