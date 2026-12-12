@@ -278,8 +278,10 @@ class FloatDspChainTest {
         spatial.enabled = true
         spatial.outputMode = SpatialAudioProcessor.OutputMode.MONO_SPEAKER
         assertFalse(spatial.isProcessingEnabled)
-        spatial.outputMode = SpatialAudioProcessor.OutputMode.PLATFORM_SPATIALIZED
-        assertFalse(spatial.isProcessingEnabled)
+        // Platform-spatialized routing was removed with the native HRTF path.
+        // Both stereo routes now use MUSE's own DSP; only mono bypasses it.
+        spatial.outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+        assertTrue(spatial.isProcessingEnabled)
         spatial.outputMode = SpatialAudioProcessor.OutputMode.HEADPHONES
         assertTrue(spatial.isProcessingEnabled)
     }
