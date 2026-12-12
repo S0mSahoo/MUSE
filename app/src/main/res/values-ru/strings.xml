@@ -1639,4 +1639,5 @@
     <string name="haptic_feedback_subtitle">Вибрация при навигации и взаимодействии с MUSE.</string>
     <string name="canvas_gradient_blur">Градиентное размытие Canvas</string>
     <string name="canvas_gradient_blur_subtitle">Смягчает нижнюю часть живого Canvas и плавно объединяет её с фоном плеера (Android 12 или новее)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Недоступно при эксклюзивном bit-perfect выводе через USB DAC. Отключите bit-perfect вывод, чтобы использовать AutoMix.</string>
 </resources>
