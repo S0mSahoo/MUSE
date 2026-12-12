@@ -1,6 +1,5 @@
 package com.music.muse.ui.player
 
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
@@ -23,7 +22,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val SONG_INFO_SLIDE_MS = 280
-private const val SONG_INFO_AUTO_TRANSITION_MS = 240
 private const val SONG_INFO_CONFIRM_MS = 1_000L
 
 /** Queue occurrences, not just recordings: the same recording can appear twice. */
@@ -43,9 +41,6 @@ internal fun songInfoNeighbour(queue: List<Song>, index: Int, next: Boolean, ava
 internal class SongInfoLayer(val song: Song, x: Float) {
     // In viewport widths, so resizing does not strand the destination off-centre.
     var x by mutableFloatStateOf(x)
-    // Fractions of the viewport height, applied in the draw layer only.
-    var verticalOffset by mutableFloatStateOf(0f)
-    var alpha by mutableFloatStateOf(1f)
 }
 
 /** One owner for direct dragging, settlement, and the metadata handoff. */
@@ -53,7 +48,6 @@ internal class SongInfoTransition(private val scope: CoroutineScope) {
     private var job: Job? = null
     private var source by mutableStateOf<Song?>(null)
     private var target by mutableStateOf<Song?>(null)
-    private var observedSong: Song? = null
     private var settled = false
     private var actionDispatched = false
     private var pendingSwipe = false
@@ -67,84 +61,20 @@ internal class SongInfoTransition(private val scope: CoroutineScope) {
 
     fun visibleLayers(song: Song): List<SongInfoLayer> {
         val identity = song.infoKey()
-        return if (
-            layers.isNotEmpty() &&
-            (source?.infoKey() == identity || target?.infoKey() == identity)
-        ) {
+        return if (source?.infoKey() == identity || (actionDispatched && target?.infoKey() == identity)) {
             layers
         } else {
             listOf(SongInfoLayer(song, 0f))
         }
     }
 
-    /**
-     * Automatic track changes keep the outgoing metadata alive for a short
-     * crossfade. A committed swipe still owns its directional slide and is
-     * never replaced by this passive transition.
-     */
+    /** An unrelated/automatic item change must render immediately, without a slide. */
     fun observe(song: Song) {
-        val previouslyObserved = observedSong
-        observedSong = song
-        val origin = source
-        if (origin == null) {
-            if (previouslyObserved != null && previouslyObserved.infoKey() != song.infoKey()) {
-                animateAutomaticChange(previouslyObserved, song)
-            }
-            return
-        }
-        val identity = song.infoKey()
-        if (identity == origin.infoKey()) return
-
-        if (target?.infoKey() == identity && layers.any { it.song.infoKey() == identity }) {
-            if (settled && actionDispatched) clear()
-            return
-        }
-
-        if (pendingSwipe || actionDispatched || layers.size > 1 || drag != 0f) {
+        val origin = source ?: return
+        if (song.infoKey() != origin.infoKey() && (!actionDispatched || song.infoKey() != target?.infoKey())) {
             clear()
-            return
-        }
-
-        animateAutomaticChange(origin, song)
-    }
-
-    private fun animateAutomaticChange(origin: Song, incomingSong: Song) {
-        job?.cancel()
-        source = origin
-        target = incomingSong
-        settled = false
-        actionDispatched = false
-        pendingSwipe = false
-
-        val outgoing = layers.firstOrNull { it.song.infoKey() == origin.infoKey() }
-            ?: SongInfoLayer(origin, 0f)
-        outgoing.x = 0f
-        outgoing.verticalOffset = 0f
-        outgoing.alpha = 1f
-
-        val incoming = SongInfoLayer(incomingSong, 0f).apply {
-            verticalOffset = 0.14f
-            alpha = 0f
-        }
-        layers = listOf(outgoing, incoming)
-
-        job = scope.launch {
-            animate(
-                initialValue = 0f,
-                targetValue = 1f,
-                animationSpec = tween(
-                    durationMillis = SONG_INFO_AUTO_TRANSITION_MS,
-                    easing = FastOutSlowInEasing,
-                ),
-            ) { progress, _ ->
-                outgoing.alpha = 1f - progress
-                outgoing.verticalOffset = -0.08f * progress
-                incoming.alpha = progress
-                incoming.verticalOffset = 0.14f * (1f - progress)
-            }
-            if (source?.infoKey() == origin.infoKey() && target?.infoKey() == incomingSong.infoKey()) {
-                clear()
-            }
+        } else if (settled && song.infoKey() == target?.infoKey()) {
+            clear()
         }
     }
 
@@ -252,7 +182,6 @@ internal class SongInfoTransition(private val scope: CoroutineScope) {
         previous = null
         layers = emptyList()
         dragStarts = emptyList()
-        drag = 0f
     }
 }
 
@@ -271,13 +200,7 @@ internal fun SlidingSongInfo(
     Box(modifier.onSizeChanged { transition.width = it.width.toFloat() }.clipToBounds()) {
         for (layer in transition.visibleLayers(song)) {
             key(layer.song.infoKey()) {
-                Box(
-                    Modifier.fillMaxWidth().graphicsLayer {
-                        translationX = layer.x * size.width
-                        translationY = layer.verticalOffset * size.height
-                        alpha = layer.alpha
-                    },
-                ) {
+                Box(Modifier.fillMaxWidth().graphicsLayer { translationX = layer.x * size.width }) {
                     content(if (layer.song.infoKey() == song.infoKey()) song else layer.song)
                 }
             }
