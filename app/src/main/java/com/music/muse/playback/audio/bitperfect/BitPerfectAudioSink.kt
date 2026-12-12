@@ -147,6 +147,9 @@ internal class BitPerfectAudioSink(
     /** A transport failure raised where Media3 allows no exception, rethrown at the next buffer. */
     private var pendingFailure: BitPerfectTransportException? = null
 
+    /** A failed flush must not be retried during the routing sink's fallback reset. */
+    private var flushFailed = false
+
     /** Whether this exact stream could be opened now; asks nothing of the device beyond a query. */
     fun canAccept(format: Format): Boolean {
         if (format.sampleMimeType != MimeTypes.AUDIO_RAW) return false
@@ -372,14 +375,35 @@ internal class BitPerfectAudioSink(
     }
 
     override fun flush() {
-        runCatching { transport?.flush() }
+        if (!flushFailed) {
+            try {
+                transport?.flush()
+            } catch (error: BitPerfectTransportException) {
+                // Media3 cannot receive a checked write failure from flush(). Hold it
+                // for the next buffer so BitPerfectRoutingSink can switch to normal
+                // output instead of silently accepting audio after an unconfirmed
+                // native queue reset.
+                flushFailed = true
+                pendingFailure = error
+                Log.w(TAG, "Bit-perfect flush failed; the next buffer will trigger fallback", error)
+            }
+        }
         transportStarted = false
         resetCounters()
     }
 
     override fun reset() {
-        flush()
-        closeTransport()
+        if (flushFailed) {
+            // The failed flush is already known. Do not issue another native
+            // flush while the routing sink is trying to recover from it.
+            pendingFailure = null
+            closeTransport()
+            flushFailed = false
+            resetCounters()
+        } else {
+            flush()
+            closeTransport()
+        }
     }
 
     override fun release() {
