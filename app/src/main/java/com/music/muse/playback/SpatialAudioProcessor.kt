@@ -26,6 +26,12 @@ class SpatialAudioProcessor {
     @Volatile var isDolbyAtmos: Boolean = false
     @Volatile var outputMode: OutputMode = OutputMode.HEADPHONES
 
+    /** True only when this route will actually be modified by this processor. */
+    val isProcessingEnabled: Boolean
+        get() = enabled && channelCount == 2 &&
+            outputMode != OutputMode.MONO_SPEAKER &&
+            outputMode != OutputMode.PLATFORM_SPATIALIZED
+
     private var sampleRate = 0
     private var channelCount = 0
     private var delayLeft = FloatArray(0)

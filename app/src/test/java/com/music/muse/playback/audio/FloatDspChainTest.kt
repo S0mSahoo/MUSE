@@ -272,6 +272,19 @@ class FloatDspChainTest {
     }
 
     @Test
+    fun `spatial bypass routes do not engage the chain limiter`() {
+        val spatial = SpatialAudioProcessor()
+        spatial.configure(sampleRate, 2)
+        spatial.enabled = true
+        spatial.outputMode = SpatialAudioProcessor.OutputMode.MONO_SPEAKER
+        assertFalse(spatial.isProcessingEnabled)
+        spatial.outputMode = SpatialAudioProcessor.OutputMode.PLATFORM_SPATIALIZED
+        assertFalse(spatial.isProcessingEnabled)
+        spatial.outputMode = SpatialAudioProcessor.OutputMode.HEADPHONES
+        assertTrue(spatial.isProcessingEnabled)
+    }
+
+    @Test
     fun `spatial low pass cutoff is sample rate independent`() {
         val c441 = SpatialAudioProcessor.lowPassCoefficientFor(44100)
         val c960 = SpatialAudioProcessor.lowPassCoefficientFor(96000)

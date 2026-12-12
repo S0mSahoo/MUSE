@@ -64,7 +64,7 @@ class DspChain(
                     val count = processCounter
                     val frames = block.frameCount
                     val sr = currentSampleRate
-                    val spatialOn = spatial.enabled
+                    val spatialOn = spatial.isProcessingEnabled
                     val eqOn = equalizer.isEnabled
                     val transitionOn = transition.isFiltering
                     Log.d(
@@ -86,7 +86,7 @@ class DspChain(
         // past full scale; keep the end-of-chain limiter engaged for them too.
         loudness.holdLimiter = dspNeedsLimiter(
             equalizerShaping = equalizer.isShaping,
-            spatialEnabled = spatial.enabled,
+            spatialEnabled = spatial.isProcessingEnabled,
             transitionFiltering = transition.isFiltering,
             echoEngaged = transition.isEchoing,
         )
