@@ -8,7 +8,9 @@ import android.graphics.Shader
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -21,7 +23,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.BlurredEdgeTreatment
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.BlurredEdgeTreatment
 import androidx.compose.ui.unit.dp
@@ -114,27 +122,38 @@ internal fun BeatSyncFluidArtworkLayer(
         }
     }
 
-    Canvas(
-        modifier
-            .fillMaxSize()
-            // The reference renders a small fluid field and heavily blurs it so
-            // only artwork colour and movement remain behind the controls.
-            .blur(39.7.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
-    ) {
-        // Reading this token invalidates only this drawing layer at ~30 Hz.
-        @Suppress("UNUSED_VARIABLE")
-        val frame = frameToken
-        drawIntoCanvas { canvas ->
-            renderer.draw(
-                canvas = canvas.nativeCanvas,
-                width = size.width,
-                height = size.height,
-                bitmap = artwork,
-                previousBitmap = previousArtwork,
-                morph = artworkMorph.coerceIn(0f, 1f),
-                rhythm = rhythm.coerceIn(0f, 1f),
-                seconds = animationClock,
-            )
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val density = LocalDensity.current
+        val targetWidthPx = with(density) { maxWidth.toPx() }
+        val targetHeightPx = with(density) { maxHeight.toPx() }
+        // Render at roughly 100dp wide, preserving the player's aspect ratio.
+        // Blur the small layer before scaling it to the screen, as in LastWave.
+        val lowResolutionHeight = 100.dp * (maxHeight / maxWidth).coerceAtLeast(1f)
+        Canvas(
+            Modifier
+                .size(width = 100.dp, height = lowResolutionHeight)
+                .align(Alignment.Center)
+                .graphicsLayer {
+                    scaleX = targetWidthPx / size.width.coerceAtLeast(1f)
+                    scaleY = targetHeightPx / size.height.coerceAtLeast(1f)
+                }
+                .blur(39.7.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
+        ) {
+            // Reading this token invalidates only this drawing layer at ~30 Hz.
+            @Suppress("UNUSED_VARIABLE")
+            val frame = frameToken
+            drawIntoCanvas { canvas ->
+                renderer.draw(
+                    canvas = canvas.nativeCanvas,
+                    width = size.width,
+                    height = size.height,
+                    bitmap = artwork,
+                    previousBitmap = previousArtwork,
+                    morph = artworkMorph.coerceIn(0f, 1f),
+                    rhythm = rhythm.coerceIn(0f, 1f),
+                    seconds = animationClock,
+                )
+            }
         }
     }
 }
