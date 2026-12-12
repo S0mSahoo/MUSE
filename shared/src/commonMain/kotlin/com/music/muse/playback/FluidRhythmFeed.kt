@@ -15,17 +15,19 @@ data class FluidRhythmSample(
     val low: Float,
     val mid: Float,
     val sampledAtNanos: Long,
+    val leadTimeMs: Long,
 )
 
 object FluidRhythmFeed {
     private val mutableState = MutableStateFlow<FluidRhythmSample?>(null)
     val state: StateFlow<FluidRhythmSample?> = mutableState.asStateFlow()
 
-    fun publish(low: Float, mid: Float, sampledAtNanos: Long) {
+    fun publish(low: Float, mid: Float, sampledAtNanos: Long, leadTimeMs: Long) {
         mutableState.value = FluidRhythmSample(
             low = low.coerceIn(0f, 1f),
             mid = mid.coerceIn(0f, 1f),
             sampledAtNanos = sampledAtNanos,
+            leadTimeMs = leadTimeMs.coerceIn(0L, 5_000L),
         )
     }
 
