@@ -2067,6 +2067,24 @@ fun NowPlayingScreen(
         }
     }
 
+    // Shared by portrait and landscape: these backdrop decisions must live
+    // above the orientation branch so both layouts use the same prepared layers.
+        val legacyMeshBackdrop = !tabletArtworkBackdrop && !spotifyCanvasPresentation &&
+            playerTheme == PlayerTheme.LEGACY
+        val artworkMeshBackdrop = !tabletArtworkBackdrop &&
+            (playerTheme == PlayerTheme.DEFAULT || playerTheme == PlayerTheme.FLUID)
+        val fullArtworkBackdropAlpha by animateFloatAsState(
+            targetValue = if (
+                !legacyMeshBackdrop &&
+                (tabletArtworkBackdrop || blurAvailable) &&
+                (!spotifyCanvasPresentation || lyricsOpen || queueOpen) &&
+                (!artworkMeshBackdrop || lyricsOpen || queueOpen) &&
+                playerTheme != PlayerTheme.FLUID
+            ) 1f else 0f,
+            animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
+            label = "fullArtworkBackdropCrossfade",
+        )
+
     // Docking into the mini player — see [PlayerDock]. Both shapes of the
     // player take part: the portrait sleeve morphs into the cover (see the
     // sleeve), the landscape one is carried and scaled onto it (see
@@ -2792,21 +2810,6 @@ fun NowPlayingScreen(
                 // Default: the artwork's own mesh under the main player, with the
                 // blurred cover fading in over it for the lyrics and queue, which
                 // have no sleeve for a mesh to carry on from.
-                val legacyMeshBackdrop = !tabletArtworkBackdrop && !spotifyCanvasPresentation &&
-                    playerTheme == PlayerTheme.LEGACY
-                val artworkMeshBackdrop = !tabletArtworkBackdrop &&
-                    (playerTheme == PlayerTheme.DEFAULT || playerTheme == PlayerTheme.FLUID)
-                val fullArtworkBackdropAlpha by animateFloatAsState(
-                    targetValue = if (
-                        !legacyMeshBackdrop &&
-                        (tabletArtworkBackdrop || blurAvailable) &&
-                        (!spotifyCanvasPresentation || lyricsOpen || queueOpen) &&
-                        (!artworkMeshBackdrop || lyricsOpen || queueOpen) &&
-                        playerTheme != PlayerTheme.FLUID
-                    ) 1f else 0f,
-                    animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
-                    label = "fullArtworkBackdropCrossfade",
-                )
                 // One layer for all three, recorded for a shared lyrics card.
                 //
                 // And a source of the player's frost, under the sleeve and the
