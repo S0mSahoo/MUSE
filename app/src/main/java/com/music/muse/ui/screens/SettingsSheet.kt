@@ -3255,6 +3255,7 @@ internal fun <T> ChoiceGroup(
     onSelect: (T) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
+    val hapticFeedbackEnabled by AppSettings.hapticFeedbackEnabled.collectAsStateWithLifecycle()
     // Every page it is the body of leads with its large heading — see
     // [SettingsPageTitle], whose own bottom padding is all the room it needs.
     SettingsGroup(header = header, footer = footer, topSpacing = 0.dp) {
@@ -3271,7 +3272,9 @@ internal fun <T> ChoiceGroup(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(enabled = available) {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (hapticFeedbackEnabled) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
                         onSelect(option)
                     }
                     .alpha(if (available) 1f else 0.45f)
