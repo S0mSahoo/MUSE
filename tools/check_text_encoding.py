@@ -18,6 +18,9 @@ SUSPICIOUS = (
     "\u00e2\u20ac[\u0080-\u00bf\u0152\u0153\u2018-\u201e\u2020-\u2022\u2120-\u2122]",
     "\u00e2[\u0080-\u009f][\u0080-\u00bf]",  # UTF-8 punctuation decoded as Latin-1
     "\u00ef\u00bf\u00bd",    # replacement character encoded as mojibake
+    "\u00c4[\u0080-\u00ff\u2018-\u201f]",  # common Vietnamese/Windows-1252 corruption (e.g. đ)
+    "\u00e1[\u00ba\u00bb]",  # common mojibake prefixes in Vietnamese UTF-8 text
+    "\u00c6[\u0080-\u00ff]",  # common Vietnamese ươ/ư corruption
     "\ufffd",                      # Unicode replacement character
 )
 SIGNATURE_RE = re.compile("|".join(SUSPICIOUS))
