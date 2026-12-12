@@ -1,0 +1,10 @@
+**/.gradle
+**/build
+**/.git
+**/.idea
+app
+shared
+sharedUi
+build
+keystore.properties
+local.properties
