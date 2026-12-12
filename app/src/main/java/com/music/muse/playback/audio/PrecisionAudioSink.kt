@@ -12,16 +12,11 @@ import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
 import com.music.muse.BuildConfig
 import com.music.muse.playback.AudioOutputStatus
-import com.music.muse.playback.LiveAudioVisualFeed
 import com.music.muse.playback.FluidRhythmFeed
 import com.music.muse.playback.FluidRhythmAnalyzer
-import com.music.muse.data.settings.AppSettings
 import com.music.muse.playback.loopmix.LoopMixPort
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import kotlin.math.PI
-import kotlin.math.exp
-import kotlin.math.sqrt
 
 /**
  * Precision audio sink intercepting decoder PCM buffers before Media3's internal
@@ -103,11 +98,6 @@ class PrecisionAudioSink(
 
     private var processCounter: Long = 0L
 
-    // Passive three-band observer. It only reads the post-DSP Float32 block and
-    // never writes into it, so the audio handed to the delegate is unchanged.
-    private var visualLowState = 0.0
-    private var visualHighState = 0.0
-    private var visualLastPublishNanos = 0L
     private val fluidRhythmAnalyzer = FluidRhythmAnalyzer()
     private var fluidRhythmWasEnabled = false
     @Volatile private var playbackSpeed = 1f
@@ -430,7 +420,7 @@ class PrecisionAudioSink(
 
             // Process normalized Float32 samples through custom DSP chain
             dspChain.process(audioBlock)
-            publishLiveAudioBands(audioBlock, loopBlockUs)
+            analyzeFluidRhythm(audioBlock, loopBlockUs)
 
             // Encode processed samples to target PCM output buffer (Float32 or PCM16)
             outputByteBuffer.clear()
@@ -611,7 +601,7 @@ class PrecisionAudioSink(
             arm.renderer.render(loopNextFrame, audioBlock.samples, 0, frames)
             loopNextFrame += frames
             dspChain.process(audioBlock)
-            publishLiveAudioBands(audioBlock, loopNextUs)
+            analyzeFluidRhythm(audioBlock, loopNextUs)
             outputByteBuffer.clear()
             PcmBoundary.encode(sourceBlock = audioBlock, encoding = outEncoding, outputBuffer = outputByteBuffer)
             outputByteBuffer.flip()
@@ -668,7 +658,7 @@ class PrecisionAudioSink(
         audioBlock.samples.fill(0f, 0, frames * audioBlock.channelCount)
         // Include inserted transition silence in the read-only rhythm analysis,
         // so a previous swell releases instead of being held across a silent gap.
-        publishLiveAudioBands(audioBlock, trackBlockUs)
+        analyzeFluidRhythm(audioBlock, trackBlockUs)
         outputByteBuffer.clear()
         PcmBoundary.encode(sourceBlock = audioBlock, encoding = outEncoding, outputBuffer = outputByteBuffer)
         outputByteBuffer.flip()
@@ -781,39 +771,16 @@ class PrecisionAudioSink(
     }
 
     /**
-     * Observes audible post-DSP PCM for the waveform and optional fluid rhythm
-     * analyser. Both are read-only side paths: no sample is changed, buffered,
-     * or delayed, and the exclusive bit-perfect sink never reaches this method.
+     * Supplies audible post-DSP PCM to the Fluid artwork's optional rhythm
+     * animation. This read-only analysis never changes, buffers, or delays audio.
      */
-    private fun publishLiveAudioBands(block: AudioBlock, presentationTimeUs: Long) {
+    private fun analyzeFluidRhythm(block: AudioBlock, presentationTimeUs: Long) {
         if (!isAudible()) return
         val sampleRate = configuredSampleRate
         val frames = block.frameCount
         val channels = block.channelCount
         if (sampleRate <= 0 || frames <= 0 || channels <= 0) return
 
-        val lowAlpha = 1.0 - exp(-2.0 * PI * 180.0 / sampleRate)
-        val highAlpha = 1.0 - exp(-2.0 * PI * 2_500.0 / sampleRate)
-        var lowEnergy = 0.0
-        var midEnergy = 0.0
-        var highEnergy = 0.0
-        val samples = block.samples
-        var index = 0
-        repeat(frames) {
-            var mono = 0.0
-            repeat(channels) { mono += samples[index++].toDouble() }
-            mono /= channels
-            visualLowState += lowAlpha * (mono - visualLowState)
-            visualHighState += highAlpha * (mono - visualHighState)
-            val low = visualLowState
-            val mid = visualHighState - visualLowState
-            val high = mono - visualHighState
-            lowEnergy += low * low
-            midEnergy += mid * mid
-            highEnergy += high * high
-        }
-
-        val now = System.nanoTime()
         if (FluidRhythmFeed.isEnabled) {
             fluidRhythmWasEnabled = true
             val delegatePositionUs = super.getCurrentPositionUs(false)
@@ -830,29 +797,12 @@ class PrecisionAudioSink(
                 presentationTimeUs = presentationTimeUs,
                 audiblePositionUs = audiblePositionUs,
                 playbackSpeed = playbackSpeed,
-                nowNanos = now,
+                nowNanos = System.nanoTime(),
             )
             FluidRhythmFeed.enqueue(rhythmEvents)
         } else if (fluidRhythmWasEnabled) {
             fluidRhythmWasEnabled = false
             fluidRhythmAnalyzer.reset()
-        }
-
-        if (now - visualLastPublishNanos < LIVE_VISUALIZER_PUBLISH_INTERVAL_NANOS) return
-        visualLastPublishNanos = now
-        val divisor = frames.toDouble()
-        val low = (sqrt(lowEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
-        val mid = (sqrt(midEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
-        val high = (sqrt(highEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
-        if (AppSettings.liveAudioVisualizer.value) {
-            LiveAudioVisualFeed.publish(
-                low = low,
-                mid = mid,
-                high = high,
-                sampledAtNanos = now,
-            )
-        } else {
-            LiveAudioVisualFeed.clear()
         }
     }
 
@@ -1045,9 +995,6 @@ class PrecisionAudioSink(
     }
 
     companion object {
-        private const val LIVE_VISUALIZER_PUBLISH_INTERVAL_NANOS = 50_000_000L
-        private const val LIVE_VISUALIZER_GAIN = 3.2
-
         private const val TAG = "PrecisionAudioSink"
         const val DEFAULT_CAPACITY_FRAMES: Int = 4096
 
