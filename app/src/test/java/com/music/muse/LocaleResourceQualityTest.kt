@@ -25,7 +25,7 @@ class LocaleResourceQualityTest {
     private val composeRes = File(projectRoot, "sharedUi/src/commonMain/composeResources")
 
     private val placeholderPattern =
-        Regex("%(\\d+\\$)?[-#+ 0,(<]*\\d*(?:\\.\\d+)?[a-zA-Z]")
+        Regex("%(\\d+\\$)?[-#+0,(<]*\\d*(?:\\.\\d+)?[a-zA-Z]")
 
     private fun parse(file: File) = DocumentBuilderFactory.newInstance().apply {
         setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
@@ -49,7 +49,11 @@ class LocaleResourceQualityTest {
     }
 
     private fun placeholderSignature(value: String): List<String> =
-        placeholderPattern.findAll(value).map { it.value }.sorted().toList()
+        // A plural resource can repeat the same argument in different quantity
+        // forms; compare the argument types, not how many plural forms a locale has.
+        // Excluding the space flag also avoids reading ordinary text such as
+        // "100% of" as a printf conversion.
+        placeholderPattern.findAll(value).map { it.value }.distinct().sorted().toList()
 
     @Test
     fun localizedResourcesPreserveBaseFormatArguments() {
