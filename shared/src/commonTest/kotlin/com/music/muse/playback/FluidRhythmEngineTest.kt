@@ -66,13 +66,13 @@ class FluidRhythmEngineTest {
             sampleRateHz = rate,
             presentationTimeUs = 1_000_000L,
             audiblePositionUs = 0L,
-            playbackSpeed = 1f,
+            playbackSpeed = 2f,
             nowNanos = 5_000_000_000L,
         )
         val kick = events.firstOrNull { it.isKick } ?: error("Expected a detected bass kick")
         assertTrue(kick.isSharpTransient)
         assertTrue(kick.dueAtNanos >= 5_000_000_000L)
-        assertTrue(kick.dueAtNanos <= 6_100_000_000L)
+        assertTrue(kick.dueAtNanos <= 5_600_000_000L)
     }
 
     @Test
@@ -81,7 +81,7 @@ class FluidRhythmEngineTest {
         val rate = 48_000
         val frames = 4_800
         val samples = FloatArray(frames) { index ->
-            (0.8 * kotlin.math.sin(2.0 * Math.PI * 60.0 * index / rate)).toFloat()
+            (0.8 * kotlin.math.sin(2.0 * kotlin.math.PI * 60.0 * index / rate)).toFloat()
         }
         val events = analyzer.analyze(
             samples = samples,
