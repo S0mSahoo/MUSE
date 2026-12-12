@@ -1556,4 +1556,6 @@
     <string name="replay_year_summary_minutes">收聽分鐘數</string>
     <string name="replay_year_mute">將故事靜音</string>
     <string name="replay_year_unmute">取消故事靜音</string>
+    <string name="haptic_feedback">觸覺回饋</string>
+    <string name="haptic_feedback_subtitle">在 MUSE 中導覽及互動時震動。</string>
 </resources>

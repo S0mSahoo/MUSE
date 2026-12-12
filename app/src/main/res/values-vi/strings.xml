@@ -1502,4 +1502,6 @@
     <string name="beat_sync_canvas_subtitle">Thêm nhịp đập nhẹ cho ảnh bìa động trong các chuyển tiếp Automix khớp nhịp</string>
     <string name="live_audio_visualizer">Trình trực quan hóa âm thanh trực tiếp</string>
     <string name="live_audio_visualizer_subtitle">Phản hồi PCM trực tiếp trên các đầu ra tiêu chuẩn được hỗ trợ; tự động mờ dần khi không thể theo dõi đường đầu ra.</string>
+    <string name="haptic_feedback">Phản hồi xúc giác</string>
+    <string name="haptic_feedback_subtitle">Rung khi điều hướng và tương tác trong MUSE.</string>
 </resources>
