@@ -1496,4 +1496,10 @@
     <string name="replay_year_summary_minutes">Số phút đã nghe</string>
     <string name="replay_year_mute">Tắt tiếng câu chuyện</string>
     <string name="replay_year_unmute">Bật tiếng câu chuyện</string>
+    <string name="player_theme_fluid">BeatSync mượt mà</string>
+    <string name="player_theme_fluid_subtitle">Ảnh bìa chuyển động theo âm trầm và nhịp trung trực tiếp; yêu cầu Android 13 trở lên</string>
+    <string name="beat_sync_canvas">Canvas đồng bộ nhịp</string>
+    <string name="beat_sync_canvas_subtitle">Thêm nhịp đập nhẹ cho ảnh bìa động trong các chuyển tiếp Automix khớp nhịp</string>
+    <string name="live_audio_visualizer">Trình trực quan hóa âm thanh trực tiếp</string>
+    <string name="live_audio_visualizer_subtitle">Phản hồi PCM trực tiếp trên các đầu ra tiêu chuẩn được hỗ trợ; tự động mờ dần khi không thể theo dõi đường đầu ra.</string>
 </resources>
