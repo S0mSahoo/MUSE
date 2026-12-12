@@ -440,6 +440,8 @@
     <string name="animated_cover_art_subtitle">Plays the looping video some releases ship instead of a still sleeve</string>
     <string name="beat_sync_canvas">Beat-sync Canvas</string>
     <string name="beat_sync_canvas_subtitle">Adds a subtle pulse to animated artwork during beat-matched Automix transitions</string>
+    <string name="live_audio_visualizer">Live audio visualizer</string>
+    <string name="live_audio_visualizer_subtitle">Shows a subtle three-band visual that responds to the playing audio; unavailable on bit-perfect output</string>
     <string name="dont_repeat_songs_subtitle">AutoPlay won’t suggest a song already played or suggested this session</string>
     <string name="download_quality_subtitle">%1$s per track, whatever the connection</string>
     <string name="filter_non_music_audio">Filter non-music audio</string>
