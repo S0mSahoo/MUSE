@@ -37,6 +37,7 @@ class BitPerfectAudioSinkTest {
         var stopped = false
         var released = false
         var failOnWrite = false
+        var failOnFlush = false
 
         /**
          * Accept this many bytes, then fail in the same call: a device that
@@ -62,7 +63,10 @@ class BitPerfectAudioSinkTest {
 
         override fun play() { playing = true }
         override fun pause() { playing = false }
-        override fun flush() { written = 0; played = 0; bytes.reset() }
+        override fun flush() {
+            if (failOnFlush) throw BitPerfectTransportException("flush_timeout")
+            written = 0; played = 0; bytes.reset()
+        }
         override fun stop() { stopped = true }
         override fun playedFrames() = played
         override fun release() { released = true }
@@ -258,6 +262,30 @@ class BitPerfectAudioSinkTest {
         sink.handleBuffer(pcm16(441), 30_000_000, 1)
         assertEquals(1, outputs.opened.size)
         assertEquals(30_000_000, sink.getCurrentPositionUs(false))
+    }
+
+    @Test
+    fun failedFlushIsReportedOnTheNextBufferAndResetDoesNotRetryIt() {
+        val outputs = FakeOutputs()
+        val sink = BitPerfectAudioSink(outputs)
+        sink.play()
+        sink.configure(config(format()))
+        sink.handleBuffer(pcm16(441), 0, 1)
+        val transport = outputs.opened.single()
+        transport.failOnFlush = true
+
+        // AudioSink.flush cannot report a WriteException synchronously.
+        sink.flush()
+        try {
+            sink.handleBuffer(pcm16(441), 30_000_000, 1)
+            fail("expected the failed flush to be surfaced")
+        } catch (error: AudioSink.WriteException) {
+            assertTrue(error.isRecoverable)
+        }
+
+        sink.reset()
+        assertTrue("fallback reset closes the failed transport", transport.released)
+        assertEquals("the failed native flush is not retried", 1, outputs.releases)
     }
 
     @Test
