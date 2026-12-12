@@ -7753,12 +7753,7 @@ class PlaybackService : MediaLibraryService() {
         val bluetoothForm = activeDevice?.let { device ->
             AudioRouting.outputs(manager).firstOrNull { it.id == device.id }?.form
         }
-        val spatialMode = if (platformCanSpatializeStereo(manager)) {
-            // Do not run MUSE HRTF over a stereo signal the platform will
-            // spatialize itself. This is especially important for compatible
-            // head-tracked routes and prevents stacked spatial processing.
-            SpatialAudioProcessor.OutputMode.PLATFORM_SPATIALIZED
-        } else when (routeKind) {
+        val spatialMode = when (routeKind) {
             AudioRouting.Kind.PHONE -> SpatialAudioProcessor.OutputMode.MONO_SPEAKER
             AudioRouting.Kind.WIRED -> when (activeDevice?.type) {
                 AudioDeviceInfo.TYPE_LINE_ANALOG, AudioDeviceInfo.TYPE_AUX_LINE ->
@@ -8021,30 +8016,6 @@ class PlaybackService : MediaLibraryService() {
     private fun resolveActiveRouteKind(device: AudioDeviceInfo?): AudioRouting.Kind {
         if (device == null) return AudioRouting.Kind.PHONE
         return AudioRouting.kindOf(device.type) ?: AudioRouting.Kind.PHONE
-    }
-
-    @Suppress("NewApi")
-    private fun platformCanSpatializeStereo(manager: AudioManager): Boolean {
-        if (android.os.Build.VERSION.SDK_INT < 32) return false
-        return runCatching {
-            val spatializer = manager.spatializer
-            if (!spatializer.isAvailable || !spatializer.isEnabled) {
-                false
-            } else {
-                val attributes = android.media.AudioAttributes.Builder()
-                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
-                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setSpatializationBehavior(android.media.AudioAttributes.SPATIALIZATION_BEHAVIOR_AUTO)
-                    .build()
-                val sampleRate = currentAudioInputFormat?.sampleRate?.takeIf { it > 0 } ?: 48_000
-                val format = AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-                    .setSampleRate(sampleRate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-                    .build()
-                spatializer.canBeSpatialized(attributes, format)
-            }
-        }.getOrDefault(false)
     }
 
     private fun shouldEnableFloatOutput(): Boolean {

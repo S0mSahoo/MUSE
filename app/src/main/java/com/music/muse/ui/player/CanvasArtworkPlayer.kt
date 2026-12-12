@@ -948,6 +948,18 @@ private class FadingBottomFrame(context: Context) : FrameLayout(context) {
     private var stillFraction = 0f
     private var stillShader: LinearGradient? = null
     private var outgoingEffectApplied = false
+    private var appliedRevealEffect: RenderEffect? = null
+
+    private fun applyRevealEffect(view: TextureView, effect: RenderEffect) {
+        if (appliedRevealEffect !== effect) {
+            view.setRenderEffect(effect)
+            appliedRevealEffect = effect
+        } else {
+            // Uniforms changed on the cached RuntimeShader. Invalidate the
+            // TextureView without replacing its RenderNode effect every frame.
+            view.invalidate()
+        }
+    }
 
     @RequiresApi(Build.VERSION_CODES.S)
     fun updateBottomFade(fraction: Float, bounds: IntSize, endPx: Float?) {
@@ -999,9 +1011,10 @@ private class FadingBottomFrame(context: Context) : FrameLayout(context) {
             ) return true
             return runCatching {
                 val mask = outgoingMask ?: OutgoingStillRevealMask().also { outgoingMask = it }
-                view.setRenderEffect(
-                    mask.effect(stillBounds.width.toFloat(), stillBounds.height.toFloat(), progress, generation, bottomShader, feather),
+                val effect = mask.effect(
+                    stillBounds.width.toFloat(), stillBounds.height.toFloat(), progress, generation, bottomShader, feather,
                 )
+                applyRevealEffect(view, effect)
                 outgoingEffectApplied = true
                 revealProgress = progress
                 revealBounds = bounds
@@ -1024,7 +1037,8 @@ private class FadingBottomFrame(context: Context) : FrameLayout(context) {
             val mask = reveal ?: LiveAutoMixMask().also { reveal = it }
             // Bind to the RenderNode that records drawTextureLayer, preserving its
             // existing bottom gradient without an intermediate image filter.
-            view.setRenderEffect(mask.effect(bounds.width.toFloat(), bounds.height.toFloat(), progress, generation, bottomShader))
+            val effect = mask.effect(bounds.width.toFloat(), bounds.height.toFloat(), progress, generation, bottomShader)
+            applyRevealEffect(view, effect)
             outgoingEffectApplied = false
             revealProgress = progress
             revealBounds = bounds
@@ -1041,6 +1055,7 @@ private class FadingBottomFrame(context: Context) : FrameLayout(context) {
     private fun restoreBottomEffect(view: TextureView, fadeChanged: Boolean) {
         if (revealProgress == 0f && !fadeChanged) return
         view.setRenderEffect(bottomEffect)
+        appliedRevealEffect = null
         revealProgress = 0f
         outgoingEffectApplied = false
     }

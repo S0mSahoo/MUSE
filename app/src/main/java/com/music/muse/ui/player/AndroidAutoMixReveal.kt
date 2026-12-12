@@ -208,6 +208,8 @@ internal class LiveAutoMixMask {
     private var appliedBottomFade: Shader? = null
     private var appliedWidth = 0f
     private var appliedHeight = 0f
+    private var appliedProgress = -1f
+    private var cachedEffect: PlatformRenderEffect? = null
 
     fun effect(width: Float, height: Float, progress: Float, generation: Long, bottomFade: Shader?): PlatformRenderEffect {
         if (patternGeneration != generation) {
@@ -224,8 +226,14 @@ internal class LiveAutoMixMask {
             appliedWidth = width
             appliedHeight = height
         }
-        shader.setFloatUniform("progress", progress)
-        return PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
+        if (appliedProgress != progress) {
+            shader.setFloatUniform("progress", progress)
+            appliedProgress = progress
+        }
+        // Keep the RenderEffect/RenderNode binding stable. Recreating this wrapper
+        // for every audio-clock sample was forcing a layer rebuild mid-transition.
+        return cachedEffect ?: PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
+            .also { cachedEffect = it }
     }
 }
 
@@ -253,6 +261,8 @@ internal class OutgoingStillRevealMask {
     private var appliedGeneration: Long? = null
     private var appliedBottom: Shader? = null
     private var appliedStill: Shader? = null
+    private var appliedProgress = -1f
+    private var cachedEffect: PlatformRenderEffect? = null
 
     fun effect(
         width: Float,
@@ -276,7 +286,11 @@ internal class OutgoingStillRevealMask {
             shader.setFloatUniform("bounds", width, height)
             appliedStill = still
         }
-        shader.setFloatUniform("progress", progress)
-        return PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
+        if (appliedProgress != progress) {
+            shader.setFloatUniform("progress", progress)
+            appliedProgress = progress
+        }
+        return cachedEffect ?: PlatformRenderEffect.createRuntimeShaderEffect(shader, "content")
+            .also { cachedEffect = it }
     }
 }
