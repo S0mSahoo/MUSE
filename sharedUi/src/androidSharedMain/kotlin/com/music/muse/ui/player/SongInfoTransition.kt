@@ -53,6 +53,7 @@ internal class SongInfoTransition(private val scope: CoroutineScope) {
     private var job: Job? = null
     private var source by mutableStateOf<Song?>(null)
     private var target by mutableStateOf<Song?>(null)
+    private var observedSong: Song? = null
     private var settled = false
     private var actionDispatched = false
     private var pendingSwipe = false
@@ -82,7 +83,15 @@ internal class SongInfoTransition(private val scope: CoroutineScope) {
      * never replaced by this passive transition.
      */
     fun observe(song: Song) {
-        val origin = source ?: return
+        val previouslyObserved = observedSong
+        observedSong = song
+        val origin = source
+        if (origin == null) {
+            if (previouslyObserved != null && previouslyObserved.infoKey() != song.infoKey()) {
+                animateAutomaticChange(previouslyObserved, song)
+            }
+            return
+        }
         val identity = song.infoKey()
         if (identity == origin.infoKey()) return
 
