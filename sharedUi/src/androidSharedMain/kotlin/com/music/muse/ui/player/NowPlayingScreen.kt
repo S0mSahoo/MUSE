@@ -4783,9 +4783,23 @@ private fun LiveAudioVisualizerCanvas(bands: LiveAudioBands?) {
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
     val tertiary = MaterialTheme.colorScheme.tertiary
+    var freshnessNow by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(bands?.sampledAtNanos) {
+        if (bands == null) {
+            freshnessNow = 0L
+            return@LaunchedEffect
+        }
+        // Keep invalidating briefly after the last PCM sample so the artwork
+        // fades away on pause, buffering, route changes, and bit-perfect output.
+        repeat(8) {
+            delay(60L)
+            freshnessNow = System.nanoTime()
+        }
+    }
     Canvas(Modifier.fillMaxSize()) {
         val sample = bands ?: return@Canvas
-        val ageNanos = (System.nanoTime() - sample.sampledAtNanos).coerceAtLeast(0L)
+        val ageNanos = ((freshnessNow.takeIf { it > 0L } ?: System.nanoTime()) - sample.sampledAtNanos)
+            .coerceAtLeast(0L)
         val freshness = (1f - ageNanos / 420_000_000f).coerceIn(0f, 1f)
         if (freshness <= 0f || size.width <= 0f || size.height <= 0f) return@Canvas
 
