@@ -1,5 +1,6 @@
 package com.music.muse.ui.player
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -10,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.Dispatchers
@@ -111,7 +113,9 @@ private suspend fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius
     val horizontal = blurAxis(reduced, targetWidth, targetHeight, radius, horizontal = true)
     val blurred = blurAxis(horizontal, targetWidth, targetHeight, radius, horizontal = false)
     context.ensureActive()
-    return ImageBitmap(targetWidth, targetHeight).apply { writePixels(blurred) }
+    return Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888).apply {
+        setPixels(blurred, 0, targetWidth, 0, 0, targetWidth, targetHeight)
+    }.asImageBitmap()
 }
 
 /**
