@@ -111,6 +111,8 @@ private suspend fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius
     }
 
     val horizontal = blurAxis(reduced, targetWidth, targetHeight, radius, horizontal = true)
+    // Avoid allocating the vertical-pass output if a newer Canvas frame has arrived.
+    context.ensureActive()
     val blurred = blurAxis(horizontal, targetWidth, targetHeight, radius, horizontal = false)
     context.ensureActive()
     return Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888).apply {
