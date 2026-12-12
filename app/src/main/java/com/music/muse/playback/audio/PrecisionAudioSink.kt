@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.audio.AudioSink
@@ -12,6 +13,8 @@ import androidx.media3.exoplayer.audio.ForwardingAudioSink
 import com.music.muse.BuildConfig
 import com.music.muse.playback.AudioOutputStatus
 import com.music.muse.playback.LiveAudioVisualFeed
+import com.music.muse.playback.FluidRhythmFeed
+import com.music.muse.playback.FluidRhythmAnalyzer
 import com.music.muse.data.settings.AppSettings
 import com.music.muse.playback.loopmix.LoopMixPort
 import java.nio.ByteBuffer
@@ -105,6 +108,9 @@ class PrecisionAudioSink(
     private var visualLowState = 0.0
     private var visualHighState = 0.0
     private var visualLastPublishNanos = 0L
+    private val fluidRhythmAnalyzer = FluidRhythmAnalyzer()
+    private var fluidRhythmWasEnabled = false
+    @Volatile private var playbackSpeed = 1f
 
     /** Sample rate of the configured format, for timestamping split sub-blocks. */
     private var configuredSampleRate: Int = 0
@@ -176,6 +182,9 @@ class PrecisionAudioSink(
     private val loopScratch = FloatArray(AudioBlock.DEFAULT_CAPACITY_FRAMES * 2)
 
     override fun configure(audioSinkConfig: AudioSink.AudioSinkConfig) {
+        if (isAudible()) FluidRhythmFeed.clear()
+        fluidRhythmAnalyzer.reset()
+        fluidRhythmWasEnabled = false
         val format = audioSinkConfig.format
         activeFormat = format
 
@@ -421,7 +430,7 @@ class PrecisionAudioSink(
 
             // Process normalized Float32 samples through custom DSP chain
             dspChain.process(audioBlock)
-            publishLiveAudioBands(audioBlock)
+            publishLiveAudioBands(audioBlock, loopBlockUs)
 
             // Encode processed samples to target PCM output buffer (Float32 or PCM16)
             outputByteBuffer.clear()
@@ -602,7 +611,7 @@ class PrecisionAudioSink(
             arm.renderer.render(loopNextFrame, audioBlock.samples, 0, frames)
             loopNextFrame += frames
             dspChain.process(audioBlock)
-            publishLiveAudioBands(audioBlock)
+            publishLiveAudioBands(audioBlock, loopNextUs)
             outputByteBuffer.clear()
             PcmBoundary.encode(sourceBlock = audioBlock, encoding = outEncoding, outputBuffer = outputByteBuffer)
             outputByteBuffer.flip()
@@ -657,6 +666,9 @@ class PrecisionAudioSink(
         }
         audioBlock.reset(frames)
         audioBlock.samples.fill(0f, 0, frames * audioBlock.channelCount)
+        // Include inserted transition silence in the read-only rhythm analysis,
+        // so a previous swell releases instead of being held across a silent gap.
+        publishLiveAudioBands(audioBlock, trackBlockUs)
         outputByteBuffer.clear()
         PcmBoundary.encode(sourceBlock = audioBlock, encoding = outEncoding, outputBuffer = outputByteBuffer)
         outputByteBuffer.flip()
@@ -670,6 +682,9 @@ class PrecisionAudioSink(
     }
 
     override fun flush() {
+        if (isAudible()) FluidRhythmFeed.clear()
+        fluidRhythmAnalyzer.reset()
+        fluidRhythmWasEnabled = false
         processedEndUs = C.TIME_UNSET
         dspChain.transition.leadUs = 0L
         loopInterrupted()
@@ -688,6 +703,7 @@ class PrecisionAudioSink(
     }
 
     override fun reset() {
+        if (isAudible()) FluidRhythmFeed.clear()
         processedEndUs = C.TIME_UNSET
         dspChain.transition.leadUs = 0L
         loopInterrupted()
@@ -737,6 +753,9 @@ class PrecisionAudioSink(
     }
 
     override fun handleDiscontinuity() {
+        if (isAudible()) FluidRhythmFeed.clear()
+        fluidRhythmAnalyzer.reset()
+        fluidRhythmWasEnabled = false
         delegate.handleDiscontinuity()
     }
 
@@ -762,19 +781,12 @@ class PrecisionAudioSink(
     }
 
     /**
-     * Observes the audible, post-DSP PCM block for a lightweight live visualizer.
-     * A pair of one-pole low-pass filters split bass, midrange and treble energy.
-     * This is deliberately a read-only side path: no sample is changed, buffered,
+     * Observes audible post-DSP PCM for the waveform and optional fluid rhythm
+     * analyser. Both are read-only side paths: no sample is changed, buffered,
      * or delayed, and the exclusive bit-perfect sink never reaches this method.
      */
-    private fun publishLiveAudioBands(block: AudioBlock) {
-        if (!AppSettings.liveAudioVisualizer.value) {
-            if (visualLastPublishNanos != 0L) LiveAudioVisualFeed.clear()
-            visualLastPublishNanos = 0L
-            visualLowState = 0.0
-            visualHighState = 0.0
-            return
-        }
+    private fun publishLiveAudioBands(block: AudioBlock, presentationTimeUs: Long) {
+        if (!isAudible()) return
         val sampleRate = configuredSampleRate
         val frames = block.frameCount
         val channels = block.channelCount
@@ -802,17 +814,51 @@ class PrecisionAudioSink(
         }
 
         val now = System.nanoTime()
+        if (FluidRhythmFeed.isEnabled) {
+            fluidRhythmWasEnabled = true
+            val delegatePositionUs = super.getCurrentPositionUs(false)
+            val audiblePositionUs = if (delegatePositionUs == AudioSink.CURRENT_POSITION_NOT_SET) {
+                Long.MIN_VALUE
+            } else {
+                delegatePositionUs - delegateOffsetUs
+            }
+            val rhythmEvents = fluidRhythmAnalyzer.analyze(
+                samples = block.samples,
+                frameCount = frames,
+                channelCount = channels,
+                sampleRateHz = sampleRate,
+                presentationTimeUs = presentationTimeUs,
+                audiblePositionUs = audiblePositionUs,
+                playbackSpeed = playbackSpeed,
+                nowNanos = now,
+            )
+            FluidRhythmFeed.enqueue(rhythmEvents)
+        } else if (fluidRhythmWasEnabled) {
+            fluidRhythmWasEnabled = false
+            fluidRhythmAnalyzer.reset()
+        }
+
         if (now - visualLastPublishNanos < LIVE_VISUALIZER_PUBLISH_INTERVAL_NANOS) return
         visualLastPublishNanos = now
         val divisor = frames.toDouble()
-        // RMS-to-display gain is intentionally conservative; the Compose layer
-        // smooths the bands and clamps them again before drawing.
-        LiveAudioVisualFeed.publish(
-            low = (sqrt(lowEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
-            mid = (sqrt(midEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
-            high = (sqrt(highEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
-            sampledAtNanos = now,
-        )
+        val low = (sqrt(lowEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
+        val mid = (sqrt(midEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
+        val high = (sqrt(highEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
+        if (AppSettings.liveAudioVisualizer.value) {
+            LiveAudioVisualFeed.publish(
+                low = low,
+                mid = mid,
+                high = high,
+                sampledAtNanos = now,
+            )
+        } else {
+            LiveAudioVisualFeed.clear()
+        }
+    }
+
+    override fun setPlaybackParameters(playbackParameters: PlaybackParameters) {
+        super.setPlaybackParameters(playbackParameters)
+        playbackSpeed = super.getPlaybackParameters().speed.coerceIn(0.25f, 4f)
     }
 
     override fun supportsFormat(format: Format): Boolean =
