@@ -2826,6 +2826,8 @@ fun NowPlayingScreen(
                             frame = motionCanvasFrame,
                             modifier = Modifier.fillMaxSize(),
                         )
+                        // Keep controls legible over bright or rapidly changing clips.
+                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
                     }
                     LiveAudioVisualizerCanvas()
                 }
