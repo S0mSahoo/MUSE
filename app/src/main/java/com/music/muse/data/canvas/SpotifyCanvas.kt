@@ -7,6 +7,8 @@ import com.google.protobuf.CodedInputStream
 import com.google.protobuf.CodedOutputStream
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
@@ -61,7 +63,7 @@ object SpotifyCanvas {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val CANVAS_URL_REGEX = Regex("""https://[^"'\s\x00-\x1F]+\.cnvs\.mp4""")
 
-    private data class TrackHit(val uri: String, val title: String, val artist: String, val album: String?)
+    internal data class TrackHit(val uri: String, val title: String, val artist: String, val album: String?)
 
     private fun disabled(): Boolean = AppSettings.disableSpotifyCanvas.value
 
@@ -106,13 +108,9 @@ object SpotifyCanvas {
     }
 
     /**
-     * Doesn't re-check the hit's title and artist the way [searchViaRest]
-     * does: the fields a GraphQL response like this carries aren't published
-     * anywhere, so pulling `name`/`artists` back out the way the REST
-     * response's documented shape allows would be a guess. Spotify's own
-     * relevance ranking on a "title artist album" query is trusted instead,
-     * the same way [firstTrackUri] trusts an album's own track listing rather
-     * than re-checking it.
+     * Pathfinder's search result is only accepted when it carries a verifiable
+     * title and artist credit. Some web-player payload variants omit those
+     * fields; in that case the REST search is used instead of trusting rank 1.
      */
     private fun searchViaPathfinder(title: String, artist: String, album: String?, token: String): TrackHit? {
         if (disabled()) return null
@@ -158,26 +156,59 @@ object SpotifyCanvas {
             Log.w(TAG, "pathfinder search failed, http $code")
             return null
         }
-        val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull()
-        val firstItem = root?.get("data")?.jsonObject
-            ?.get("searchV2")?.jsonObject
-            ?.get("tracksV2")?.jsonObject
-            ?.get("items")?.jsonArray
-            ?.firstOrNull()
-            ?.jsonObject?.get("item")?.jsonObject
-            ?.get("data")?.jsonObject
-        if (firstItem == null) {
-            Log.w(TAG, "pathfinder response had no hit (http $code): ${body.take(200)}")
-            return null
+        return parsePathfinderSearch(body, title, artist).also {
+            if (it == null) Log.d(TAG, "pathfinder returned no independently verified match (http $code)")
         }
-        val uri = firstItem["uri"]?.jsonPrimitive?.contentOrNull
-            ?: firstItem["id"]?.jsonPrimitive?.contentOrNull?.let { "spotify:track:$it" }
-        if (uri == null) {
-            Log.w(TAG, "pathfinder hit had neither uri nor id")
-            return null
-        }
-        return TrackHit(uri, title, artist, album)
     }
+
+    /** Pure parser for the web player's track-search result; unknown shapes fail closed. */
+    internal fun parsePathfinderSearch(
+        body: String,
+        wantedTitle: String,
+        wantedArtist: String,
+    ): TrackHit? {
+        val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
+        val data = root["data"] as? JsonObject ?: return null
+        val search = data["searchV2"] as? JsonObject ?: return null
+        val tracks = search["tracksV2"] as? JsonObject ?: return null
+        val items = tracks["items"] as? JsonArray ?: return null
+
+        for (entry in items) {
+            val item = (entry as? JsonObject)?.get("item") as? JsonObject ?: continue
+            val track = item["data"] as? JsonObject ?: continue
+            val name = track.readText("name") ?: track.readText("title") ?: continue
+            val artists = track.readArtistNames()
+            if (!isMatch(name, artists, wantedTitle, wantedArtist)) continue
+
+            val uri = track.readText("uri")
+                ?: track.readText("id")?.let { "spotify:track:$it" }
+                ?: continue
+            if (!uri.startsWith("spotify:track:") || uri.removePrefix("spotify:track:").isBlank()) continue
+            val albumName = (track["albumOfTrack"] as? JsonObject)?.readText("name")
+                ?: (track["album"] as? JsonObject)?.readText("name")
+            return TrackHit(uri, name, artists.joinToString(", "), albumName)
+        }
+        return null
+    }
+
+    private fun JsonObject.readArtistNames(): List<String> {
+        val node = this["artists"]
+        val entries = when (node) {
+            is JsonArray -> node
+            is JsonObject -> node["items"] as? JsonArray
+            else -> null
+        } ?: return emptyList()
+        return entries.mapNotNull { entry ->
+            val artist = entry as? JsonObject ?: return@mapNotNull null
+            val profile = artist["profile"] as? JsonObject
+            profile?.readText("name")
+                ?: artist.readText("name")
+                ?: (artist["artist"] as? JsonObject)?.readText("name")
+        }
+    }
+
+    private fun JsonObject.readText(key: String): String? =
+        (this[key] as? JsonPrimitive)?.contentOrNull
 
     private fun searchViaRest(title: String, artist: String, album: String?, token: String): TrackHit? {
         if (disabled()) return null
@@ -301,7 +332,7 @@ object SpotifyCanvas {
         return headers
     }
 
-    private fun isMatch(gotName: String, gotArtists: List<String>, wantName: String, wantArtist: String): Boolean {
+    internal fun isMatch(gotName: String, gotArtists: List<String>, wantName: String, wantArtist: String): Boolean {
         if (gotName.normalizeForMatch() != wantName.normalizeForMatch()) return false
         val wanted = splitArtists(wantArtist)
         val credited = gotArtists.map { it.normalizeForMatch() }.filter { it.isNotBlank() }
@@ -317,9 +348,10 @@ object SpotifyCanvas {
     )
 
     /**
-     * The track's canvas, asked for the way the current web player does; the
-     * older `canvaz-cache` endpoint only when that query fails outright (not
-     * when it answers that there's no canvas — that answer is final).
+     * The track's Canvas, asked for the way the current web player does.
+     * The older `canvaz-cache` endpoint is tried whenever Pathfinder has no
+     * playable MP4, including a no-canvas answer: a video Canvas can be present
+     * there in a representation this parser cannot play directly.
      */
     private fun fetchCanvasUrl(trackUri: String, token: String): String? =
         when (val answer = fetchCanvasViaPathfinder(trackUri, token)) {
@@ -328,14 +360,18 @@ object SpotifyCanvas {
                 answer.url
             }
             is SpotifyCanvasQuery.Answer.NoCanvas -> {
-                // Pathfinder's answer isn't the last word: a video canvas can come back there
-                // in a shape this can't play while canvaz-cache still hands out the plain .cnvs.mp4.
-                Log.d(TAG, "pathfinder: no playable canvas for $trackUri (${answer.detail}); trying canvaz-cache")
-                fetchCanvasViaCanvaz(trackUri, token)
+                // A video canvas can come back in a shape this player cannot use
+                // while canvaz-cache still has a playable .cnvs.mp4 rendition.
+                if (SpotifyCanvasQuery.shouldTryLegacyFallback(answer)) {
+                    Log.d(TAG, "pathfinder: no playable canvas for $trackUri (${answer.detail}); trying canvaz-cache")
+                    fetchCanvasViaCanvaz(trackUri, token)
+                } else null
             }
             is SpotifyCanvasQuery.Answer.Failed -> {
-                Log.w(TAG, "pathfinder canvas query failed (${answer.reason}); trying canvaz-cache")
-                fetchCanvasViaCanvaz(trackUri, token)
+                if (SpotifyCanvasQuery.shouldTryLegacyFallback(answer)) {
+                    Log.w(TAG, "pathfinder canvas query failed (${answer.reason}); trying canvaz-cache")
+                    fetchCanvasViaCanvaz(trackUri, token)
+                } else null
             }
         }
 
@@ -370,7 +406,7 @@ object SpotifyCanvas {
 
     // ---- canvaz-cache: protobuf request/response (fallback) ------------
 
-    private data class CanvasHit(val id: String?, val url: String, val trackUri: String?)
+    internal data class CanvasHit(val id: String?, val url: String, val trackUri: String?)
 
     private fun fetchCanvasViaCanvaz(trackUri: String, token: String): String? {
         if (disabled()) return null
@@ -403,16 +439,36 @@ object SpotifyCanvas {
         // field number above turns out to be stale even though the search
         // above already picked the right track.
         val hits = decodeCanvasResponse(bytes)
-        val structured = hits.firstOrNull { it.trackUri == trackUri }?.url ?: hits.firstOrNull()?.url
-        if (structured != null) return structured
-
-        val fallback = CANVAS_URL_REGEX.find(String(bytes, Charsets.ISO_8859_1))?.value
-        if (fallback == null) {
-            Log.d(TAG, "canvaz-cache had nothing for $trackUri")
-        } else {
-            Log.d(TAG, "canvaz-cache url recovered by regex fallback for $trackUri")
+        val fallbackUrls = CANVAS_URL_REGEX.findAll(String(bytes, Charsets.ISO_8859_1))
+            .map { it.value }
+            .distinct()
+            .toList()
+        val selected = selectCanvazUrl(hits, trackUri, fallbackUrls)
+        if (selected == null) {
+            Log.d(TAG, "canvaz-cache had no safely attributable clip for $trackUri")
+        } else if (hits.none { it.trackUri == trackUri }) {
+            Log.d(TAG, "canvaz-cache URL recovered from a single unambiguous response for $trackUri")
         }
-        return fallback
+        return selected
+    }
+
+    /**
+     * Select only a clip that can be attributed to the requested track. If the
+     * response has no track URI, a single result is safe to use; ambiguous
+     * multi-result payloads must not silently borrow another track's Canvas.
+     * The byte-string URL fallback is accepted only when it contains one
+     * distinct URL and the structured decoder found no records at all.
+     */
+    internal fun selectCanvazUrl(
+        hits: List<CanvasHit>,
+        trackUri: String,
+        fallbackUrls: List<String>,
+    ): String? {
+        hits.firstOrNull { it.trackUri == trackUri }?.let { return it.url }
+        if (hits.isNotEmpty()) {
+            return hits.singleOrNull()?.takeIf { it.trackUri.isNullOrBlank() }?.url
+        }
+        return fallbackUrls.distinct().singleOrNull()
     }
 
     /** `CanvasRequest { repeated Track tracks = 1; Track { string track_uri = 1; } }` */
