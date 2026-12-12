@@ -3,35 +3,60 @@ package com.music.muse.playback
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
-/**
- * Low-rate rhythm telemetry for visual effects.
- *
- * This feed is separate from the optional live visualizer setting: turning off
- * the waveform must not disable BeatSync. Values are observations of the
- * post-DSP signal and are never fed back into the audio path.
- */
-data class FluidRhythmSample(
-    val low: Float,
-    val mid: Float,
-    val sampledAtNanos: Long,
-    val leadTimeMs: Long,
+/** A rhythm window scheduled for the time its audio should reach the listener. */
+data class FluidRhythmEvent(
+    val dueAtNanos: Long,
+    val level: Float,
 )
 
+/**
+ * Small event queue shared by the audible sink and the player animation.
+ * It is only enabled while the Fluid player theme is actually on screen.
+ */
 object FluidRhythmFeed {
-    private val mutableState = MutableStateFlow<FluidRhythmSample?>(null)
-    val state: StateFlow<FluidRhythmSample?> = mutableState.asStateFlow()
+    private val mutableEvents = MutableStateFlow<List<FluidRhythmEvent>>(emptyList())
+    val events: StateFlow<List<FluidRhythmEvent>> = mutableEvents.asStateFlow()
 
-    fun publish(low: Float, mid: Float, sampledAtNanos: Long, leadTimeMs: Long) {
-        mutableState.value = FluidRhythmSample(
-            low = low.coerceIn(0f, 1f),
-            mid = mid.coerceIn(0f, 1f),
-            sampledAtNanos = sampledAtNanos,
-            leadTimeMs = leadTimeMs.coerceIn(0L, 5_000L),
-        )
+    @Volatile
+    var isEnabled: Boolean = false
+        private set
+
+    fun setEnabled(enabled: Boolean) {
+        isEnabled = enabled
+        if (!enabled) clear()
+    }
+
+    fun enqueue(events: List<FluidRhythmEvent>) {
+        if (!isEnabled || events.isEmpty()) return
+        mutableEvents.update { current -> (current + events).takeLast(MAX_PENDING_EVENTS) }
+    }
+
+    /**
+     * Atomically removes every event due by [nowNanos] and returns the loudest.
+     * Keeping the queue, rather than a single StateFlow sample, prevents the
+     * 30 Hz UI clock from skipping 10 ms analysis windows.
+     */
+    fun consumeDue(nowNanos: Long): Float? {
+        while (true) {
+            val current = mutableEvents.value
+            if (current.isEmpty()) return null
+            var loudest = -1f
+            val pending = ArrayList<FluidRhythmEvent>(current.size)
+            current.forEach { event ->
+                if (event.dueAtNanos <= nowNanos) loudest = maxOf(loudest, event.level)
+                else pending += event
+            }
+            if (mutableEvents.compareAndSet(current, pending)) {
+                return loudest.takeIf { it >= 0f }
+            }
+        }
     }
 
     fun clear() {
-        mutableState.value = null
+        mutableEvents.value = emptyList()
     }
+
+    private const val MAX_PENDING_EVENTS = 512
 }
