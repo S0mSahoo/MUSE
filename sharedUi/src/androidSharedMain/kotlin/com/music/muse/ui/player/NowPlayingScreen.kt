@@ -2404,8 +2404,8 @@ fun NowPlayingScreen(
                     background = { backgroundModifier ->
                         // Keep the ambient stack shared with portrait. Landscape
                         // has no full-bleed banner to host these layers, so the
-                        // full-window background owns the sampled Canvas, Fluid
-                        // shader, blur and live audio visualizer instead.
+                        // full-window background owns the artwork mesh, sampled
+                        // Canvas, Fluid shader, blur and live audio visualizer.
                         Box(
                             modifier = backgroundModifier
                                 .fillMaxSize()

@@ -332,7 +332,8 @@ private class CastAwareVolume(
 
 /**
  * The music stream's volume. Hardware keys and the system panel change it
- * behind the app's back, so Settings is watched and the level follows.
+ * behind the app's back, so the platform volume broadcast is the primary
+ * signal; the Settings observer remains as an OEM and route-change fallback.
  */
 private class MusicStreamVolume(private val context: Context) : SystemVolume {
     private val manager = context.getSystemService(AudioManager::class.java)
