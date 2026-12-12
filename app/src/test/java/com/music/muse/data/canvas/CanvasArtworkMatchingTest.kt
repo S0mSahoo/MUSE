@@ -73,6 +73,30 @@ class CanvasArtworkMatchingTest {
     }
 
     @Test
+    fun providerResultWithoutTitleOrArtistMetadataIsRejected() {
+        val noTitle = CanvasArtwork(
+            url = "https://example.invalid/no-title.mp4",
+            artist = "Artist",
+        )
+        val noArtist = CanvasArtwork(
+            url = "https://example.invalid/no-artist.mp4",
+            title = "Song",
+        )
+        assertFalse(noTitle.matches("Song", "Artist", null))
+        assertFalse(noArtist.matches("Song", "Artist", null))
+    }
+
+    @Test
+    fun artistCreditMustContainEveryRequestedCollaborator() {
+        val artwork = CanvasArtwork(
+            url = "https://example.invalid/song.mp4",
+            title = "Song",
+            artist = "Artist One",
+        )
+        assertFalse(artwork.matches("Song", "Artist One feat. Artist Two", null))
+    }
+
+    @Test
     fun exactNonLatinArtistCreditsRemainMatchable() {
         val artwork = CanvasArtwork(
             url = "https://example.invalid/artist.m3u8",
