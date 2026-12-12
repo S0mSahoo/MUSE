@@ -262,7 +262,7 @@
     <string name="hide_status_bar_in_player">Oynatıcıda durum çubuğunu gizle</string>
     <string name="hide_status_bar_in_player_subtitle">Ana oynatıcı açıkken saat, pil ve bildirim simgelerini gizler</string>
     <string name="hide_song_status">Şarkı durumunu gizle</string>
-    <string name="hide_song_status_subtitle">Ana oynatıcıdaki “Şuradan çalÄ±nÄ±yor” veya “Çalan” yazısını gizler</string>
+    <string name="hide_song_status_subtitle">Ana oynatıcıdaki “Şuradan çalınıyor” veya “Çalan” yazısını gizler</string>
     <string name="off">Kapalı</string>
     <string name="low">Düşük</string>
     <string name="medium">Orta</string>
@@ -487,7 +487,7 @@
     <string name="sharing_listens">Dinlemelerin paylaşılıyor</string>
     <string name="show_what_playing">Ne çaldığımı göster</string>
     <string name="signed_in_as">%1$s olarak giriş yapıldı</string>
-    <string name="signing_in">Giriş yapÄ±lÄ±yor…</string>
+    <string name="signing_in">Giriş yapılıyor…</string>
     <string name="sleep_timer">Uyku zamanlayıcısı</string>
     <string name="sleep_timer_custom">Özel</string>
     <string name="start_sleep_timer">Zamanlayıcıyı başlat</string>
@@ -795,8 +795,8 @@
     <string name="listen_together_create_action">Parti oluştur</string>
     <string name="listen_together_join_existing">Mevcut partiye katıl</string>
     <string name="listen_together_create_sheet_subtitle">Nasıl görüneceğini ve kaç kişinin katılabileceğini seç.</string>
-    <string name="listen_together_creating">OluÅŸturuluyor…</string>
-    <string name="listen_together_joining">KatÄ±lÄ±nÄ±yor…</string>
+    <string name="listen_together_creating">Oluşturuluyor…</string>
+    <string name="listen_together_joining">Katılınıyor…</string>
     <string name="listen_together_full">Bu parti dolu</string>
     <string name="listen_together_join_question">%1$s adlı kişinin partisine katılınsın mı?</string>
     <string name="listen_together_join_question_unnamed">Bu partiye katılınsın mı?</string>
@@ -812,7 +812,7 @@
     <string name="listen_together_host_only_notice">Müziği yalnızca kurucu kontrol edebilir</string>
     <string name="listen_together_leave">Partiden ayrıl</string>
     <string name="listen_together_leave_subtitle">Diğerleri dinlemeye devam eder</string>
-    <string name="listen_together_reconnecting">Yeniden baÄŸlanÄ±lÄ±yor…</string>
+    <string name="listen_together_reconnecting">Yeniden bağlanılıyor…</string>
     <string name="listen_together_syncing_clock">Saat ölçülüyor…</string>
     <string name="listen_together_in_sync">Eşzamanlı · %1$d ms gidiş dönüş</string>
     <string name="listen_together_custom_server_dialog_title">Özel sunucudaki partiye katılınsın mı?</string>
@@ -1315,7 +1315,7 @@
     <string name="app_icon">Uygulama simgesi</string>
     <string name="app_icon_default">Varsayılan</string>
     <string name="show_queue_history">Sıra geçmişini göster</string>
-    <string name="show_queue_history_subtitle">Sırada “Şimdi çalÄ±yor” öğesinin üstünde daha önce çalınan en fazla 25 şarkıyı gösterir</string>
+    <string name="show_queue_history_subtitle">Sırada “Şimdi çalıyor” öğesinin üstünde daha önce çalınan en fazla 25 şarkıyı gösterir</string>
     <string name="not_enough_this_week">Replay’inizin kilidini açmak için bu hafta birkaç şarkı daha dinleyin.</string>
     <string name="replay_artist_start_week">Hafta boyunca, </string>
     <string name="replay_songs_end_week"> haftanızı doldurdu.</string>
@@ -1440,7 +1440,7 @@
     <string name="drive_choose_device_subtitle">Yeni cihaz olarak yedekleyin ya da Drive\'daki bir cihaz olarak geri yükleyin</string>
     <string name="drive_device_not_set">Cihaz seç</string>
     <string name="drive_device_synced">%1$s tarihinde eşitlendi</string>
-    <string name="drive_devices_checking">Cihazlar aranÄ±yor…</string>
+    <string name="drive_devices_checking">Cihazlar aranıyor…</string>
     <string name="drive_devices_failed">Cihazlar yüklenemedi: %1$s</string>
     <string name="drive_devices_footer">Tüm cihazlardaki dinlemeler Replay\'de toplanır. Yedeğini silmek için bir cihaza dokunun.</string>
     <string name="drive_devices_header">Cihazlar</string>
@@ -1466,7 +1466,7 @@
     <string name="drive_sync_failed">Eşitleme başarısız: %1$s</string>
     <string name="drive_sync_last">Son eşitleme</string>
     <string name="drive_sync_now">Şimdi eşitle</string>
-    <string name="drive_sync_preparing">Eşitleme hazÄ±rlanÄ±yor…</string>
+    <string name="drive_sync_preparing">Eşitleme hazırlanıyor…</string>
     <string name="drive_sync_uploading">%1$d / %2$d ay yükleniyor</string>
     <string name="drive_this_phone">Bu telefon</string>
     <string name="drive_this_phone_header">Bu telefon</string>
@@ -1484,7 +1484,7 @@
     <string name="show_best_part">En İyi Kısım düğmesi</string>
     <string name="show_best_part_subtitle">Kapak üzerinde, şarkının en çok tekrar dinlenen kısmına atlayan bir düğme</string>
     <string name="replay_year_open">%1$s Replay’ini aç</string>
-    <string name="replay_year_building">Yılın hazÄ±rlanÄ±yor…</string>
+    <string name="replay_year_building">Yılın hazırlanıyor…</string>
     <string name="replay_year_opener_start">Muse’da</string>
     <string name="replay_year_opener_end">yılın</string>
     <string name="replay_year_opener_detail">Neler dinlediğine bir bakalım.</string>
@@ -1515,7 +1515,7 @@
     <string name="replay_year_artist_start">Bu yılki en çok dinlediğin sanatçı…</string>
     <string name="replay_year_minutes_together">Birlikte %1$s dakika</string>
     <string name="replay_year_top_artists">En çok dinlediğin sanatçılar</string>
-    <string name="replay_year_song_start">Ve yılın ÅŸarkÄ±n…</string>
+    <string name="replay_year_song_start">Ve yılın şarkın…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">%1$s kez çalındı</item>
         <item quantity="other">%1$s kez çalındı</item>
