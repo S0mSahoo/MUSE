@@ -380,8 +380,10 @@ private fun GlassNowPlaying(
             .clickable(
                 interactionSource = pressSource,
                 indication = null,
-                onClick = onExpand,
-            ),
+            ) {
+                haptics.play(Haptic.Expand)
+                onExpand()
+            },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

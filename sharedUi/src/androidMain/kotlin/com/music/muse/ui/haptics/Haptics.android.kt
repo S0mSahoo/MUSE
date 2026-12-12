@@ -65,43 +65,24 @@ private class Beat(val kind: Kind, val scale: Float, val gapMs: Long) {
 }
 
 private fun rhythmOf(haptic: Haptic): List<Beat> = when (haptic) {
-    Haptic.Tick -> listOf(Beat(Beat.Kind.Tick, 0.35f, 0))
-    Haptic.Tap -> listOf(Beat(Beat.Kind.Click, 0.5f, 0))
-    Haptic.Select -> listOf(
-        Beat(Beat.Kind.Tick, 0.4f, 0),
-        Beat(Beat.Kind.Click, 0.75f, 18),
-    )
-    Haptic.ToggleOn -> listOf(
-        Beat(Beat.Kind.Tick, 0.4f, 0),
-        Beat(Beat.Kind.Click, 0.9f, 14),
-    )
-    Haptic.ToggleOff -> listOf(
-        Beat(Beat.Kind.Click, 0.75f, 0),
-        Beat(Beat.Kind.Tick, 0.3f, 14),
-    )
+    // Everyday interactions use one short, low-amplitude pulse. The system's
+    // touch-feedback setting can still scale or suppress it globally.
+    Haptic.Tick -> listOf(Beat(Beat.Kind.Tick, 0.4f, 0))
+    Haptic.Tap -> listOf(Beat(Beat.Kind.Click, 0.35f, 0))
+    Haptic.Select -> listOf(Beat(Beat.Kind.Tick, 0.55f, 0))
+    Haptic.ToggleOn -> listOf(Beat(Beat.Kind.Click, 0.4f, 0))
+    Haptic.ToggleOff -> listOf(Beat(Beat.Kind.Tick, 0.5f, 0))
     Haptic.SkipNext -> listOf(
-        Beat(Beat.Kind.Tick, 0.4f, 0),
-        Beat(Beat.Kind.Tick, 0.55f, 16),
-        Beat(Beat.Kind.Click, 0.7f, 16),
+        Beat(Beat.Kind.Tick, 0.45f, 0),
+        Beat(Beat.Kind.Tick, 0.55f, 20),
     )
     Haptic.SkipPrevious -> listOf(
-        Beat(Beat.Kind.Click, 0.7f, 0),
-        Beat(Beat.Kind.Tick, 0.55f, 16),
-        Beat(Beat.Kind.Tick, 0.4f, 16),
+        Beat(Beat.Kind.Tick, 0.55f, 0),
+        Beat(Beat.Kind.Tick, 0.45f, 20),
     )
-    Haptic.Resume -> listOf(
-        Beat(Beat.Kind.LowTick, 0.5f, 0),
-        Beat(Beat.Kind.Click, 0.85f, 22),
-    )
-    Haptic.Pause -> listOf(
-        Beat(Beat.Kind.Click, 0.85f, 0),
-        Beat(Beat.Kind.LowTick, 0.4f, 22),
-    )
-    Haptic.Expand -> listOf(
-        Beat(Beat.Kind.Tick, 0.3f, 0),
-        Beat(Beat.Kind.Tick, 0.45f, 12),
-        Beat(Beat.Kind.Click, 0.6f, 12),
-    )
+    Haptic.Resume -> listOf(Beat(Beat.Kind.Click, 0.45f, 0))
+    Haptic.Pause -> listOf(Beat(Beat.Kind.Tick, 0.55f, 0))
+    Haptic.Expand -> listOf(Beat(Beat.Kind.Click, 0.4f, 0))
     Haptic.Slam -> listOf(
         Beat(Beat.Kind.Click, 1f, 0),
         Beat(Beat.Kind.LowTick, 0.6f, 24),

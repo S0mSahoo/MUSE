@@ -18,6 +18,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import com.music.muse.ui.components.PillSegmentedControl
 import com.music.muse.ui.components.longPressMenuClickable
+import com.music.muse.ui.haptics.Haptic
+import com.music.muse.ui.haptics.hapticClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -631,7 +633,7 @@ private fun SuggestionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .hapticClickable(haptic = Haptic.Select, onClick = onClick)
             .padding(
                 start = PAGE_GUTTER,
                 end = 8.dp,
@@ -663,7 +665,7 @@ private fun SuggestionRow(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .clickable(onClick = onFill),
+                    .hapticClickable(onClick = onFill),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
