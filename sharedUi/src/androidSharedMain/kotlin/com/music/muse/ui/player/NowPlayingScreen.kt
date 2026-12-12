@@ -174,7 +174,6 @@ import com.music.muse.data.lyrics.LyricLine
 import com.music.muse.data.lyrics.LyricsSource
 import com.music.muse.data.settings.LastPlayerScreen
 import com.music.muse.data.settings.PlayerTheme
-import com.music.muse.data.settings.AppSettings
 import com.music.muse.data.model.LikeStatus
 import com.music.muse.data.model.PlaybackSourceType
 import com.music.muse.data.model.PLAYER_ART_PX
@@ -1066,7 +1065,7 @@ fun NowPlayingScreen(
     val fullCanvasWindow = playerFillsWindow(windowWidth)
     val sideways = landscapePlayerAvailable(windowWidth, windowHeight)
     val fullBleedArt by PlayerSettings.fullBleedArtwork.collectAsStateWithLifecycle()
-    val canvasGradientBlurEnabled by AppSettings.canvasGradientBlurEnabled.collectAsStateWithLifecycle()
+    val canvasGradientBlurEnabled by PlayerSettings.canvasGradientBlurEnabled.collectAsStateWithLifecycle()
     val liveCanvasGradientBlur = canvasGradientBlurEnabled && fullBleedArt &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val sessionCanvas = rememberCanvasArtwork(song)?.takeUnless { videoMode }
