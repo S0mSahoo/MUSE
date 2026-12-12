@@ -122,7 +122,7 @@ class SpatialAudioProcessor {
     fun flush() {
         resetProcessingState()
         processedEnabledGeneration = enabledControl.get() ushr 1
-        processedOutputModeGeneration = outputModeGeneration.get()
+        processedOutputModeGeneration = routeGeneration(outputRouteState.get())
     }
 
     fun reset() {
@@ -204,7 +204,7 @@ class SpatialAudioProcessor {
         private const val SPEAKER_OUTPUT_GAIN = 0.94f
         private const val SPEAKER_CROSSFEED_GAIN = 0.06f
         private const val CROSSFEED_CUTOFF_HZ = 2_500.0
-        private const val ROUTE_MODE_BITS = 3L
+        private const val ROUTE_MODE_BITS = 3
         private const val ROUTE_MODE_MASK = (1L shl ROUTE_MODE_BITS) - 1L
 
         private fun packRouteState(generation: Long, mode: OutputMode): Long =
