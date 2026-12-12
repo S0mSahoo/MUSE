@@ -1,239 +1,188 @@
 package com.music.muse.playback
 
-import androidx.media3.common.C
-import androidx.media3.common.audio.AudioProcessor
-import androidx.media3.common.audio.BaseAudioProcessor
-import androidx.media3.common.util.UnstableApi
 import com.music.muse.playback.audio.AudioBlock
-import com.music.muse.playback.audio.FloatAudioProcessor
-import com.music.muse.playback.audio.PcmBoundary
-import java.nio.ByteOrder
-import kotlin.math.abs
+import kotlin.math.PI
+import kotlin.math.exp
 import kotlin.math.roundToInt
+import java.util.concurrent.atomic.AtomicInteger
 
-/**
- * Cheap stand-in for "spatial audio": widens the mid/side image and mixes in
- * a short, low-passed cross-feed between channels — the same trick most
- * consumer virtual-surround plugins use. O(1) per sample, no FFT or
- * convolution, so it costs nothing worth measuring on a phone CPU.
- *
- * Exists because the platform [android.media.audiofx.Virtualizer] produced no
- * audible difference on the reference device — likely swallowed by the OEM's
- * own audio effect chain — so this runs inside ExoPlayer's own audio
- * processor pipeline instead, where nothing else can intercept it.
- */
-@UnstableApi
-class SpatialAudioProcessor : BaseAudioProcessor() {
+/** Route-aware stereo spatial processing with a native HRTF path and a cheap fallback. */
+class SpatialAudioProcessor {
+    enum class OutputMode { HEADPHONES, EXTERNAL_SPEAKERS, MONO_SPEAKER, PLATFORM_SPATIALIZED }
 
-    @Volatile
-    var enabled: Boolean = false
+    private val enabledControl = AtomicInteger(0)
+    private var processedEnabledGeneration = 0
+    var enabled: Boolean
+        get() = (enabledControl.get() and 1) != 0
+        set(value) {
+            while (true) {
+                val current = enabledControl.get()
+                if (((current and 1) != 0) == value) return
+                val next = (((current ushr 1) + 1) shl 1) + if (value) 1 else 0
+                if (enabledControl.compareAndSet(current, next)) return
+            }
+        }
+    /** Decoder fact belongs to this physical player, not its active/spare role. */
+    @Volatile var isDolbyAtmos: Boolean = false
+    @Volatile var outputMode: OutputMode = OutputMode.HEADPHONES
 
-    /** How much wider the stereo image gets. 1.0 = untouched. */
-    private val widthGain = 2.5f
+    /** True only when this route will actually be modified by this processor. */
+    val isProcessingEnabled: Boolean
+        get() = enabled && channelCount == 2 &&
+            outputMode != OutputMode.MONO_SPEAKER &&
+            outputMode != OutputMode.PLATFORM_SPATIALIZED
 
-    /** Makeup attenuation after widening, so the wider side energy doesn't clip. */
-    private val outputGain = 0.82f
-
-    /** How much of the delayed, low-passed opposite channel gets mixed back in. */
-    private val crossfeedGain = 0.2f
-
-    /** One-pole lowpass factor applied to the cross-fed signal — dulls it, like a far ear would. */
-    private val lowpassCoeff = 0.3f
-
-    private var sampleRate: Int = 0
-    private var channelCount: Int = 0
-
+    private var sampleRate = 0
+    private var channelCount = 0
     private var delayLeft = FloatArray(0)
     private var delayRight = FloatArray(0)
     private var delayIndex = 0
     private var lowpassLeft = 0f
     private var lowpassRight = 0f
-    private val limiter = PeakLimiter()
+    private var lowpassCoeff = 0f
+    private var nativeHandle = 0L
 
-    /**
-     * Configures the Float32 DSP engine for [sampleRate] and [channelCount].
-     */
+    /** Built-in MIT HRTF rates: 44.1, 48, 88.2 and 96 kHz. Other rates fall back. */
     fun configure(sampleRate: Int, channelCount: Int) {
+        releaseNative()
         this.sampleRate = sampleRate
         this.channelCount = channelCount
-        limiter.configure(sampleRate)
-        if (channelCount != 2 || sampleRate <= 0) {
+        resetFilterState()
+        processedEnabledGeneration = enabledControl.get() ushr 1
+        if (sampleRate <= 0 || channelCount != 2) {
             delayLeft = FloatArray(0)
             delayRight = FloatArray(0)
-            delayIndex = 0
-            lowpassLeft = 0f
-            lowpassRight = 0f
             return
         }
-        val delaySamples = (sampleRate * DELAY_MS / 1000f)
-            .roundToInt()
-            .coerceAtLeast(1)
-        if (delayLeft.size != delaySamples) {
-            delayLeft = FloatArray(delaySamples)
-            delayRight = FloatArray(delaySamples)
+        val delayMs = if (outputMode == OutputMode.EXTERNAL_SPEAKERS) SPEAKER_DELAY_MS else HEADPHONE_FALLBACK_DELAY_MS
+        val delaySamples = (sampleRate * delayMs / 1000f).roundToInt().coerceAtLeast(1)
+        delayLeft = FloatArray(delaySamples)
+        delayRight = FloatArray(delaySamples)
+        lowpassCoeff = lowPassCoefficientFor(sampleRate)
+        if (outputMode == OutputMode.HEADPHONES) {
+            nativeHandle = NativeSpatialRenderer.create(sampleRate, AudioBlock.DEFAULT_CAPACITY_FRAMES, false)
         }
-        onFlush()
     }
 
-    /**
-     * Processes interleaved Float32 audio samples in [block] in-place.
-     * Preserves dynamic headroom without clamping to [-1.0f, +1.0f].
-     */
+    /** Processes interleaved Float32 audio in-place; no allocations on the steady-state path. */
     fun process(block: AudioBlock) {
-        if (!enabled || block.frameCount == 0) return
-        if (block.channelCount != 2) return // Spatial widening only applies to stereo
+        val control = enabledControl.get()
+        val generation = control ushr 1
+        val currentlyEnabled = (control and 1) != 0
+        if (generation != processedEnabledGeneration) {
+            // Also catches an off/on toggle that happened between PCM blocks.
+            resetProcessingState()
+            processedEnabledGeneration = generation
+        }
+        if (!currentlyEnabled) return
+        if (block.frameCount == 0 || block.channelCount != 2 || channelCount != 2) return
+        if (outputMode == OutputMode.MONO_SPEAKER || outputMode == OutputMode.PLATFORM_SPATIALIZED) return
 
+        if (outputMode == OutputMode.HEADPHONES && nativeHandle != 0L) {
+            if (NativeSpatialRenderer.process(nativeHandle, block.samples, block.frameCount)) return
+            releaseNative()
+            resetFilterState()
+        }
+        processStereoEnhancement(block, outputMode)
+    }
+
+    fun flush() {
+        resetProcessingState()
+        processedEnabledGeneration = enabledControl.get() ushr 1
+    }
+
+    fun reset() {
+        releaseNative()
+        sampleRate = 0
+        channelCount = 0
+        delayLeft = FloatArray(0)
+        delayRight = FloatArray(0)
+        lowpassCoeff = 0f
+        resetFilterState()
+        processedEnabledGeneration = enabledControl.get() ushr 1
+    }
+
+    private fun processStereoEnhancement(block: AudioBlock, mode: OutputMode) {
         val delaySize = delayLeft.size
         if (delaySize == 0) return
-
-        val totalSamples = block.frameCount * 2
-        var idx = 0
+        val widthGain = if (mode == OutputMode.EXTERNAL_SPEAKERS) SPEAKER_WIDTH_GAIN else FALLBACK_WIDTH_GAIN
+        val outputGain = if (mode == OutputMode.EXTERNAL_SPEAKERS) SPEAKER_OUTPUT_GAIN else FALLBACK_OUTPUT_GAIN
+        val crossfeedGain = if (mode == OutputMode.EXTERNAL_SPEAKERS) SPEAKER_CROSSFEED_GAIN else FALLBACK_CROSSFEED_GAIN
         var dIdx = delayIndex
         var lpL = lowpassLeft
         var lpR = lowpassRight
-
+        var idx = 0
+        val totalSamples = block.frameCount * 2
         while (idx < totalSamples) {
             val left = block.samples[idx]
             val right = block.samples[idx + 1]
-
             val mid = (left + right) * 0.5f
             val side = (left - right) * 0.5f * widthGain
             var widenedLeft = mid + side
             var widenedRight = mid - side
-
             val delayedRight = delayRight[dIdx]
             val delayedLeft = delayLeft[dIdx]
             lpL += lowpassCoeff * (delayedRight - lpL)
             lpR += lowpassCoeff * (delayedLeft - lpR)
             widenedLeft += lpL * crossfeedGain
             widenedRight += lpR * crossfeedGain
-
             delayLeft[dIdx] = left
             delayRight[dIdx] = right
-            dIdx = (dIdx + 1) % delaySize
-
-            // Headroom is preserved: no clamping to [-1.0f, +1.0f]
+            dIdx++
+            if (dIdx == delaySize) dIdx = 0
             block.samples[idx] = widenedLeft * outputGain
             block.samples[idx + 1] = widenedRight * outputGain
             idx += 2
         }
-
         delayIndex = dIdx
         lowpassLeft = lpL
         lowpassRight = lpR
     }
 
-    /**
-     * Stereo 16-bit only: the widening is written in terms of a left and a
-     * right sample, and there is no mid/side of a mono voice note or of a 5.1
-     * mix to widen.
-     *
-     * Bowing out with [AudioProcessor.AudioFormat.NOT_SET] rather than an
-     * [AudioProcessor.UnhandledAudioFormatException] is what keeps those
-     * tracks playable at all.
-     * [DefaultAudioSink][androidx.media3.exoplayer.audio.DefaultAudioSink]
-     * configures every processor in its chain whether or not the effect is
-     * switched on, and a throw from any
-     * of them fails the whole sink — the renderer dies with
-     * "MediaCodecAudioRenderer error" before a sample is written. NOT_SET
-     * means "inactive for this format" and the chain routes around this
-     * processor instead.
-     *
-     * Nothing from YouTube is anything but stereo, so this only ever showed
-     * itself on files from the device: every mono or multichannel track in the
-     * local library failed to play while downloads were fine.
-     */
-    override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
-        if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT || inputAudioFormat.channelCount != 2) {
-            return AudioProcessor.AudioFormat.NOT_SET
-        }
-        configure(inputAudioFormat.sampleRate, inputAudioFormat.channelCount)
-        return inputAudioFormat
+    private fun resetProcessingState() {
+        resetFilterState()
+        if (nativeHandle != 0L) NativeSpatialRenderer.reset(nativeHandle)
     }
 
-    override fun onFlush() {
+    private fun resetFilterState() {
         delayLeft.fill(0f)
         delayRight.fill(0f)
         delayIndex = 0
         lowpassLeft = 0f
         lowpassRight = 0f
-        limiter.reset()
     }
 
-    override fun onReset() {
-        delayLeft = FloatArray(0)
-        delayRight = FloatArray(0)
-        delayIndex = 0
-        lowpassLeft = 0f
-        lowpassRight = 0f
-        channelCount = 0
-        sampleRate = 0
-        limiter.reset()
-    }
-
-    override fun queueInput(inputBuffer: java.nio.ByteBuffer) {
-        val frameCount = inputBuffer.remaining() / BYTES_PER_FRAME
-        if (frameCount == 0) return
-        val outputBuffer = replaceOutputBuffer(frameCount * BYTES_PER_FRAME)
-
-        if (!enabled) {
-            outputBuffer.put(inputBuffer)
-            outputBuffer.flip()
-            return
+    private fun releaseNative() {
+        if (nativeHandle != 0L) {
+            NativeSpatialRenderer.release(nativeHandle)
+            nativeHandle = 0L
         }
-
-        inputBuffer.order(ByteOrder.nativeOrder())
-        outputBuffer.order(ByteOrder.nativeOrder())
-
-        val delaySize = delayLeft.size
-        if (delaySize == 0) {
-            outputBuffer.put(inputBuffer)
-            outputBuffer.flip()
-            return
-        }
-
-        var dIdx = delayIndex
-        var lpL = lowpassLeft
-        var lpR = lowpassRight
-        val invScale = 1.0f / 32768.0f
-
-        repeat(frameCount) {
-            val left = inputBuffer.short.toFloat() * invScale
-            val right = inputBuffer.short.toFloat() * invScale
-
-            val mid = (left + right) * 0.5f
-            val side = (left - right) * 0.5f * widthGain
-            var widenedLeft = mid + side
-            var widenedRight = mid - side
-
-            val delayedRight = delayRight[dIdx]
-            val delayedLeft = delayLeft[dIdx]
-            lpL += lowpassCoeff * (delayedRight - lpL)
-            lpR += lowpassCoeff * (delayedLeft - lpR)
-            widenedLeft += lpL * crossfeedGain
-            widenedRight += lpR * crossfeedGain
-
-            delayLeft[dIdx] = left
-            delayRight[dIdx] = right
-            dIdx = (dIdx + 1) % delaySize
-
-            val scaledLeft = widenedLeft * outputGain
-            val scaledRight = widenedRight * outputGain
-            val peak = maxOf(abs(scaledLeft), abs(scaledRight))
-            val limiterGain = limiter.gainFor(peak)
-
-            outputBuffer.putShort(PcmBoundary.clamp16FromFloat(scaledLeft * limiterGain))
-            outputBuffer.putShort(PcmBoundary.clamp16FromFloat(scaledRight * limiterGain))
-        }
-        delayIndex = dIdx
-        lowpassLeft = lpL
-        lowpassRight = lpR
-
-        outputBuffer.flip()
     }
 
-    private companion object {
-        const val BYTES_PER_FRAME = 4 // stereo, 16-bit
-        const val DELAY_MS = 15
+    companion object {
+        private const val HEADPHONE_FALLBACK_DELAY_MS = 15
+        private const val SPEAKER_DELAY_MS = 8
+        private const val FALLBACK_WIDTH_GAIN = 2.5f
+        private const val FALLBACK_OUTPUT_GAIN = 0.82f
+        private const val FALLBACK_CROSSFEED_GAIN = 0.2f
+        private const val SPEAKER_WIDTH_GAIN = 1.18f
+        private const val SPEAKER_OUTPUT_GAIN = 0.94f
+        private const val SPEAKER_CROSSFEED_GAIN = 0.06f
+        private const val CROSSFEED_CUTOFF_HZ = 2_500.0
+
+        internal fun lowPassCoefficientFor(sampleRate: Int): Float {
+            if (sampleRate <= 0) return 0f
+            return (1.0 - exp(-2.0 * PI * CROSSFEED_CUTOFF_HZ / sampleRate)).toFloat()
+        }
     }
+}
+
+/** Applies the setting independently to the two physical player processors. */
+internal fun applySpatialAudioPreference(
+    requested: Boolean,
+    processorA: SpatialAudioProcessor,
+    processorB: SpatialAudioProcessor,
+) {
+    processorA.enabled = requested && !processorA.isDolbyAtmos
+    processorB.enabled = requested && !processorB.isDolbyAtmos
 }

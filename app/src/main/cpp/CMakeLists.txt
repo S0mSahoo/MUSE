@@ -64,6 +64,86 @@ target_include_directories(muse_loopmix PRIVATE
 target_compile_options(muse_loopmix PRIVATE -O3 -ffast-math -fvisibility=hidden -Wno-unused-parameter)
 target_link_options(muse_loopmix PRIVATE "-Wl,-z,max-page-size=16384")
 
+
+# Hybrid headphone spatialization. Build the pinned upstream sources directly
+# because its current CMakeLists requires 3.23; MUSE keeps NDK CMake 3.22.1.
+include(FetchContent)
+FetchContent_Declare(muse_libspatialaudio
+    GIT_REPOSITORY https://github.com/videolan/libspatialaudio.git
+    GIT_TAG d149ed9744fd399b835c6f2920511f8cbcfce5ea
+    GIT_SHALLOW FALSE
+)
+FetchContent_GetProperties(muse_libspatialaudio)
+if(NOT muse_libspatialaudio_POPULATED)
+    FetchContent_Populate(muse_libspatialaudio)
+endif()
+set(MUSE_SPATIALAUDIO_SOURCE ${muse_libspatialaudio_SOURCE_DIR})
+set(MUSE_SPATIALAUDIO_GENERATED "${CMAKE_CURRENT_BINARY_DIR}/spatialaudio/include")
+file(MAKE_DIRECTORY "${MUSE_SPATIALAUDIO_GENERATED}")
+set(CMAKE_PROJECT_VERSION_MAJOR 0)
+set(CMAKE_PROJECT_VERSION_MINOR 4)
+set(CMAKE_PROJECT_VERSION_PATCH 1)
+set(CMAKE_PROJECT_VERSION "0.4.1")
+set(SPATIALAUDIO_SUPPORTS_SOFA 0)
+set(SPATIALAUDIO_SUPPORTS_MIT_HRTF 1)
+configure_file("${MUSE_SPATIALAUDIO_SOURCE}/include/SpatialaudioConfig.h.in"
+    "${MUSE_SPATIALAUDIO_GENERATED}/SpatialaudioConfig.h")
+
+add_library(muse_spatialaudio SHARED
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicEncoder.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicMicrophone.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicCommons.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/mit_hrtf/mit_hrtf_lib.c
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicProcessor.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicRotator.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicDecoder.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicBinauralizer.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicSource.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicShelfFilters.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicOptimFilters.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/hrtf/mit_hrtf.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/hrtf/sofa_hrtf.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/BFormat.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/kiss_fft/kiss_fftr.c
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/kiss_fft/kiss_fft.c
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicAllRAD.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicBase.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicSpeaker.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicEncoderDist.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/AmbisonicZoomer.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/Decorrelator.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/adm/DirectSpeakersGainCalc.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/Renderer.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/adm/AllocentricPannerGainCalc.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/adm/AllocentricExtent.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/adm/GainCalculator.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/GainInterp.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/PointSourcePannerGainCalc.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/adm/PolarExtent.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/RegionHandlers.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/Screen.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/ObjectPanner.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/dsp/IIRFilter.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/dsp/LinkwitzRileyIIR.cpp
+    ${MUSE_SPATIALAUDIO_SOURCE}/source/LoudspeakerLayouts.cpp
+)
+target_include_directories(muse_spatialaudio PUBLIC "${MUSE_SPATIALAUDIO_SOURCE}/include"
+    PRIVATE "${MUSE_SPATIALAUDIO_SOURCE}/source" "${MUSE_SPATIALAUDIO_GENERATED}")
+target_compile_features(muse_spatialaudio PUBLIC cxx_std_14)
+target_compile_definitions(muse_spatialaudio PRIVATE SPATIALAUDIO_COMPILATION _USE_MATH_DEFINES)
+target_compile_options(muse_spatialaudio PRIVATE -O3 -fvisibility=hidden -fno-fast-math)
+target_link_options(muse_spatialaudio PRIVATE "-Wl,-z,max-page-size=16384")
+find_library(m-lib m)
+target_link_libraries(muse_spatialaudio PRIVATE ${m-lib})
+
+add_library(muse_spatial SHARED jni/spatial_renderer_jni.cpp)
+target_include_directories(muse_spatial PRIVATE "${MUSE_SPATIALAUDIO_SOURCE}/include"
+    "${MUSE_SPATIALAUDIO_GENERATED}")
+target_compile_features(muse_spatial PRIVATE cxx_std_17)
+target_compile_options(muse_spatial PRIVATE -O3 -fvisibility=hidden -fno-fast-math)
+target_link_options(muse_spatial PRIVATE "-Wl,-z,max-page-size=16384")
+target_link_libraries(muse_spatial PRIVATE muse_spatialaudio ${log-lib})
+
 # DSD playback (DSF/DFF). The decimator turns 1-bit DSD into float PCM for
 # DsdExtractor; DST is the lossless compression SACD rips use inside DFF.
 # DST is LGPL (see dsd/dst/NOTICE.md), so it is a library of its own that can
