@@ -2754,7 +2754,8 @@ fun NowPlayingScreen(
                         !legacyMeshBackdrop &&
                         (tabletArtworkBackdrop || blurAvailable) &&
                         (!spotifyCanvasPresentation || lyricsOpen || queueOpen) &&
-                        (!artworkMeshBackdrop || lyricsOpen || queueOpen)
+                        (!artworkMeshBackdrop || lyricsOpen || queueOpen) &&
+                        playerTheme != PlayerTheme.FLUID
                     ) 1f else 0f,
                     animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
                     label = "fullArtworkBackdropCrossfade",
