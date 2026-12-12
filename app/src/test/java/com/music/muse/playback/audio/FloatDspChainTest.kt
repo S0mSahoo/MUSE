@@ -210,32 +210,6 @@ class FloatDspChainTest {
     // ── SpatialAudioProcessor Float32 Tests ─────────────────────────────────
 
     @Test
-    fun `spatial crossfeed leaks delayed and low-passed signal to opposite channel`() {
-        val spatial = SpatialAudioProcessor()
-        spatial.configure(sampleRate, 2)
-        spatial.enabled = true
-
-        // 15ms delay at 44.1kHz is ~661 frames
-        val frames = 1000
-        val block = AudioBlock(channelCount = 2, capacityFrames = frames)
-        // Feed only Left channel with a 500 Hz sine
-        for (f in 0 until frames) {
-            block.samples[f * 2] = (0.5 * sin(2.0 * PI * 500.0 * f / sampleRate)).toFloat()
-            block.samples[f * 2 + 1] = 0.0f
-        }
-        block.reset(frames)
-
-        spatial.process(block)
-
-        // After the delay buffer fills (>700 frames), the right channel must have crossfeed signal
-        var rightEnergy = 0.0
-        for (f in 700 until frames) {
-            rightEnergy += abs(block.samples[f * 2 + 1].toDouble())
-        }
-        assertTrue("Crossfeed must produce non-zero signal on right channel", rightEnergy > 1.0)
-    }
-
-    @Test
     fun `spatial bypass passes samples through untouched when disabled`() {
         val spatial = SpatialAudioProcessor()
         spatial.configure(sampleRate, 2)
@@ -272,6 +246,30 @@ class FloatDspChainTest {
     }
 
     @Test
+    fun `spatial widening is immediate and stateless`() {
+        val spatial = SpatialAudioProcessor().apply {
+            outputMode = SpatialAudioProcessor.OutputMode.HEADPHONES
+            configure(sampleRate, 2)
+            enabled = true
+        }
+        val block = AudioBlock(channelCount = 2, capacityFrames = 2)
+        block.samples[0] = 1.0f
+        block.samples[1] = 0.0f
+        block.samples[2] = 0.0f
+        block.samples[3] = 1.0f
+        block.reset(2)
+
+        spatial.process(block)
+
+        // Mid/side widening is applied to the very first frame; there is no
+        // delay line or crossfeed history to fill.
+        assertEquals(0.552f, block.samples[0], 1e-6f)
+        assertEquals(0.368f, block.samples[1], 1e-6f)
+        assertEquals(0.368f, block.samples[2], 1e-6f)
+        assertEquals(0.552f, block.samples[3], 1e-6f)
+    }
+
+    @Test
     fun `spatial bypass routes do not engage the chain limiter`() {
         val spatial = SpatialAudioProcessor()
         spatial.configure(sampleRate, 2)
@@ -284,17 +282,6 @@ class FloatDspChainTest {
         assertTrue(spatial.isProcessingEnabled)
         spatial.outputMode = SpatialAudioProcessor.OutputMode.HEADPHONES
         assertTrue(spatial.isProcessingEnabled)
-    }
-
-    @Test
-    fun `spatial low pass cutoff is sample rate independent`() {
-        val c441 = SpatialAudioProcessor.lowPassCoefficientFor(44100)
-        val c960 = SpatialAudioProcessor.lowPassCoefficientFor(96000)
-        assertTrue(c441 > c960)
-        val f441 = -kotlin.math.ln(1.0 - c441) * 44100.0 / (2.0 * PI)
-        val f960 = -kotlin.math.ln(1.0 - c960) * 96000.0 / (2.0 * PI)
-        assertEquals(2500.0, f441, 0.5)
-        assertEquals(2500.0, f960, 0.5)
     }
 
     @Test
@@ -315,56 +302,6 @@ class FloatDspChainTest {
         spatial.process(block)
         for (frame in 0 until frames) {
             assertEquals(block.samples[frame * 2], block.samples[frame * 2 + 1], 1e-6f)
-        }
-    }
-
-    @Test
-    fun `spatial re-enable clears stale delay history`() {
-        val spatial = SpatialAudioProcessor().apply {
-            outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
-            configure(sampleRate, 2)
-            enabled = true
-        }
-        val signal = AudioBlock(channelCount = 2, capacityFrames = 1000)
-        for (frame in 0 until 1000) signal.samples[frame * 2] = if (frame % 2 == 0) 0.5f else -0.5f
-        signal.reset(1000)
-        spatial.process(signal)
-        // Toggle off and back on between PCM blocks; the next block must
-        // still clear the stale delay line even though no disabled block ran.
-        spatial.enabled = false
-        spatial.enabled = true
-        val after = AudioBlock(channelCount = 2, capacityFrames = 256)
-        after.reset(256)
-        spatial.process(after)
-        for (i in 0 until after.frameCount * 2) assertEquals(0f, after.samples[i], 0f)
-    }
-
-    @Test
-    fun `spatial route changes reset stale renderer and delay history`() {
-        val spatial = SpatialAudioProcessor().apply {
-            outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
-            configure(sampleRate, 2)
-            enabled = true
-        }
-
-        // Prime the speaker fallback's delay line with audible left-channel data.
-        val priming = AudioBlock(channelCount = 2, capacityFrames = 1000)
-        for (frame in 0 until 1000) {
-            priming.samples[frame * 2] = if (frame % 2 == 0) 0.5f else -0.5f
-        }
-        priming.reset(1000)
-        spatial.process(priming)
-
-        // A route can change away and back before the next PCM block. The
-        // generation must still make the audio thread clear the old state.
-        spatial.outputMode = SpatialAudioProcessor.OutputMode.MONO_SPEAKER
-        spatial.outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
-
-        val silence = AudioBlock(channelCount = 2, capacityFrames = 256)
-        silence.reset(256)
-        spatial.process(silence)
-        for (i in 0 until silence.frameCount * 2) {
-            assertEquals("Route changes must not leak the previous route's delay", 0f, silence.samples[i], 0f)
         }
     }
 
