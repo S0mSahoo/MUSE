@@ -2,6 +2,7 @@ package com.music.muse.ui.player
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,9 +28,10 @@ import kotlin.math.roundToInt
  */
 @Composable
 internal fun CanvasMotionBackdrop(
-    frame: ImageBitmap?,
+    frameState: State<ImageBitmap?>,
     modifier: Modifier = Modifier,
 ) {
+    val frame by frameState
     var blurredFrame by remember { mutableStateOf<ImageBitmap?>(null) }
 
     LaunchedEffect(frame) {
