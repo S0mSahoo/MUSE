@@ -76,6 +76,47 @@ class FluidRhythmEngineTest {
     }
 
     @Test
+    fun analyzerDetectsMidrangeAccents() {
+        val analyzer = FluidRhythmAnalyzer()
+        val rate = 48_000
+        val frames = 4_800
+        val samples = FloatArray(frames) { index ->
+            (0.65 * kotlin.math.sin(2.0 * kotlin.math.PI * 1_100.0 * index / rate)).toFloat()
+        }
+        val events = analyzer.analyze(
+            samples = samples,
+            frameCount = frames,
+            channelCount = 1,
+            sampleRateHz = rate,
+            presentationTimeUs = 2_000_000L,
+            audiblePositionUs = 1_000_000L,
+            playbackSpeed = 1f,
+            nowNanos = 7_000_000_000L,
+        )
+        val accent = events.firstOrNull { it.isAccent } ?: error("Expected a midrange transient")
+        assertTrue(accent.midEnergy > 0f)
+        assertTrue(accent.level > 0f)
+    }
+
+    @Test
+    fun silenceDoesNotCreateKickOrAccentTriggers() {
+        val analyzer = FluidRhythmAnalyzer()
+        val rate = 48_000
+        val frames = 4_800
+        val events = analyzer.analyze(
+            samples = FloatArray(frames),
+            frameCount = frames,
+            channelCount = 1,
+            sampleRateHz = rate,
+            presentationTimeUs = 1_000_000L,
+            audiblePositionUs = 0L,
+            playbackSpeed = 1f,
+            nowNanos = 5_000_000_000L,
+        )
+        assertTrue(events.none { it.isKick || it.isAccent || it.level > 0f })
+    }
+
+    @Test
     fun analyzerDoesNotEmitForUnusableTiming() {
         val analyzer = FluidRhythmAnalyzer()
         val rate = 48_000
