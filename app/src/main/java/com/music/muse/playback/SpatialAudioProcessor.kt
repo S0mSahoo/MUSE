@@ -7,7 +7,7 @@ import kotlin.math.roundToInt
 
 /** Route-aware stereo spatial processing with a native HRTF path and a cheap fallback. */
 class SpatialAudioProcessor {
-    enum class OutputMode { HEADPHONES, EXTERNAL_SPEAKERS, MONO_SPEAKER }
+    enum class OutputMode { HEADPHONES, EXTERNAL_SPEAKERS, MONO_SPEAKER, PLATFORM_SPATIALIZED }
 
     @Volatile var enabled: Boolean = false
     /** Decoder fact belongs to this physical player, not its active/spare role. */
@@ -59,7 +59,7 @@ class SpatialAudioProcessor {
             wasEnabled = true
         }
         if (block.frameCount == 0 || block.channelCount != 2 || channelCount != 2) return
-        if (outputMode == OutputMode.MONO_SPEAKER) return
+        if (outputMode == OutputMode.MONO_SPEAKER || outputMode == OutputMode.PLATFORM_SPATIALIZED) return
 
         if (outputMode == OutputMode.HEADPHONES && nativeHandle != 0L) {
             if (NativeSpatialRenderer.process(nativeHandle, block.samples, block.frameCount)) return
@@ -71,7 +71,6 @@ class SpatialAudioProcessor {
 
     fun flush() {
         resetProcessingState()
-        if (nativeHandle != 0L) NativeSpatialRenderer.reset(nativeHandle)
         wasEnabled = false
     }
 

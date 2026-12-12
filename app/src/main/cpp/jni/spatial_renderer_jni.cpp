@@ -16,10 +16,10 @@ struct SpatialEngine {
     spaudio::BFormat bFormat;
     spaudio::AmbisonicEncoder leftEncoder, rightEncoder;
     spaudio::AmbisonicBinauralizer binauralizer;
-    std::vector<float> left, right, outputLeft, outputRight;
+    std::vector<float> interleaved, left, right, outputLeft, outputRight;
 
     SpatialEngine(unsigned frames)
-        : maxFrames(frames), left(frames), right(frames), outputLeft(frames), outputRight(frames) {}
+        : maxFrames(frames), interleaved(frames * 2), left(frames), right(frames), outputLeft(frames), outputRight(frames) {}
 
     bool configure(unsigned sampleRate, bool lowCpuMode) {
         if (!bFormat.Configure(1, true, maxFrames)) return false;
@@ -72,7 +72,7 @@ struct SpatialEngine {
 };
 
 SpatialEngine* fromHandle(jlong handle) {
-    return reinterpret_cast<SpatialEngine*>(static_cast<intptr_t>(handle));
+    return reinterpret_cast<SpatialEngine*>(static_cast<std::intptr_t>(handle));
 }
 }
 
@@ -91,7 +91,7 @@ Java_com_music_muse_playback_NativeSpatialRenderer_nativeCreate(
         delete engine;
         return 0;
     }
-    return static_cast<jlong>(reinterpret_cast<intptr_t>(engine));
+    return static_cast<jlong>(reinterpret_cast<std::intptr_t>(engine));
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
@@ -101,12 +101,14 @@ Java_com_music_muse_playback_NativeSpatialRenderer_nativeProcess(
     if (!engine || !samples || frameCount <= 0 ||
         static_cast<unsigned>(frameCount) > engine->maxFrames ||
         env->GetArrayLength(samples) < frameCount * 2) return JNI_FALSE;
-    auto* data = static_cast<jfloat*>(env->GetPrimitiveArrayCritical(samples, nullptr));
-    if (!data) return JNI_FALSE;
+    const jsize sampleCount = frameCount * 2;
+    env->GetFloatArrayRegion(samples, 0, sampleCount, engine->interleaved.data());
+    if (env->ExceptionCheck()) return JNI_FALSE;
     bool ok = false;
-    try { ok = engine->process(data, static_cast<unsigned>(frameCount)); } catch (...) {}
-    env->ReleasePrimitiveArrayCritical(samples, data, 0);
-    return ok ? JNI_TRUE : JNI_FALSE;
+    try { ok = engine->process(engine->interleaved.data(), static_cast<unsigned>(frameCount)); } catch (...) {}
+    if (!ok) return JNI_FALSE;
+    env->SetFloatArrayRegion(samples, 0, sampleCount, engine->interleaved.data());
+    return env->ExceptionCheck() ? JNI_FALSE : JNI_TRUE;
 }
 
 extern "C" JNIEXPORT void JNICALL
