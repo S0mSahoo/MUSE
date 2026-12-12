@@ -4735,6 +4735,49 @@ fun NowPlayingScreen(
  * @param onSettle the state the release decided on, which that animation then
  *   finishes reaching from wherever the finger left off.
  */
+private suspend fun AwaitPointerEventScope.dragQueueIn(
+    down: PointerInputChange,
+    travel: Float,
+    slide: MutableFloatState,
+    onHold: (Boolean) -> Unit,
+    onSettle: (Boolean) -> Unit,
+) {
+    // A block with nowhere to travel — a player not yet measured — would divide
+    // by nothing and snap the queue open on the first pixel of movement.
+    if (travel < 1f) return
+
+    var pulled = 0f
+    val drag = awaitVerticalTouchSlopOrCancellation(down.id) { change, overSlop ->
+        if (overSlop < 0f) {
+            pulled = -overSlop
+            change.consume()
+        }
+    }
+    if (drag == null || pulled <= 0f) return
+
+    onHold(true)
+    val velocity = VelocityTracker()
+    velocity.addPointerInputChange(drag)
+    slide.floatValue = (pulled / travel).coerceIn(0f, 1f)
+    verticalDrag(drag.id) { change ->
+        velocity.addPointerInputChange(change)
+        pulled -= change.positionChange().y
+        slide.floatValue = (pulled / travel).coerceIn(0f, 1f)
+        change.consume()
+    }
+
+    // A flick decides on its own — it says "open" without asking the finger to
+    // travel at all. Anything slower goes to whichever end it got nearer to.
+    val flick = -velocity.calculateVelocity().y
+    val open = when {
+        flick >= QUEUE_FLICK_VELOCITY -> true
+        flick <= -QUEUE_FLICK_VELOCITY -> false
+        else -> slide.floatValue >= QUEUE_CARRY_FRACTION
+    }
+    onHold(false)
+    onSettle(open)
+}
+
 @Composable
 private fun LiveAudioVisualizerCanvas(bands: LiveAudioBands?) {
     val primary = MaterialTheme.colorScheme.primary
@@ -4796,45 +4839,3 @@ private fun Modifier.beatSyncedCanvas(enabled: Boolean, blend: com.music.muse.da
     }
 }
 
-private suspend fun AwaitPointerEventScope.dragQueueIn(
-    down: PointerInputChange,
-    travel: Float,
-    slide: MutableFloatState,
-    onHold: (Boolean) -> Unit,
-    onSettle: (Boolean) -> Unit,
-) {
-    // A block with nowhere to travel — a player not yet measured — would divide
-    // by nothing and snap the queue open on the first pixel of movement.
-    if (travel < 1f) return
-
-    var pulled = 0f
-    val drag = awaitVerticalTouchSlopOrCancellation(down.id) { change, overSlop ->
-        if (overSlop < 0f) {
-            pulled = -overSlop
-            change.consume()
-        }
-    }
-    if (drag == null || pulled <= 0f) return
-
-    onHold(true)
-    val velocity = VelocityTracker()
-    velocity.addPointerInputChange(drag)
-    slide.floatValue = (pulled / travel).coerceIn(0f, 1f)
-    verticalDrag(drag.id) { change ->
-        velocity.addPointerInputChange(change)
-        pulled -= change.positionChange().y
-        slide.floatValue = (pulled / travel).coerceIn(0f, 1f)
-        change.consume()
-    }
-
-    // A flick decides on its own — it says "open" without asking the finger to
-    // travel at all. Anything slower goes to whichever end it got nearer to.
-    val flick = -velocity.calculateVelocity().y
-    val open = when {
-        flick >= QUEUE_FLICK_VELOCITY -> true
-        flick <= -QUEUE_FLICK_VELOCITY -> false
-        else -> slide.floatValue >= QUEUE_CARRY_FRACTION
-    }
-    onHold(false)
-    onSettle(open)
-}
