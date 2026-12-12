@@ -37,19 +37,23 @@ internal fun CanvasMotionBackdrop(
     val frame by frameState
     var blurredFrame by remember { mutableStateOf<ImageBitmap?>(null) }
 
-    LaunchedEffect(frame) {
-        if (frame == null) {
+    val frameSnapshot = frame
+
+    LaunchedEffect(frameSnapshot) {
+        if (frameSnapshot == null) {
             blurredFrame = null
         } else {
             blurredFrame = withContext(Dispatchers.Default) {
-                frame.downsampleAndStackBlur(maxDimension = 36, radius = 6)
+                frameSnapshot.downsampleAndStackBlur(maxDimension = 36, radius = 6)
             }
         }
     }
 
     Canvas(modifier) {
         val image = blurredFrame ?: return@Canvas
-        if (image.width <= 0 || image.height <= 0 || size.width <= 0f || size.height <= 0f) {
+        val bitmapWidth = image.width
+        val bitmapHeight = image.height
+        if (bitmapWidth <= 0 || bitmapHeight <= 0 || size.width <= 0f || size.height <= 0f) {
             return@Canvas
         }
         val scale = maxOf(size.width / image.width, size.height / image.height)
