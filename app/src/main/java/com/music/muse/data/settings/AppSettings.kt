@@ -398,10 +398,9 @@ object AppSettings {
     val youtubePremiumAudio = MutableStateFlow(false)
 
     /**
-     * Widens stereo output via [com.music.muse.playback.SpatialAudioProcessor],
-     * a stereo widening + cross-feed effect running inside ExoPlayer's own
-     * pipeline. Not true object-based spatial audio — YouTube only ever hands
-     * us a stereo stream, so there's no Atmos-style source to render.
+     * Route-aware spatial audio: HRTF binaural rendering on headphones,
+     * conservative enhancement on external speakers, and bypass for mono
+     * phone speakers and Dolby Atmos content.
      */
     val spatialAudio = MutableStateFlow(false)
 

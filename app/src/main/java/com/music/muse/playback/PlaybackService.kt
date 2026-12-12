@@ -688,14 +688,6 @@ class PlaybackService : MediaLibraryService() {
     /** The platform audio session currently advertised to system audio tools. */
     private var advertisedAudioEffectSessionId: Int = C.AUDIO_SESSION_ID_UNSET
 
-    /**
-     * Whether the format currently arriving at the active player's decoder
-     * is Dolby Atmos (E-AC-3 JOC). Widening a JOC stream would fight the
-     * object-based mix Dolby already spatializes, so the effect is forced
-     * off for as long as this is true — see [applySpatialAudioEnabled].
-     */
-    private var activeTrackIsDolbyAtmos = false
-
     private var activeFilter: TransitionFilterProcessor = transitionFilterA
     private var spareFilter: TransitionFilterProcessor = transitionFilterB
 
@@ -709,6 +701,10 @@ class PlaybackService : MediaLibraryService() {
 
     private fun spareLoudness(): LoudnessProcessor =
         if (activeFilter === transitionFilterA) loudnessB else loudnessA
+
+    /** The spatial processor follows its physical player as active/spare roles swap. */
+    private fun activeSpatialProcessor(): SpatialAudioProcessor =
+        if (activeFilter === transitionFilterA) spatialAudioProcessorA else spatialAudioProcessorB
 
     /** Automix's DSP analyzer — see [com.music.muse.playback.smart.TrackAnalyzer]. */
     private val trackAnalyzer = com.music.muse.playback.smart.TrackAnalyzer(this, AudioCache)
@@ -1317,7 +1313,8 @@ class PlaybackService : MediaLibraryService() {
                 "$audioFormatFor <- ${format.sampleMimeType} $khz $kbps $depth $channels",
                 about = audioFormatFor,
             )
-            activeTrackIsDolbyAtmos = NerdStats.isDolbyAtmosMime(format.sampleMimeType)
+            activeSpatialProcessor().isDolbyAtmos =
+                NerdStats.isDolbyAtmosMime(format.sampleMimeType)
             applySpatialAudioEnabled()
             publishNerdStats()
             currentAudioInputFormat = format
@@ -4175,21 +4172,38 @@ class PlaybackService : MediaLibraryService() {
         filter: TransitionFilterProcessor,
         loudness: LoudnessProcessor,
         ownsSession: Boolean,
-    ): ExoPlayer = ExoPlayer.Builder(this)
-        .setRenderersFactory(silenceSkippingRenderers(spatial, equalizer, filter, loudness))
-        .setMediaSourceFactory(requireNotNull(mediaSourceFactory))
-        .setLoadControl(farBufferingLoadControl())
-        .setAudioAttributes(AUDIO_ATTRIBUTES, /* handleAudioFocus = */ ownsSession)
-        .setHandleAudioBecomingNoisy(ownsSession)
-        // Keeps the CPU awake while this player is playing. Normal output gets
-        // that from Android's audio server, but direct USB and AAudio exclusive
-        // feed the DAC from this process, and without it a screen-off phone
-        // suspends mid-track and the stream underruns.
-        .setWakeMode(C.WAKE_MODE_LOCAL)
-        // Back restarts the track once you're this far into it; only a
-        // press before that steps to the previous one.
-        .setMaxSeekToPreviousPositionMs(BACK_RESTARTS_AFTER_MS)
-        .build()
+    ): ExoPlayer {
+        val built = ExoPlayer.Builder(this)
+            .setRenderersFactory(silenceSkippingRenderers(spatial, equalizer, filter, loudness))
+            .setMediaSourceFactory(requireNotNull(mediaSourceFactory))
+            .setLoadControl(farBufferingLoadControl())
+            .setAudioAttributes(AUDIO_ATTRIBUTES, /* handleAudioFocus = */ ownsSession)
+            .setHandleAudioBecomingNoisy(ownsSession)
+            .setWakeMode(C.WAKE_MODE_LOCAL)
+            .setMaxSeekToPreviousPositionMs(BACK_RESTARTS_AFTER_MS)
+            .build()
+
+        // The standby decoder can be active during ARMING before the global
+        // format listener is transferred. Keep Atmos state on each physical player.
+        built.addListener(object : Player.Listener {
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                spatial.isDolbyAtmos =
+                    NerdStats.declaredFormat(mediaItem?.mediaId)?.isDolbyAtmos == true
+                applySpatialAudioEnabled()
+            }
+        })
+        built.addAnalyticsListener(object : AnalyticsListener {
+            override fun onAudioInputFormatChanged(
+                eventTime: AnalyticsListener.EventTime,
+                format: Format,
+                decoderReuseEvaluation: DecoderReuseEvaluation?,
+            ) {
+                spatial.isDolbyAtmos = NerdStats.isDolbyAtmosMime(format.sampleMimeType)
+                applySpatialAudioEnabled()
+            }
+        })
+        return built
+    }
 
     /**
      * Moves the session onto the player the crossfade has just started the
@@ -4382,7 +4396,8 @@ class PlaybackService : MediaLibraryService() {
         // already been reported once and won't be again. The claim from
         // source resolution stands in until the decoder itself confirms or
         // corrects it — see [formatListener]'s onAudioInputFormatChanged.
-        activeTrackIsDolbyAtmos = NerdStats.declaredFormat(mediaItem?.mediaId)?.isDolbyAtmos == true
+        activeSpatialProcessor().isDolbyAtmos =
+            NerdStats.declaredFormat(mediaItem?.mediaId)?.isDolbyAtmos == true
         applySpatialAudioEnabled()
 
         // A genuinely different track, so the gain is re-read for it. A
@@ -7732,10 +7747,29 @@ class PlaybackService : MediaLibraryService() {
         val usb = preferredUsbDevice()
         val chosen = AudioRouting.infoFor(manager, AudioRouting.selectedId.value)
         val preferred = chosen ?: usb.takeIf { AppSettings.preferUsbDac.value }
-        eachPlayer { it.setPreferredAudioDevice(preferred) }
 
         val activeDevice = resolveActiveOutputDevice()
         val routeKind = resolveActiveRouteKind(activeDevice)
+        val bluetoothForm = activeDevice?.let { device ->
+            AudioRouting.outputs(manager).firstOrNull { it.id == device.id }?.form
+        }
+        val spatialMode = when (routeKind) {
+            AudioRouting.Kind.PHONE -> SpatialAudioProcessor.OutputMode.MONO_SPEAKER
+            AudioRouting.Kind.WIRED, AudioRouting.Kind.USB ->
+                SpatialAudioProcessor.OutputMode.HEADPHONES
+            AudioRouting.Kind.BLUETOOTH -> when (bluetoothForm) {
+                AudioRouting.Form.SPEAKER, AudioRouting.Form.CAR ->
+                    SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+                else -> SpatialAudioProcessor.OutputMode.HEADPHONES
+            }
+            AudioRouting.Kind.HDMI, AudioRouting.Kind.OTHER ->
+                SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+        }
+        // Set before changing the AudioTrack route so sink reconfiguration
+        // creates the renderer appropriate for the destination.
+        spatialAudioProcessorA.outputMode = spatialMode
+        spatialAudioProcessorB.outputMode = spatialMode
+        eachPlayer { it.setPreferredAudioDevice(preferred) }
 
         val format = currentAudioInputFormat
         val measured by lazy(LazyThreadSafetyMode.NONE) { format?.measure() }
@@ -8188,16 +8222,16 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /**
-     * The effective spatial-audio state: the user's toggle, unless the
-     * active player's decoder is currently on a Dolby Atmos (E-AC-3 JOC)
-     * stream, in which case it's forced off. [activeTrackIsDolbyAtmos] only
-     * ever describes the active player — see [formatListener] — so both
-     * processors are kept in lockstep rather than tracking a role swap.
+     * Applies the preference independently to each physical player's processor.
+     * An incoming Atmos track must not disable stereo processing on the outgoing
+     * player (or vice versa) while a crossfade is in progress.
      */
     private fun applySpatialAudioEnabled() {
-        val enabled = AppSettings.spatialAudio.value && !activeTrackIsDolbyAtmos
-        spatialAudioProcessorA.enabled = enabled
-        spatialAudioProcessorB.enabled = enabled
+        applySpatialAudioPreference(
+            requested = AppSettings.spatialAudio.value,
+            processorA = spatialAudioProcessorA,
+            processorB = spatialAudioProcessorB,
+        )
     }
 
     /**

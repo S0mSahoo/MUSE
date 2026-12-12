@@ -978,9 +978,8 @@ fun SettingsScreen(
                     SettingsRow(
                         icon = SfIcons.SurroundSound,
                         title = spatialAudioTitle,
-                        // Widening a JOC stream would fight the object-based mix
-                        // Dolby has already spatialized, so the service holds this
-                        // off for the duration of an Atmos track — see
+                        // The route-aware renderer bypasses Atmos content because
+                        // its object-based mix is already spatialized — see
                         // `PlaybackService.applySpatialAudioEnabled`. Said on the
                         // row because the switch stays where the listener left it,
                         // and a switch reading "on" over an effect that is not

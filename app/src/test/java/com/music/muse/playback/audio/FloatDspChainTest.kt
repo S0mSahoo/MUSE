@@ -5,6 +5,7 @@ import com.music.muse.playback.EqLayout
 import com.music.muse.playback.EqualizerProcessor
 import com.music.muse.playback.PeakLimiter
 import com.music.muse.playback.SpatialAudioProcessor
+import com.music.muse.playback.applySpatialAudioPreference
 import com.music.muse.playback.TransitionFilterProcessor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -252,6 +253,92 @@ class FloatDspChainTest {
         for (i in 0 until frames * 2) {
             assertEquals((i + 1) * 0.01f, block.samples[i], 0.0f)
         }
+    }
+
+    @Test
+    fun `spatial mono and multichannel blocks bypass unchanged`() {
+        for (channels in listOf(1, 6)) {
+            val spatial = SpatialAudioProcessor()
+            spatial.configure(sampleRate, channels)
+            spatial.enabled = true
+            val frames = 32
+            val block = AudioBlock(channelCount = channels, capacityFrames = frames)
+            val expected = FloatArray(frames * channels) { (it + 1) * 0.001f }
+            expected.copyInto(block.samples)
+            block.reset(frames)
+            spatial.process(block)
+            for (i in expected.indices) assertEquals(expected[i], block.samples[i], 0f)
+        }
+    }
+
+    @Test
+    fun `spatial low pass cutoff is sample rate independent`() {
+        val c441 = SpatialAudioProcessor.lowPassCoefficientFor(44100)
+        val c960 = SpatialAudioProcessor.lowPassCoefficientFor(96000)
+        assertTrue(c441 > c960)
+        val f441 = -kotlin.math.ln(1.0 - c441) * 44100.0 / (2.0 * PI)
+        val f960 = -kotlin.math.ln(1.0 - c960) * 96000.0 / (2.0 * PI)
+        assertEquals(2500.0, f441, 0.5)
+        assertEquals(2500.0, f960, 0.5)
+    }
+
+    @Test
+    fun `spatial mono content remains centred on external speakers`() {
+        val spatial = SpatialAudioProcessor().apply {
+            outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+            configure(sampleRate, 2)
+            enabled = true
+        }
+        val frames = 256
+        val block = AudioBlock(channelCount = 2, capacityFrames = frames)
+        for (frame in 0 until frames) {
+            val sample = (0.3 * sin(2.0 * PI * 440.0 * frame / sampleRate)).toFloat()
+            block.samples[frame * 2] = sample
+            block.samples[frame * 2 + 1] = sample
+        }
+        block.reset(frames)
+        spatial.process(block)
+        for (frame in 0 until frames) {
+            assertEquals(block.samples[frame * 2], block.samples[frame * 2 + 1], 1e-6f)
+        }
+    }
+
+    @Test
+    fun `spatial re-enable clears stale delay history`() {
+        val spatial = SpatialAudioProcessor().apply {
+            outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+            configure(sampleRate, 2)
+            enabled = true
+        }
+        val signal = AudioBlock(channelCount = 2, capacityFrames = 1000)
+        for (frame in 0 until 1000) signal.samples[frame * 2] = if (frame % 2 == 0) 0.5f else -0.5f
+        signal.reset(1000)
+        spatial.process(signal)
+        spatial.enabled = false
+        val silent = AudioBlock(channelCount = 2, capacityFrames = 256)
+        silent.reset(256)
+        spatial.process(silent)
+        spatial.enabled = true
+        val after = AudioBlock(channelCount = 2, capacityFrames = 256)
+        after.reset(256)
+        spatial.process(after)
+        for (i in 0 until after.frameCount * 2) assertEquals(0f, after.samples[i], 0f)
+    }
+
+    @Test
+    fun `Atmos gating is independent for both crossfade processors`() {
+        val outgoing = SpatialAudioProcessor()
+        val incoming = SpatialAudioProcessor()
+        outgoing.isDolbyAtmos = false
+        incoming.isDolbyAtmos = true
+        applySpatialAudioPreference(true, outgoing, incoming)
+        assertTrue(outgoing.enabled)
+        assertFalse(incoming.enabled)
+        outgoing.isDolbyAtmos = true
+        incoming.isDolbyAtmos = false
+        applySpatialAudioPreference(true, outgoing, incoming)
+        assertFalse(outgoing.enabled)
+        assertTrue(incoming.enabled)
     }
 
     // ── TransitionFilterProcessor Float32 Tests ─────────────────────────────
