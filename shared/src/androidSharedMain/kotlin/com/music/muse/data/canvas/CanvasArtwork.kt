@@ -51,17 +51,22 @@ data class CanvasArtwork(
      * for most of a session.
      */
     fun matches(wantTitle: String, wantArtist: String, wantAlbum: String?): Boolean {
-        val titleOk = title == null || wantTitle.isBlank() || sameReleaseTitle(title, wantTitle)
+        // A provider result without its own title and artist cannot be
+        // independently verified. Treat missing metadata as a miss rather
+        // than allowing an unrelated search result to become the artwork.
+        val foundTitle = title?.takeIf { it.isNotBlank() } ?: return false
+        val foundArtist = artist?.takeIf { it.isNotBlank() } ?: return false
+        val titleOk = wantTitle.isNotBlank() && sameReleaseTitle(foundTitle, wantTitle)
 
         val titleArtists = splitArtists(wantArtist)
-        val ourArtists = splitArtists(artist.orEmpty())
-        val artistOk = artist == null || wantArtist.isBlank() ||
+        val ourArtists = splitArtists(foundArtist)
+        val artistOk = wantArtist.isNotBlank() &&
             if (titleArtists.isNotEmpty() && ourArtists.isNotEmpty()) {
                 titleArtists.all { want -> ourArtists.any { it == want } }
             } else {
                 // Preserve exact non-Latin credits when the ASCII search
                 // normaliser cannot represent either name.
-                artist.trim().equals(wantArtist.trim(), ignoreCase = true)
+                foundArtist.trim().equals(wantArtist.trim(), ignoreCase = true)
             }
 
         val albumOk = album.isNullOrBlank() || wantAlbum.isNullOrBlank() ||
