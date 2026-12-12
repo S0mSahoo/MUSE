@@ -7760,8 +7760,12 @@ class PlaybackService : MediaLibraryService() {
             SpatialAudioProcessor.OutputMode.PLATFORM_SPATIALIZED
         } else when (routeKind) {
             AudioRouting.Kind.PHONE -> SpatialAudioProcessor.OutputMode.MONO_SPEAKER
-            AudioRouting.Kind.WIRED, AudioRouting.Kind.USB ->
-                SpatialAudioProcessor.OutputMode.HEADPHONES
+            AudioRouting.Kind.WIRED -> when (activeDevice?.type) {
+                AudioDeviceInfo.TYPE_LINE_ANALOG, AudioDeviceInfo.TYPE_AUX_LINE ->
+                    SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+                else -> SpatialAudioProcessor.OutputMode.HEADPHONES
+            }
+            AudioRouting.Kind.USB -> SpatialAudioProcessor.OutputMode.HEADPHONES
             AudioRouting.Kind.BLUETOOTH -> when (bluetoothForm) {
                 AudioRouting.Form.SPEAKER, AudioRouting.Form.CAR ->
                     SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
