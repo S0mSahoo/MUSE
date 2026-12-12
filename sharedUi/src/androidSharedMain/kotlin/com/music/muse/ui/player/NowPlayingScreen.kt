@@ -1175,7 +1175,7 @@ fun NowPlayingScreen(
     val tintsOffClip = playerTheme != PlayerTheme.SIMPLE
     // Keep the existing artwork mesh as a ready fallback while the small
     // software texture loads, and on devices without Android 13 AGSL.
-    val fluidArtworkBitmap = rememberFluidArtworkBitmap(
+    val fluidArtworkTextures = rememberFluidArtworkTextures(
         remoteArt.takeIf { playerTheme == PlayerTheme.FLUID && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU },
     )
     // How often those colours are re-read — see CanvasArtworkPlayer's
@@ -2829,10 +2829,12 @@ fun NowPlayingScreen(
                     if (
                         playerTheme == PlayerTheme.FLUID &&
                         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                        fluidArtworkBitmap != null
+                        fluidArtworkTextures != null
                     ) {
                         BeatSyncFluidArtworkLayer(
-                            artwork = fluidArtworkBitmap,
+                            artwork = fluidArtworkTextures.current,
+                            previousArtwork = fluidArtworkTextures.previous,
+                            artworkMorph = fluidArtworkTextures.morph,
                             isPlaying = isPlaying,
                             modifier = Modifier.fillMaxSize(),
                         )
