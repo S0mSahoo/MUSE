@@ -2865,6 +2865,7 @@ fun NowPlayingScreen(
                         CanvasArtworkPlayer(
                             canvas = clip,
                             isPlaying = isPlaying,
+                            modifier = Modifier.beatSyncedCanvas(enabled = beatSyncCanvas && !standby, blend = beatMixBlend),
                             // Paused for the whole collapse into the queue/lyrics panel
                             // and back, not just once it hands off to the still frame at
                             // p >= 0.5 — see [CanvasArtworkPlayer.pausedForTransition].
