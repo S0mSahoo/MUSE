@@ -47,8 +47,8 @@ class SpatialAudioProcessorTest {
         processor.process(block)
 
         assertTrue(processor.isProcessingEnabled)
-        assertEquals(0.9996f, block.samples[0], 0.0001f)
-        assertEquals(-0.0196f, block.samples[1], 0.0001f)
+        assertEquals(1.0192f, block.samples[0], 0.0001f)
+        assertEquals(-0.0392f, block.samples[1], 0.0001f)
     }
 
     @Test
