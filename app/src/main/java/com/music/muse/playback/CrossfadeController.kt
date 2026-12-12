@@ -1054,7 +1054,13 @@ class CrossfadeController(
         }
         // Bit-perfect output carries one stream to the DAC, unchanged. A blend
         // needs two, with gain on both, so the queue plays gapless instead.
-        if (BitPerfectOutput.status.value.active) {
+        val bitPerfectStatus = BitPerfectOutput.status.value
+        if (bitPerfectStatus.active) {
+            val verdict = "blocked by bit-perfect output (${bitPerfectStatus.driver})"
+            if (verdict != lastPlanVerdict) {
+                lastPlanVerdict = verdict
+                Log.i(TAG, "AutoMix unavailable while bit-perfect output owns the DAC: ${bitPerfectStatus.deviceName}")
+            }
             AppSettings.smartTransitionWindow.value = null
             return
         }
