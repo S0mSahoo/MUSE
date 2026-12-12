@@ -56,7 +56,6 @@ class FluidRhythmAnalyzer {
     private var windowMidAccum = 0f
     private var totalFramesSeen = 0L
     private var streamStartTimeUs = TIME_UNSET
-    private var lastBlockEndTimeUs = TIME_UNSET
 
     /**
      * Analyze [frameCount] interleaved frames from [samples].
@@ -145,14 +144,11 @@ class FluidRhythmAnalyzer {
                 )?.let(output::add)
             }
         }
-
-        lastBlockEndTimeUs = presentationTimeUs + frameCount.toLong() * 1_000_000L / sampleRate
         return output
     }
 
     fun reset() {
         streamStartTimeUs = TIME_UNSET
-        lastBlockEndTimeUs = TIME_UNSET
         totalFramesSeen = 0L
         resetSignalState()
     }
