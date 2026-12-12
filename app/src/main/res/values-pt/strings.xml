@@ -1605,4 +1605,5 @@
     <string name="haptic_feedback_subtitle">Vibrar durante a navegação e as interações no MUSE.</string>
     <string name="canvas_gradient_blur">Desfoque em gradiente do Canvas</string>
     <string name="canvas_gradient_blur_subtitle">Suaviza a parte inferior do Canvas em tempo real para a integrar no fundo do leitor (Android 12 ou superior)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Indisponível durante a saída bit-perfect exclusiva por USB DAC. Desative a saída bit-perfect para usar o AutoMix.</string>
 </resources>
