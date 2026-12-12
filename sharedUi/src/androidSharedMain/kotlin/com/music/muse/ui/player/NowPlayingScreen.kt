@@ -2836,6 +2836,7 @@ fun NowPlayingScreen(
                             previousArtwork = fluidArtworkTextures.previous,
                             artworkMorph = fluidArtworkTextures.morph,
                             seed = (song.videoId.hashCode() * 31) xor song.title.hashCode(),
+                            dim = if (lyricsOpen) 0.70f * 0.85f else 0.70f,
                             isPlaying = isPlaying,
                             modifier = Modifier.fillMaxSize(),
                         )
