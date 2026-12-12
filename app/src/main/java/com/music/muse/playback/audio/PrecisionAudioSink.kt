@@ -805,7 +805,12 @@ class PrecisionAudioSink(
 
         // BeatSync is independent of the optional waveform UI switch. Both feeds
         // are read-only telemetry; neither can alter or delay the output samples.
-        FluidRhythmFeed.publish(low = low, mid = mid, sampledAtNanos = now)
+        FluidRhythmFeed.publish(
+            low = low,
+            mid = mid,
+            sampledAtNanos = now,
+            leadTimeMs = (dspChain.transition.leadUs / 1_000L).coerceIn(0L, 5_000L),
+        )
         if (AppSettings.liveAudioVisualizer.value) {
             LiveAudioVisualFeed.publish(
                 low = low,
