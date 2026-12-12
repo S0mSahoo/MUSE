@@ -78,7 +78,7 @@ private const val COLOR_GAIN = 0.5f
 internal fun BeatSyncFluidArtworkLayer(
     artwork: Bitmap,
     previousArtwork: Bitmap,
-    artworkMorph: Float,
+    artworkMorph: () -> Float,
     seed: Int,
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
@@ -155,7 +155,7 @@ internal fun BeatSyncFluidArtworkLayer(
                     height = size.height,
                     bitmap = artwork,
                     previousBitmap = previousArtwork,
-                    morph = artworkMorph.coerceIn(0f, 1f),
+                    morph = artworkMorph().coerceIn(0f, 1f),
                     rhythm = rhythm.coerceIn(0f, 1f),
                     seconds = animationClock,
                     seed = seed,
@@ -294,7 +294,7 @@ private class FluidArtworkRenderer {
 internal data class FluidArtworkTextures(
     val current: Bitmap,
     val previous: Bitmap,
-    val morph: Float,
+    val morph: () -> Float,
 )
 
 /**
@@ -344,5 +344,5 @@ internal fun rememberFluidArtworkTextures(imageUrl: String?): FluidArtworkTextur
 
     val selected = current?.takeUnless { it.isRecycled } ?: return null
     val outgoing = previous?.takeUnless { it.isRecycled } ?: selected
-    return FluidArtworkTextures(selected, outgoing, morph.value)
+    return FluidArtworkTextures(selected, outgoing) { morph.value }
 }
