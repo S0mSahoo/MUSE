@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
@@ -21,7 +22,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
@@ -83,8 +82,13 @@ internal fun BeatSyncFluidArtworkLayer(
     modifier: Modifier = Modifier,
 ) {
     val renderer = remember { FluidArtworkRenderer() }
-    val sample by FluidRhythmFeed.state.collectAsStateWithLifecycle()
-    val latestSample by rememberUpdatedState(sample)
+    DisposableEffect(Unit) {
+        FluidRhythmFeed.setEnabled(true)
+        onDispose {
+            FluidRhythmFeed.setEnabled(false)
+            FluidRhythmEngine.reset()
+        }
+    }
     var rhythm by remember { mutableFloatStateOf(0f) }
     var animationClock by remember { mutableDoubleStateOf(0.0) }
     var frameToken by remember { mutableLongStateOf(0L) }
@@ -98,14 +102,10 @@ internal fun BeatSyncFluidArtworkLayer(
             val now = System.nanoTime()
             val dt = ((now - lastNanos) / 1_000_000_000f).coerceIn(0.001f, 0.1f)
             lastNanos = now
-            val current = latestSample
-            val dueAt = current?.let { it.sampledAtNanos + it.leadTimeMs * 1_000_000L } ?: Long.MAX_VALUE
-            val fresh = current != null && now >= dueAt && now - current.sampledAtNanos < 5_500_000_000L
             val level = FluidRhythmEngine.tick(
                 dtSeconds = dt,
-                low = if (fresh) current!!.low else 0f,
-                mid = if (fresh) current!!.mid else 0f,
-                isPlaying = isPlaying && fresh,
+                isPlaying = isPlaying,
+                nowNanos = now,
             )
             rhythm = level
             animationClock += dt * (
