@@ -591,6 +591,9 @@ object AppSettings {
     /** Pulses animated Canvas artwork against the active Automix beat grid. */
     val beatSyncCanvas = MutableStateFlow(false)
 
+    /** Blurs the lower portion of live full-bleed Canvas artwork into the player backdrop. */
+    val canvasGradientBlurEnabled = MutableStateFlow(false)
+
     /**
      * Whether [animatedCanvas] is allowed to actually stream on a metered
      * connection, as distinct from the switch that turns the feature off
@@ -1119,6 +1122,7 @@ object AppSettings {
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
         animatedCanvas.value = prefs.getBoolean(KEY_ANIMATED_CANVAS, true)
         beatSyncCanvas.value = prefs.getBoolean(KEY_BEAT_SYNC_CANVAS, false)
+        canvasGradientBlurEnabled.value = prefs.getBoolean(KEY_CANVAS_GRADIENT_BLUR_ENABLED, false)
         canvasOverCellular.value = prefs.getBoolean(KEY_CANVAS_OVER_CELLULAR, false)
         disableSpotifyCanvas.value = prefs.getBoolean(KEY_DISABLE_SPOTIFY_CANVAS, false)
         spotifyCanvasAutoHide.value = prefs.getBoolean(KEY_SPOTIFY_CANVAS_AUTO_HIDE, true)
@@ -1794,6 +1798,11 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_BEAT_SYNC_CANVAS, value).apply()
     }
 
+    fun setCanvasGradientBlurEnabled(value: Boolean) {
+        canvasGradientBlurEnabled.value = value
+        prefs.edit().putBoolean(KEY_CANVAS_GRADIENT_BLUR_ENABLED, value).apply()
+    }
+
     fun setCanvasOverCellular(value: Boolean) {
         canvasOverCellular.value = value
         prefs.edit().putBoolean(KEY_CANVAS_OVER_CELLULAR, value).apply()
@@ -2464,6 +2473,7 @@ object AppSettings {
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
     private const val KEY_ANIMATED_CANVAS = "animated_canvas"
     private const val KEY_BEAT_SYNC_CANVAS = "beat_sync_canvas"
+    private const val KEY_CANVAS_GRADIENT_BLUR_ENABLED = "canvas_gradient_blur_enabled"
     private const val KEY_CANVAS_OVER_CELLULAR = "canvas_over_cellular"
     private const val KEY_DISABLE_SPOTIFY_CANVAS = "disable_spotify_canvas"
     private const val KEY_SPOTIFY_CANVAS_AUTO_HIDE = "spotify_canvas_auto_hide"
