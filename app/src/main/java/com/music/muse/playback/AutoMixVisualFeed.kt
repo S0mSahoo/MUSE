@@ -11,10 +11,16 @@ internal object AutoMixVisualFeed {
     val state: StateFlow<AutoMixVisualState?> = mutableState.asStateFlow()
     private var generation = 0L
     private var armedAtMs = 0L
+    private var terminalAtMs = 0L
+
+    private const val COMPLETED_RELEASE_GRACE_MS = 1_500L
+    private const val CANCELLED_RELEASE_GRACE_MS = 500L
+    private const val ARMED_RELEASE_MAX_HOLD_MS = 10_000L
 
     fun arm(outgoing: AutoMixVisualTrack, incoming: AutoMixVisualTrack): Long {
         val id = ++generation
         armedAtMs = SystemClock.elapsedRealtime()
+        terminalAtMs = 0L
         mutableState.value = AutoMixVisualState(id, outgoing, incoming)
         return id
     }
@@ -80,15 +86,36 @@ internal object AutoMixVisualFeed {
             cancel(id)
             return
         }
+        terminalAtMs = SystemClock.elapsedRealtime()
         mutableState.value = previous.copy(phase = AutoMixVisualPhase.COMPLETED)
     }
 
     fun cancel(id: Long? = mutableState.value?.generation) {
         val previous = pending(id) ?: return
+        terminalAtMs = SystemClock.elapsedRealtime()
         mutableState.value = previous.copy(
             phase = AutoMixVisualPhase.CANCELLED,
             artworkWindow = null,
             artworkProgress = 0f,
         )
+    }
+
+    /**
+     * ExoPlayer.release() for a Canvas decoder can block the main thread while
+     * its playback looper shuts down. A decoder retired by the artwork handoff
+     * must not be released on the terminal reveal frames: completion ends the
+     * audio mix before Compose has necessarily finished presenting that frame.
+     */
+    fun canReleaseCanvasDecoders(nowMs: Long = SystemClock.elapsedRealtime()): Boolean {
+        val current = mutableState.value ?: return true
+        return when (current.phase) {
+            AutoMixVisualPhase.ARMED ->
+                nowMs - armedAtMs >= ARMED_RELEASE_MAX_HOLD_MS
+            AutoMixVisualPhase.MIXING -> false
+            AutoMixVisualPhase.COMPLETED ->
+                terminalAtMs > 0L && nowMs - terminalAtMs >= COMPLETED_RELEASE_GRACE_MS
+            AutoMixVisualPhase.CANCELLED ->
+                terminalAtMs > 0L && nowMs - terminalAtMs >= CANCELLED_RELEASE_GRACE_MS
+        }
     }
 }

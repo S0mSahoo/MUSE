@@ -2413,6 +2413,21 @@ fun NowPlayingScreen(
                                 .hazeSource(playerHaze)
                                 .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier),
                         ) {
+                            if (artworkMeshBackdrop) {
+                                PlayerMeshBackdrop(
+                                    ambient = ambient,
+                                    entry = coverEntry,
+                                    trackKey = song.videoId,
+                                    imageUrl = remoteArt,
+                                    canvasFrame = { canvasFrame.takeIf { canvasOwnsAmbient } },
+                                    canvasKey = ambientCanvasKey,
+                                    modifier = if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
+                                    seamTarget = { 0.dp },
+                                    alpha = {
+                                        if (spotifyCanvasPresentation || fullArtworkBackdropAlpha >= 1f) 0f else 1f
+                                    },
+                                )
+                            }
                             if (
                                 playerTheme == PlayerTheme.FLUID &&
                                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

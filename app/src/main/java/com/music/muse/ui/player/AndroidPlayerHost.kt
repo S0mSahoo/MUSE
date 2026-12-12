@@ -379,6 +379,7 @@ private class MusicStreamVolume(private val context: Context) : SystemVolume {
 
     override fun set(level: Float) {
         manager?.setStreamVolume(AudioManager.STREAM_MUSIC, (level * max()).roundToInt(), 0)
+        refresh()
     }
 
     override fun refresh() {
