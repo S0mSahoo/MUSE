@@ -98,6 +98,7 @@ object AppleMusicCanvas {
                         primary, alternate, songName, songArtist, albumName,
                         source = CanvasSource.APPLE,
                         portraitUrl = tallUrl(video),
+                        wideUrl = wideUrl(video),
                     )
                 }
             }
@@ -158,7 +159,53 @@ object AppleMusicCanvas {
                 artist = attributes["artistName"]?.jsonPrimitive?.contentOrNull,
                 album = name,
                 source = CanvasSource.APPLE,
+                portraitUrl = tallUrl(video),
+                wideUrl = wideUrl(video),
             )
+        }
+        return null
+    }
+
+    /**
+     * Artist-level Apple Motion artwork. Search results sometimes carry the
+     * editorial video inline; otherwise fetch the artist resource and inspect
+     * its own video and included album releases. Only exact normalized artist
+     * names are accepted because same-name artists are common.
+     */
+    fun searchArtist(artist: String): CanvasArtwork? {
+        val wanted = artist.trim()
+        if (wanted.isEmpty()) return null
+        val wantedKey = wanted.normalizeForMatch()
+        val bearer = token() ?: return null
+        val url = "$AMP/$storefront/search".toHttpUrl().newBuilder()
+            .addQueryParameter("term", wanted)
+            .addQueryParameter("types", "artists")
+            .addQueryParameter("limit", "5")
+            .addQueryParameter("extend", "editorialVideo")
+            .build()
+            .toString()
+        val body = get(url, bearer) ?: return null
+        val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
+        val hits = root["results"]?.jsonObject
+            ?.get("artists")?.jsonObject
+            ?.get("data")?.jsonArray ?: return null
+
+        for (hit in hits) {
+            val node = hit as? JsonObject ?: continue
+            val attributes = node["attributes"]?.jsonObject ?: continue
+            val name = attributes["name"]?.jsonPrimitive?.contentOrNull ?: continue
+            val nameKey = name.normalizeForMatch()
+            val exact = if (wantedKey.isNotBlank() && nameKey.isNotBlank()) {
+                wantedKey == nameKey
+            } else {
+                wanted.equals(name, ignoreCase = true)
+            }
+            if (!exact) continue
+            attributes["editorialVideo"]?.jsonObject?.let { video ->
+                artistArtwork(video, name, null)?.let { return it }
+            }
+            val id = node["id"]?.jsonPrimitive?.contentOrNull ?: continue
+            fetchArtist(id, bearer, name)?.let { return it }
         }
         return null
     }
@@ -303,6 +350,67 @@ object AppleMusicCanvas {
             album = albumName,
             source = CanvasSource.APPLE,
             portraitUrl = tallUrl(video),
+            wideUrl = wideUrl(video),
+        )
+    }
+
+    private fun fetchArtist(artistId: String, bearer: String, artistName: String): CanvasArtwork? {
+        val url = "$AMP/$storefront/artists/$artistId".toHttpUrl().newBuilder()
+            .addQueryParameter("include", "albums")
+            .addQueryParameter("extend", "editorialVideo")
+            .build()
+            .toString()
+        val body = get(url, bearer) ?: return null
+        val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
+        val artistNode = root["data"]?.jsonArray?.firstOrNull() as? JsonObject ?: return null
+        val attributes = artistNode["attributes"]?.jsonObject
+        attributes?.get("editorialVideo")?.jsonObject?.let { video ->
+            artistArtwork(video, artistName, null)?.let { return it }
+        }
+
+        val relatedIds = artistNode["relationships"]?.jsonObject
+            ?.get("albums")?.jsonObject?.get("data")?.jsonArray
+            ?.mapNotNull { (it as? JsonObject)?.get("id")?.jsonPrimitive?.contentOrNull }
+            ?.toSet().orEmpty()
+        val includedAlbums = root["included"]?.jsonArray
+            ?.mapNotNull { it as? JsonObject }
+            ?.filter { it["type"]?.jsonPrimitive?.contentOrNull == "albums" }
+            .orEmpty()
+        val relatedAlbums = artistNode["relationships"]?.jsonObject
+            ?.get("albums")?.jsonObject?.get("data")?.jsonArray
+            ?.mapNotNull { it as? JsonObject }
+            .orEmpty()
+        val albumNodes = (includedAlbums + relatedAlbums)
+            .distinctBy { it["id"]?.jsonPrimitive?.contentOrNull ?: it.toString() }
+            .filter { node ->
+                relatedIds.isEmpty() || node["id"]?.jsonPrimitive?.contentOrNull in relatedIds
+            }
+
+        for (albumNode in albumNodes) {
+            val albumAttributes = albumNode["attributes"]?.jsonObject ?: continue
+            val albumName = albumAttributes["name"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            if (albumName.isBlank() || isCompilation(albumName)) continue
+            val video = albumAttributes["editorialVideo"]?.jsonObject ?: continue
+            artistArtwork(video, artistName, albumName)?.let { return it }
+        }
+        return null
+    }
+
+    private fun artistArtwork(video: JsonObject, artistName: String, albumName: String?): CanvasArtwork? {
+        val (primary, alternate) = motionUrls(video) ?: return null
+        val wide = wideUrl(video)
+        val tall = tallUrl(video)
+        val chosen = wide ?: tall ?: primary
+        val fallback = listOfNotNull(primary, alternate, tall, wide).firstOrNull { it != chosen }
+        return CanvasArtwork(
+            url = chosen,
+            fallbackUrl = fallback,
+            title = artistName,
+            artist = artistName,
+            album = albumName,
+            source = CanvasSource.APPLE,
+            portraitUrl = tall,
+            wideUrl = wide,
         )
     }
 
@@ -313,9 +421,21 @@ object AppleMusicCanvas {
             ?: asset["url"]?.jsonPrimitive?.contentOrNull
     }?.takeIf { it.isNotBlank() }
 
+    /** The 16:9 rendition for landscape player surfaces. */
+    private fun wideUrl(video: JsonObject): String? =
+        link(video, "motionWideVideo")
+            ?: link(video, "motionWideVideo16x9")
+            ?: link(video, "motionDetailWide")
+            ?: link(video, "motionArtistWide16x9")
+            ?: link(video, "motionArtistWide")
+
     /** The 3:4 rendition Apple's own player runs under its whole phone screen. */
     private fun tallUrl(video: JsonObject): String? =
-        link(video, "motionDetailTall") ?: link(video, "motionTallVideo3x4")
+        link(video, "motionDetailTall")
+            ?: link(video, "motionTallVideo3x4")
+            ?: link(video, "motionArtistFullscreen16x9")
+            ?: link(video, "motionArtistTall")
+            ?: link(video, "motionArtistFullscreen")
 
     /**
      * The square rendition first — it fills a square sleeve without cropping.
@@ -324,11 +444,15 @@ object AppleMusicCanvas {
      * retry everywhere else when the square won't play.
      */
     private fun motionUrls(video: JsonObject): Pair<String, String?>? {
-        val square = link(video, "motionDetailSquare") ?: link(video, "motionSquareVideo1x1")
+        val square = link(video, "motionDetailSquare")
+            ?: link(video, "motionSquareVideo1x1")
+            ?: link(video, "motionArtistSquare1x1")
+            ?: link(video, "motionArtistSquare")
         val raw = link(video, "motionDetailRaw")
         val tall = tallUrl(video)
-        val primary = square ?: raw ?: tall ?: return null
-        val alternate = listOfNotNull(square, raw, tall).firstOrNull { it != primary }
+        val wide = wideUrl(video)
+        val primary = square ?: raw ?: tall ?: wide ?: return null
+        val alternate = listOfNotNull(square, raw, tall, wide).firstOrNull { it != primary }
         return primary to alternate
     }
 
