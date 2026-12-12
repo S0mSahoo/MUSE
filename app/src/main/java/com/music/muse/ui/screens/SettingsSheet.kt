@@ -257,6 +257,7 @@ fun SettingsScreen(
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
     val animatedCanvas by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
     val beatSyncCanvas by AppSettings.beatSyncCanvas.collectAsStateWithLifecycle()
+    val canvasGradientBlurEnabled by AppSettings.canvasGradientBlurEnabled.collectAsStateWithLifecycle()
     val canvasOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val signatureApiEnabled by AppSettings.signatureApiEnabled.collectAsStateWithLifecycle()
     val signatureApiUrl by AppSettings.signatureApiUrl.collectAsStateWithLifecycle()
@@ -1321,6 +1322,23 @@ fun SettingsScreen(
                     )
                 }
             }
+                if (fullBleedArtwork && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val canvasGradientBlurTitle = stringResource(R.string.canvas_gradient_blur)
+                    row(canvasGradientBlurTitle, "canvas", "gradient", "blur", "ambient", divided = false) {
+                        SettingsRow(
+                            icon = SfIcons.BlurOn,
+                            title = canvasGradientBlurTitle,
+                            subtitle = stringResource(R.string.canvas_gradient_blur_subtitle),
+                            trailing = {
+                                IosSwitch(
+                                    checked = canvasGradientBlurEnabled,
+                                    onCheckedChange = AppSettings::setCanvasGradientBlurEnabled,
+                                )
+                            },
+                            onClick = { AppSettings.setCanvasGradientBlurEnabled(!canvasGradientBlurEnabled) },
+                        )
+                    }
+                }
             // Reads as part of the Animated cover art option above it, not
             // as a separate setting. Nothing to narrow while the clip itself
             // is off. Defaults to off: a clip loops for as long as its track
