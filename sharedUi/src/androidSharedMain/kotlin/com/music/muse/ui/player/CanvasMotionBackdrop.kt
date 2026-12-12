@@ -9,7 +9,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.Dispatchers
@@ -105,7 +108,22 @@ private fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius: Int): 
 
     val horizontal = blurAxis(reduced, targetWidth, targetHeight, radius, horizontal = true)
     val blurred = blurAxis(horizontal, targetWidth, targetHeight, radius, horizontal = false)
-    return ImageBitmap(targetWidth, targetHeight).also { it.writePixels(blurred) }
+    val output = ImageBitmap(targetWidth, targetHeight)
+    val canvas = Canvas(output)
+    val paint = Paint()
+    for (y in 0 until targetHeight) {
+        for (x in 0 until targetWidth) {
+            val pixel = blurred[y * targetWidth + x]
+            paint.color = Color(
+                red = ((pixel ushr 16) and 0xff) / 255f,
+                green = ((pixel ushr 8) and 0xff) / 255f,
+                blue = (pixel and 0xff) / 255f,
+                alpha = (pixel ushr 24) / 255f,
+            )
+            canvas.drawRect(x.toFloat(), y.toFloat(), (x + 1).toFloat(), (y + 1).toFloat(), paint)
+        }
+    }
+    return output
 }
 
 /**
