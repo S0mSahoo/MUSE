@@ -80,6 +80,7 @@ internal fun BeatSyncFluidArtworkLayer(
     previousArtwork: Bitmap,
     artworkMorph: () -> Float,
     seed: Int,
+    dim: Float,
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -159,6 +160,7 @@ internal fun BeatSyncFluidArtworkLayer(
                     rhythm = rhythm.coerceIn(0f, 1f),
                     seconds = animationClock,
                     seed = seed,
+                    dim = dim,
                 )
             }
         }
@@ -245,6 +247,7 @@ private class FluidArtworkRenderer {
         rhythm: Float,
         seconds: Double,
         seed: Int,
+        dim: Float,
     ) {
         if (bitmap.isRecycled || previousBitmap.isRecycled || width <= 0f || height <= 0f) return
         if (cachedCurrent !== bitmap) {
@@ -279,7 +282,7 @@ private class FluidArtworkRenderer {
         val glow = rhythm * RHYTHM_STRENGTH * COLOR_GAIN
         shader.setFloatUniform("lobes", lobe, lobe, lobe * sin(top - bottom))
         shader.setFloatUniform("morph", morph)
-        shader.setFloatUniform("dim", FLOW_DIM)
+        shader.setFloatUniform("dim", dim.coerceIn(0f, 1f))
         shader.setFloatUniform("tone", RHYTHM_CONTRAST * glow, RHYTHM_SATURATION * glow)
         shader.setFloatUniform("light", RHYTHM_BRIGHTNESS * glow, RHYTHM_HIGHLIGHTS * glow)
         canvas.drawRect(0f, 0f, width, height, paint)
