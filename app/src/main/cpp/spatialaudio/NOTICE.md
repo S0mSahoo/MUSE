@@ -8,7 +8,8 @@ renderer. The source is pinned in `app/src/main/cpp/CMakeLists.txt` to commit
   license is included beside this notice.
 - The built-in MIT HRTF implementation and its data are credited to Aristotel
   Digenis, with HRTF data credit to Bill Gardner and Keith Martin, and are
-  licensed under the MIT license as noted in the upstream source.
+  licensed under the MIT license as noted in the upstream source; its license text is
+  included in `MIT-HRTF-LICENSE`.
 - MUSE enables the bundled MIT HRTF and disables libmysofa/SOFA support. No
   external HRTF dataset is downloaded or bundled.
 - The renderer is dynamically linked. The Kotlin DSP chain retains a lightweight
