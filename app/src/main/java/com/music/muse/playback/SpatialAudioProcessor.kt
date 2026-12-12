@@ -5,6 +5,7 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.roundToInt
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 
 /** Route-aware stereo spatial processing with a native HRTF path and a cheap fallback. */
 class SpatialAudioProcessor {
@@ -24,7 +25,22 @@ class SpatialAudioProcessor {
         }
     /** Decoder fact belongs to this physical player, not its active/spare role. */
     @Volatile var isDolbyAtmos: Boolean = false
-    @Volatile var outputMode: OutputMode = OutputMode.HEADPHONES
+
+    // Publish mode and generation as one atomic snapshot. Separate volatile mode
+    // and generation fields can be observed between writes by the PCM thread,
+    // allowing one block to use the new route with the old route's filter state.
+    private val outputRouteState = AtomicLong(packRouteState(0L, OutputMode.HEADPHONES))
+    private var processedOutputModeGeneration = 0L
+    var outputMode: OutputMode
+        get() = routeMode(outputRouteState.get())
+        set(value) {
+            while (true) {
+                val current = outputRouteState.get()
+                if (routeMode(current) == value) return
+                val next = packRouteState(routeGeneration(current) + 1L, value)
+                if (outputRouteState.compareAndSet(current, next)) return
+            }
+        }
 
     /** True only when this route will actually be modified by this processor. */
     val isProcessingEnabled: Boolean
@@ -49,6 +65,7 @@ class SpatialAudioProcessor {
         this.channelCount = channelCount
         resetFilterState()
         processedEnabledGeneration = enabledControl.get() ushr 1
+        processedOutputModeGeneration = routeGeneration(outputRouteState.get())
         if (sampleRate <= 0 || channelCount != 2) {
             delayLeft = FloatArray(0)
             delayRight = FloatArray(0)
@@ -59,9 +76,16 @@ class SpatialAudioProcessor {
         delayLeft = FloatArray(delaySamples)
         delayRight = FloatArray(delaySamples)
         lowpassCoeff = lowPassCoefficientFor(sampleRate)
-        if (outputMode == OutputMode.HEADPHONES) {
-            nativeHandle = NativeSpatialRenderer.create(sampleRate, AudioBlock.DEFAULT_CAPACITY_FRAMES, false)
-        }
+        // Prepare the native renderer for every stereo sink, not only the
+        // route active at configure time. Android can change the output device
+        // without rebuilding Media3's sink; eager preparation lets a later
+        // headphone route use HRTF immediately instead of silently remaining on
+        // the inexpensive fallback until the next track/reconfiguration.
+        nativeHandle = NativeSpatialRenderer.create(
+            sampleRate,
+            AudioBlock.DEFAULT_CAPACITY_FRAMES,
+            false,
+        )
     }
 
     /** Processes interleaved Float32 audio in-place; no allocations on the steady-state path. */
@@ -74,21 +98,31 @@ class SpatialAudioProcessor {
             resetProcessingState()
             processedEnabledGeneration = generation
         }
+        val routeState = outputRouteState.get()
+        val routeGeneration = routeGeneration(routeState)
+        if (routeGeneration != processedOutputModeGeneration) {
+            // Never clear native/filter state from the service thread: the
+            // renderer is owned by this sink's audio thread.
+            resetProcessingState()
+            processedOutputModeGeneration = routeGeneration
+        }
         if (!currentlyEnabled) return
         if (block.frameCount == 0 || block.channelCount != 2 || channelCount != 2) return
-        if (outputMode == OutputMode.MONO_SPEAKER || outputMode == OutputMode.PLATFORM_SPATIALIZED) return
+        val mode = routeMode(routeState)
+        if (mode == OutputMode.MONO_SPEAKER || mode == OutputMode.PLATFORM_SPATIALIZED) return
 
-        if (outputMode == OutputMode.HEADPHONES && nativeHandle != 0L) {
+        if (mode == OutputMode.HEADPHONES && nativeHandle != 0L) {
             if (NativeSpatialRenderer.process(nativeHandle, block.samples, block.frameCount)) return
             releaseNative()
             resetFilterState()
         }
-        processStereoEnhancement(block, outputMode)
+        processStereoEnhancement(block, mode)
     }
 
     fun flush() {
         resetProcessingState()
         processedEnabledGeneration = enabledControl.get() ushr 1
+        processedOutputModeGeneration = routeGeneration(outputRouteState.get())
     }
 
     fun reset() {
@@ -100,6 +134,7 @@ class SpatialAudioProcessor {
         lowpassCoeff = 0f
         resetFilterState()
         processedEnabledGeneration = enabledControl.get() ushr 1
+        processedOutputModeGeneration = routeGeneration(outputRouteState.get())
     }
 
     private fun processStereoEnhancement(block: AudioBlock, mode: OutputMode) {
@@ -169,6 +204,16 @@ class SpatialAudioProcessor {
         private const val SPEAKER_OUTPUT_GAIN = 0.94f
         private const val SPEAKER_CROSSFEED_GAIN = 0.06f
         private const val CROSSFEED_CUTOFF_HZ = 2_500.0
+        private const val ROUTE_MODE_BITS = 3
+        private const val ROUTE_MODE_MASK = (1L shl ROUTE_MODE_BITS) - 1L
+
+        private fun packRouteState(generation: Long, mode: OutputMode): Long =
+            (generation shl ROUTE_MODE_BITS) or mode.ordinal.toLong()
+
+        private fun routeGeneration(state: Long): Long = state ushr ROUTE_MODE_BITS
+
+        private fun routeMode(state: Long): OutputMode =
+            OutputMode.values()[(state and ROUTE_MODE_MASK).toInt()]
 
         internal fun lowPassCoefficientFor(sampleRate: Int): Float {
             if (sampleRate <= 0) return 0f

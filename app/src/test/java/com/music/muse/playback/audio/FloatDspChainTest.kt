@@ -338,6 +338,35 @@ class FloatDspChainTest {
     }
 
     @Test
+    fun `spatial route changes reset stale renderer and delay history`() {
+        val spatial = SpatialAudioProcessor().apply {
+            outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+            configure(sampleRate, 2)
+            enabled = true
+        }
+
+        // Prime the speaker fallback's delay line with audible left-channel data.
+        val priming = AudioBlock(channelCount = 2, capacityFrames = 1000)
+        for (frame in 0 until 1000) {
+            priming.samples[frame * 2] = if (frame % 2 == 0) 0.5f else -0.5f
+        }
+        priming.reset(1000)
+        spatial.process(priming)
+
+        // A route can change away and back before the next PCM block. The
+        // generation must still make the audio thread clear the old state.
+        spatial.outputMode = SpatialAudioProcessor.OutputMode.MONO_SPEAKER
+        spatial.outputMode = SpatialAudioProcessor.OutputMode.EXTERNAL_SPEAKERS
+
+        val silence = AudioBlock(channelCount = 2, capacityFrames = 256)
+        silence.reset(256)
+        spatial.process(silence)
+        for (i in 0 until silence.frameCount * 2) {
+            assertEquals("Route changes must not leak the previous route's delay", 0f, silence.samples[i], 0f)
+        }
+    }
+
+    @Test
     fun `Atmos gating is independent for both crossfade processors`() {
         val outgoing = SpatialAudioProcessor()
         val incoming = SpatialAudioProcessor()
