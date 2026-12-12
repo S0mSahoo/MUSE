@@ -13,7 +13,7 @@
     <string name="autoplay_empty_description">相似音樂將繼續播放</string>
     <string name="autoplay_off">AutoPlay 已關閉</string>
     <string name="autoplay_on">AutoPlay 已開啟</string>
-    <string name="autoplay_queue_description">ç›¸ä¼¼éŸ³æ¨‚，已選å®šæŽ¥ä¸‹ä¾†æ’­æ”¾</string>
+    <string name="autoplay_queue_description">相似音樂，已選定接下來播放</string>
     <string name="bit_depth">%1$d 位</string>
     <string name="cancel">取消</string>
     <string name="cast">Cast</string>
@@ -26,12 +26,12 @@
     <string name="close_lyrics">關閉歌詞</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ ä¾†è‡ª %1$s</string>
+    <string name="downgraded_from">↓ 來自 %1$s</string>
     <string name="drag_to_reorder">拖動以重新排序</string>
     <string name="failed">失敗</string>
     <string name="hi_res_lossless">Hi-Res 無損</string>
     <string name="high_quality">高品質</string>
-    <string name="high_quality_upgrading">é«˜品質，升級中</string>
+    <string name="high_quality_upgrading">高品質，升級中</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="instrumental">純音樂</string>
     <string name="like">喜歡</string>
@@ -55,7 +55,7 @@
         <item>歌曲開始啦</item>
         <item>熱場中</item>
         <item>氛圍調節中</item>
-        <item>å…ˆä¾†ä½ŽéŸ³，歌詞éš¨å¾Œ</item>
+        <item>先來低音，歌詞隨後</item>
         <item>稍等一下</item>
         <item>感受這段鋪墊</item>
         <item>先感受節奏</item>
@@ -84,7 +84,7 @@
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">當前來源</string>
     <string name="lyrics_provider_fetching">æ­£åœ¨ç²å–æ­Œè©ž…</string>
-    <string name="lyrics_provider_found">å·²æ‰¾åˆ°æ­Œè©ž · é»žæŒ‰ä»¥ä½¿ç”¨</string>
+    <string name="lyrics_provider_found">已找到歌詞 · 點按以使用</string>
     <string name="lyrics_provider_not_fetched">點按以獲取</string>
     <string name="lyrics_provider_not_found">未找到歌詞</string>
     <string name="lyrics_romanization_unavailable">這些歌詞無法轉換為羅馬音</string>
@@ -120,7 +120,7 @@
     <string name="shuffle_on">隨機播放已開啟</string>
     <string name="stereo">立體聲</string>
     <string name="translate_lyrics">翻譯歌詞</string>
-    <string name="translating_lyrics_to">æ­£åœ¨ç¿»è­¯ç‚º%1$s…</string>
+    <string name="translating_lyrics_to">正在翻譯為%1$s…</string>
     <string name="up_next">接下來播放</string>
     <string name="upgrading_quality">正在升級音質</string>
     <string name="waiting">等待中</string>

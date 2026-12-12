@@ -6,7 +6,7 @@
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">Automix · à¹€à¸žà¸¥à¸‡à¸™à¸µà¹‰: %1$s · à¸–à¸±à¸”à¹„à¸›: %2$s</string>
+    <string name="automix_analysis_status">Automix · เพลงนี้: %1$s · ถัดไป: %2$s</string>
     <string name="automix_not_supported_video">Automix ไม่รองรับเพลงแบบวิดีโอ</string>
     <string name="automix_stopped_in_party">Automix: หยุดทำงานขณะฟังด้วยกัน</string>
     <string name="autoplay">AutoPlay</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">ปิดเนื้อเพลง</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ à¸ˆาก %1$s</string>
+    <string name="downgraded_from">↓ จาก %1$s</string>
     <string name="drag_to_reorder">ลากเพื่อจัดลำดับใหม่</string>
     <string name="failed">ล้มเหลว</string>
     <string name="hi_res_lossless">Hi-Res ไม่สูญเสียคุณภาพ</string>
@@ -38,7 +38,7 @@
     <string name="listen_together">ฟังด้วยกัน</string>
     <string name="listen_together_away">ไม่อยู่ — ที่นั่งยังถูกจองไว้</string>
     <string name="listen_together_host">เจ้าของปาร์ตี้</string>
-    <string name="listen_together_in_party">à¸­à¸¢à¸¹à¹ˆà¹ƒà¸™à¸›à¸²à¸£à¹Œà¸•à¸µà¹‰ · %1$s</string>
+    <string name="listen_together_in_party">อยู่ในปาร์ตี้ · %1$s</string>
     <string name="listen_together_jam">แจมของ %1$s</string>
     <string name="listen_together_jam_unnamed">กำลังฟังด้วยกัน</string>
     <string name="listen_together_manage">จัดการ</string>
@@ -197,7 +197,7 @@
     <string name="import_spotify_subtitle">จากลิงก์เพลย์ลิสต์</string>
     <string name="search_library_empty">ค้นหาเพลงในโฟลเดอร์เพลงในเครื่องของคุณ</string>
     <string name="search_library_hint">เพลง ศิลปิน และอัลบั้ม</string>
-    <string name="search_library_no_results">à¹„à¸¡à¹ˆà¸¡à¸µà¸­à¸°à¹„à¸£à¹ƒà¸™à¹€à¸žà¸¥à¸‡à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆองตรงกับ “%1$s”</string>
+    <string name="search_library_no_results">ไม่มีอะไรในเพลงในเครื่องตรงกับ “%1$s”</string>
     <string name="add_to_queue">เพิ่มลงคิว</string>
     <string name="queue_selected_count">เลือก %1$d รายการ</string>
     <string name="queue_select_all">เลือกทั้งหมด</string>

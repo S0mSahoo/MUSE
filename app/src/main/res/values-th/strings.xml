@@ -128,7 +128,7 @@
     <string name="play_next">เล่นต่อไป</string>
     <string name="queue">คิว</string>
     <string name="source_setup_required">แตะเพื่อตั้งค่าให้เสร็จสมบูรณ์</string>
-    <string name="source_unreachable">à¸•à¸­à¸™à¸™à¸µà¹‰à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­à¹„à¸¡à¹ˆà¹„à¸”à¹‰ · %1$s</string>
+    <string name="source_unreachable">ตอนนี้เชื่อมต่อไม่ได้ · %1$s</string>
     <string name="checking">à¸à¸³à¸¥à¸±à¸‡à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸š…</string>
     <string name="failed">ล้มเหลว</string>
     <string name="widget_square_label">กำลังเล่น 2×2</string>
@@ -155,7 +155,7 @@
     <string name="revert_to_original">กลับไปใช้ต้นฉบับ</string>
     <string name="spatial_audio">เสียงเชิงพื้นที่</string>
     <string name="spatial_audio_subtitle">ขยายแทร็กสเตอริโอให้ดื่มด่ำยิ่งขึ้น</string>
-    <string name="spatial_audio_atmos_subtitle">หยุดไว้สำหรับแทร็กนี้ — Dolby Atmos à¹€à¸›à¹‡à¸™à¹€à¸ªà¸µà¸¢à¸‡à¸£à¸­à¸šà¸—à¸´à¸¨à¸—à¸²à¸‡à¸­à¸¢à¸¹à¹ˆแล้ว</string>
+    <string name="spatial_audio_atmos_subtitle">หยุดไว้สำหรับแทร็กนี้ — Dolby Atmos เป็นเสียงรอบทิศทางอยู่แล้ว</string>
     <string name="animated_cover_cellular">เล่นปกเคลื่อนไหวผ่านเน็ตมือถือ</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">เพลง ศิลปิน อัลบั้ม และแนวเพลงยอดนิยมของคุณ</string>
@@ -351,7 +351,7 @@
     <string name="downloaded_playlist">เพลย์ลิสต์ที่ดาวน์โหลดไว้</string>
     <string name="library_sign_in_description">ลงชื่อเข้าใช้บัญชี Google เพื่อดูเพลงที่ถูกใจ เพลย์ลิสต์ และประวัติ YouTube Music ของคุณ</string>
     <string name="downloads_progress">การดาวน์โหลด · %1$d%%</string>
-    <string name="downloads_finished">การดาวน์โหลด · à¹€à¸ªà¸£à¹‡à¸ˆสิ้น</string>
+    <string name="downloads_finished">การดาวน์โหลด · เสร็จสิ้น</string>
     <string name="downloading_progress">กำลังดาวน์โหลด · %1$d%%</string>
     <string name="starting">กำลังเริ่ม</string>
     <string name="start_radio">เริ่มวิทยุ</string>
@@ -389,7 +389,7 @@
     <string name="who_can_see_it">ใครสามารถดูได้บ้าง</string>
     <string name="about_artist">เกี่ยวกับศิลปิน</string>
     <string name="about_album">เกี่ยวกับอัลบั้ม</string>
-    <string name="nothing_matches">à¹„à¸¡à¹ˆมีอะไรตรงกับ “%1$s”</string>
+    <string name="nothing_matches">ไม่มีอะไรตรงกับ “%1$s”</string>
     <string name="close_search">ปิดการค้นหา</string>
     <string name="less">น้อยลง</string>
     <string name="song_count_with_minutes">%1$s, %2$d นาที</string>
@@ -442,7 +442,7 @@
     <string name="prioritize_syllable_lyrics">จัดลำดับความสำคัญเนื้อเพลงแบบพยางค์</string>
     <string name="prioritize_syllable_lyrics_subtitle">ค้นหาต่อแม้เจอเนื้อเพลงแบบซิงค์รายบรรทัดแล้ว เพื่อหาแบบซิงค์ทีละคำ</string>
     <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · %2$s à¸•à¹ˆอแทร็ก</string>
+    <string name="quality_per_track">%1$s · %2$s ต่อแทร็ก</string>
     <string name="queued">อยู่ในคิว</string>
     <string name="remove">นำออก</string>
     <string name="remove_from_liked">นำออกจากเพลงที่ถูกใจ</string>
@@ -625,13 +625,13 @@
     <string name="webdav_disconnect">ยกเลิกการเชื่อมต่อ</string>
     <string name="webdav_test_failed">เชื่อมต่อไม่ได้: %1$s</string>
     <string name="upload_to_webdav">อัปโหลดไปยัง WebDAV</string>
-    <string name="webdav_conflict_title">“%1$s” à¸¡à¸µà¸­à¸¢à¸¹à¹ˆบนเซิร์ฟเวอร์แล้ว</string>
+    <string name="webdav_conflict_title">“%1$s” มีอยู่บนเซิร์ฟเวอร์แล้ว</string>
     <string name="webdav_conflict_message">เขียนทับ หรือเก็บไว้ทั้งสองไฟล์</string>
     <string name="webdav_overwrite">เขียนทับ</string>
     <string name="webdav_keep_both">เก็บทั้งสอง</string>
     <string name="webdav_skip">ข้าม</string>
     <string name="webdav_apply_to_all">ใช้กับทั้งหมด</string>
-    <string name="webdav_upload_summary">à¸­à¸±à¸›à¹‚à¸«à¸¥à¸” %1$d · à¸‚à¹‰à¸²à¸¡ %2$d · à¸¥à¹‰à¸¡à¹€à¸«à¸¥à¸§ %3$d</string>
+    <string name="webdav_upload_summary">อัปโหลด %1$d · ข้าม %2$d · ล้มเหลว %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">เพลงในโฟลเดอร์ที่แชร์</string>
     <string name="smb_not_configured">เชื่อมต่อโฟลเดอร์แชร์ในส่วนแหล่งข้อมูล</string>
@@ -662,7 +662,7 @@
     <string name="version_cut_aligned">จัดตำแหน่งแล้ว</string>
     <string name="automix_enabled_subtitle">กำหนดจังหวะและผสานทุกช่วงเปลี่ยนเพลงจากตัวแทร็กเอง ปิดหากเครื่องร้อนหรือการเล่นกระตุก</string>
     <string name="automix_disabled_subtitle">กำหนดจังหวะและผสานช่วงเปลี่ยนเพลงโดยอัตโนมัติ โดยไม่มีแถบเลื่อน ประสิทธิภาพอาจแตกต่างกันในอุปกรณ์ที่ช้ากว่า</string>
-    <string name="automix_models_downloading">กำลังดาวน์โหลด Automix (%1$d MB)… %2$d%% à¸£à¸°à¸«à¸§à¹ˆà¸²à¸‡à¸™à¸µà¹‰à¹€à¸žà¸¥à¸‡à¸ˆะเฟดข้ามแบบปกติ</string>
+    <string name="automix_models_downloading">กำลังดาวน์โหลด Automix (%1$d MB)… %2$d%% ระหว่างนี้เพลงจะเฟดข้ามแบบปกติ</string>
     <string name="automix_model">โมเดล Automix</string>
     <string name="automix_model_missing">ยังไม่ได้ดาวน์โหลด Automix จะดาวน์โหลดเมื่อเปิดใช้ หรือดาวน์โหลดตอนนี้</string>
     <string name="automix_model_download">ดาวน์โหลด (%1$d MB)</string>
@@ -718,11 +718,11 @@
     <!-- Listen together -->
     <string name="listen_together">ฟังด้วยกัน</string>
     <string name="listen_together_subtitle">แชร์รหัสแล้วเล่นเพลงเดียวกันพร้อมกัน</string>
-    <string name="listen_together_in_party">à¸­à¸¢à¸¹à¹ˆà¹ƒà¸™à¸›à¸²à¸£à¹Œà¸•à¸µà¹‰ · %1$s</string>
+    <string name="listen_together_in_party">อยู่ในปาร์ตี้ · %1$s</string>
     <string name="listen_together_sign_in_footer">การฟังด้วยกันต้องมีบัญชี เพื่อให้ทุกคนในปาร์ตี้เห็นว่ามีใครอยู่ด้วย</string>
     <string name="listen_together_server">เซิร์ฟเวอร์ปาร์ตี้</string>
-    <string name="listen_together_server_online">à¸­à¸­à¸™à¹„à¸¥à¸™à¹Œ · %1$d à¸¡à¸´à¸¥à¸¥à¸´à¸§à¸´à¸™à¸²à¸—à¸µ</string>
-    <string name="listen_together_server_online_fallback">à¸­à¸­à¸™à¹„à¸¥à¸™à¹Œ (à¸ªà¸³à¸£à¸­à¸‡à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™) · %1$d à¸¡à¸´à¸¥à¸¥à¸´à¸§à¸´à¸™à¸²à¸—à¸µ</string>
+    <string name="listen_together_server_online">ออนไลน์ · %1$d มิลลิวินาที</string>
+    <string name="listen_together_server_online_fallback">ออนไลน์ (สำรองเริ่มต้น) · %1$d มิลลิวินาที</string>
     <string name="listen_together_server_offline">ติดต่อไม่ได้ในตอนนี้</string>
     <string name="listen_together_server_checking">à¸à¸³à¸¥à¸±à¸‡à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸š…</string>
     <string name="listen_together_server_unknown">แตะเพื่อตรวจสอบ</string>
@@ -764,7 +764,7 @@
     <string name="listen_together_share_text">มาฟังกับฉันใน Muse — รหัสปาร์ตี้ %1$s</string>
     <string name="listen_together_now_playing">กำลังเล่น</string>
     <string name="listen_together_nothing_playing">ยังไม่มีอะไรเล่น</string>
-    <string name="listen_together_listening">กำลังฟัง · %1$d à¸ˆาก %2$d</string>
+    <string name="listen_together_listening">กำลังฟัง · %1$d จาก %2$d</string>
     <string name="listen_together_members_footer">ปาร์ตี้รับได้ %1$d เครื่อง ใครที่อยู่ในนั้นก็ควบคุมเพลงได้</string>
     <string name="listen_together_you">คุณ</string>
     <string name="listen_together_host">เจ้าของปาร์ตี้</string>
@@ -815,7 +815,7 @@
     <string name="listen_together_status_custom_online">เชื่อมต่อกับเซิร์ฟเวอร์ที่กำหนดเอง · %1$d มิลลิวินาที</string>
     <string name="listen_together_status_custom_fallback">เชื่อมต่อเซิร์ฟเวอร์ที่กำหนดเองไม่ได้ · ใช้สำรองเริ่มต้น (%1$d มิลลิวินาที)</string>
     <string name="listen_together_status_all_offline">ทั้งเซิร์ฟเวอร์ที่กำหนดเองและเซิร์ฟเวอร์เริ่มต้นออฟไลน์อยู่</string>
-    <string name="listen_together_top_bar_fallback">à¸ªà¸³à¸£à¸­à¸‡ · %1$s</string>
+    <string name="listen_together_top_bar_fallback">สำรอง · %1$s</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -1272,7 +1272,7 @@
 
     <string name="source_needs_lossless_output">ต้องใช้เอาต์พุตแบบ lossless · ใช้อุปกรณ์ที่รองรับ lossless</string>
     <string name="source_needs_lossless_bt_codec">ต้องใช้เอาต์พุตแบบ lossless · Bluetooth ใช้ %1$s อยู่ ใช้อุปกรณ์ที่รองรับ lossless</string>
-    <string name="source_needs_lossless_bt_unknown">ต้องใช้เอาต์พุตแบบ lossless · à¹„à¸¡à¹ˆà¸—à¸£à¸²à¸šà¸§à¹ˆากำลังใช้ตัวแปลงสัญญาณ Bluetooth ใด</string>
+    <string name="source_needs_lossless_bt_unknown">ต้องใช้เอาต์พุตแบบ lossless · ไม่ทราบว่ากำลังใช้ตัวแปลงสัญญาณ Bluetooth ใด</string>
     <string name="source_downloads_on">อนุญาตให้ดาวน์โหลด</string>
     <string name="source_downloads_off">สตรีมมิงเท่านั้น</string>
     <string name="lossless_output_permission">ตรวจสอบตัวแปลงสัญญาณ Bluetooth</string>
@@ -1292,7 +1292,7 @@
     <string name="clear_song_cache_warning">เพลงในแคชทั้งหมดจะถูกลบและโฟลเดอร์เพลงในแคชจะว่างเปล่า เพลงจะสตรีมใหม่ในครั้งถัดไปที่เล่น</string>
     <string name="import_spotify">นำเข้าจาก Spotify</string>
     <string name="import_spotify_subtitle">จากลิงก์เพลย์ลิสต์</string>
-    <string name="local_playlist_subtitle">%1$d à¹€à¸žà¸¥à¸‡ · à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡à¸™à¸µà¹‰</string>
+    <string name="local_playlist_subtitle">%1$d เพลง · ในเครื่องนี้</string>
     <string name="lossless_output_permission_denied">สิทธิ์อุปกรณ์ใกล้เคียงปิดอยู่</string>
     <string name="lossless_output_permission_denied_detail">แตะเพื่อเปิดการตั้งค่าและอนุญาตอุปกรณ์ใกล้เคียง — หากไม่มีจะอ่านโคเดกบลูทูธของคุณไม่ได้</string>
     <string name="recent_album">อัลบั้มล่าสุด</string>
@@ -1312,7 +1312,7 @@
     <string name="spotify_import_fetching">กำลังอ่านเพลย์ลิสต์ Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">นี่ไม่ใช่ลิงก์เพลย์ลิสต์ของ Spotify</string>
-    <string name="spotify_import_local_fallback">สร้างบน YouTube Music à¹„à¸¡à¹ˆà¸ªà¸³à¹€à¸£à¹‡à¸ˆ à¸ˆึงบันทึก ‘%1$s’ à¹„à¸§à¹‰à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆองนี้แทน</string>
+    <string name="spotify_import_local_fallback">สร้างบน YouTube Music ไม่สำเร็จ จึงบันทึก ‘%1$s’ ไว้ในเครื่องนี้แทน</string>
     <string name="spotify_import_matching">กำลังจับคู่เพลง %1$d จาก %2$d</string>
     <string name="spotify_import_none">ไม่พบเพลงเหล่านั้นบน YouTube Music</string>
     <string name="spotify_import_title">นำเข้าเพลย์ลิสต์จาก Spotify</string>
@@ -1414,13 +1414,13 @@
     <string name="convert_for_limited_dac_subtitle">แปลงแทร็กที่เกินขีดจำกัดของ DAC เป็นฟอร์แมตสูงสุดของ DAC แทร็กอาจเริ่มเล่นช้าลงและจะไม่เป็น Bit-perfect เมื่อเทียบกับต้นฉบับ</string>
     <string name="bit_perfect_confirm_title">เปิดเอาต์พุต Bit-perfect ไหม</string>
     <string name="bit_perfect_confirm_message">DAC จะได้รับเพลงที่ระดับเต็มสเกล และปุ่มระดับเสียงของโทรศัพท์อาจใช้ไม่ได้ ลดระดับเสียงของ DAC หรือแอมป์ก่อนเล่น</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d à¸šà¸´à¸•</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d บิต</string>
     <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d บิต · สูงสุดของ DAC แปลงจากฟอร์แมตของแทร็กนี้</string>
     <string name="bit_perfect_status_inexact">%1$s · ไม่ตรงทุกบิต: แหล่งนี้ไม่ใช่ PCM แบบไม่สูญเสียคุณภาพ</string>
     <string name="bit_perfect_status_waiting">กำลังรอแทร็กแบบไม่สูญเสียคุณภาพบนเอาต์พุตที่รองรับ</string>
     <string name="bit_perfect_status_unavailable">ไม่พร้อมใช้งานสำหรับแทร็กนี้ (%1$s)</string>
     <string name="find_a_playlist">ค้นหาเพลย์ลิสต์</string>
-    <string name="no_playlists_match">à¹„à¸¡à¹ˆà¸¡à¸µà¹€à¸žà¸¥à¸¢à¹Œà¸¥à¸´à¸ªà¸•à¹Œà¸—à¸µà¹ˆตรงกับ “%1$s”</string>
+    <string name="no_playlists_match">ไม่มีเพลย์ลิสต์ที่ตรงกับ “%1$s”</string>
     <string name="hide_lyrics_preview">ซ่อนเนื้อเพลง</string>
     <string name="hide_lyrics_preview_subtitle">ซ่อนบรรทัดเนื้อเพลงบนหน้าเครื่องเล่น</string>
     <string name="show_total_duration">แสดงความยาวทั้งหมด</string>

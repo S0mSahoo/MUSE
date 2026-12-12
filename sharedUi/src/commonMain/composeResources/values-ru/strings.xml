@@ -36,14 +36,14 @@
     <string name="instrumental">Инструментал</string>
     <string name="like">Нравится</string>
     <string name="listen_together">Слушать вместе</string>
-    <string name="listen_together_away">ÐžÑ‚Ð¾Ñˆёл — место сохранено</string>
+    <string name="listen_together_away">Отошёл — место сохранено</string>
     <string name="listen_together_host">Хост</string>
-    <string name="listen_together_in_party">Ð’ Ð²ÐµÑ‡ÐµÑ€Ð¸Ð½ÐºÐµ · %1$s</string>
+    <string name="listen_together_in_party">В вечеринке · %1$s</string>
     <string name="listen_together_jam">Джем %1$s</string>
     <string name="listen_together_jam_unnamed">Слушаем вместе</string>
     <string name="listen_together_manage">Управление</string>
     <string name="listen_together_open">Слушать вместе</string>
-    <string name="listen_together_open_count">Ð¡Ð»ÑƒÑˆаем вместе · %1$d</string>
+    <string name="listen_together_open_count">Слушаем вместе · %1$d</string>
     <string name="listen_together_you">Вы</string>
     <string name="mixing">Сведение</string>
     <string name="lossless">Без потерь</string>
@@ -120,7 +120,7 @@
     <string name="shuffle_on">Перемешивание включено</string>
     <string name="stereo">Стерео</string>
     <string name="translate_lyrics">Перевести текст</string>
-    <string name="translating_lyrics_to">ÐŸÐµÑ€ÐµÐ²Ð¾Ð´ Ð½Ð° %1$s…</string>
+    <string name="translating_lyrics_to">Перевод на %1$s…</string>
     <string name="up_next">Далее</string>
     <string name="upgrading_quality">Улучшение качества</string>
     <string name="waiting">ожидание</string>
@@ -149,7 +149,7 @@
     <string name="playlist">плейлист</string>
     <string name="playlist_action">Плейлист</string>
     <string name="playlists">Плейлисты</string>
-    <string name="recent_search_edit">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ «%1$s»</string>
+    <string name="recent_search_edit">Изменить «%1$s»</string>
     <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="recent_searches">Недавние запросы</string>
     <string name="replay_subtitle">Ваши любимые песни, исполнители, альбомы и жанры</string>

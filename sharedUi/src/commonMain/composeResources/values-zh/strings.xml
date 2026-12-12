@@ -31,14 +31,14 @@
     <string name="failed">失败</string>
     <string name="hi_res_lossless">Hi-Res 无损</string>
     <string name="high_quality">高品质</string>
-    <string name="high_quality_upgrading">é«˜品质，升级中</string>
+    <string name="high_quality_upgrading">高品质，升级中</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="instrumental">纯音乐</string>
     <string name="like">喜欢</string>
     <string name="listen_together">一起听</string>
     <string name="listen_together_away">暂离 — 位置为其保留</string>
     <string name="listen_together_host">主持人</string>
-    <string name="listen_together_in_party">æ´¾å¯¹ä¸­ · %1$s</string>
+    <string name="listen_together_in_party">派对中 · %1$s</string>
     <string name="listen_together_jam">%1$s 的同听</string>
     <string name="listen_together_jam_unnamed">一起听</string>
     <string name="listen_together_manage">管理</string>
@@ -55,7 +55,7 @@
         <item>歌曲开始啦</item>
         <item>热场中</item>
         <item>氛围调节中</item>
-        <item>å…ˆ来低音，歌词随后</item>
+        <item>先来低音，歌词随后</item>
         <item>稍等一下</item>
         <item>感受这段铺垫</item>
         <item>先感受节奏</item>
@@ -120,7 +120,7 @@
     <string name="shuffle_on">随机播放已开启</string>
     <string name="stereo">立体声</string>
     <string name="translate_lyrics">翻译歌词</string>
-    <string name="translating_lyrics_to">æ­£åœ¨ç¿»è¯‘ä¸º%1$s…</string>
+    <string name="translating_lyrics_to">正在翻译为%1$s…</string>
     <string name="up_next">接下来播放</string>
     <string name="upgrading_quality">正在升级音质</string>
     <string name="waiting">等待中</string>

@@ -6,11 +6,11 @@
     <string name="download_channel_description">שירים שנשמרים בתיקיית המוזיקה שלך</string>
     <string name="download_notification_title">מוריד</string>
     <string name="download_notification_starting">מתחיל</string>
-    <string name="download_notification_queued">%1$s · ×¢×•×“ %2$d ×‘×ª×•×¨</string>
+    <string name="download_notification_queued">%1$s · עוד %2$d בתור</string>
     <string name="upload_channel_name">העלאות</string>
     <string name="upload_channel_description">שירים שנשלחים לשרת ה-WebDAV שלכם</string>
     <string name="upload_notification_title">מעלה</string>
-    <string name="upload_notification_queued">%1$s · ×¢×•×“ %2$d ×‘×ª×•×¨</string>
+    <string name="upload_notification_queued">%1$s · עוד %2$d בתור</string>
     <plurals name="uploading_song_count">
         <item quantity="one">מעלה שיר אחד</item>
         <item quantity="two">מעלה %1$d שירים</item>
@@ -71,7 +71,7 @@
     <string name="recent_searches">חיפושים אחרונים</string>
     <string name="clear">ניקוי</string>
     <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
-    <string name="recent_search_edit">×¢×¨×™×›×ª “%1$s”</string>
+    <string name="recent_search_edit">עריכת “%1$s”</string>
     <string name="recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
     <string name="storage_required_save">נדרשת גישה לאחסון כדי לשמור שירים</string>
     <string name="storage_required_read">נדרש אישור אחסון כדי לקרוא קובצי אודיו מקומיים</string>
@@ -120,7 +120,7 @@
     <string name="try_again">נסה שוב</string>
     <string name="open_releases_page">פתיחת דף הגרסאות</string>
     <string name="whats_new">מה חדש</string>
-    <string name="log_copied">×”×™×•×ž×Ÿ ×”×•×¢×ª×§ · %1$d ×©×•×¨×•×ª</string>
+    <string name="log_copied">היומן הועתק · %1$d שורות</string>
     <string name="sign_in_youtube_music">התחברות ל-YouTube Music</string>
     <string name="sign_in_discord">התחברות ל-Discord</string>
     <string name="personalized_recommendations">קבל המלצות מותאמות אישית עבורך</string>
@@ -130,8 +130,8 @@
     <string name="source_unreachable">לא ניתן להתחבר כרגע · %1$s</string>
     <string name="checking">×‘×•×“×§…</string>
     <string name="failed">נכשל</string>
-    <string name="widget_square_label">×ž×ª× ×’×Ÿ ×›×¢×ª 2×2</string>
-    <string name="widget_wide_label">×ž×ª× ×’×Ÿ ×›×¢×ª 4×2</string>
+    <string name="widget_square_label">מתנגן כעת 2×2</string>
+    <string name="widget_wide_label">מתנגן כעת 4×2</string>
     <string name="widget_square_description">עטיפת אלבום עם פקדי הפעלה, בריבוע.</string>
     <string name="widget_wide_description">עטיפת אלבום עם פרטי הרצועה ופקדי הפעלה, ברוחב מלא.</string>
     <string name="widget_play">הפעלה</string>
@@ -143,14 +143,14 @@
     <string name="widget_open_muse">פתיחת Muse</string>
     <string name="widget_preview_title">שם השיר</string>
     <string name="widget_preview_artist">אמן</string>
-    <string name="widget_pill_label">×ž×ª× ×’×Ÿ ×›×¢×ª 4×1</string>
+    <string name="widget_pill_label">מתנגן כעת 4×1</string>
     <string name="widget_pill_description">הרצועה עם לייק, ערבוב ופקדי הפעלה, בשורה אחת.</string>
     <string name="widget_preview_pill">שם השיר - אמן</string>
     <string name="download_quality">איכות הורדה</string>
     <string name="download_wifi_only">הורדה ב-Wi-Fi בלבד</string>
     <string name="spatial_audio">אודיו מרחבי</string>
     <string name="spatial_audio_subtitle">מרחיב רצועות סטריאו לתחושה סוחפת יותר</string>
-    <string name="spatial_audio_atmos_subtitle">×ž×•×©×”×” ×¢×‘×•×¨ ×”×¨×¦×•×¢×” ×”×–×• — Dolby Atmos ×›×‘×¨ ×ž×¨×—×‘×™</string>
+    <string name="spatial_audio_atmos_subtitle">מושהה עבור הרצועה הזו — Dolby Atmos כבר מרחבי</string>
     <string name="animated_cover_cellular">הפעלת עטיפה מונפשת ברשת הסלולרית</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">השירים, האמנים, האלבומים והז\'אנרים המובילים שלך</string>
@@ -238,7 +238,7 @@
     <string name="hide_status_bar_in_player">הסתרת שורת המצב בנגן</string>
     <string name="hide_status_bar_in_player_subtitle">מסתיר את השעון, הסוללה וסמלי ההתראות כשהנגן הראשי פתוח</string>
     <string name="hide_song_status">הסתרת סטטוס השיר</string>
-    <string name="hide_song_status_subtitle">מסתיר את ×”×˜×§×¡×˜ „מושמע ×ž×ª×•×š” או „הושמע על ×™×“×™” בנגן הראשי</string>
+    <string name="hide_song_status_subtitle">מסתיר את הטקסט „מושמע ×ž×ª×•×š” או „הושמע על ×™×“×™” בנגן הראשי</string>
     <string name="off">כבוי</string>
     <string name="low">נמוך</string>
     <string name="medium">בינוני</string>
@@ -332,9 +332,9 @@
     <string name="pinned_playlist_limit">ניתן לנעוץ רק %1$d רשימות השמעה</string>
     <string name="downloaded_playlist">רשימת השמעה שהורדה</string>
     <string name="library_sign_in_description">היכנס לחשבון הגוגל שלך כדי לראות את השירים שאהבת, רשימות ההשמעה והיסטוריית ה-YouTube Music.</string>
-    <string name="downloads_progress">×”×•×¨×“×•×ª · %1$d%%</string>
-    <string name="downloads_finished">×”×•×¨×“×•×ª · ×”×¡×ª×™×™×ž×•</string>
-    <string name="downloading_progress">×ž×•×¨×™×“ · %1$d%%</string>
+    <string name="downloads_progress">הורדות · %1$d%%</string>
+    <string name="downloads_finished">הורדות · הסתיימו</string>
+    <string name="downloading_progress">מוריד · %1$d%%</string>
     <string name="starting">מתחיל</string>
     <string name="saved_to_muse_folder">נשמר ב-Music/Muse</string>
     <string name="nothing_downloading">שום דבר לא יורד</string>
@@ -393,7 +393,7 @@
     <string name="prioritize_syllable_lyrics">תעדוף מילים לפי הברות</string>
     <string name="prioritize_syllable_lyrics_subtitle">המשך לחפש מעבר להתאמה של שורה למילים מילה במילה</string>
     <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · %2$s ×œ×¨×¦×•×¢×”</string>
+    <string name="quality_per_track">%1$s · %2$s לרצועה</string>
     <string name="queued">בתור</string>
     <string name="remove">הסר</string>
     <string name="remove_from_liked">הסר ממוזיקה שאהבתי</string>
@@ -560,7 +560,7 @@
     <string name="artist">אמן</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">מוזיקה בשרת שלכם</string>
-    <string name="webdav_not_configured">×—×‘×¨×• ×©×¨×ª ×‘×§×˜×¢ „מקורו×ª”</string>
+    <string name="webdav_not_configured">חברו שרת בקטע „מקורו×ª”</string>
     <string name="webdav_empty">לא נמצאו קובצי שמע בשרת ה-WebDAV. בדקו את הכתובת בהגדרות.</string>
     <string name="webdav_description">כוונו את Muse לתיקיית מוזיקה ב-WebDAV — תיקיית המוזיקה שלכם ב-Nextcloud או כל שרת שתומך ב-WebDAV.</string>
     <string name="webdav_server_url">כתובת השרת</string>
@@ -574,11 +574,11 @@
     <string name="webdav_keep_both">שמירת שניהם</string>
     <string name="webdav_skip">דילוג</string>
     <string name="webdav_apply_to_all">החלה על הכול</string>
-    <string name="webdav_upload_summary">%1$d ×”×•×¢×œ×• · %2$d ×“×•×œ×’×• · %3$d × ×›×©×œ×•</string>
+    <string name="webdav_upload_summary">%1$d הועלו · %2$d דולגו · %3$d נכשלו</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">מוזיקה בתיקייה משותפת</string>
-    <string name="smb_not_configured">×—×‘×¨×• ×ª×™×§×™×™×” ×ž×©×•×ª×¤×ª ×‘×§×˜×¢ „מקורו×ª”</string>
-    <string name="smb_empty">לא נמצאו קובצי שמע בתיקיית ה-SMB. בדקו את השרת ×‘×§×˜ע „מקורו×ª”.</string>
+    <string name="smb_not_configured">חברו תיקייה משותפת בקטע „מקורו×ª”</string>
+    <string name="smb_empty">לא נמצאו קובצי שמע בתיקיית ה-SMB. בדקו את השרת בקטע „מקורו×ª”.</string>
     <string name="smb_description">כוונו את Muse לתיקיית מוזיקה משותפת — NAS או שיתוף Windows דרך SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">שם השיתוף, למשל Music</string>
@@ -637,8 +637,8 @@
     <string name="this_year">השנה</string>
     <string name="all_time">כל הזמן</string>
     <plurals name="downloads_failed_count">
-        <item quantity="one">×”×•×¨×“×•×ª · %1$d × ×›×©×œ×”</item>
-        <item quantity="other">×”×•×¨×“×•×ª · %1$d × ×›×©×œ×•</item>
+        <item quantity="one">הורדות · %1$d נכשלה</item>
+        <item quantity="other">הורדות · %1$d נכשלו</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="one">%1$d ממתינה</item>
@@ -673,8 +673,8 @@
         <item quantity="other">%1$d שירים הוסרו</item>
     </plurals>
     <plurals name="log_copied_line_count">
-        <item quantity="one">×™×•×ž×Ÿ ×”×•×¢×ª×§ · ×©×•×¨×” %1$d</item>
-        <item quantity="other">×™×•×ž×Ÿ ×”×•×¢×ª×§ · %1$d ×©×•×¨×•×ª</item>
+        <item quantity="one">יומן הועתק · שורה %1$d</item>
+        <item quantity="other">יומן הועתק · %1$d שורות</item>
     </plurals>
     <plurals name="minute_count">
         <item quantity="one">דקה %1$d</item>
@@ -701,11 +701,11 @@
     <!-- Listen together -->
     <string name="listen_together">להאזין ביחד</string>
     <string name="listen_together_subtitle">שתפו קוד ונגנו את אותה מוזיקה, יחד</string>
-    <string name="listen_together_in_party">×‘×ž×¡×™×‘×” · %1$s</string>
+    <string name="listen_together_in_party">במסיבה · %1$s</string>
     <string name="listen_together_sign_in_footer">האזנה משותפת דורשת חשבון, כדי שכל מי שבמסיבה יראה מי עוד נמצא בה.</string>
     <string name="listen_together_server">שרת המסיבה</string>
-    <string name="listen_together_server_online">×ž×—×•×‘×¨ · %1$d ×ž×´×©</string>
-    <string name="listen_together_server_online_fallback">×ž×—×•×‘×¨ (×’×™×‘×•×™ ×‘×¨×™×¨×ª ×ž×—×“×œ) · %1$d ×ž×´×©</string>
+    <string name="listen_together_server_online">מחובר · %1$d מ״ש</string>
+    <string name="listen_together_server_online_fallback">מחובר (גיבוי ברירת מחדל) · %1$d מ״ש</string>
     <string name="listen_together_server_offline">לא ניתן להגיע אליו כרגע</string>
     <string name="listen_together_server_checking">×‘×‘×“×™×§×”…</string>
     <string name="listen_together_server_unknown">הקישו לבדיקה</string>
@@ -774,9 +774,9 @@
     <string name="listen_together_host_only_notice">רק המארח/ת יכול/ה לשלוט במוזיקה</string>
     <string name="listen_together_leave">יציאה מהמסיבה</string>
     <string name="listen_together_leave_subtitle">האחרים ממשיכים להאזין</string>
-    <string name="listen_together_reconnecting">×ž×ª×—×‘×¨ ×ž×—×“×©…</string>
+    <string name="listen_together_reconnecting">מתחבר ×ž×—×“×©…</string>
     <string name="listen_together_syncing_clock">מודד את ×”×©×¢×•×Ÿ…</string>
-    <string name="listen_together_in_sync">×ž×¡×•× ×›×¨×Ÿ · %1$d ×ž×´×© ×”×œ×•×š ×•×©×•×‘</string>
+    <string name="listen_together_in_sync">מסונכרן · %1$d מ״ש הלוך ושוב</string>
     <string name="listen_together_custom_server_dialog_title">להצטרף למסיבה בשרת מותאם אישית?</string>
     <string name="listen_together_custom_server_dialog_message">המסיבה הזו מתארחת בשרת חיצוני:\n\n%1$s\n\nלהחליף את שרת המסיבות ולהצטרף למסיבה %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">החלפה והצטרפות</string>
@@ -798,7 +798,7 @@
     <string name="listen_together_status_custom_online">מחובר לשרת המותאם אישית · %1$d מ״ש</string>
     <string name="listen_together_status_custom_fallback">אין גישה לשרת המותאם אישית · שימוש בגיבוי ברירת המחדל (%1$d מ״ש)</string>
     <string name="listen_together_status_all_offline">גם השרת המותאם אישית וגם שרת ברירת המחדל לא מחוברים</string>
-    <string name="listen_together_top_bar_fallback">×’×™×‘×•×™ · %1$s</string>
+    <string name="listen_together_top_bar_fallback">גיבוי · %1$s</string>
 
     <string name="vietnamese">וייטנאמית</string>
 
@@ -1296,9 +1296,9 @@
 
 
 
-    <string name="source_needs_lossless_output">דורש ×¤×œ×˜ ללא אובדן · השתמשו במכשיר שתומך באודיו ללא אובדן</string>
-    <string name="source_needs_lossless_bt_codec">דורש ×¤×œ×˜ ללא אובדן · ×”‑Bluetooth משתמש ×‘‑%1$s; השתמשו במכשיר שתומך באודיו ללא אובדן</string>
-    <string name="source_needs_lossless_bt_unknown">דורש ×¤×œ×˜ ללא אובדן · לא ניתן לדעת באיזה קודק Bluetooth נעשה שימוש</string>
+    <string name="source_needs_lossless_output">דורש פלט ללא אובדן · השתמשו במכשיר שתומך באודיו ללא אובדן</string>
+    <string name="source_needs_lossless_bt_codec">דורש פלט ללא אובדן · ×”‑Bluetooth משתמש ×‘‑%1$s; השתמשו במכשיר שתומך באודיו ללא אובדן</string>
+    <string name="source_needs_lossless_bt_unknown">דורש פלט ללא אובדן · לא ניתן לדעת באיזה קודק Bluetooth נעשה שימוש</string>
     <string name="source_downloads_on">הורדות מותרות</string>
     <string name="source_downloads_off">הזרמה בלבד</string>
     <string name="lossless_output_permission">בדיקת קודק Bluetooth</string>
@@ -1335,7 +1335,7 @@
     <string name="spotify_import_done">„%1$s” יובאה</string>
     <string name="spotify_import_empty_playlist">אין שירים בפלייליסט זה</string>
     <string name="spotify_import_failed">ייבוא הפלייליסט נכשל: %1$s</string>
-    <string name="spotify_import_fetching">קורא את ×”×¤×œ×™×™×œ×™×¡×˜ של Spotify…</string>
+    <string name="spotify_import_fetching">קורא את הפלייליסט של Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">זהו לא קישור לפלייליסט של Spotify.</string>
     <string name="spotify_import_local_fallback">לא ניתן היה ליצור אותה ב-YouTube Music, ולכן „%1$s” נשמרה במכשיר זה.</string>
@@ -1415,7 +1415,7 @@
     <string name="font">גופן</string>
     <string name="font_default">ברירת מחדל</string>
     <string name="font_legacy">קלאסי</string>
-    <string name="font_default_subtitle">SF Pro Display · ×ž×©×§×œ×™ Apple Music</string>
+    <string name="font_default_subtitle">SF Pro Display · משקלי Apple Music</string>
     <string name="font_legacy_subtitle">SF Pro Display · המשקלים העבים המקוריים</string>
     <string name="font_footer">האפשרות קלאסי מחזירה את הגופן העבה והצפוף יותר שהאפליקציה השתמשה בו לפני שהותאמה ל-Apple Music.</string>
     <string name="bit_perfect_output">פלט Bit-perfect</string>
@@ -1441,12 +1441,12 @@
     <string name="bit_perfect_confirm_title">להפעיל פלט Bit-perfect?</string>
     <string name="bit_perfect_confirm_message">ה-DAC מקבל את המוזיקה בעוצמה מלאה, וייתכן שכפתורי עוצמת הקול של הטלפון יפסיקו לעבוד. יש להנמיך את ה-DAC או המגבר לפני ההשמעה.</string>
     <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-bit</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · מקסימום ה-DAC, הומר ×ž×”×¤×•×¨×ž×˜ של הרצועה</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · מקסימום ה-DAC, הומר מהפורמט של הרצועה</string>
     <string name="bit_perfect_status_inexact">%1$s · לא מדויק: המקור הזה אינו PCM ללא אובדן</string>
     <string name="bit_perfect_status_waiting">ממתין לרצועת Lossless ביציאה נתמכת</string>
     <string name="bit_perfect_status_unavailable">לא זמין עבור רצועה זו (%1$s)</string>
     <string name="find_a_playlist">חיפוש פלייליסט</string>
-    <string name="no_playlists_match">אין ×¤×œ×™×™×œ×™×¡×˜ים שתואמים ×œÖ¾“%1$s”</string>
+    <string name="no_playlists_match">אין פלייליסטים שתואמים ×œÖ¾“%1$s”</string>
     <string name="hide_lyrics_preview">הסתרת מילות השיר</string>
     <string name="hide_lyrics_preview_subtitle">מסתיר את שורת מילות השיר בנגן</string>
     <string name="show_total_duration">הצגת משך כולל</string>
@@ -1504,17 +1504,17 @@
     <string name="drive_rename">שינוי שם</string>
     <string name="drive_rename_title">שינוי שם הטלפון הזה</string>
     <string name="drive_rename_message">המכשירים האחרים שלך יציגו את הטלפון הזה בשם זה.</string>
-    <string name="drive_restore_as_done">×ž×¡×ª× ×›×¨×Ÿ ×¢×›×©×™×• ×‘×ª×•×¨ %1$s · %2$s</string>
+    <string name="drive_restore_as_done">מסתנכרן עכשיו בתור %1$s · %2$s</string>
     <string name="drive_restore_as_footer">הטלפון הזה הופך למכשיר שנבחר: היסטוריית ההאזנה וההגדרות שלו מחליפות את אלו של הטלפון הזה.</string>
     <string name="drive_restore_as_header">שחזור בתור</string>
     <string name="drive_restore_as_subtitle">בחירת מכשיר מה-Drive שלך כדי להמשיך בתורו</string>
     <string name="drive_restore_as_title">שחזור בתור מכשיר אחר</string>
     <string name="drive_sync_done">סונכרן כרגע</string>
-    <string name="drive_sync_downloading">×ž×•×¨×™×“ ×ž-%1$s · %2$d ×ž×ª×•×š %3$d</string>
+    <string name="drive_sync_downloading">מוריד מ-%1$s · %2$d מתוך %3$d</string>
     <string name="drive_sync_failed">הסנכרון נכשל: %1$s</string>
     <string name="drive_sync_last">סנכרון אחרון</string>
     <string name="drive_sync_now">סנכרון עכשיו</string>
-    <string name="drive_sync_preparing">×ž×›×™×Ÿ ×¡× ×›×¨×•×Ÿ…</string>
+    <string name="drive_sync_preparing">מכין ×¡× ×›×¨×•×Ÿ…</string>
     <string name="drive_sync_uploading">מעלה חודש %1$d מתוך %2$d</string>
     <string name="drive_this_phone">הטלפון הזה</string>
     <string name="drive_this_phone_header">הטלפון הזה</string>
@@ -1564,7 +1564,7 @@
     <string name="replay_year_artist_start">האמן המוביל שלך השנה ×”×™×”…</string>
     <string name="replay_year_minutes_together">%1$s דקות ביחד</string>
     <string name="replay_year_top_artists">האמנים המובילים שלך</string>
-    <string name="replay_year_song_start">×•×”×©×™×¨ ×©×œ ×”×©× ×” ×©×œ×š…</string>
+    <string name="replay_year_song_start">והשיר של השנה ×©×œ×š…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">הושמע פעם אחת</item>
         <item quantity="two">הושמע %1$s פעמים</item>

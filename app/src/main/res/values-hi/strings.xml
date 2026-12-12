@@ -5,11 +5,11 @@
     <string name="download_channel_description">आपके संगीत फ़ोल्डर में सेव हो रहे गाने</string>
     <string name="download_notification_title">डाउनलोड हो रहा है</string>
     <string name="download_notification_starting">शुरू हो रहा है</string>
-    <string name="download_notification_queued">%1$s · %2$d à¤”à¤° à¤•à¤¤à¤¾à¤° à¤®à¥‡à¤‚</string>
+    <string name="download_notification_queued">%1$s · %2$d और कतार में</string>
     <string name="upload_channel_name">अपलोड</string>
     <string name="upload_channel_description">आपके WebDAV सर्वर पर भेजे जा रहे गाने</string>
     <string name="upload_notification_title">अपलोड हो रहा है</string>
-    <string name="upload_notification_queued">%1$s · %2$d à¤”à¤° à¤•à¤¤à¤¾à¤° à¤®à¥‡à¤‚</string>
+    <string name="upload_notification_queued">%1$s · %2$d और कतार में</string>
     <plurals name="uploading_song_count">
         <item quantity="one">%1$d गाना अपलोड हो रहा है</item>
         <item quantity="other">%1$d गाने अपलोड हो रहे हैं</item>
@@ -69,7 +69,7 @@
     <string name="recent_searches">हाल की खोजें</string>
     <string name="clear">साफ़ करें</string>
     <string name="search_hint">कलाकार, गाने, लिरिक्स और बहुत कुछ</string>
-    <string name="recent_search_edit">“%1$s” à¤¸à¤‚à¤ªà¤¾à¤¦à¤¿à¤¤ à¤•à¤°à¥‡à¤‚</string>
+    <string name="recent_search_edit">“%1$s” संपादित करें</string>
     <string name="recent_search_remove">हाल की खोजों से “%1$s” हटाएं</string>
     <string name="storage_required_save">गाने सेव करने के लिए स्टोरेज एक्सेस ज़रूरी है</string>
     <string name="storage_required_read">लोकल ऑडियो फ़ाइलें पढ़ने के लिए स्टोरेज अनुमति ज़रूरी है</string>
@@ -87,7 +87,7 @@
     <string name="add_module_source">मॉड्यूल स्रोत जोड़ें</string>
     <string name="remove_source">यह स्रोत हटाएं</string>
     <string name="test">जांचें</string>
-    <string name="testing">à¤œà¤¾à¤‚à¤š à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ…</string>
+    <string name="testing">जांच हो रही à¤¹à¥ˆ…</string>
     <string name="connected">कनेक्टेड</string>
     <string name="account_integrations">खाता और एकीकरण</string>
     <string name="youtube_premium_audio">YouTube Premium ऑडियो</string>
@@ -108,7 +108,7 @@
     <string name="update_available">अपडेट उपलब्ध है: v%1$s</string>
     <string name="software_update">सॉफ़्टवेयर अपडेट</string>
     <string name="update_available_body">Muse %1$s डाउनलोड के लिए उपलब्ध है।</string>
-    <string name="update_downloading_body">Muse %1$s à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="update_downloading_body">Muse %1$s डाउनलोड हो रहा à¤¹à¥ˆ…</string>
     <string name="update_ready_body">Muse %1$s इंस्टॉल के लिए तैयार है।</string>
     <string name="update_failed_body">Muse %1$s डाउनलोड नहीं हो सका।</string>
     <string name="download_now">अभी डाउनलोड करें</string>
@@ -118,7 +118,7 @@
     <string name="try_again">फिर से कोशिश करें</string>
     <string name="open_releases_page">रिलीज़ पेज खोलें</string>
     <string name="whats_new">नया क्या है</string>
-    <string name="log_copied">à¤²à¥‰à¤— à¤•à¥‰à¤ªà¥€ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ · %1$d à¤²à¤¾à¤‡à¤¨à¥‡à¤‚</string>
+    <string name="log_copied">लॉग कॉपी किया गया · %1$d लाइनें</string>
     <string name="sign_in_youtube_music">YouTube Music में साइन इन करें</string>
     <string name="sign_in_discord">Discord में साइन इन करें</string>
     <string name="personalized_recommendations">अपने लिए पर्सनलाइज़्ड सुझाव पाएं</string>
@@ -126,10 +126,10 @@
     <string name="queue">कतार</string>
     <string name="source_setup_required">सेटअप पूरा करने के लिए टैप करें</string>
     <string name="source_unreachable">अभी पहुंचा नहीं जा सकता · %1$s</string>
-    <string name="checking">à¤œà¤¾à¤‚à¤š à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ…</string>
+    <string name="checking">जांच हो रही à¤¹à¥ˆ…</string>
     <string name="failed">विफल</string>
-    <string name="widget_square_label">à¤…à¤­à¥€ à¤šà¤² à¤°à¤¹à¤¾ à¤¹à¥ˆ 2×2</string>
-    <string name="widget_wide_label">à¤…à¤­à¥€ à¤šà¤² à¤°à¤¹à¤¾ à¤¹à¥ˆ 4×2</string>
+    <string name="widget_square_label">अभी चल रहा है 2×2</string>
+    <string name="widget_wide_label">अभी चल रहा है 4×2</string>
     <string name="widget_square_description">प्लेबैक नियंत्रणों के साथ एल्बम आर्ट, चौकोर आकार में।</string>
     <string name="widget_wide_description">ट्रैक और प्लेबैक नियंत्रणों के साथ एल्बम आर्ट, पूरी चौड़ाई में।</string>
     <string name="widget_play">चलाएं</string>
@@ -141,7 +141,7 @@
     <string name="widget_open_muse">Muse खोलें</string>
     <string name="widget_preview_title">गाने का शीर्षक</string>
     <string name="widget_preview_artist">कलाकार</string>
-    <string name="widget_pill_label">à¤…à¤­à¥€ à¤šà¤² à¤°à¤¹à¤¾ à¤¹à¥ˆ 4×1</string>
+    <string name="widget_pill_label">अभी चल रहा है 4×1</string>
     <string name="widget_pill_description">ट्रैक के साथ लाइक, शफ़ल और प्लेबैक नियंत्रण, एक ही पंक्ति में।</string>
     <string name="widget_preview_pill">गाने का शीर्षक - कलाकार</string>
     <string name="download_quality">डाउनलोड क्वालिटी</string>
@@ -237,7 +237,7 @@
     <string name="hide_status_bar_in_player">प्लेयर में स्टेटस बार छिपाएं</string>
     <string name="hide_status_bar_in_player_subtitle">मुख्य प्लेयर खुला रहने पर घड़ी, बैटरी और नोटिफ़िकेशन आइकन छिपा देता है</string>
     <string name="hide_song_status">गाने का स्टेटस छिपाएँ</string>
-    <string name="hide_song_status_subtitle">मुख्य प्लेयर में “यहाँ से चल रहा à¤¹à¥ˆ” या “इन्होंने à¤šà¤²à¤¾à¤¯à¤¾” टेक्स्ट छिपाता à¤¹à¥ˆ</string>
+    <string name="hide_song_status_subtitle">मुख्य प्लेयर में “यहाँ से चल रहा à¤¹à¥ˆ” या “इन्होंने à¤šà¤²à¤¾à¤¯à¤¾” टेक्स्ट छिपाता है</string>
     <string name="off">बंद</string>
     <string name="low">कम</string>
     <string name="medium">मध्यम</string>
@@ -262,10 +262,10 @@
     <string name="beta">बीटा</string>
     <string name="refresh_rate">रिफ़्रेश रेट</string>
     <string name="high_performance_before_enabling">चालू करने से पहले</string>
-    <string name="high_performance_battery_warning">पहले Muse की à¤¬à¥ˆटरी उपयोग सेटिंग को “अप्à¤°à¤¤à¤¿à¤¬à¤‚à¤§à¤¿à¤¤” पर सेट करें। ज़्यादा रिफ़्रेश रेट ज़्यादा à¤¬à¥ˆटरी, CPU और GPU इस्तेमाल करते à¤¹à¥ˆं, और इससे आपका डिवाइस गर्म हो सकता à¤¹à¥ˆ।</string>
+    <string name="high_performance_battery_warning">पहले Muse की बैटरी उपयोग सेटिंग को “अप्à¤°à¤¤à¤¿à¤¬à¤‚à¤§à¤¿à¤¤” पर सेट करें। ज़्यादा रिफ़्रेश रेट ज़्यादा बैटरी, CPU और GPU इस्तेमाल करते हैं, और इससे आपका डिवाइस गर्म हो सकता है।</string>
     <string name="open_battery_settings">बैटरी सेटिंग्स खोलें</string>
     <string name="enable_high_performance_title">हाई परफ़ॉर्मेंस मोड चालू करें?</string>
-    <string name="enable_high_performance_confirmation">इसे तभी चालू करें जब Muse की à¤¬à¥ˆटरी उपयोग सेटिंग “अप्à¤°à¤¤à¤¿à¤¬à¤‚à¤§à¤¿à¤¤” पर हो। डिवाइस गर्म होने या पावर कम होने पर Android फिर भी रिफ़्रेश रेट सीमित कर सकता à¤¹à¥ˆ।</string>
+    <string name="enable_high_performance_confirmation">इसे तभी चालू करें जब Muse की बैटरी उपयोग सेटिंग “अप्à¤°à¤¤à¤¿à¤¬à¤‚à¤§à¤¿à¤¤” पर हो। डिवाइस गर्म होने या पावर कम होने पर Android फिर भी रिफ़्रेश रेट सीमित कर सकता है।</string>
     <string name="enable">चालू करें</string>
     <string name="not_yet">अभी नहीं</string>
     <string name="activity">एक्टिविटी</string>
@@ -331,9 +331,9 @@
     <string name="pinned_playlist_limit">केवल %1$d प्लेलिस्ट पिन की जा सकती हैं</string>
     <string name="downloaded_playlist">डाउनलोड की गई प्लेलिस्ट</string>
     <string name="library_sign_in_description">अपने पसंदीदा गाने, प्लेलिस्ट और YouTube Music इतिहास देखने के लिए अपने Google खाते में साइन इन करें।</string>
-    <string name="downloads_progress">à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ · %1$d%%</string>
+    <string name="downloads_progress">डाउनलोड · %1$d%%</string>
     <string name="downloads_finished">डाउनलोड · पूरे हुए</string>
-    <string name="downloading_progress">à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ · %1$d%%</string>
+    <string name="downloading_progress">डाउनलोड हो रहा है · %1$d%%</string>
     <string name="starting">शुरू हो रहा है</string>
     <string name="saved_to_muse_folder">Music/Muse में सेव किया गया</string>
     <string name="nothing_downloading">कुछ भी डाउनलोड नहीं हो रहा</string>
@@ -350,8 +350,8 @@
     <string name="something_went_wrong">कुछ गड़बड़ हो गई</string>
     <string name="unknown_artist">अज्ञात कलाकार</string>
     <plurals name="downloads_failed_count">
-        <item quantity="one">à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ · %1$d à¤µà¤¿à¤«à¤²</item>
-        <item quantity="other">à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ · %1$d à¤µà¤¿à¤«à¤²</item>
+        <item quantity="one">डाउनलोड · %1$d विफल</item>
+        <item quantity="other">डाउनलोड · %1$d विफल</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="one">%1$d प्रतीक्षा में</item>
@@ -392,8 +392,8 @@
         <item quantity="other">%1$d गाने कतार में जोड़े गए</item>
     </plurals>
     <plurals name="log_copied_line_count">
-        <item quantity="one">à¤²à¥‰à¤— à¤•à¥‰à¤ªà¥€ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ · %1$d à¤²à¤¾à¤‡à¤¨</item>
-        <item quantity="other">à¤²à¥‰à¤— à¤•à¥‰à¤ªà¥€ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ · %1$d à¤²à¤¾à¤‡à¤¨à¥‡à¤‚</item>
+        <item quantity="one">लॉग कॉपी किया गया · %1$d लाइन</item>
+        <item quantity="other">लॉग कॉपी किया गया · %1$d लाइनें</item>
     </plurals>
     <string name="integrate_spotify_canvas">Spotify Canvas सेट अप करें</string>
     <string name="lastfm_login">Last.fm लॉगिन</string>
@@ -458,7 +458,7 @@
     <string name="sharing_listens">आपकी सुनी चीज़ें शेयर हो रही हैं</string>
     <string name="show_what_playing">मैं क्या चला रहा हूं, यह दिखाएं</string>
     <string name="signed_in_as">%1$s के रूप में साइन इन है</string>
-    <string name="signing_in">à¤¸à¤¾à¤‡à¤¨ à¤‡à¤¨ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="signing_in">साइन इन हो रहा à¤¹à¥ˆ…</string>
     <string name="sleep_timer">स्लीप टाइमर</string>
     <string name="sleep_timer_custom">कस्टम</string>
     <string name="start_sleep_timer">टाइमर शुरू करें</string>
@@ -523,7 +523,7 @@
     <string name="lyrics_share_canvas">कैनवस</string>
     <string name="lyrics_share_video">वीडियो</string>
     <string name="lyrics_share_image">इमेज</string>
-    <string name="lyrics_share_saving">à¤¸à¥‡à¤µ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="lyrics_share_saving">सेव हो रहा à¤¹à¥ˆ…</string>
     <string name="lyrics_share_gradient">ग्रेडिएंट</string>
     <string name="lyrics_share_show_logo">Muse लोगो दिखाएँ</string>
     <string name="listening_shape">आपके सुनने का पैटर्न</string>
@@ -610,24 +610,24 @@
     <string name="webdav_subtitle">आपके सर्वर पर संगीत</string>
     <string name="webdav_not_configured">स्रोत में जाकर सर्वर कनेक्ट करें</string>
     <string name="webdav_empty">WebDAV सर्वर पर कोई ऑडियो फ़ाइल नहीं मिली। सेटिंग्स में URL जाँचें।</string>
-    <string name="webdav_description">Muse को किसी WebDAV संगीत फ़ोल्डर से जोड़ें — आपकी Nextcloud Music डायरेक्टरी या WebDAV सपोर्ट करने वाला à¤•à¥‹à¤ˆ भी सर्वर।</string>
+    <string name="webdav_description">Muse को किसी WebDAV संगीत फ़ोल्डर से जोड़ें — आपकी Nextcloud Music डायरेक्टरी या WebDAV सपोर्ट करने वाला कोई भी सर्वर।</string>
     <string name="webdav_server_url">सर्वर URL</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">डिस्कनेक्ट करें</string>
     <string name="webdav_test_failed">कनेक्ट नहीं हो सका: %1$s</string>
     <string name="upload_to_webdav">WebDAV पर अपलोड करें</string>
-    <string name="webdav_conflict_title">“%1$s” पहले से सर्वर पर à¤¹à¥ˆ</string>
+    <string name="webdav_conflict_title">“%1$s” पहले से सर्वर पर है</string>
     <string name="webdav_conflict_message">ओवरराइट करें, या दोनों कॉपी रखें?</string>
     <string name="webdav_overwrite">ओवरराइट करें</string>
     <string name="webdav_keep_both">दोनों रखें</string>
     <string name="webdav_skip">छोड़ें</string>
     <string name="webdav_apply_to_all">सभी पर लागू करें</string>
-    <string name="webdav_upload_summary">%1$d à¤…à¤ªà¤²à¥‹à¤¡ · %2$d à¤›à¥‹à¤¡à¤¼à¥‡ · %3$d à¤µà¤¿à¤«à¤²</string>
+    <string name="webdav_upload_summary">%1$d अपलोड · %2$d छोड़े · %3$d विफल</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">शेयर किए गए फ़ोल्डर में संगीत</string>
     <string name="smb_not_configured">स्रोत में जाकर शेयर कनेक्ट करें</string>
     <string name="smb_empty">SMB शेयर पर कोई ऑडियो फ़ाइल नहीं मिली। स्रोत में सर्वर जाँचें।</string>
-    <string name="smb_description">Muse को किसी शेयर किए गए संगीत फ़ोल्डर से जोड़ें — SMB वाला à¤•à¥‹à¤ˆ NAS या Windows शेयर।</string>
+    <string name="smb_description">Muse को किसी शेयर किए गए संगीत फ़ोल्डर से जोड़ें — SMB वाला कोई NAS या Windows शेयर।</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">शेयर का नाम, जैसे Music</string>
     <string name="smb_folder_hint">फ़ोल्डर (वैकल्पिक)</string>
@@ -642,8 +642,8 @@
     <string name="downloading">डाउनलोड हो रहा है</string>
     <string name="delete_playlist">प्लेलिस्ट मिटाएं</string>
     <string name="delete_download">डाउनलोड मिटाएं</string>
-    <string name="delete_playlist_confirmation">“%1$s” मिटाएं? पुष्टि के लिए फिर से à¤Ÿà¥ˆप करें।</string>
-    <string name="delete_download_confirmation">“%1$s” को इस डिवाइस से हटाएं? पुष्टि के लिए फिर से à¤Ÿà¥ˆप करें।</string>
+    <string name="delete_playlist_confirmation">“%1$s” मिटाएं? पुष्टि के लिए फिर से टैप करें।</string>
+    <string name="delete_download_confirmation">“%1$s” को इस डिवाइस से हटाएं? पुष्टि के लिए फिर से टैप करें।</string>
     <string name="running">चल रहा है</string>
     <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">नहीं लाया गया</string>
@@ -652,7 +652,7 @@
     <string name="version_cut_aligned">अलाइन हो गया</string>
     <string name="automix_enabled_subtitle">ट्रैक्स से खुद हर ट्रांज़िशन का समय और मिश्रण तय करता है। फ़ोन गर्म होने या प्लेबैक अटकने पर इसे बंद कर दें।</string>
     <string name="automix_disabled_subtitle">बिना स्लाइडर के, ट्रांज़िशन का समय और मिश्रण अपने आप तय करता है। धीमे डिवाइस पर परफ़ॉर्मेंस अलग हो सकती है।</string>
-    <string name="automix_models_downloading">Automix डाउनलोड हो रहा à¤¹à¥ˆ (%1$d MB)… %2$d%%. पूरा होने तक गाने सामान्य क्रॉसफ़ेड से बदलेंगे।</string>
+    <string name="automix_models_downloading">Automix डाउनलोड हो रहा है (%1$d MB)… %2$d%%. पूरा होने तक गाने सामान्य क्रॉसफ़ेड से बदलेंगे।</string>
     <string name="automix_model">Automix मॉडल</string>
     <string name="automix_model_missing">डाउनलोड नहीं हुआ। Automix चालू करने पर यह अपने आप आ जाएगा, या अभी डाउनलोड करें।</string>
     <string name="automix_model_download">डाउनलोड करें (%1$d MB)</string>
@@ -695,8 +695,8 @@
     <string name="listen_together_in_party">पार्टी में · %1$s</string>
     <string name="listen_together_sign_in_footer">साथ में सुनने के लिए अकाउंट चाहिए, ताकि पार्टी में सबको दिखे कि और कौन है।</string>
     <string name="listen_together_server">पार्टी सर्वर</string>
-    <string name="listen_together_server_online">à¤‘à¤¨à¤²à¤¾à¤‡à¤¨ · %1$d à¤®à¤¿.à¤¸à¥‡.</string>
-    <string name="listen_together_server_online_fallback">ऑनलाइन (डिफ़ॉल्ट à¤«à¤¼à¥‰à¤²à¤¬à¥ˆक) · %1$d मि.से.</string>
+    <string name="listen_together_server_online">ऑनलाइन · %1$d मि.से.</string>
+    <string name="listen_together_server_online_fallback">ऑनलाइन (डिफ़ॉल्ट फ़ॉलबैक) · %1$d मि.से.</string>
     <string name="listen_together_server_offline">अभी पहुँच में नहीं है</string>
     <string name="listen_together_server_checking">जाँच हो रही à¤¹à¥ˆ…</string>
     <string name="listen_together_server_unknown">जाँचने के लिए टैप करें</string>
@@ -708,7 +708,7 @@
     <string name="listen_together_custom_server_saved">कस्टम सर्वर सेव हो गया</string>
     <string name="listen_together_create">पार्टी बनाएँ</string>
     <string name="listen_together_create_subtitle">दोस्तों के साथ शेयर करने के लिए कोड पाएँ</string>
-    <string name="listen_together_create_footer">आपको छह अक्षरों का कोड मिलेगा। जिसके पास यह à¤¹à¥ˆ वह जुड़ सकता à¤¹à¥ˆ — आपके साथ मिलाकर %1$d डिवाइस तक।</string>
+    <string name="listen_together_create_footer">आपको छह अक्षरों का कोड मिलेगा। जिसके पास यह है वह जुड़ सकता है — आपके साथ मिलाकर %1$d डिवाइस तक।</string>
     <string name="listen_together_profile">आपकी पार्टी प्रोफ़ाइल</string>
     <string name="listen_together_nickname_hint">इस पार्टी के लिए उपनाम</string>
     <string name="listen_together_party_size">पार्टी का आकार</string>
@@ -733,23 +733,23 @@
     <string name="listen_together_join_action">शामिल हों</string>
     <string name="listen_together_code_hint">छह अक्षर या अंक</string>
     <string name="listen_together_code">पार्टी कोड</string>
-    <string name="listen_together_code_footer">इसे बोलकर बताएँ या भेज दें। O और I इस्तेमाल नहीं होते, इसलिए “ओ” हमेशा शून्य à¤¹à¥ˆ।</string>
+    <string name="listen_together_code_footer">इसे बोलकर बताएँ या भेज दें। O और I इस्तेमाल नहीं होते, इसलिए “ओ” हमेशा शून्य है।</string>
     <string name="copy_code">कोड कॉपी करें</string>
     <string name="listen_together_share_text">Muse पर मेरे साथ सुनो — पार्टी कोड %1$s</string>
     <string name="listen_together_now_playing">अभी चल रहा है</string>
     <string name="listen_together_nothing_playing">अभी कुछ नहीं चल रहा</string>
-    <string name="listen_together_listening">सुन रहे à¤¹à¥ˆं · %2$d में से %1$d</string>
+    <string name="listen_together_listening">सुन रहे हैं · %2$d में से %1$d</string>
     <string name="listen_together_members_footer">एक पार्टी में %1$d डिवाइस आते हैं। इसमें कोई भी म्यूज़िक कंट्रोल कर सकता है।</string>
     <string name="listen_together_you">आप</string>
     <string name="listen_together_host">होस्ट</string>
-    <string name="listen_together_away">à¤¦à¥‚à¤° à¤¹à¥ˆà¤‚ — à¤‰à¤¨à¤•à¥€ à¤œà¤—à¤¹ à¤°à¤–à¥€ à¤¹à¥ˆ</string>
+    <string name="listen_together_away">दूर हैं — उनकी जगह रखी है</string>
     <string name="listen_together_landing_title">पार्टी शुरू करें</string>
     <string name="listen_together_landing_subtitle">क्योंकि संगीत साथ में बेहतर लगता है। दोस्तों को साथ सुनने और रियल टाइम में गाने जोड़ने के लिए बुलाएँ, चाहे वे कहीं भी हों।</string>
     <string name="listen_together_create_action">पार्टी बनाएँ</string>
     <string name="listen_together_join_existing">मौजूदा पार्टी में शामिल हों</string>
     <string name="listen_together_create_sheet_subtitle">चुनें कि आप कैसे दिखेंगे, और कितने लोग शामिल हो सकते हैं।</string>
-    <string name="listen_together_creating">à¤¬à¤¨à¤¾à¤ˆ à¤œà¤¾ à¤°à¤¹à¥€ à¤¹à¥ˆ…</string>
-    <string name="listen_together_joining">à¤¶à¤¾à¤®à¤¿à¤² à¤¹à¥‹ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚…</string>
+    <string name="listen_together_creating">बनाई जा रही à¤¹à¥ˆ…</string>
+    <string name="listen_together_joining">शामिल हो रहे à¤¹à¥ˆà¤‚…</string>
     <string name="listen_together_full">यह पार्टी भर गई है</string>
     <string name="listen_together_join_question">%1$s की पार्टी में शामिल हों?</string>
     <string name="listen_together_join_question_unnamed">इस पार्टी में शामिल हों?</string>
@@ -766,7 +766,7 @@
     <string name="listen_together_leave">पार्टी छोड़ें</string>
     <string name="listen_together_leave_subtitle">बाकी लोग सुनते रहेंगे</string>
     <string name="listen_together_reconnecting">दोबारा जुड़ रहे à¤¹à¥ˆà¤‚…</string>
-    <string name="listen_together_syncing_clock">à¤˜à¤¡à¤¼à¥€ à¤®à¤¿à¤²à¤¾à¤ˆ à¤œà¤¾ à¤°à¤¹à¥€ à¤¹à¥ˆ…</string>
+    <string name="listen_together_syncing_clock">घड़ी मिलाई जा रही à¤¹à¥ˆ…</string>
     <string name="listen_together_in_sync">सिंक में · %1$d मि.से. राउंड ट्रिप</string>
     <string name="listen_together_custom_server_dialog_title">कस्टम सर्वर की पार्टी में शामिल हों?</string>
     <string name="listen_together_custom_server_dialog_message">यह पार्टी एक बाहरी सर्वर पर चल रही है:\n\n%1$s\n\nक्या आप अपना पार्टी सर्वर बदलकर पार्टी %2$s में शामिल होना चाहते हैं?</string>
@@ -787,9 +787,9 @@
     <string name="listen_together_custom_server_connected">कस्टम सर्वर से कनेक्ट हो गया</string>
     <string name="listen_together_custom_server_unreachable_fallback">कस्टम सर्वर तक नहीं पहुँच सके। डिफ़ॉल्ट फ़ॉलबैक सर्वर इस्तेमाल हो रहा है।</string>
     <string name="listen_together_status_custom_online">कस्टम सर्वर से कनेक्टेड · %1$d मि.से.</string>
-    <string name="listen_together_status_custom_fallback">कस्टम सर्वर तक नहीं पहुँच सके · डिफ़ॉल्ट à¤«à¤¼à¥‰à¤²à¤¬à¥ˆक इस्तेमाल हो रहा à¤¹à¥ˆ (%1$d मि.से.)</string>
+    <string name="listen_together_status_custom_fallback">कस्टम सर्वर तक नहीं पहुँच सके · डिफ़ॉल्ट फ़ॉलबैक इस्तेमाल हो रहा है (%1$d मि.से.)</string>
     <string name="listen_together_status_all_offline">कस्टम सर्वर और डिफ़ॉल्ट सर्वर दोनों ऑफ़लाइन हैं</string>
-    <string name="listen_together_top_bar_fallback">à¤«à¤¼à¥‰à¤²à¤¬à¥ˆà¤• · %1$s</string>
+    <string name="listen_together_top_bar_fallback">फ़ॉलबैक · %1$s</string>
 
     <string name="vietnamese">वियतनामी</string>
 
@@ -816,15 +816,15 @@
 
     <string name="automix_mode_balanced">संतुलित</string>
 
-    <string name="automix_mode_balanced_subtitle">2 थ्रेड्स · गति और à¤¬à¥ˆटरी का अनुशंसित संतुलन</string>
+    <string name="automix_mode_balanced_subtitle">2 थ्रेड्स · गति और बैटरी का अनुशंसित संतुलन</string>
 
     <string name="automix_mode_efficient">कुशल</string>
 
-    <string name="automix_mode_efficient_subtitle">1 थ्रेड · न्यूनतम à¤¬à¥ˆटरी और ताप</string>
+    <string name="automix_mode_efficient_subtitle">1 थ्रेड · न्यूनतम बैटरी और ताप</string>
 
     <string name="automix_mode_performance">उच्च प्रदर्शन</string>
 
-    <string name="automix_mode_performance_subtitle">4 थ्रेड्स · सबसे तेज़ विश्लेषण · अधिक à¤¬à¥ˆटरी उपयोग</string>
+    <string name="automix_mode_performance_subtitle">4 थ्रेड्स · सबसे तेज़ विश्लेषण · अधिक बैटरी उपयोग</string>
 
 
     <string name="automix_performance">Automix प्रदर्शन</string>
@@ -845,7 +845,7 @@
 
     <string name="card_views_format">%1$s बार देखा गया</string>
 
-    <string name="channel_session_unavailable">यहाँ अभी à¤•à¥‹à¤ˆ सत्र नहीं à¤¹à¥ˆ — पहले YouTube Music खोलें</string>
+    <string name="channel_session_unavailable">यहाँ अभी कोई सत्र नहीं है — पहले YouTube Music खोलें</string>
 
     <string name="channel_switch_instructions">अवतार से बदलें, फिर \'इस चैनल का उपयोग करें\' पर टैप करें</string>
 
@@ -856,7 +856,7 @@
     <string name="convert_to_audio">ऑडियो में बदलें</string>
     <string name="convert_to_video">वीडियो में बदलें</string>
 
-    <string name="converting_to_audio">à¤‘à¤¡à¤¿à¤¯à¥‹ à¤®à¥‡à¤‚ à¤¬à¤¦à¤²à¤¾ à¤œà¤¾ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="converting_to_audio">ऑडियो में बदला जा रहा à¤¹à¥ˆ…</string>
 
     <string name="current_account">वर्तमान खाता</string>
 
@@ -921,7 +921,7 @@
     <string name="pipeline_loudness_gain">गेन</string>
     <string name="pipeline_loudness_measured">मापा गया</string>
     <string name="pipeline_bit_exact">बिट-एग्ज़ैक्ट</string>
-    <string name="loudness_measuring">à¤®à¤¾à¤ª à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚…</string>
+    <string name="loudness_measuring">माप रहे à¤¹à¥ˆà¤‚…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -1028,7 +1028,7 @@
 
     <string name="source_already_added">पहले से %1$s के रूप में जोड़ा गया</string>
 
-    <string name="source_skipped_by_quality">%1$s पर उपयोग नहीं किया गया · गुणवत्ता %2$s पर सेट à¤¹à¥ˆ</string>
+    <string name="source_skipped_by_quality">%1$s पर उपयोग नहीं किया गया · गुणवत्ता %2$s पर सेट है</string>
 
     <string name="source_unrecognised">Muse इस लिंक को पहचान नहीं सका</string>
 
@@ -1288,8 +1288,8 @@
 
 
     <string name="source_needs_lossless_output">लॉसलेस आउटपुट चाहिए · लॉसलेस सपोर्ट करने वाला डिवाइस इस्तेमाल करें</string>
-    <string name="source_needs_lossless_bt_codec">लॉसलेस आउटपुट चाहिए · Bluetooth %1$s पर à¤¹à¥ˆ; लॉसलेस सपोर्ट करने वाला डिवाइस इस्तेमाल करें</string>
-    <string name="source_needs_lossless_bt_unknown">लॉसलेस आउटपुट चाहिए · पता नहीं चल रहा कि कौन-सा Bluetooth कोडेक चल रहा à¤¹à¥ˆ</string>
+    <string name="source_needs_lossless_bt_codec">लॉसलेस आउटपुट चाहिए · Bluetooth %1$s पर है; लॉसलेस सपोर्ट करने वाला डिवाइस इस्तेमाल करें</string>
+    <string name="source_needs_lossless_bt_unknown">लॉसलेस आउटपुट चाहिए · पता नहीं चल रहा कि कौन-सा Bluetooth कोडेक चल रहा है</string>
     <string name="source_downloads_on">डाउनलोड की अनुमति है</string>
     <string name="source_downloads_off">सिर्फ़ स्ट्रीमिंग</string>
     <string name="lossless_output_permission">Bluetooth कोडेक जाँचें</string>
@@ -1309,9 +1309,9 @@
     <string name="clear_song_cache_warning">सभी कैश किए गए गाने हटा दिए जाएँगे और कैश किए गए गानों का फ़ोल्डर खाली हो जाएगा। अगली बार चलाने पर वे फिर से स्ट्रीम होंगे।</string>
     <string name="import_spotify">Spotify से आयात करें</string>
     <string name="import_spotify_subtitle">प्लेलिस्ट लिंक से</string>
-    <string name="local_playlist_subtitle">%1$d à¤—à¤¾à¤¨à¥‡ · à¤‡à¤¸ à¤¡à¤¿à¤µà¤¾à¤‡à¤¸ à¤ªà¤°</string>
+    <string name="local_playlist_subtitle">%1$d गाने · इस डिवाइस पर</string>
     <string name="lossless_output_permission_denied">नज़दीकी डिवाइस अनुमति बंद है</string>
-    <string name="lossless_output_permission_denied_detail">सेटिंग्स खोलने और नज़दीकी डिवाइस अनुमति देने के लिए à¤Ÿà¥ˆप करें — इसके बिना आपका ब्लूटूथ कोडेक नहीं पढ़ा जा सकता</string>
+    <string name="lossless_output_permission_denied_detail">सेटिंग्स खोलने और नज़दीकी डिवाइस अनुमति देने के लिए टैप करें — इसके बिना आपका ब्लूटूथ कोडेक नहीं पढ़ा जा सकता</string>
     <string name="recent_album">हाल का एल्बम</string>
     <string name="recent_ep">हाल की EP</string>
     <string name="recent_single">हाल का सिंगल</string>
@@ -1329,7 +1329,7 @@
     <string name="spotify_import_fetching">Spotify प्लेलिस्ट पढ़ी जा रही à¤¹à¥ˆ…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">यह Spotify प्लेलिस्ट लिंक नहीं है.</string>
-    <string name="spotify_import_local_fallback">इसे YouTube Music पर नहीं बनाया जा सका, इसलिए ‘%1$s’ इस डिवाइस पर सहेज ली à¤—à¤ˆ.</string>
+    <string name="spotify_import_local_fallback">इसे YouTube Music पर नहीं बनाया जा सका, इसलिए ‘%1$s’ इस डिवाइस पर सहेज ली गई.</string>
     <string name="spotify_import_matching">गाने मिलाए जा रहे हैं %1$d / %2$d</string>
     <string name="spotify_import_none">वे गाने YouTube Music पर नहीं मिले.</string>
     <string name="spotify_import_title">Spotify प्लेलिस्ट आयात करें</string>
@@ -1342,10 +1342,10 @@
     <string name="artist_signatures_subtitle">Apple Music में शीर्षक लोगो न होने पर हस्तलिखित हस्ताक्षर दिखाता है</string>
     <string name="artist_signatures_url">हस्ताक्षर API URL</string>
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
-    <string name="artist_signatures_unconfigured">कॉन्फ़िगर नहीं à¤¹à¥ˆ — API URL सेट करने के लिए à¤Ÿà¥ˆप करें</string>
+    <string name="artist_signatures_unconfigured">कॉन्फ़िगर नहीं है — API URL सेट करने के लिए टैप करें</string>
     <string name="artist_signatures_test_failed">उस URL पर API तक नहीं पहुंचा जा सका</string>
     <string name="search_source_addons">ऐडऑन</string>
-    <string name="search_addons_none">à¤•à¥‹à¤ˆ ऐडऑन चालू नहीं à¤¹à¥ˆ। सेटिंग → स्रोत में जाकर एक जोड़ें।</string>
+    <string name="search_addons_none">कोई ऐडऑन चालू नहीं है। सेटिंग → स्रोत में जाकर एक जोड़ें।</string>
     <string name="app_icon">ऐप आइकन</string>
     <string name="app_icon_default">डिफ़ॉल्ट</string>
     <string name="show_queue_history">कतार का इतिहास दिखाएँ</string>
@@ -1397,7 +1397,7 @@
     <string name="remove_from_history">इतिहास से हटाएँ</string>
     <string name="remove_from_history_failed">इतिहास से नहीं हटाया जा सका</string>
     <string name="addon_blocked_title">यह गाना नहीं चल सकता</string>
-    <string name="addon_blocked_quality">%1$s पर ऑडियो क्वालिटी %2$s पर सेट à¤¹à¥ˆ। %3$s के गाने सिर्फ़ लॉसलेस में चलते à¤¹à¥ˆं — इसे चलाने के लिए सेटिंग्स → ऑडियो क्वालिटी में बदलें।</string>
+    <string name="addon_blocked_quality">%1$s पर ऑडियो क्वालिटी %2$s पर सेट है। %3$s के गाने सिर्फ़ लॉसलेस में चलते हैं — इसे चलाने के लिए सेटिंग्स → ऑडियो क्वालिटी में बदलें।</string>
     <string name="download_addon_left_out_title">%1$s के बिना डाउनलोड हो रहा है</string>
     <string name="download_addon_not_allowed">%1$s डाउनलोड की अनुमति नहीं देता, इसलिए आपके गाने आपके दूसरे सोर्स से सेव हो रहे हैं।</string>
     <string name="download_addon_needs_lossless_output">%1$s सिर्फ़ तभी संगीत देता है जब वायर्ड, USB या LDAC-क्लास हेडफ़ोन जुड़े हों। जब तक कोई न जुड़े, डाउनलोड इसे छोड़ देते हैं, इसलिए आपके गाने आपके दूसरे सोर्स से सेव हो रहे हैं।</string>
@@ -1406,8 +1406,8 @@
     <string name="font">फ़ॉन्ट</string>
     <string name="font_default">डिफ़ॉल्ट</string>
     <string name="font_legacy">पुराना</string>
-    <string name="font_default_subtitle">SF Pro Display · Apple Music à¤œà¥ˆà¤¸à¤¾ à¤µà¤œà¤¼à¤¨</string>
-    <string name="font_legacy_subtitle">SF Pro Display · à¤®à¥‚à¤² à¤®à¥‹à¤Ÿà¤¾ à¤µà¤œà¤¼à¤¨</string>
+    <string name="font_default_subtitle">SF Pro Display · Apple Music जैसा वज़न</string>
+    <string name="font_legacy_subtitle">SF Pro Display · मूल मोटा वज़न</string>
     <string name="font_footer">पुराना विकल्प वह मोटा और सटा हुआ फ़ॉन्ट वापस लाता है जो ऐप Apple Music से मिलाए जाने से पहले इस्तेमाल करता था।</string>
     <string name="bit_perfect_output">बिट-परफ़ेक्ट आउटपुट</string>
     <string name="bit_perfect_bypassed_footer">बिट-परफ़ेक्ट आउटपुट तैयार है, इसलिए धुंधली सेटिंग्स बायपास हैं और Dolby Atmos वर्शन नहीं माँगे जाते। DAC डिस्कनेक्ट होने या मोड बंद होने पर ये फिर से काम करेंगी।</string>
@@ -1431,13 +1431,13 @@
     <string name="convert_for_limited_dac_subtitle">आपके DAC की सीमा से ऊपर के ट्रैक को उसके सबसे ऊँचे फ़ॉर्मैट में बदलता है। ट्रैक शुरू होने में ज़्यादा समय लग सकता है और वे मूल के मुकाबले बिट-परफ़ेक्ट नहीं होंगे।</string>
     <string name="bit_perfect_confirm_title">बिट-परफ़ेक्ट आउटपुट चालू करें?</string>
     <string name="bit_perfect_confirm_message">DAC को म्यूज़िक फ़ुल स्केल पर मिलता है, और फ़ोन के वॉल्यूम बटन काम करना बंद कर सकते हैं। चलाने से पहले DAC या एम्पलीफ़ायर की आवाज़ कम कर लें।</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-à¤¬à¤¿à¤Ÿ</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-बिट</string>
     <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-बिट · DAC की अधिकतम सीमा, इस ट्रैक के फ़ॉर्मैट से बदला गया</string>
-    <string name="bit_perfect_status_inexact">%1$s · सटीक नहीं: यह सोर्स लॉसलेस PCM नहीं à¤¹à¥ˆ</string>
+    <string name="bit_perfect_status_inexact">%1$s · सटीक नहीं: यह सोर्स लॉसलेस PCM नहीं है</string>
     <string name="bit_perfect_status_waiting">समर्थित आउटपुट पर लॉसलेस ट्रैक का इंतज़ार है</string>
     <string name="bit_perfect_status_unavailable">इस ट्रैक के लिए उपलब्ध नहीं (%1$s)</string>
     <string name="find_a_playlist">प्लेलिस्ट खोजें</string>
-    <string name="no_playlists_match">“%1$s” से à¤•à¥‹à¤ˆ प्लेलिस्ट मेल नहीं खाती</string>
+    <string name="no_playlists_match">“%1$s” से कोई प्लेलिस्ट मेल नहीं खाती</string>
     <string name="hide_lyrics_preview">लिरिक्स छिपाएँ</string>
     <string name="hide_lyrics_preview_subtitle">प्लेयर पर लिरिक्स की लाइन छिपाता है</string>
     <string name="show_total_duration">कुल अवधि दिखाएँ</string>
@@ -1468,11 +1468,11 @@
     <string name="drive_sign_in_again_subtitle">Google Drive की पहुँच हटा दी गई। बैकअप जारी रखने के लिए फिर से साइन इन करें।</string>
     <string name="drive_sign_in_again">साइन इन करें</string>
     <string name="drive_restore_header">बहाल करें</string>
-    <string name="drive_backup_footer">à¤¬à¥ˆकअप आपकी Google Drive के एक छिपे ऐप फ़ोल्डर में रखे जाते à¤¹à¥ˆं और आपके Drive स्टोरेज में गिने जाते à¤¹à¥ˆं। पासवर्ड और साइन-इन कभी शामिल नहीं होते। इसे हटाने के लिए Drive → सेटिंग्स → ऐप्स प्रबंधित करें खोलें।</string>
+    <string name="drive_backup_footer">बैकअप आपकी Google Drive के एक छिपे ऐप फ़ोल्डर में रखे जाते हैं और आपके Drive स्टोरेज में गिने जाते हैं। पासवर्ड और साइन-इन कभी शामिल नहीं होते। इसे हटाने के लिए Drive → सेटिंग्स → ऐप्स प्रबंधित करें खोलें।</string>
     <string name="drive_restore_connect_first">पहले कोई Google खाता कनेक्ट करें</string>
     <string name="drive_restore_action">बहाल करें</string>
     <string name="drive_disconnect_confirm_title">Google Drive डिस्कनेक्ट करें?</string>
-    <string name="drive_backup_restoring">à¤¬à¤¹à¤¾à¤² à¤•à¤¿à¤¯à¤¾ à¤œà¤¾ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="drive_backup_restoring">बहाल किया जा रहा à¤¹à¥ˆ…</string>
     <string name="drive_frequency_daily">रोज़ाना</string>
     <string name="drive_frequency_weekly">साप्ताहिक</string>
     <string name="drive_frequency_monthly">मासिक</string>
@@ -1483,7 +1483,7 @@
     <string name="drive_choose_device_subtitle">नए डिवाइस के रूप में बैकअप लें, या Drive में मौजूद किसी डिवाइस के रूप में बहाल करें</string>
     <string name="drive_device_not_set">डिवाइस चुनें</string>
     <string name="drive_device_synced">%1$s को सिंक हुआ</string>
-    <string name="drive_devices_checking">à¤¡à¤¿à¤µà¤¾à¤‡à¤¸ à¤–à¥‹à¤œà¥‡ à¤œà¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚…</string>
+    <string name="drive_devices_checking">डिवाइस खोजे जा रहे à¤¹à¥ˆà¤‚…</string>
     <string name="drive_devices_failed">डिवाइस लोड नहीं हो सके: %1$s</string>
     <string name="drive_devices_footer">हर डिवाइस की सुनने की हिस्ट्री Replay में जुड़ती है। किसी डिवाइस का बैकअप मिटाने के लिए उस पर टैप करें।</string>
     <string name="drive_devices_header">डिवाइस</string>
@@ -1499,17 +1499,17 @@
     <string name="drive_rename">नाम बदलें</string>
     <string name="drive_rename_title">इस फ़ोन का नाम बदलें</string>
     <string name="drive_rename_message">आपके दूसरे डिवाइस इस फ़ोन को इसी नाम से दिखाएँगे।</string>
-    <string name="drive_restore_as_done">à¤…à¤¬ %1$s à¤•à¥‡ à¤°à¥‚à¤ª à¤®à¥‡à¤‚ à¤¸à¤¿à¤‚à¤• à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ · %2$s</string>
+    <string name="drive_restore_as_done">अब %1$s के रूप में सिंक हो रहा है · %2$s</string>
     <string name="drive_restore_as_footer">यह फ़ोन चुना गया डिवाइस बन जाता है: उसकी सुनने की हिस्ट्री और सेटिंग्स इस फ़ोन की जगह ले लेती हैं।</string>
     <string name="drive_restore_as_header">इस रूप में बहाल करें</string>
     <string name="drive_restore_as_subtitle">आगे जारी रखने के लिए अपनी Drive का कोई डिवाइस चुनें</string>
     <string name="drive_restore_as_title">किसी दूसरे डिवाइस के रूप में बहाल करें</string>
     <string name="drive_sync_done">अभी सिंक हुआ</string>
-    <string name="drive_sync_downloading">%1$s à¤¸à¥‡ à¤¡à¤¾à¤‰à¤¨à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ · %3$d à¤®à¥‡à¤‚ à¤¸à¥‡ %2$d</string>
+    <string name="drive_sync_downloading">%1$s से डाउनलोड हो रहा है · %3$d में से %2$d</string>
     <string name="drive_sync_failed">सिंक विफल: %1$s</string>
     <string name="drive_sync_last">पिछला सिंक</string>
     <string name="drive_sync_now">अभी सिंक करें</string>
-    <string name="drive_sync_preparing">à¤¸à¤¿à¤‚à¤• à¤¤à¥ˆà¤¯à¤¾à¤° à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="drive_sync_preparing">सिंक तैयार हो रहा à¤¹à¥ˆ…</string>
     <string name="drive_sync_uploading">%2$d में से महीना %1$d अपलोड हो रहा है</string>
     <string name="drive_this_phone">यह फ़ोन</string>
     <string name="drive_this_phone_header">यह फ़ोन</string>
@@ -1527,7 +1527,7 @@
     <string name="show_best_part">बेस्ट पार्ट बटन</string>
     <string name="show_best_part_subtitle">आर्टवर्क पर एक बटन जो गाने के उस हिस्से पर ले जाता है जिसे लोग सबसे ज़्यादा दोबारा सुनते हैं</string>
     <string name="replay_year_open">अपना Replay %1$s खोलें</string>
-    <string name="replay_year_building">à¤†à¤ªà¤•à¤¾ à¤¸à¤¾à¤² à¤¤à¥ˆà¤¯à¤¾à¤° à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ…</string>
+    <string name="replay_year_building">आपका साल तैयार हो रहा à¤¹à¥ˆ…</string>
     <string name="replay_year_opener_start">Muse पर आपका</string>
     <string name="replay_year_opener_end"></string>
     <string name="replay_year_opener_detail">आइए देखें कि आपने क्या-क्या सुना।</string>
@@ -1555,10 +1555,10 @@
     <string name="replay_year_all_day">चौबीसों घंटे</string>
     <string name="replay_year_all_day_detail">सुबह, दोपहर या रात, कुछ न कुछ बजता रहा।</string>
     <string name="replay_year_genres_start">इस साल आपकी आवाज़</string>
-    <string name="replay_year_artist_start">à¤‡à¤¸ à¤¸à¤¾à¤² à¤†à¤ªà¤•à¥‡ à¤Ÿà¥‰à¤ª à¤•à¤²à¤¾à¤•à¤¾à¤° à¤¥à¥‡…</string>
+    <string name="replay_year_artist_start">इस साल आपके टॉप कलाकार à¤¥à¥‡…</string>
     <string name="replay_year_minutes_together">%1$s मिनट साथ</string>
     <string name="replay_year_top_artists">आपके टॉप कलाकार</string>
-    <string name="replay_year_song_start">à¤”à¤° à¤†à¤ªà¤•à¤¾ à¤¸à¤¾à¤² à¤•à¤¾ à¤—à¤¾à¤¨à¤¾…</string>
+    <string name="replay_year_song_start">और आपका साल का à¤—à¤¾à¤¨à¤¾…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">%1$s बार चलाया गया</item>
         <item quantity="other">%1$s बार चलाया गया</item>

@@ -2,7 +2,7 @@
 <resources>
     <string name="analysis_complete">נותח</string>
     <string name="analysis_in_progress">×ž× ×ª×—…</string>
-    <string name="analysis_refining">× ×•×ª×—, ×ž×©×¤×¨…</string>
+    <string name="analysis_refining">נותח, ×ž×©×¤×¨…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">סגור מילים</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">↓ ×ž-%1$s</string>
+    <string name="downgraded_from">↓ מ-%1$s</string>
     <string name="drag_to_reorder">גרור כדי לשנות סדר</string>
     <string name="failed">נכשל</string>
     <string name="hi_res_lossless">ללא אובדן נתונים ברזולוציה גבוהה</string>
@@ -38,7 +38,7 @@
     <string name="listen_together">להאזין ביחד</string>
     <string name="listen_together_away">מרוחק — המקום נשמר</string>
     <string name="listen_together_host">מארח</string>
-    <string name="listen_together_in_party">×‘×ž×¡×™×‘×” · %1$s</string>
+    <string name="listen_together_in_party">במסיבה · %1$s</string>
     <string name="listen_together_jam">הג׳אם של %1$s</string>
     <string name="listen_together_jam_unnamed">מאזינים ביחד</string>
     <string name="listen_together_manage">ניהול</string>
@@ -149,7 +149,7 @@
     <string name="playlist">רשימת השמעה</string>
     <string name="playlist_action">פלייליסט</string>
     <string name="playlists">פלייליסטים</string>
-    <string name="recent_search_edit">×¢×¨×™×›×ª “%1$s”</string>
+    <string name="recent_search_edit">עריכת “%1$s”</string>
     <string name="recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
     <string name="recent_searches">חיפושים אחרונים</string>
     <string name="replay_subtitle">השירים, האמנים, האלבומים והז\'אנרים המובילים שלך</string>

@@ -171,9 +171,9 @@
     <string name="hindi">ヒンディー語</string>
     <string name="japanese">日本語</string>
     <string name="russian">ロシア語</string>
-    <string name="chinese">ä¸­å›½èªž（簡体字）</string>
-    <string name="chinese_simplified">ä¸­å›½èªž（簡体字）</string>
-    <string name="chinese_traditional">ä¸­å›½èªž（繁体字）</string>
+    <string name="chinese">中国語（簡体字）</string>
+    <string name="chinese_simplified">中国語（簡体字）</string>
+    <string name="chinese_traditional">中国語（繁体字）</string>
     <string name="hebrew">ヘブライ語</string>
     <string name="italian">イタリア語</string>
     <string name="turkish">トルコ語</string>
@@ -259,7 +259,7 @@
     <string name="high_performance_before_enabling">有効にする前に</string>
     <string name="high_performance_battery_warning">まずMuseのバッテリー使用を「制限なし」に設定してください。リフレッシュレートを上げるとバッテリー、CPU、GPUの消費が増え、デバイスが熱くなることがあります。</string>
     <string name="open_battery_settings">バッテリー設定を開く</string>
-    <string name="enable_high_performance_title">é«˜パフォーマンスモードを有効にしますか？</string>
+    <string name="enable_high_performance_title">高パフォーマンスモードを有効にしますか？</string>
     <string name="enable_high_performance_confirmation">Museのバッテリー使用が「制限なし」に設定されている場合のみ有効にしてください。デバイスが熱くなったり電力が少なくなったりすると、Androidがリフレッシュレートを制限することがあります。</string>
     <string name="enable">有効にする</string>
     <string name="not_yet">今はしない</string>
@@ -326,9 +326,9 @@
     <string name="pinned_playlist_limit">ピン留めできるプレイリストは%1$d件までです</string>
     <string name="downloaded_playlist">ダウンロード済みのプレイリスト</string>
     <string name="library_sign_in_description">Googleアカウントにログインすると、高評価した曲、プレイリスト、YouTube Musicの履歴が表示されます。</string>
-    <string name="downloads_progress">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ · %1$d%%</string>
-    <string name="downloads_finished">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ · å®Œäº†</string>
-    <string name="downloading_progress">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ä¸­ · %1$d%%</string>
+    <string name="downloads_progress">ダウンロード · %1$d%%</string>
+    <string name="downloads_finished">ダウンロード · 完了</string>
+    <string name="downloading_progress">ダウンロード中 · %1$d%%</string>
     <string name="starting">開始しています</string>
     <string name="saved_to_muse_folder">Music/Museに保存済み</string>
     <string name="nothing_downloading">ダウンロード中の項目はありません</string>
@@ -345,7 +345,7 @@
     <string name="something_went_wrong">問題が発生しました</string>
     <string name="unknown_artist">不明なアーティスト</string>
     <plurals name="downloads_failed_count">
-        <item quantity="other">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ · %1$dä»¶å¤±æ•—</item>
+        <item quantity="other">ダウンロード · %1$d件失敗</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="other">%1$d件待機中</item>
@@ -414,7 +414,7 @@
     <string name="prioritize_syllable_lyrics">音節単位の歌詞を優先</string>
     <string name="prioritize_syllable_lyrics_subtitle">行単位で一致しても、単語ごとの歌詞を求めて検索を続けます</string>
     <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · 1ãƒˆラックあたり%2$s</string>
+    <string name="quality_per_track">%1$s · 1トラックあたり%2$s</string>
     <string name="queued">待機中</string>
     <string name="remove">削除</string>
     <string name="remove_from_liked">高く評価した音楽から削除</string>
@@ -579,10 +579,10 @@
     <string name="all_audio_folders">すべてのオーディオフォルダ</string>
     <string name="local_music_folder">ローカルミュージックフォルダ</string>
     <string name="sort_music">音楽を並べ替え</string>
-    <string name="sort_title_ascending">ã‚¢ãƒ«ãƒ•ã‚¡ãƒ™ãƒƒãƒˆé †（A→Z）</string>
-    <string name="sort_title_descending">ã‚¢ãƒ«ãƒ•ã‚¡ãƒ™ãƒƒãƒˆé †（Z→A）</string>
-    <string name="sort_date_added">è¿½åŠ æ—¥（新しいé †）</string>
-    <string name="sort_date_modified">æ›´æ–°æ—¥（新しいé †）</string>
+    <string name="sort_title_ascending">アルファベット順（A→Z）</string>
+    <string name="sort_title_descending">アルファベット順（Z→A）</string>
+    <string name="sort_date_added">追加日（新しい順）</string>
+    <string name="sort_date_modified">更新日（新しい順）</string>
     <string name="use_all_audio_folders">すべてのオーディオフォルダを使用</string>
     <string name="use_all_audio_folders_subtitle">フォルダの制限を解除し、デバイス全体の音楽をスキャンします</string>
     <string name="album">アルバム</string>
@@ -603,7 +603,7 @@
     <string name="webdav_keep_both">両方残す</string>
     <string name="webdav_skip">スキップ</string>
     <string name="webdav_apply_to_all">すべてに適用</string>
-    <string name="webdav_upload_summary">ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ %1$d · ã‚¹ã‚­ãƒƒãƒ— %2$d · å¤±æ•— %3$d</string>
+    <string name="webdav_upload_summary">アップロード %1$d · スキップ %2$d · 失敗 %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">共有フォルダーの音楽</string>
     <string name="smb_not_configured">「ソース」で共有フォルダーを接続してください</string>
@@ -611,7 +611,7 @@
     <string name="smb_description">Museを共有の音楽フォルダーに接続します — SMB対応のNASやWindows共有を使えます。</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">共有名（例: Music）</string>
-    <string name="smb_folder_hint">ãƒ•ã‚©ãƒ«ãƒ€ãƒ¼（任意）</string>
+    <string name="smb_folder_hint">フォルダー（任意）</string>
     <string name="smb_disconnect">接続を解除</string>
     <string name="smb_test_failed">接続できません: %1$s</string>
     <string name="playlist">プレイリスト</string>
@@ -672,10 +672,10 @@
     <!-- Listen together -->
     <string name="listen_together">一緒に聴く</string>
     <string name="listen_together_subtitle">コードを共有して、同じ音楽を同時に再生</string>
-    <string name="listen_together_in_party">ãƒ‘ãƒ¼ãƒ†ã‚£ãƒ¼ä¸­ · %1$s</string>
+    <string name="listen_together_in_party">パーティー中 · %1$s</string>
     <string name="listen_together_sign_in_footer">一緒に聴くにはアカウントが必要です。パーティーの全員が、ほかに誰がいるかを見られるようにするためです。</string>
     <string name="listen_together_server">パーティーサーバー</string>
-    <string name="listen_together_server_online">ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ · %1$d ms</string>
+    <string name="listen_together_server_online">オンライン · %1$d ms</string>
     <string name="listen_together_server_online_fallback">オンライン（既定のフォールバック） · %1$d ms</string>
     <string name="listen_together_server_offline">今は接続できません</string>
     <string name="listen_together_server_checking">ç¢ºèªä¸­…</string>
@@ -1003,7 +1003,7 @@
 
     <string name="select_all">すべて選択</string>
 
-    <string name="sort_date_added_oldest">è¿½åŠ æ—¥（古い順）</string>
+    <string name="sort_date_added_oldest">追加日（古い順）</string>
 
     <string name="sort_date_added_toggle">追加日</string>
 
@@ -1105,9 +1105,9 @@
 
     <string name="equalizer_focused">Focused</string>
 
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter oneï¼› down scoops the middle， up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one； down scoops the middle， up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
 
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter oneï¼› down scoops the middle， up brings it forward. Focused works on narrower stretches， so it changes less around what it moves.</string>
+    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one； down scoops the middle， up brings it forward. Focused works on narrower stretches， so it changes less around what it moves.</string>
 
     <string name="equalizer_preset">Preset</string>
 
@@ -1283,7 +1283,7 @@
     <string name="show_cache_folder_subtitle">曲キャッシュに保存されたYouTubeとJioSaavnの曲のフォルダをライブラリに追加します</string>
     <string name="song_cache_unlimited">無制限</string>
     <string name="song_cache_unlimited_subtitle">上限なし。キャッシュされた音声はストレージがいっぱいになるまで増え続けます。</string>
-    <string name="clear_song_cache_title">æ›²ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã‚’æ¶ˆ去しますか？</string>
+    <string name="clear_song_cache_title">曲キャッシュを消去しますか？</string>
     <string name="clear_song_cache_warning">キャッシュ済みの曲はすべて削除され、キャッシュ済みの曲フォルダは空になります。次回再生時に再びストリーミングされます。</string>
     <string name="import_spotify">Spotify からインポート</string>
     <string name="import_spotify_subtitle">プレイリストのリンクから</string>
@@ -1394,10 +1394,10 @@
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 が各トラックのサンプルレートとビット深度で DAC を開きます。ミキシングやリサンプリングは行いません。</string>
     <string name="bit_perfect_requires_android_14">Android 14 以降が必要です</string>
-    <string name="bit_perfect_mode_dap_exclusive">å†…è”µ DAC（AAudio æŽ’ä»–）</string>
+    <string name="bit_perfect_mode_dap_exclusive">内蔵 DAC（AAudio 排他）</string>
     <string name="bit_perfect_mode_dap_exclusive_subtitle">独自の DAC を備えた音楽プレーヤー向けです。ヘッドホン出力またはライン出力を各トラックのサンプルレートで排他的に開きます。排他モードを許可しないデバイスもあります。</string>
     <string name="bit_perfect_requires_android_8_1">Android 8.1 以降が必要です</string>
-    <string name="bit_perfect_mode_usb_direct">USB DAC（ダイレã‚¯ãƒˆドライバー）</string>
+    <string name="bit_perfect_mode_usb_direct">USB DAC（ダイレクトドライバー）</string>
     <string name="bit_perfect_mode_usb_direct_subtitle">どの Android バージョンでも Muse が DAC を直接制御し、音量は DAC 側で設定します。USB の権限を求めます。通常の出力よりかなり大きな音になることがあります。</string>
     <string name="dac_volume">DAC の音量</string>
     <string name="dac_volume_subtitle">DAC 本体で設定します。音楽データは変更されません</string>
@@ -1407,9 +1407,9 @@
     <string name="usb_allow_fixed_volume_confirm_message">Muse はこの種の DAC の音量を設定できないため、フルスケールで再生され、DAC 自体のつまみ（ある場合）でのみ音量を調節できます。感度の高いヘッドホンでは危険なほど大きな音になることがあります。</string>
     <string name="convert_for_limited_dac">低スペック DAC 向けに変換</string>
     <string name="convert_for_limited_dac_subtitle">DAC の上限を超えるトラックを、DAC の最高フォーマットに変換します。再生開始に時間がかかることがあり、元の音源に対してビットパーフェクトにはなりません。</string>
-    <string name="bit_perfect_confirm_title">ãƒ“ãƒƒãƒˆãƒ‘ãƒ¼ãƒ•ã‚§ã‚¯ãƒˆ出力をオンにしますか？</string>
+    <string name="bit_perfect_confirm_title">ビットパーフェクト出力をオンにしますか？</string>
     <string name="bit_perfect_confirm_message">DAC にはフルスケールで音楽が送られ、スマートフォンの音量ボタンが機能しなくなることがあります。再生前に DAC またはアンプの音量を下げてください。</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d ãƒ“ãƒƒãƒˆ</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d ビット</string>
     <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d ビット · DAC の最大値、このトラックの形式から変換</string>
     <string name="bit_perfect_status_inexact">%1$s · 正確ではありません： このソースはロスレス PCM ではありません</string>
     <string name="bit_perfect_status_waiting">対応する出力でロスレスのトラックを待っています</string>

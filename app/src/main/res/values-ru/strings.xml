@@ -5,11 +5,11 @@
     <string name="download_channel_description">Песни сохраняются в папку «МузыкÐ°»</string>
     <string name="download_notification_title">Загрузка</string>
     <string name="download_notification_starting">Начало</string>
-    <string name="download_notification_queued">%1$s · ÐµÑ‰Ñ‘ %2$d Ð² Ð¾Ñ‡ÐµÑ€ÐµÐ´Ð¸</string>
+    <string name="download_notification_queued">%1$s · ещё %2$d в очереди</string>
     <string name="upload_channel_name">Загрузки на сервер</string>
     <string name="upload_channel_description">Песни, отправляемые на ваш сервер WebDAV</string>
     <string name="upload_notification_title">Отправка</string>
-    <string name="upload_notification_queued">%1$s · ÐµÑ‰Ñ‘ %2$d Ð² Ð¾Ñ‡ÐµÑ€ÐµÐ´Ð¸</string>
+    <string name="upload_notification_queued">%1$s · ещё %2$d в очереди</string>
     <plurals name="uploading_song_count">
         <item quantity="one">Отправка %1$d песни</item>
         <item quantity="few">Отправка %1$d песен</item>
@@ -77,7 +77,7 @@
     <string name="recent_searches">Недавние запросы</string>
     <string name="clear">Очистить</string>
     <string name="search_hint">Исполнители, песни, тексты и многое другое</string>
-    <string name="recent_search_edit">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ «%1$s»</string>
+    <string name="recent_search_edit">Изменить «%1$s»</string>
     <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="storage_required_save">Для сохранения песен нужен доступ к хранилищу</string>
     <string name="storage_required_read">Для чтения локальных аудиофайлов нужно разрешение на доступ к хранилищу</string>
@@ -118,7 +118,7 @@
     <string name="update_available">Доступно обновление: v%1$s</string>
     <string name="software_update">Обновление ПО</string>
     <string name="update_available_body">Muse %1$s доступен для загрузки.</string>
-    <string name="update_downloading_body">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Muse %1$s…</string>
+    <string name="update_downloading_body">Загрузка Muse %1$s…</string>
     <string name="update_ready_body">Muse %1$s готов к установке.</string>
     <string name="update_failed_body">Не удалось загрузить Muse %1$s.</string>
     <string name="download_now">Загрузить сейчас</string>
@@ -272,7 +272,7 @@
     <string name="beta">Бета</string>
     <string name="refresh_rate">Частота обновления</string>
     <string name="high_performance_before_enabling">Перед включением</string>
-    <string name="high_performance_battery_warning">Сначала установите для использования батареи Muse значение «Без Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸Ð¹». Более высокая частота обновления расходует Ð±Ð¾Ð»ÑŒÑˆе заряда батареи, ресурсов процессора и графического процессора и может нагревать устройство.</string>
+    <string name="high_performance_battery_warning">Сначала установите для использования батареи Muse значение «Без Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸Ð¹». Более высокая частота обновления расходует больше заряда батареи, ресурсов процессора и графического процессора и может нагревать устройство.</string>
     <string name="open_battery_settings">Открыть настройки батареи</string>
     <string name="enable_high_performance_title">Включить режим высокой производительности?</string>
     <string name="enable_high_performance_confirmation">Включайте только если для использования батареи Muse установлено значение «Без Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸Ð¹». Android всё равно может ограничивать частоту обновления, если устройство нагревается или заряд низкий.</string>
@@ -341,9 +341,9 @@
     <string name="pinned_playlist_limit">Можно закрепить не более %1$d плейлистов</string>
     <string name="downloaded_playlist">Загруженный плейлист</string>
     <string name="library_sign_in_description">Войдите в свой аккаунт Google, чтобы видеть понравившиеся песни, плейлисты и историю YouTube Music.</string>
-    <string name="downloads_progress">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ · %1$d%%</string>
-    <string name="downloads_finished">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ · Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¾</string>
-    <string name="downloading_progress">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° · %1$d%%</string>
+    <string name="downloads_progress">Загрузки · %1$d%%</string>
+    <string name="downloads_finished">Загрузки · завершено</string>
+    <string name="downloading_progress">Загрузка · %1$d%%</string>
     <string name="starting">Начало</string>
     <string name="saved_to_muse_folder">Сохранено в Музыка/Muse</string>
     <string name="nothing_downloading">Ничего не загружается</string>
@@ -360,9 +360,9 @@
     <string name="something_went_wrong">Что-то пошло не так</string>
     <string name="unknown_artist">Неизвестный исполнитель</string>
     <plurals name="downloads_failed_count">
-        <item quantity="one">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ · %1$d Ñ„Ð°Ð¹Ð» Ð½Ðµ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½</item>
-        <item quantity="few">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ · %1$d Ñ„Ð°Ð¹Ð»Ð° Ð½Ðµ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½Ñ‹</item>
-        <item quantity="many">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ · %1$d Ñ„Ð°Ð¹Ð»Ð¾Ð² Ð½Ðµ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½Ð¾</item>
+        <item quantity="one">Загрузки · %1$d файл не загружен</item>
+        <item quantity="few">Загрузки · %1$d файла не загружены</item>
+        <item quantity="many">Загрузки · %1$d файлов не загружено</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="one">%1$d файл ожидает</item>
@@ -447,7 +447,7 @@
     <string name="prioritize_syllable_lyrics">Приоритизировать текст по слогам</string>
     <string name="prioritize_syllable_lyrics_subtitle">Продолжать поиск после нахождения совпадения по строкам, чтобы найти текст по словам</string>
     <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · %2$s Ð·Ð° Ñ‚Ñ€ÐµÐº</string>
+    <string name="quality_per_track">%1$s · %2$s за трек</string>
     <string name="queued">В очереди</string>
     <string name="remove">Удалить</string>
     <string name="remove_from_liked">Удалить из понравившейся музыки</string>
@@ -492,7 +492,7 @@
     <string name="source_matching">Сопоставление источников</string>
     <string name="upgrade_length_slack">Допуск по длительности</string>
     <string name="upgrade_length_slack_subtitle">Максимальная разница в длительности для замещающего потока</string>
-    <string name="upgrade_length_slack_footer">Ð‘Ð¾Ð»ÑŒÑˆий допуск принимает Ð±Ð¾Ð»ÑŒÑˆе совпадений из источников; Ð¼ÐµÐ½ÑŒÑˆий — строже. По умолчанию 5 секунды.</string>
+    <string name="upgrade_length_slack_footer">Больший допуск принимает больше совпадений из источников; меньший — строже. По умолчанию 5 секунды.</string>
     <string name="seconds_short">%1$d с</string>
     <string name="spdc_token">Токен sp_dc</string>
     <string name="spotify_canvas_setup">Настроить Spotify</string>
@@ -647,12 +647,12 @@
     <string name="webdav_keep_both">Сохранить обе</string>
     <string name="webdav_skip">Пропустить</string>
     <string name="webdav_apply_to_all">Применить ко всем</string>
-    <string name="webdav_upload_summary">ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¾: %1$d · Ð¿Ñ€Ð¾Ð¿ÑƒÑ‰ÐµÐ½Ð¾: %2$d · Ð¾ÑˆÐ¸Ð±Ð¾Ðº: %3$d</string>
+    <string name="webdav_upload_summary">Отправлено: %1$d · пропущено: %2$d · ошибок: %3$d</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">Музыка в общей папке</string>
-    <string name="smb_not_configured">ÐŸÐ¾Ð´ÐºÐ»ÑŽÑ‡Ð¸Ñ‚Ðµ Ð¾Ð±Ñ‰ÑƒÑŽ Ð¿Ð°Ð¿ÐºÑƒ Ð² Ñ€Ð°Ð·Ð´ÐµÐ»Ðµ «ИсточÐ½Ð¸ÐºÐ¸»</string>
+    <string name="smb_not_configured">Подключите общую папку в разделе «ИсточÐ½Ð¸ÐºÐ¸»</string>
     <string name="smb_empty">В общей папке SMB не найдено аудиофайлов. Проверьте сервер в разделе «ИсточÐ½Ð¸ÐºÐ¸».</string>
-    <string name="smb_description">Ð£ÐºÐ°Ð¶Ð¸Ñ‚Ðµ Muse Ð¾Ð±Ñ‰ÑƒÑŽ Ð¼ÑƒÐ·Ñ‹ÐºÐ°Ð»ÑŒÐ½ÑƒÑŽ Ð¿Ð°Ð¿ÐºÑƒ — NAS Ð¸Ð»Ð¸ Ð¾Ð±Ñ‰ÑƒÑŽ Ð¿Ð°Ð¿ÐºÑƒ Windows Ð¿Ð¾ SMB.</string>
+    <string name="smb_description">Укажите Muse общую музыкальную папку — NAS или общую папку Windows по SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">Имя ресурса, например Music</string>
     <string name="smb_folder_hint">Папка (необязательно)</string>
@@ -677,7 +677,7 @@
     <string name="version_cut_aligned">выровнено</string>
     <string name="automix_enabled_subtitle">Рассчитывает время и смешивает каждый переход на основе самих треков. Отключите, если телефон нагревается или воспроизведение прерывается.</string>
     <string name="automix_disabled_subtitle">Автоматически рассчитывает время и смешивает переходы без ползунка. Производительность может отличаться на медленных устройствах.</string>
-    <string name="automix_models_downloading">Загрузка Automix (%1$d МБ)… %2$d%%. До Ð·Ð°Ð²ÐµÑ€Ñˆения треки сменяются обычным кроссфейдом.</string>
+    <string name="automix_models_downloading">Загрузка Automix (%1$d МБ)… %2$d%%. До завершения треки сменяются обычным кроссфейдом.</string>
     <string name="automix_model">Модель Automix</string>
     <string name="automix_model_missing">Не загружена. Automix скачает её при включении, или загрузите сейчас.</string>
     <string name="automix_model_download">Скачать (%1$d МБ)</string>
@@ -718,7 +718,7 @@
     <!-- Listen together -->
     <string name="listen_together">Слушать вместе</string>
     <string name="listen_together_subtitle">Поделитесь кодом и слушайте одну музыку синхронно</string>
-    <string name="listen_together_in_party">Ð’ Ð²ÐµÑ‡ÐµÑ€Ð¸Ð½ÐºÐµ · %1$s</string>
+    <string name="listen_together_in_party">В вечеринке · %1$s</string>
     <string name="listen_together_sign_in_footer">Для совместного прослушивания нужен аккаунт, чтобы все участники видели, кто ещё слушает.</string>
     <string name="listen_together_server">Сервер вечеринки</string>
     <string name="listen_together_server_online">В сети · %1$d мс</string>
@@ -734,7 +734,7 @@
     <string name="listen_together_custom_server_saved">Свой сервер сохранён</string>
     <string name="listen_together_create">Создать вечеринку</string>
     <string name="listen_together_create_subtitle">Получите код, чтобы поделиться с друзьями</string>
-    <string name="listen_together_create_footer">Вы получите код из Ñˆести символов. Присоединиться может любой, у кого он есть, — до %1$d устройств, включая Ð²Ð°Ñˆе.</string>
+    <string name="listen_together_create_footer">Вы получите код из шести символов. Присоединиться может любой, у кого он есть, — до %1$d устройств, включая ваше.</string>
     <string name="listen_together_profile">Ваш профиль на вечеринке</string>
     <string name="listen_together_nickname_hint">Никнейм для этой вечеринки</string>
     <string name="listen_together_party_size">Размер вечеринки</string>
@@ -761,14 +761,14 @@
     <string name="listen_together_code">Код вечеринки</string>
     <string name="listen_together_code_footer">Продиктуйте или отправьте его. Буквы O и I не используются, поэтому «о» — это всегда ноль.</string>
     <string name="copy_code">Копировать код</string>
-    <string name="listen_together_share_text">Ð¡Ð»ÑƒÑˆай со мной в Muse — код вечеринки %1$s</string>
+    <string name="listen_together_share_text">Слушай со мной в Muse — код вечеринки %1$s</string>
     <string name="listen_together_now_playing">Сейчас играет</string>
     <string name="listen_together_nothing_playing">Пока ничего не играет</string>
-    <string name="listen_together_listening">Ð¡Ð»ÑƒÑˆÐ°ÑŽÑ‚ · %1$d Ð¸Ð· %2$d</string>
+    <string name="listen_together_listening">Слушают · %1$d из %2$d</string>
     <string name="listen_together_members_footer">В вечеринке до %1$d устройств. Управлять музыкой может любой участник.</string>
     <string name="listen_together_you">Вы</string>
     <string name="listen_together_host">Хост</string>
-    <string name="listen_together_away">ÐžÑ‚Ð¾Ñˆёл — место сохранено</string>
+    <string name="listen_together_away">Отошёл — место сохранено</string>
     <string name="listen_together_landing_title">Начать вечеринку</string>
     <string name="listen_together_landing_subtitle">Потому что вместе музыка звучит лучше. Приглашайте друзей слушать и добавлять песни в реальном времени, где бы они ни были.</string>
     <string name="listen_together_create_action">Создать вечеринку</string>
@@ -813,9 +813,9 @@
     <string name="listen_together_custom_server_connected">Подключено к своему серверу</string>
     <string name="listen_together_custom_server_unreachable_fallback">Свой сервер недоступен. Используется сервер по умолчанию.</string>
     <string name="listen_together_status_custom_online">Подключено к своему серверу · %1$d мс</string>
-    <string name="listen_together_status_custom_fallback">Свой сервер недоступен · Ð˜спользуется резервный по умолчанию (%1$d мс)</string>
+    <string name="listen_together_status_custom_fallback">Свой сервер недоступен · Используется резервный по умолчанию (%1$d мс)</string>
     <string name="listen_together_status_all_offline">И свой сервер, и сервер по умолчанию недоступны</string>
-    <string name="listen_together_top_bar_fallback">Ð ÐµÐ·ÐµÑ€Ð² · %1$s</string>
+    <string name="listen_together_top_bar_fallback">Резерв · %1$s</string>
 
     <string name="vietnamese">Вьетнамский</string>
 
@@ -852,7 +852,7 @@
 
     <string name="automix_mode_performance">Производительный</string>
 
-    <string name="automix_mode_performance_subtitle">4 потока · самый быстрый анализ · Ð²Ñ‹Ñˆе нагрев и расход</string>
+    <string name="automix_mode_performance_subtitle">4 потока · самый быстрый анализ · выше нагрев и расход</string>
 
 
     <string name="automix_performance">Производительность Automix</string>
@@ -905,7 +905,7 @@
     <string name="download_liked_songs_subtitle">Скачивает понравившиеся треки и каждый трек, который вам понравится в дальнейшем</string>
     <string name="playlist_sync_ask_title">Новые песни в «%1$s»: %2$d</string>
     <string name="playlist_sync_ask_text">Нажмите, чтобы загрузить</string>
-    <string name="playlist_sync_done_title">Ð”Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾ Ð² «%1$s»: %2$d</string>
+    <string name="playlist_sync_done_title">Добавлено в «%1$s»: %2$d</string>
     <string name="playlist_updates_channel">Обновления плейлистов</string>
 
     <string name="player_theme">Тема плеера</string>
@@ -943,7 +943,7 @@
     <string name="loudness_normalization_subtitle">Выравнивает громкость всех треков</string>
     <string name="loudness_off_on_speaker">Отключить на динамике телефона</string>
     <string name="loudness_target">Целевая громкость</string>
-    <string name="loudness_target_subtitle">Ð¢Ð¸Ñˆе — для Ð½Ð°ÑƒÑˆников; громче — для Ð¼Ð°Ñˆины или динамика телефона</string>
+    <string name="loudness_target_subtitle">Тише — для наушников; громче — для машины или динамика телефона</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">Громкость</string>
     <string name="pipeline_loudness_gain">Усиление</string>
@@ -1355,7 +1355,7 @@
     <string name="spotify_import_button">Импорт</string>
     <string name="spotify_import_description">Вставьте ссылку на публичный плейлист. Треки сопоставляются на YouTube Music.</string>
     <string name="spotify_import_description_local">Вставьте ссылку на публичный плейлист. Треки сопоставляются на YouTube Music и сохраняются на этом устройстве.</string>
-    <string name="spotify_import_done">Ð˜Ð¼Ð¿Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½ «%1$s»</string>
+    <string name="spotify_import_done">Импортирован «%1$s»</string>
     <string name="spotify_import_empty_playlist">В этом плейлисте нет треков</string>
     <string name="spotify_import_failed">Не удалось импортировать плейлист: %1$s</string>
     <string name="spotify_import_fetching">Читаем плейлист Spotify…</string>
@@ -1377,7 +1377,7 @@
     <string name="artist_signatures_unconfigured">Не настроено — нажмите, чтобы задать URL API</string>
     <string name="artist_signatures_test_failed">Не удалось связаться с API по этому URL</string>
     <string name="search_source_addons">Аддоны</string>
-    <string name="search_addons_none">Нет включённых аддонов. Добавьте аддон в Настройки → Ð˜сточники.</string>
+    <string name="search_addons_none">Нет включённых аддонов. Добавьте аддон в Настройки → Источники.</string>
     <string name="app_icon">Значок приложения</string>
     <string name="app_icon_default">По умолчанию</string>
     <string name="show_queue_history">Показывать историю очереди</string>
@@ -1439,8 +1439,8 @@
     <string name="font_default">По умолчанию</string>
     <string name="font_legacy">Прежний</string>
     <string name="font_default_subtitle">SF Pro Display · Начертания Apple Music</string>
-    <string name="font_legacy_subtitle">SF Pro Display · Ð˜сходные жирные начертания</string>
-    <string name="font_footer">«ПрежнÐ¸Ð¹» возвращает более жирный и плотный Ñˆрифт, который приложение использовало до того, как его привели в соответствие с Apple Music.</string>
+    <string name="font_legacy_subtitle">SF Pro Display · Исходные жирные начертания</string>
+    <string name="font_footer">«ПрежнÐ¸Ð¹» возвращает более жирный и плотный шрифт, который приложение использовало до того, как его привели в соответствие с Apple Music.</string>
     <string name="bit_perfect_output">Вывод bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">Вывод bit-perfect готов, поэтому затенённые настройки не применяются, а версии Dolby Atmos не запрашиваются. Они снова заработают, когда ЦАП будет отключён или режим выключен.</string>
     <string name="bit_perfect_sheet_warning">Отправляет трек на ЦАП без изменений. Эквалайзер, нормализация громкости, кроссфейд, автомикс, скорость воспроизведения и громкость Muse не применяются.</string>
@@ -1463,7 +1463,7 @@
     <string name="convert_for_limited_dac_subtitle">Преобразует треки сверх предела вашего ЦАП в его наивысший формат. Треки могут запускаться дольше и не будут bit-perfect относительно оригинала.</string>
     <string name="bit_perfect_confirm_title">Включить вывод bit-perfect?</string>
     <string name="bit_perfect_confirm_message">ЦАП получает музыку на полной шкале, а кнопки громкости телефона могут перестать работать. Перед воспроизведением убавьте громкость ЦАП или усилителя.</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s ÐºÐ“Ñ† · %3$d Ð±Ð¸Ñ‚</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s кГц · %3$d бит</string>
     <string name="bit_perfect_status_dac_limited">%1$s · %2$s кГц · %3$d бит · максимум ЦАП, преобразовано из формата этого трека</string>
     <string name="bit_perfect_status_inexact">%1$s · неточно: этот источник не является PCM без потерь</string>
     <string name="bit_perfect_status_waiting">Ожидание трека без потерь на поддерживаемом выходе</string>
@@ -1502,7 +1502,7 @@
     <string name="drive_sign_in_again_subtitle">Доступ к Google Диску отозван. Войдите снова, чтобы продолжить резервное копирование.</string>
     <string name="drive_sign_in_again">Войти</string>
     <string name="drive_restore_header">Восстановление</string>
-    <string name="drive_backup_footer">Копии хранятся в скрытой папке приложения в Ð²Ð°Ñˆем Google Диске и занимают место в хранилище. Пароли и данные входа никогда не включаются. Чтобы удалить копию, откройте Диск → Настройки → Управление приложениями.</string>
+    <string name="drive_backup_footer">Копии хранятся в скрытой папке приложения в вашем Google Диске и занимают место в хранилище. Пароли и данные входа никогда не включаются. Чтобы удалить копию, откройте Диск → Настройки → Управление приложениями.</string>
     <string name="drive_restore_connect_first">Сначала подключите аккаунт Google</string>
     <string name="drive_restore_action">Восстановить</string>
     <string name="drive_disconnect_confirm_title">Отключить Google Диск?</string>
@@ -1558,10 +1558,10 @@
     <string name="automix_art_transition_subtitle">Плавно смешивает обложки между треками во время AutoMix.</string>
     <string name="automix_mini_art_transition">Переход обложек в мини-плеере</string>
     <string name="automix_mini_art_transition_subtitle">Показывает переходы обложек в мини-плеере во время AutoMix.</string>
-    <string name="show_best_part">ÐšÐ½Ð¾Ð¿ÐºÐ° «Ð›ÑƒÑ‡ÑˆÐ¸Ð¹ Ð¼Ð¾Ð¼ÐµÐ½Ñ‚»</string>
+    <string name="show_best_part">Кнопка «Ð›ÑƒÑ‡ÑˆÐ¸Ð¹ Ð¼Ð¾Ð¼ÐµÐ½Ñ‚»</string>
     <string name="show_best_part_subtitle">Кнопка на обложке, которая переходит к самому переслушиваемому моменту песни</string>
     <string name="replay_year_open">Открыть ваш Replay %1$s</string>
-    <string name="replay_year_building">Ð¡Ð¾Ð±Ð¸Ñ€Ð°ÐµÐ¼ Ð²Ð°Ñˆ Ð³Ð¾Ð´…</string>
+    <string name="replay_year_building">Собираем ваш Ð³Ð¾Ð´…</string>
     <string name="replay_year_opener_start">Ваш</string>
     <string name="replay_year_opener_end">в Muse</string>
     <string name="replay_year_opener_detail">Давайте вспомним, что вы слушали.</string>
@@ -1576,7 +1576,7 @@
     <string name="replay_year_minutes_days_value">%1$s дн.</string>
     <string name="replay_year_minutes_hours_value">%1$s ч</string>
     <string name="replay_year_minutes_days_end">музыки.</string>
-    <string name="replay_year_busiest_start">Ð’Ð°Ñˆ самый насыщенный день —</string>
+    <string name="replay_year_busiest_start">Ваш самый насыщенный день —</string>
     <string name="replay_year_busiest_minutes">%1$s минут музыки за один день</string>
     <string name="replay_year_busiest_song">В основном %1$s</string>
     <string name="replay_year_clock_start">Вы оживали около</string>
@@ -1591,10 +1591,10 @@
     <string name="replay_year_all_day">Круглые сутки</string>
     <string name="replay_year_all_day_detail">Утром, днём или ночью — что-то всегда играло.</string>
     <string name="replay_year_genres_start">Ваше звучание этого года</string>
-    <string name="replay_year_artist_start">Ð’Ð°Ñˆ главный исполнитель этого Ð³Ð¾Ð´Ð°…</string>
+    <string name="replay_year_artist_start">Ваш главный исполнитель этого Ð³Ð¾Ð´Ð°…</string>
     <string name="replay_year_minutes_together">%1$s минут вместе</string>
     <string name="replay_year_top_artists">Ваши лучшие исполнители</string>
-    <string name="replay_year_song_start">Ð˜ Ð²Ð°Ñˆа песня Ð³Ð¾Ð´Ð°…</string>
+    <string name="replay_year_song_start">И ваша песня Ð³Ð¾Ð´Ð°…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">Прослушано %1$s раз</item>
         <item quantity="few">Прослушано %1$s раза</item>
