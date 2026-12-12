@@ -500,8 +500,16 @@ fun DetailScreen(
     val credit = page.headerLines(songs.size).first.ifBlank { songs.firstOrNull()?.artist.orEmpty() }
     var canvas by remember(page.browseId) { mutableStateOf<CanvasArtwork?>(null) }
     LaunchedEffect(page.browseId, page.title, credit, canvasEnabled, prioritizeSpotifyCanvas, disableSpotifyCanvas) {
-        // An artist's clip is set below, by the lookup that finds it.
-        if (isArtist) return@LaunchedEffect
+        if (isArtist) {
+            if (!canvasEnabled) {
+                canvas = null
+                return@LaunchedEffect
+            }
+            // Use the artist-level Motion lookup added in Phase 1. AppleArtistArt's
+            // video remains a fallback for catalogues that publish it separately.
+            canvas = CanvasRepository.canvasForArtist(page.title) ?: canvas
+            return@LaunchedEffect
+        }
         if (!canvasEnabled || page.type != BrowseType.ALBUM) {
             canvas = null
             return@LaunchedEffect
@@ -512,10 +520,14 @@ fun DetailScreen(
         if (disableSpotifyCanvas && canvas?.source == CanvasSource.SPOTIFY) canvas = null
         canvas = CanvasRepository.canvasForAlbum(page.title, credit) ?: canvas
     }
-    // An artist's clip comes with the same Apple lookup as its photograph.
+    // Artist photo metadata can carry a separate editorial video. Use it only
+    // as a fallback; the dedicated CanvasRepository result wins when available.
     val artistVideo = appleArt?.videoUrl
     LaunchedEffect(artistVideo, canvasEnabled) {
-        if (isArtist) canvas = artistVideo?.takeIf { canvasEnabled }?.let { CanvasArtwork(url = it) }
+        if (isArtist) {
+            if (!canvasEnabled) canvas = null
+            else if (canvas == null) canvas = artistVideo?.let { CanvasArtwork(url = it) }
+        }
     }
     val visibleCanvas = canvas?.takeIf { !disableSpotifyCanvas || it.source != CanvasSource.SPOTIFY }
 
