@@ -85,7 +85,7 @@ object VolumeHud {
      * True while the full player is open: its own volume bar already shows
      * the level, and two of them would be one too many.
      */
-    @Volatile var suppressed = false
+    var suppressed by mutableStateOf(false)
 
     fun pulse(direction: Int, atLimit: Boolean) {
         _pulses.tryEmit(Pulse(direction, atLimit))
@@ -160,7 +160,6 @@ private val EDGE_GAP = 10.dp
 @Composable
 fun DacVolumeHud(hazeState: HazeState) {
     val level by DacVolume.level.collectAsStateWithLifecycle()
-    val current = level ?: return
 
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
@@ -174,6 +173,8 @@ fun DacVolumeHud(hazeState: HazeState) {
     val slide = remember { Animatable(1f) }
     val stretch = remember { Animatable(1f) }
     var stretchFromTop by remember { mutableStateOf(false) }
+    // Zero is only a placeholder while hidden; visibility still requires a real snapshot.
+    val current = level ?: 0f
 
     val fill by animateFloatAsState(
         targetValue = current,
@@ -213,6 +214,9 @@ fun DacVolumeHud(hazeState: HazeState) {
         }
     }
 
+    // Keep listening while the DAC briefly hands the interface between
+    // tracks. The HUD itself remains hidden while no direct-volume snapshot
+    // exists, but a pulse is not lost merely because that snapshot is null.
     LaunchedEffect(Unit) {
         VolumeHud.pulses.collect { pulse ->
             show()
@@ -220,7 +224,8 @@ fun DacVolumeHud(hazeState: HazeState) {
         }
     }
 
-    if (!present || VolumeHud.suppressed) return
+    // Keep composition and the pulse collector alive through a brief null snapshot.
+    if (level == null || !present || VolumeHud.suppressed) return
 
     val reduceBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val offscreenPx = with(density) { (EXPANDED_WIDTH + EDGE_GAP * 2).roundToPx() }

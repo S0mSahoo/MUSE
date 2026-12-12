@@ -172,6 +172,15 @@ internal object BitPerfectOutput {
     /** The DAC's Feature Unit volume while direct USB output is open; null otherwise. */
     private val _hardwareVolume = MutableStateFlow<UsbVolume.Snapshot?>(null)
     val hardwareVolume: StateFlow<UsbVolume.Snapshot?> = _hardwareVolume.asStateFlow()
+
+    /**
+     * Structural availability is separate from the live snapshot. Volume
+     * slider read-backs can arrive several times per second; settings should
+     * add/remove the DAC row only when the control itself becomes available,
+     * not rebuild the entire (non-lazy) settings page for every dB update.
+     */
+    private val _hardwareVolumeAvailable = MutableStateFlow(false)
+    val hardwareVolumeAvailable: StateFlow<Boolean> = _hardwareVolumeAvailable.asStateFlow()
     private val pendingVolume = AtomicReference<Double?>(null)
     private val volumeExecutor = Executors.newSingleThreadExecutor { Thread(it, "Muse-USB-volume") }
 
@@ -312,6 +321,7 @@ internal object BitPerfectOutput {
      */
     private fun publishVolume(snapshot: UsbVolume.Snapshot?) {
         _hardwareVolume.value = snapshot
+        _hardwareVolumeAvailable.value = snapshot?.available == true
         DacVolume.onSnapshot(snapshot)
     }
 
