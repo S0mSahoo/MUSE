@@ -1629,4 +1629,10 @@
     <string name="replay_year_summary_minutes">Минут прослушано</string>
     <string name="replay_year_mute">Выключить звук истории</string>
     <string name="replay_year_unmute">Включить звук истории</string>
+    <string name="player_theme_fluid">Плавный BeatSync</string>
+    <string name="player_theme_fluid_subtitle">Обложка меняется в такт басам и средним частотам в реальном времени; Android 13 или новее</string>
+    <string name="beat_sync_canvas">Canvas с синхронизацией по ритму</string>
+    <string name="beat_sync_canvas_subtitle">Добавляет лёгкую пульсацию анимированной обложке во время переходов Automix, синхронизированных с ритмом</string>
+    <string name="live_audio_visualizer">Визуализатор звука в реальном времени</string>
+    <string name="live_audio_visualizer_subtitle">Реагирует на PCM в реальном времени на поддерживаемых стандартных выходах; автоматически затухает, если путь вывода нельзя отслеживать.</string>
 </resources>
