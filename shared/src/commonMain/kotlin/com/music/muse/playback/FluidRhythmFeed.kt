@@ -9,6 +9,11 @@ import kotlinx.coroutines.flow.update
 data class FluidRhythmEvent(
     val dueAtNanos: Long,
     val level: Float,
+    val bassEnergy: Float = 0f,
+    val midEnergy: Float = 0f,
+    val isKick: Boolean = false,
+    val isSharpTransient: Boolean = false,
+    val isAccent: Boolean = false,
 )
 
 /**
@@ -38,18 +43,20 @@ object FluidRhythmFeed {
      * Keeping the queue, rather than a single StateFlow sample, prevents the
      * 30 Hz UI clock from skipping 10 ms analysis windows.
      */
-    fun consumeDue(nowNanos: Long): Float? {
+    fun consumeDue(nowNanos: Long): FluidRhythmEvent? {
         while (true) {
             val current = mutableEvents.value
             if (current.isEmpty()) return null
-            var loudest = -1f
+            var loudest: FluidRhythmEvent? = null
             val pending = ArrayList<FluidRhythmEvent>(current.size)
             current.forEach { event ->
-                if (event.dueAtNanos <= nowNanos) loudest = maxOf(loudest, event.level)
+                if (event.dueAtNanos <= nowNanos) {
+                    if (loudest == null || event.level > loudest!!.level) loudest = event
+                }
                 else pending += event
             }
             if (mutableEvents.compareAndSet(current, pending)) {
-                return loudest.takeIf { it >= 0f }
+                return loudest
             }
         }
     }
