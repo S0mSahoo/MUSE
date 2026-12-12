@@ -1601,4 +1601,6 @@
     <string name="beat_sync_canvas_subtitle">מוסיף פעימה עדינה לעיצוב המונפש במהלך מעברי Automix המותאמים לקצב</string>
     <string name="live_audio_visualizer">מציג אודיו בזמן אמת</string>
     <string name="live_audio_visualizer_subtitle">מגיב ל‑PCM בזמן אמת ביציאות סטנדרטיות נתמכות; דוהה אוטומטית כאשר לא ניתן לעקוב אחר נתיב הפלט.</string>
+    <string name="haptic_feedback">משוב רטט</string>
+    <string name="haptic_feedback_subtitle">רטט בעת ניווט ואינטראקציה ב-MUSE.</string>
 </resources>

@@ -1591,4 +1591,6 @@
     <string name="beat_sync_canvas_subtitle">Fügt animiertem Artwork während beat-synchronisierter Automix-Übergänge einen dezenten Puls hinzu</string>
     <string name="live_audio_visualizer">Live-Audio-Visualizer</string>
     <string name="live_audio_visualizer_subtitle">Reagiert auf Live-PCM bei unterstützten Standardausgängen; blendet sich automatisch aus, wenn der Ausgabepfad nicht erfasst werden kann.</string>
+    <string name="haptic_feedback">Haptisches Feedback</string>
+    <string name="haptic_feedback_subtitle">Bei Navigation und Interaktionen in MUSE vibrieren.</string>
 </resources>
