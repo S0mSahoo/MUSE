@@ -4353,7 +4353,14 @@ private fun MuseApp(
                 val floatingBarsHeight = remember { mutableIntStateOf(0) }
                 FloatingBarsTapGuard(
                     barsHeight = { floatingBarsHeight.intValue },
-                    modifier = Modifier.align(Alignment.BottomCenter),
+                    // Match the floating-bar column's capped width. The guard
+                    // still protects the controls and the gap between them, but
+                    // the landscape side gutters remain part of the page's
+                    // scroll/touch area instead of becoming a full-width dead zone.
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .widthIn(max = FLOATING_BAR_MAX_WIDTH)
+                        .fillMaxWidth(),
                 )
 
                 // One tab handler, whichever bar is drawing it.
