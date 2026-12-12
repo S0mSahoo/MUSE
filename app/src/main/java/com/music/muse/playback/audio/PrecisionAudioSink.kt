@@ -12,6 +12,7 @@ import androidx.media3.exoplayer.audio.ForwardingAudioSink
 import com.music.muse.BuildConfig
 import com.music.muse.playback.AudioOutputStatus
 import com.music.muse.playback.LiveAudioVisualFeed
+import com.music.muse.playback.FluidRhythmFeed
 import com.music.muse.data.settings.AppSettings
 import com.music.muse.playback.loopmix.LoopMixPort
 import java.nio.ByteBuffer
@@ -768,13 +769,6 @@ class PrecisionAudioSink(
      * or delayed, and the exclusive bit-perfect sink never reaches this method.
      */
     private fun publishLiveAudioBands(block: AudioBlock) {
-        if (!AppSettings.liveAudioVisualizer.value) {
-            if (visualLastPublishNanos != 0L) LiveAudioVisualFeed.clear()
-            visualLastPublishNanos = 0L
-            visualLowState = 0.0
-            visualHighState = 0.0
-            return
-        }
         val sampleRate = configuredSampleRate
         val frames = block.frameCount
         val channels = block.channelCount
@@ -805,14 +799,23 @@ class PrecisionAudioSink(
         if (now - visualLastPublishNanos < LIVE_VISUALIZER_PUBLISH_INTERVAL_NANOS) return
         visualLastPublishNanos = now
         val divisor = frames.toDouble()
-        // RMS-to-display gain is intentionally conservative; the Compose layer
-        // smooths the bands and clamps them again before drawing.
-        LiveAudioVisualFeed.publish(
-            low = (sqrt(lowEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
-            mid = (sqrt(midEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
-            high = (sqrt(highEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat(),
-            sampledAtNanos = now,
-        )
+        val low = (sqrt(lowEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
+        val mid = (sqrt(midEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
+        val high = (sqrt(highEnergy / divisor) * LIVE_VISUALIZER_GAIN).toFloat()
+
+        // BeatSync is independent of the optional waveform UI switch. Both feeds
+        // are read-only telemetry; neither can alter or delay the output samples.
+        FluidRhythmFeed.publish(low = low, mid = mid, sampledAtNanos = now)
+        if (AppSettings.liveAudioVisualizer.value) {
+            LiveAudioVisualFeed.publish(
+                low = low,
+                mid = mid,
+                high = high,
+                sampledAtNanos = now,
+            )
+        } else {
+            LiveAudioVisualFeed.clear()
+        }
     }
 
     override fun supportsFormat(format: Format): Boolean =
