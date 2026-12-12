@@ -69,7 +69,7 @@
     <string name="clear">ล้าง</string>
     <string name="search_hint">ศิลปิน เพลง เนื้อเพลง และอื่น ๆ</string>
     <string name="recent_search_edit">แก้ไข “%1$s”</string>
-    <string name="recent_search_remove">นำ “%1$s” à¸­à¸­à¸à¸ˆà¸²à¸à¸à¸²à¸£à¸„à¹‰à¸™à¸«à¸²à¸¥à¹ˆาสุด</string>
+    <string name="recent_search_remove">นำ “%1$s” ออกจากการค้นหาล่าสุด</string>
     <string name="storage_required_save">ต้องได้รับสิทธิ์เข้าถึงพื้นที่จัดเก็บเพื่อบันทึกเพลง</string>
     <string name="storage_required_read">ต้องได้รับสิทธิ์เข้าถึงพื้นที่จัดเก็บเพื่ออ่านไฟล์เสียงในเครื่อง</string>
     <string name="sharing_coming_soon">ฟีเจอร์แชร์กำลังจะมาเร็ว ๆ นี้</string>
@@ -120,7 +120,7 @@
     <string name="log_copied">คัดลอกล็อกแล้ว · %1$d บรรทัด</string>
     <string name="sign_in_youtube_music">ลงชื่อเข้าใช้ YouTube Music</string>
     <string name="choose_a_channel">เลือกช่อง</string>
-    <string name="channel_session_unavailable">à¸¢à¸±à¸‡à¹„à¸¡à¹ˆมีเซสชันในหน้านี้ — เปิด YouTube Music à¸à¹ˆอน</string>
+    <string name="channel_session_unavailable">ยังไม่มีเซสชันในหน้านี้ — เปิด YouTube Music ก่อน</string>
     <string name="channel_switch_instructions">สลับด้วยรูปโปรไฟล์ แล้วแตะใช้ช่องนี้</string>
     <string name="use_this_channel">ใช้ช่องนี้</string>
     <string name="sign_in_discord">ลงชื่อเข้าใช้ Discord</string>
@@ -131,8 +131,8 @@
     <string name="source_unreachable">à¸•à¸­à¸™à¸™à¸µà¹‰à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­à¹„à¸¡à¹ˆà¹„à¸”à¹‰ · %1$s</string>
     <string name="checking">à¸à¸³à¸¥à¸±à¸‡à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸š…</string>
     <string name="failed">ล้มเหลว</string>
-    <string name="widget_square_label">à¸à¸³à¸¥à¸±à¸‡à¹€à¸¥à¹ˆน 2×2</string>
-    <string name="widget_wide_label">à¸à¸³à¸¥à¸±à¸‡à¹€à¸¥à¹ˆน 4×2</string>
+    <string name="widget_square_label">กำลังเล่น 2×2</string>
+    <string name="widget_wide_label">กำลังเล่น 4×2</string>
     <string name="widget_square_description">ปกอัลบั้มพร้อมปุ่มควบคุมการเล่น แบบสี่เหลี่ยมจัตุรัส</string>
     <string name="widget_wide_description">ปกอัลบั้มพร้อมชื่อเพลงและปุ่มควบคุมการเล่น ความกว้างเต็มจอ</string>
     <string name="widget_play">เล่น</string>
@@ -144,7 +144,7 @@
     <string name="widget_open_muse">เปิด Muse</string>
     <string name="widget_preview_title">ชื่อเพลง</string>
     <string name="widget_preview_artist">ศิลปิน</string>
-    <string name="widget_pill_label">à¸à¸³à¸¥à¸±à¸‡à¹€à¸¥à¹ˆน 4×1</string>
+    <string name="widget_pill_label">กำลังเล่น 4×1</string>
     <string name="widget_pill_description">เพลงพร้อมปุ่มถูกใจ สุ่มเล่น และปุ่มควบคุมการเล่นในแถวเดียว</string>
     <string name="widget_preview_pill">ชื่อเพลง - ศิลปิน</string>
     <string name="download_quality">คุณภาพการดาวน์โหลด</string>
@@ -215,11 +215,11 @@
     <string name="automix_performance_subtitle">กำหนดปริมาณ CPU ที่ใช้วิเคราะห์ในพื้นหลัง</string>
     <string name="automix_performance_warning">ประสิทธิภาพที่สูงขึ้นจะวิเคราะห์แทร็กได้เร็วขึ้น แต่อาจใช้แบตเตอรี่มากขึ้นและทำให้เครื่องร้อนขึ้น</string>
     <string name="automix_mode_efficient">ประหยัด</string>
-    <string name="automix_mode_efficient_subtitle">1 à¹€à¸˜รด · à¹ƒà¸Šà¹‰à¸„à¸§à¸²à¸¡à¸£à¹‰à¸­à¸™à¹à¸¥à¸°à¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆà¸™à¹‰à¸­à¸¢à¸—à¸µà¹ˆสุด · à¸à¸²à¸£à¸§à¸´à¹€à¸„à¸£à¸²à¸°à¸«à¹Œà¸­à¸²à¸ˆใช้เวลานานขึ้น</string>
+    <string name="automix_mode_efficient_subtitle">1 เธรด · ใช้ความร้อนและแบตเตอรี่น้อยที่สุด · การวิเคราะห์อาจใช้เวลานานขึ้น</string>
     <string name="automix_mode_balanced">สมดุล</string>
-    <string name="automix_mode_balanced_subtitle">2 à¹€à¸˜รด · à¸ˆà¸¸à¸”à¸ªà¸¡à¸”à¸¸à¸¥à¸—à¸µà¹ˆà¹à¸™à¸°à¸™à¸³à¸£à¸°à¸«à¸§à¹ˆางความเร็ว ความร้อน à¹à¸¥à¸°à¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆ</string>
+    <string name="automix_mode_balanced_subtitle">2 เธรด · จุดสมดุลที่แนะนำระหว่างความเร็ว ความร้อน และแบตเตอรี่</string>
     <string name="automix_mode_performance">ประสิทธิภาพสูง</string>
-    <string name="automix_mode_performance_subtitle">4 à¹€à¸˜รด · à¸§à¸´à¹€à¸„à¸£à¸²à¸°à¸«à¹Œà¹€à¸£à¹‡à¸§à¸—à¸µà¹ˆสุด · à¹ƒà¸Šà¹‰à¸„à¸§à¸²à¸¡à¸£à¹‰à¸­à¸™à¹à¸¥à¸°à¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆมากขึ้น</string>
+    <string name="automix_mode_performance_subtitle">4 เธรด · วิเคราะห์เร็วที่สุด · ใช้ความร้อนและแบตเตอรี่มากขึ้น</string>
     <string name="skip_silence">ข้ามช่วงเงียบ</string>
     <string name="skip_silence_subtitle">ตัดช่วงเงียบที่นานกว่าหนึ่งวินาที</string>
     <string name="skip_silence_float_subtitle">ใช้ไม่ได้กับเอาต์พุตแบบ float 32 บิต</string>
@@ -256,7 +256,7 @@
     <string name="hide_status_bar_in_player">ซ่อนแถบสถานะในเครื่องเล่น</string>
     <string name="hide_status_bar_in_player_subtitle">ซ่อนนาฬิกา แบตเตอรี่ และไอคอนการแจ้งเตือนขณะเปิดเครื่องเล่นหลัก</string>
     <string name="hide_song_status">ซ่อนสถานะเพลง</string>
-    <string name="hide_song_status_subtitle">à¸‹à¹ˆอนข้อความ “กำลà¸±à¸‡à¹€à¸¥à¹ˆà¸™à¸ˆà¸²à¸” หรือ “เล่à¸™à¹‚à¸”à¸¢” ในเพลเยอร์หลัก</string>
+    <string name="hide_song_status_subtitle">ซ่อนข้อความ “กำลà¸±à¸‡à¹€à¸¥à¹ˆà¸™à¸ˆà¸²à¸” หรือ “เล่à¸™à¹‚à¸”à¸¢” ในเพลเยอร์หลัก</string>
     <string name="off">ปิด</string>
     <string name="low">ต่ำ</string>
     <string name="medium">ปานกลาง</string>
@@ -619,7 +619,7 @@
     <string name="webdav_subtitle">เพลงบนเซิร์ฟเวอร์ของคุณ</string>
     <string name="webdav_not_configured">เชื่อมต่อเซิร์ฟเวอร์ในส่วนแหล่งข้อมูล</string>
     <string name="webdav_empty">ไม่พบไฟล์เสียงบนเซิร์ฟเวอร์ WebDAV ตรวจสอบ URL ในการตั้งค่า</string>
-    <string name="webdav_description">à¹€à¸Šà¸·à¹ˆอม Muse กับโฟลเดอร์เพลง WebDAV — ไดเรกทอรีเพลงใน Nextcloud à¸‚à¸­à¸‡à¸„à¸¸à¸“à¸«à¸£à¸·à¸­à¹€à¸‹à¸´à¸£à¹Œà¸Ÿà¹€à¸§à¸­à¸£à¹Œà¹ƒà¸”à¸à¹‡à¹„à¸”à¹‰à¸—à¸µà¹ˆรองรับ WebDAV</string>
+    <string name="webdav_description">เชื่อม Muse กับโฟลเดอร์เพลง WebDAV — ไดเรกทอรีเพลงใน Nextcloud ของคุณหรือเซิร์ฟเวอร์ใดก็ได้ที่รองรับ WebDAV</string>
     <string name="webdav_server_url">URL ของเซิร์ฟเวอร์</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">ยกเลิกการเชื่อมต่อ</string>
@@ -636,7 +636,7 @@
     <string name="smb_subtitle">เพลงในโฟลเดอร์ที่แชร์</string>
     <string name="smb_not_configured">เชื่อมต่อโฟลเดอร์แชร์ในส่วนแหล่งข้อมูล</string>
     <string name="smb_empty">ไม่พบไฟล์เสียงในโฟลเดอร์แชร์ SMB ตรวจสอบเซิร์ฟเวอร์ในส่วนแหล่งข้อมูล</string>
-    <string name="smb_description">à¹€à¸Šà¸·à¹ˆอม Muse à¸à¸±à¸šà¹‚à¸Ÿà¸¥à¹€à¸”à¸­à¸£à¹Œà¹€à¸žà¸¥à¸‡à¸—à¸µà¹ˆแชร์ — NAS หรือโฟลเดอร์แชร์ของ Windows à¸œà¹ˆาน SMB</string>
+    <string name="smb_description">เชื่อม Muse กับโฟลเดอร์เพลงที่แชร์ — NAS หรือโฟลเดอร์แชร์ของ Windows ผ่าน SMB</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">ชื่อแชร์ เช่น Music</string>
     <string name="smb_folder_hint">โฟลเดอร์ (ไม่บังคับ)</string>
@@ -652,8 +652,8 @@
     <string name="downloading">กำลังดาวน์โหลด</string>
     <string name="delete_playlist">ลบเพลย์ลิสต์</string>
     <string name="delete_download">ลบไฟล์ที่ดาวน์โหลด</string>
-    <string name="delete_playlist_confirmation">ลบ “%1$s” à¸«à¸£à¸·à¸­à¹„à¸¡à¹ˆ à¹à¸•à¸°à¸­à¸µà¸à¸„à¸£à¸±à¹‰à¸‡à¹€à¸žà¸·à¹ˆอยืนยัน</string>
-    <string name="delete_download_confirmation">นำ “%1$s” à¸­à¸­à¸à¸ˆà¸²à¸à¸­à¸¸à¸›à¸à¸£à¸“à¹Œà¸™à¸µà¹‰à¸«à¸£à¸·à¸­à¹„à¸¡à¹ˆ à¹à¸•à¸°à¸­à¸µà¸à¸„à¸£à¸±à¹‰à¸‡à¹€à¸žà¸·à¹ˆอยืนยัน</string>
+    <string name="delete_playlist_confirmation">ลบ “%1$s” หรือไม่ แตะอีกครั้งเพื่อยืนยัน</string>
+    <string name="delete_download_confirmation">นำ “%1$s” ออกจากอุปกรณ์นี้หรือไม่ แตะอีกครั้งเพื่อยืนยัน</string>
     <string name="running">กำลังทำงาน</string>
     <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">ยังไม่ได้ดึง</string>
@@ -742,7 +742,7 @@
     <string name="listen_together_host_controls">มีเพียงคุณที่เปลี่ยนจำนวนหรือนำผู้ฟังออกได้</string>
     <string name="listen_together_remove">นำออก</string>
     <string name="listen_together_activity">กิจกรรมล่าสุด</string>
-    <string name="listen_together_activity_footer">เฉพาะเซสชันนี้ · à¸¥à¹ˆà¸²à¸ªà¸¸à¸”à¸à¹ˆอน · สูงสุด 100 รายการ</string>
+    <string name="listen_together_activity_footer">เฉพาะเซสชันนี้ · ล่าสุดก่อน · สูงสุด 100 รายการ</string>
     <string name="listen_together_activity_played">เริ่มเล่น</string>
     <string name="listen_together_activity_paused">หยุดเล่นชั่วคราว</string>
     <string name="listen_together_activity_seeked">เลื่อนตำแหน่งในแทร็ก</string>
@@ -759,7 +759,7 @@
     <string name="listen_together_join_action">เข้าร่วม</string>
     <string name="listen_together_code_hint">ตัวอักษรหรือตัวเลขหกตัว</string>
     <string name="listen_together_code">รหัสปาร์ตี้</string>
-    <string name="listen_together_code_footer">à¸­à¹ˆà¸²à¸™à¸­à¸­à¸à¹€à¸ªà¸µà¸¢à¸‡à¸«à¸£à¸·à¸­à¸ªà¹ˆงให้ก็ได้ à¹„à¸¡à¹ˆใช้ตัว O และ I ดังนั้น “โอ” คือเลขศูนย์เสมอ</string>
+    <string name="listen_together_code_footer">อ่านออกเสียงหรือส่งให้ก็ได้ ไม่ใช้ตัว O และ I ดังนั้น “โอ” คือเลขศูนย์เสมอ</string>
     <string name="copy_code">คัดลอกรหัส</string>
     <string name="listen_together_share_text">มาฟังกับฉันใน Muse — รหัสปาร์ตี้ %1$s</string>
     <string name="listen_together_now_playing">กำลังเล่น</string>
@@ -768,7 +768,7 @@
     <string name="listen_together_members_footer">ปาร์ตี้รับได้ %1$d เครื่อง ใครที่อยู่ในนั้นก็ควบคุมเพลงได้</string>
     <string name="listen_together_you">คุณ</string>
     <string name="listen_together_host">เจ้าของปาร์ตี้</string>
-    <string name="listen_together_away">à¹„à¸¡à¹ˆà¸­à¸¢à¸¹à¹ˆ — à¸—à¸µà¹ˆà¸™à¸±à¹ˆà¸‡à¸¢à¸±à¸‡à¸–à¸¹à¸à¸ˆองไว้</string>
+    <string name="listen_together_away">ไม่อยู่ — ที่นั่งยังถูกจองไว้</string>
     <string name="listen_together_landing_title">เริ่มปาร์ตี้</string>
     <string name="listen_together_landing_subtitle">เพราะเพลงฟังด้วยกันยิ่งเพราะ ชวนเพื่อนมาฟังและเพิ่มเพลงแบบเรียลไทม์ได้ ไม่ว่าจะอยู่ที่ไหน</string>
     <string name="listen_together_create_action">สร้างปาร์ตี้</string>
@@ -812,8 +812,8 @@
     <string name="listen_together_err_invalid_port">พอร์ตของเซิร์ฟเวอร์ต้องอยู่ระหว่าง 1 ถึง 65535</string>
     <string name="listen_together_custom_server_connected">เชื่อมต่อกับเซิร์ฟเวอร์ที่กำหนดเองแล้ว</string>
     <string name="listen_together_custom_server_unreachable_fallback">เชื่อมต่อเซิร์ฟเวอร์ที่กำหนดเองไม่ได้ กำลังใช้เซิร์ฟเวอร์สำรองเริ่มต้น</string>
-    <string name="listen_together_status_custom_online">à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­à¸à¸±à¸šà¹€à¸‹à¸´à¸£à¹Œà¸Ÿà¹€à¸§à¸­à¸£à¹Œà¸—à¸µà¹ˆกำหนดเอง · %1$d มิลลิวินาที</string>
-    <string name="listen_together_status_custom_fallback">à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­à¹€à¸‹à¸´à¸£à¹Œà¸Ÿà¹€à¸§à¸­à¸£à¹Œà¸—à¸µà¹ˆà¸à¸³à¸«à¸™à¸”à¹€à¸­à¸‡à¹„à¸¡à¹ˆได้ · à¹ƒà¸Šà¹‰à¸ªà¸³à¸£à¸­à¸‡à¹€à¸£à¸´à¹ˆมต้น (%1$d มิลลิวินาที)</string>
+    <string name="listen_together_status_custom_online">เชื่อมต่อกับเซิร์ฟเวอร์ที่กำหนดเอง · %1$d มิลลิวินาที</string>
+    <string name="listen_together_status_custom_fallback">เชื่อมต่อเซิร์ฟเวอร์ที่กำหนดเองไม่ได้ · ใช้สำรองเริ่มต้น (%1$d มิลลิวินาที)</string>
     <string name="listen_together_status_all_offline">ทั้งเซิร์ฟเวอร์ที่กำหนดเองและเซิร์ฟเวอร์เริ่มต้นออฟไลน์อยู่</string>
     <string name="listen_together_top_bar_fallback">à¸ªà¸³à¸£à¸­à¸‡ · %1$s</string>
 
@@ -1270,8 +1270,8 @@
     <string name="card_songs_format">%1$s songs</string>
 
 
-    <string name="source_needs_lossless_output">ต้องใช้เอาต์พุตแบบ lossless · à¹ƒà¸Šà¹‰à¸­à¸¸à¸›à¸à¸£à¸“à¹Œà¸—à¸µà¹ˆรองรับ lossless</string>
-    <string name="source_needs_lossless_bt_codec">ต้องใช้เอาต์พุตแบบ lossless · Bluetooth ใช้ %1$s à¸­à¸¢à¸¹à¹ˆ à¹ƒà¸Šà¹‰à¸­à¸¸à¸›à¸à¸£à¸“à¹Œà¸—à¸µà¹ˆรองรับ lossless</string>
+    <string name="source_needs_lossless_output">ต้องใช้เอาต์พุตแบบ lossless · ใช้อุปกรณ์ที่รองรับ lossless</string>
+    <string name="source_needs_lossless_bt_codec">ต้องใช้เอาต์พุตแบบ lossless · Bluetooth ใช้ %1$s อยู่ ใช้อุปกรณ์ที่รองรับ lossless</string>
     <string name="source_needs_lossless_bt_unknown">ต้องใช้เอาต์พุตแบบ lossless · à¹„à¸¡à¹ˆà¸—à¸£à¸²à¸šà¸§à¹ˆากำลังใช้ตัวแปลงสัญญาณ Bluetooth ใด</string>
     <string name="source_downloads_on">อนุญาตให้ดาวน์โหลด</string>
     <string name="source_downloads_off">สตรีมมิงเท่านั้น</string>
@@ -1294,7 +1294,7 @@
     <string name="import_spotify_subtitle">จากลิงก์เพลย์ลิสต์</string>
     <string name="local_playlist_subtitle">%1$d à¹€à¸žà¸¥à¸‡ · à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡à¸™à¸µà¹‰</string>
     <string name="lossless_output_permission_denied">สิทธิ์อุปกรณ์ใกล้เคียงปิดอยู่</string>
-    <string name="lossless_output_permission_denied_detail">à¹à¸•à¸°à¹€à¸žà¸·à¹ˆà¸­à¹€à¸›à¸´à¸”à¸à¸²à¸£à¸•à¸±à¹‰à¸‡à¸„à¹ˆาและอนุญาตอุปกรณ์ใกล้เคียง — à¸«à¸²à¸à¹„à¸¡à¹ˆà¸¡à¸µà¸ˆà¸°à¸­à¹ˆà¸²à¸™à¹‚à¸„à¹€à¸”à¸à¸šà¸¥à¸¹à¸—à¸¹à¸˜à¸‚à¸­à¸‡à¸„à¸¸à¸“à¹„à¸¡à¹ˆได้</string>
+    <string name="lossless_output_permission_denied_detail">แตะเพื่อเปิดการตั้งค่าและอนุญาตอุปกรณ์ใกล้เคียง — หากไม่มีจะอ่านโคเดกบลูทูธของคุณไม่ได้</string>
     <string name="recent_album">อัลบั้มล่าสุด</string>
     <string name="recent_ep">อีพีล่าสุด</string>
     <string name="recent_single">ซิงเกิลล่าสุด</string>
@@ -1309,7 +1309,7 @@
     <string name="spotify_import_done">นำเข้า ‘%1$s’ แล้ว</string>
     <string name="spotify_import_empty_playlist">ไม่มีเพลงในเพลย์ลิสต์นี้</string>
     <string name="spotify_import_failed">นำเข้าเพลย์ลิสต์ไม่สำเร็จ: %1$s</string>
-    <string name="spotify_import_fetching">à¸à¸³à¸¥à¸±à¸‡à¸­à¹ˆานเพลย์ลิสต์ Spotify…</string>
+    <string name="spotify_import_fetching">กำลังอ่านเพลย์ลิสต์ Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">นี่ไม่ใช่ลิงก์เพลย์ลิสต์ของ Spotify</string>
     <string name="spotify_import_local_fallback">สร้างบน YouTube Music à¹„à¸¡à¹ˆà¸ªà¸³à¹€à¸£à¹‡à¸ˆ à¸ˆึงบันทึก ‘%1$s’ à¹„à¸§à¹‰à¹ƒà¸™à¹€à¸„à¸£à¸·à¹ˆองนี้แทน</string>
@@ -1325,14 +1325,14 @@
     <string name="artist_signatures_subtitle">แสดงลายเซ็นลายมือเมื่อ Apple Music ไม่มีโลโก้ชื่อเรื่อง</string>
     <string name="artist_signatures_url">URL API ลายเซ็น</string>
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
-    <string name="artist_signatures_unconfigured">à¸¢à¸±à¸‡à¹„à¸¡à¹ˆà¹„à¸”à¹‰à¸à¸³à¸«à¸™à¸”à¸„à¹ˆา — à¹à¸•à¸°à¹€à¸žà¸·à¹ˆà¸­à¸•à¸±à¹‰à¸‡à¸„à¹ˆา URL API</string>
+    <string name="artist_signatures_unconfigured">ยังไม่ได้กำหนดค่า — แตะเพื่อตั้งค่า URL API</string>
     <string name="artist_signatures_test_failed">ไม่สามารถเข้าถึง API ที่ URL นี้ได้</string>
     <string name="search_source_addons">แอดออน</string>
-    <string name="search_addons_none">à¸¢à¸±à¸‡à¹„à¸¡à¹ˆได้เปิดใช้แอดออน à¹€à¸žà¸´à¹ˆà¸¡à¹„à¸”à¹‰à¸—à¸µà¹ˆ à¸à¸²à¸£à¸•à¸±à¹‰à¸‡à¸„à¹ˆา → à¹à¸«à¸¥à¹ˆà¸‡à¸—à¸µà¹ˆมา</string>
+    <string name="search_addons_none">ยังไม่ได้เปิดใช้แอดออน เพิ่มได้ที่ การตั้งค่า → แหล่งที่มา</string>
     <string name="app_icon">ไอคอนแอป</string>
     <string name="app_icon_default">ค่าเริ่มต้น</string>
     <string name="show_queue_history">แสดงประวัติคิว</string>
-    <string name="show_queue_history_subtitle">à¹à¸ªà¸”à¸‡à¹€à¸žà¸¥à¸‡à¸—à¸µà¹ˆà¹€à¸¥à¹ˆนไปแล้วสูงสุด 25 เพลงเหนือ “กำลà¸±à¸‡à¹€à¸¥à¹ˆà¸™” ในคิว</string>
+    <string name="show_queue_history_subtitle">แสดงเพลงที่เล่นไปแล้วสูงสุด 25 เพลงเหนือ “กำลà¸±à¸‡à¹€à¸¥à¹ˆà¸™” ในคิว</string>
     <string name="not_enough_this_week">ฟังเพลงอีกสักหน่อยในสัปดาห์นี้เพื่อปลดล็อก Replay ของคุณ</string>
     <string name="replay_artist_start_week">ตลอดทั้งสัปดาห์ </string>
     <string name="replay_songs_end_week"> เติมเต็มสัปดาห์ของคุณ</string>
@@ -1380,7 +1380,7 @@
     <string name="remove_from_history">นำออกจากประวัติ</string>
     <string name="remove_from_history_failed">นำออกจากประวัติไม่ได้</string>
     <string name="addon_blocked_title">เล่นเพลงนี้ไม่ได้</string>
-    <string name="addon_blocked_quality">คุณภาพเสียงบน %1$s à¸•à¸±à¹‰à¸‡à¹„à¸§à¹‰à¸—à¸µà¹ˆ %2$s à¹€à¸žà¸¥à¸‡à¸ˆาก %3$s à¹€à¸¥à¹ˆà¸™à¹„à¸”à¹‰à¹€à¸‰à¸žà¸²à¸°à¹à¸šà¸šà¹„à¸¡à¹ˆสูญเสียคุณภาพ — à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¹„à¸”à¹‰à¸—à¸µà¹ˆ à¸à¸²à¸£à¸•à¸±à¹‰à¸‡à¸„à¹ˆา → คุณภาพเสียง à¹€à¸žà¸·à¹ˆà¸­à¹€à¸¥à¹ˆนเพลงนี้</string>
+    <string name="addon_blocked_quality">คุณภาพเสียงบน %1$s ตั้งไว้ที่ %2$s เพลงจาก %3$s เล่นได้เฉพาะแบบไม่สูญเสียคุณภาพ — เปลี่ยนได้ที่ การตั้งค่า → คุณภาพเสียง เพื่อเล่นเพลงนี้</string>
     <string name="download_addon_left_out_title">กำลังดาวน์โหลดโดยไม่ใช้ %1$s</string>
     <string name="download_addon_not_allowed">%1$s ไม่อนุญาตให้ดาวน์โหลด เพลงของคุณจึงถูกบันทึกจากแหล่งอื่นแทน</string>
     <string name="download_addon_needs_lossless_output">%1$s ให้บริการเพลงเฉพาะเมื่อเชื่อมต่อหูฟังแบบมีสาย USB หรือระดับ LDAC เท่านั้น การดาวน์โหลดจะข้ามไปจนกว่าจะเชื่อมต่อ เพลงของคุณจึงถูกบันทึกจากแหล่งอื่นแทน</string>
@@ -1415,8 +1415,8 @@
     <string name="bit_perfect_confirm_title">เปิดเอาต์พุต Bit-perfect ไหม</string>
     <string name="bit_perfect_confirm_message">DAC จะได้รับเพลงที่ระดับเต็มสเกล และปุ่มระดับเสียงของโทรศัพท์อาจใช้ไม่ได้ ลดระดับเสียงของ DAC หรือแอมป์ก่อนเล่น</string>
     <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d à¸šà¸´à¸•</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d บิต · สูงสุดของ DAC à¹à¸›à¸¥à¸‡à¸ˆากฟอร์แมตของแทร็กนี้</string>
-    <string name="bit_perfect_status_inexact">%1$s · à¹„à¸¡à¹ˆตรงทุกบิต: à¹à¸«à¸¥à¹ˆà¸‡à¸™à¸µà¹‰à¹„à¸¡à¹ˆà¹ƒà¸Šà¹ˆ PCM à¹à¸šà¸šà¹„à¸¡à¹ˆสูญเสียคุณภาพ</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d บิต · สูงสุดของ DAC แปลงจากฟอร์แมตของแทร็กนี้</string>
+    <string name="bit_perfect_status_inexact">%1$s · ไม่ตรงทุกบิต: แหล่งนี้ไม่ใช่ PCM แบบไม่สูญเสียคุณภาพ</string>
     <string name="bit_perfect_status_waiting">กำลังรอแทร็กแบบไม่สูญเสียคุณภาพบนเอาต์พุตที่รองรับ</string>
     <string name="bit_perfect_status_unavailable">ไม่พร้อมใช้งานสำหรับแทร็กนี้ (%1$s)</string>
     <string name="find_a_playlist">ค้นหาเพลย์ลิสต์</string>
@@ -1450,7 +1450,7 @@
     <string name="drive_sign_in_again_subtitle">สิทธิ์เข้าถึง Google ไดรฟ์ถูกนำออกแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อสำรองข้อมูลต่อ</string>
     <string name="drive_sign_in_again">ลงชื่อเข้าใช้</string>
     <string name="drive_restore_header">กู้คืน</string>
-    <string name="drive_backup_footer">à¸‚à¹‰à¸­à¸¡à¸¹à¸¥à¸ªà¸³à¸£à¸­à¸‡à¸ˆà¸°à¹€à¸à¹‡à¸šà¹„à¸§à¹‰à¹ƒà¸™à¹‚à¸Ÿà¸¥à¹€à¸”à¸­à¸£à¹Œà¹à¸­à¸›à¸—à¸µà¹ˆà¸‹à¹ˆà¸­à¸™à¸­à¸¢à¸¹à¹ˆใน Google ไดรฟ์ของคุณ à¹à¸¥à¸°à¸™à¸±à¸šà¸£à¸§à¸¡à¹ƒà¸™à¸žà¸·à¹‰à¸™à¸—à¸µà¹ˆเก็บข้อมูล à¹„à¸¡à¹ˆà¸¡à¸µà¸£à¸«à¸±à¸ªà¸œà¹ˆà¸²à¸™à¸«à¸£à¸·à¸­à¸‚à¹‰à¸­à¸¡à¸¹à¸¥à¸à¸²à¸£à¸¥à¸‡à¸Šà¸·à¹ˆà¸­à¹€à¸‚à¹‰à¸²à¹ƒà¸Šà¹‰à¸£à¸§à¸¡à¸­à¸¢à¸¹à¹ˆ หากต้องการลบ ให้เปิดไดรฟ์ → à¸à¸²à¸£à¸•à¸±à¹‰à¸‡à¸„à¹ˆา → à¸ˆัดการแอป</string>
+    <string name="drive_backup_footer">ข้อมูลสำรองจะเก็บไว้ในโฟลเดอร์แอปที่ซ่อนอยู่ใน Google ไดรฟ์ของคุณ และนับรวมในพื้นที่เก็บข้อมูล ไม่มีรหัสผ่านหรือข้อมูลการลงชื่อเข้าใช้รวมอยู่ หากต้องการลบ ให้เปิดไดรฟ์ → การตั้งค่า → จัดการแอป</string>
     <string name="drive_restore_connect_first">เชื่อมต่อบัญชี Google ก่อน</string>
     <string name="drive_restore_action">กู้คืน</string>
     <string name="drive_disconnect_confirm_title">ยกเลิกการเชื่อมต่อ Google ไดรฟ์ไหม</string>
@@ -1487,7 +1487,7 @@
     <string name="drive_restore_as_subtitle">เลือกอุปกรณ์ในไดรฟ์เพื่อใช้งานต่อ</string>
     <string name="drive_restore_as_title">กู้คืนเป็นอุปกรณ์อื่น</string>
     <string name="drive_sync_done">เพิ่งซิงค์</string>
-    <string name="drive_sync_downloading">à¸à¸³à¸¥à¸±à¸‡à¸”à¸²à¸§à¸™à¹Œà¹‚à¸«à¸¥à¸”à¸ˆาก %1$s · %2$d à¸ˆาก %3$d</string>
+    <string name="drive_sync_downloading">กำลังดาวน์โหลดจาก %1$s · %2$d จาก %3$d</string>
     <string name="drive_sync_failed">ซิงค์ไม่สำเร็จ: %1$s</string>
     <string name="drive_sync_last">ซิงค์ล่าสุด</string>
     <string name="drive_sync_now">ซิงค์เลย</string>

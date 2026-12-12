@@ -148,7 +148,7 @@
     <string name="download_wifi_only">केवल Wi-Fi पर डाउनलोड करें</string>
     <string name="spatial_audio">स्पेशियल ऑडियो</string>
     <string name="spatial_audio_subtitle">ज़्यादा इमर्सिव अनुभव के लिए स्टीरियो ट्रैक को चौड़ा करता है</string>
-    <string name="spatial_audio_atmos_subtitle">इस à¤Ÿà¥à¤°à¥ˆक के लिए रुका हुआ — Dolby Atmos पहले से ही स्पेशियल à¤¹à¥ˆ</string>
+    <string name="spatial_audio_atmos_subtitle">इस ट्रैक के लिए रुका हुआ — Dolby Atmos पहले से ही स्पेशियल है</string>
     <string name="animated_cover_cellular">मोबाइल डेटा पर एनिमेटेड कवर चलाएं</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">आपके टॉप गाने, कलाकार, एल्बम और शैलियां</string>
@@ -428,7 +428,7 @@
     <string name="prioritize_syllable_lyrics">सिलेबल लिरिक्स को प्राथमिकता दें</string>
     <string name="prioritize_syllable_lyrics_subtitle">शब्द-दर-शब्द लिरिक्स के लिए लाइन-सिंक मैच के बाद भी खोजना जारी रखें</string>
     <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · प्रति à¤Ÿà¥à¤°à¥ˆक %2$s</string>
+    <string name="quality_per_track">%1$s · प्रति ट्रैक %2$s</string>
     <string name="queued">कतार में</string>
     <string name="remove">हटाएं</string>
     <string name="remove_from_liked">पसंदीदा संगीत से हटाएं</string>
@@ -1323,7 +1323,7 @@
     <string name="spotify_import_button">आयात</string>
     <string name="spotify_import_description">सार्वजनिक प्लेलिस्ट लिंक चिपकाएँ. गाने YouTube Music पर मिलाए जाते हैं.</string>
     <string name="spotify_import_description_local">सार्वजनिक प्लेलिस्ट लिंक चिपकाएँ. गाने YouTube Music पर मिलाए जाते हैं और इस डिवाइस पर सहेजे जाते हैं.</string>
-    <string name="spotify_import_done">‘%1$s’ आयात à¤¹à¥à¤ˆ</string>
+    <string name="spotify_import_done">‘%1$s’ आयात हुई</string>
     <string name="spotify_import_empty_playlist">इस प्लेलिस्ट में कोई गाना नहीं</string>
     <string name="spotify_import_failed">प्लेलिस्ट आयात नहीं हो सकी: %1$s</string>
     <string name="spotify_import_fetching">Spotify प्लेलिस्ट पढ़ी जा रही à¤¹à¥ˆ…</string>
@@ -1432,7 +1432,7 @@
     <string name="bit_perfect_confirm_title">बिट-परफ़ेक्ट आउटपुट चालू करें?</string>
     <string name="bit_perfect_confirm_message">DAC को म्यूज़िक फ़ुल स्केल पर मिलता है, और फ़ोन के वॉल्यूम बटन काम करना बंद कर सकते हैं। चलाने से पहले DAC या एम्पलीफ़ायर की आवाज़ कम कर लें।</string>
     <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-à¤¬à¤¿à¤Ÿ</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-बिट · DAC की अधिकतम सीमा, इस à¤Ÿà¥à¤°à¥ˆक के à¤«à¤¼à¥‰à¤°à¥à¤®à¥ˆट से बदला गया</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-बिट · DAC की अधिकतम सीमा, इस ट्रैक के फ़ॉर्मैट से बदला गया</string>
     <string name="bit_perfect_status_inexact">%1$s · सटीक नहीं: यह सोर्स लॉसलेस PCM नहीं à¤¹à¥ˆ</string>
     <string name="bit_perfect_status_waiting">समर्थित आउटपुट पर लॉसलेस ट्रैक का इंतज़ार है</string>
     <string name="bit_perfect_status_unavailable">इस ट्रैक के लिए उपलब्ध नहीं (%1$s)</string>

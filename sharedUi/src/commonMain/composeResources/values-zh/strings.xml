@@ -2,7 +2,7 @@
 <resources>
     <string name="analysis_complete">已分析</string>
     <string name="analysis_in_progress">æ­£åœ¨åˆ†æž…</string>
-    <string name="analysis_refining">å·²åˆ†æž，正在优åŒ–…</string>
+    <string name="analysis_refining">已分析，正在优åŒ–…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -84,7 +84,7 @@
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">当前来源</string>
     <string name="lyrics_provider_fetching">æ­£åœ¨èŽ·å–æ­Œè¯…</string>
-    <string name="lyrics_provider_found">å·²æ‰¾åˆ°æ­Œè¯ · 点按以使用</string>
+    <string name="lyrics_provider_found">已找到歌词 · 点按以使用</string>
     <string name="lyrics_provider_not_fetched">点按以获取</string>
     <string name="lyrics_provider_not_found">未找到歌词</string>
     <string name="lyrics_romanization_unavailable">这些歌词无法转换为罗马音</string>
@@ -208,5 +208,5 @@
     <string name="queue_selection_remove">移除</string>
     <string name="queue_add_all_to_playlist">全部添加到播放列表</string>
     <string name="mixes_yours">你的混音</string>
-    <string name="mixes_none">暂无混音。继续收听，YouTube Music ä¼šä¸ºä½ ç”Ÿæˆæ··éŸ³ã€‚</string>
+    <string name="mixes_none">暂无混音。继续收听，YouTube Music 会为你生成混音。</string>
 </resources>

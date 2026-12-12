@@ -2,7 +2,7 @@
 <resources>
     <string name="analysis_complete">已分析</string>
     <string name="analysis_in_progress">æ­£åœ¨åˆ†æž…</string>
-    <string name="analysis_refining">å·²åˆ†æž，正在最ä½³åŒ–…</string>
+    <string name="analysis_refining">已分析，正在最ä½³åŒ–…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
@@ -208,5 +208,5 @@
     <string name="queue_selection_remove">移除</string>
     <string name="queue_add_all_to_playlist">全部新增到播放列表</string>
     <string name="mixes_yours">你的混音</string>
-    <string name="mixes_none">暫無混音。繼續收聽，YouTube Music æœƒç‚ºä½ ç”Ÿæˆæ··éŸ³ã€‚</string>
+    <string name="mixes_none">暫無混音。繼續收聽，YouTube Music 會為你生成混音。</string>
 </resources>

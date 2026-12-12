@@ -6,7 +6,7 @@
     <string name="audio_output">오디오 출력</string>
     <string name="audio_output_playing">여기서 재생</string>
     <string name="audio_pipeline">오디오 파이프라인</string>
-    <string name="automix_analysis_status">자동 믹스 · ì´ë²ˆ 곡: %1$s · 다음: %2$s</string>
+    <string name="automix_analysis_status">자동 믹스 · 이번 곡: %1$s · 다음: %2$s</string>
     <string name="automix_not_supported_video">비디오 음악은 자동 믹스를 지원하지 않습니다</string>
     <string name="automix_stopped_in_party">자동 믹스: 함께 듣기에서 중지됨</string>
     <string name="autoplay">자동 재생</string>
@@ -36,7 +36,7 @@
     <string name="instrumental">반주</string>
     <string name="like">좋아요</string>
     <string name="listen_together">함께 듣기</string>
-    <string name="listen_together_away">자리 비움 — 자리는 ìœ ì§€ë©ë‹ˆ다</string>
+    <string name="listen_together_away">자리 비움 — 자리는 유지됩니다</string>
     <string name="listen_together_host">호스트</string>
     <string name="listen_together_in_party">íŒŒí‹° ì¤‘ · %1$s</string>
     <string name="listen_together_jam">%1$s의 잼</string>
@@ -164,7 +164,7 @@
     <string name="search_library_hint">음악, 아티스트, 앨범</string>
     <string name="search_addons_hint">애드온 검색</string>
     <string name="search_addons_empty">활성화된 모든 애드온을 한 번에 검색합니다. 트랙은 애드온에서 직접 재생됩니다.</string>
-    <string name="search_addons_no_results">“%1$s” 포함 ì• ë“œì˜¨ì´ ì—†ìŠµë‹ˆ다.</string>
+    <string name="search_addons_no_results">“%1$s” 포함 애드온이 없습니다.</string>
     <string name="search_library_no_results">“%1$s”에 맞는 로컬 음악이 ì—†ìŠµë‹ˆ다.</string>
     <string name="selected">선택됨</string>
     <string name="share">공유</string>

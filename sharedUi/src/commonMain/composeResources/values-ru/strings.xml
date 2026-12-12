@@ -2,7 +2,7 @@
 <resources>
     <string name="analysis_complete">анализ завершён</string>
     <string name="analysis_in_progress">Ð°Ð½Ð°Ð»Ð¸Ð·Ð¸Ñ€ÑƒÐµÑ‚ÑÑ…</string>
-    <string name="analysis_refining">анализ Ð·Ð°Ð²ÐµÑ€Ñˆён, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ…</string>
+    <string name="analysis_refining">анализ завершён, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>

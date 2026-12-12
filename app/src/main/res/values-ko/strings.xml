@@ -32,7 +32,7 @@
     <string name="local_music">로컬 음악</string>
     <string name="search_source_youtube" translatable="false">YouTube</string>
     <string name="search_source_addons">애드온</string>
-    <string name="search_addons_none">켜진 ì• ë“œì˜¨ì´ ì—†ìŠµë‹ˆ다. 설정 → 소스에서 í•˜ë‚˜ 켜세요.</string>
+    <string name="search_addons_none">켜진 애드온이 없습니다. 설정 → 소스에서 하나 켜세요.</string>
     <string name="audio_files_on_device">기기의 오디오 파일</string>
     <string name="on_device">기기 내</string>
     <string name="playlists">재생목록</string>
@@ -263,7 +263,7 @@
     <string name="automix_mode_efficient">효율</string>
     <string name="automix_mode_efficient_subtitle">ìŠ¤ë ˆ드 1개 · 최저 발열 및 배터리 사용 · 분석이 ì˜¤ëž˜ 걸릴 ìˆ˜ ìžˆ음</string>
     <string name="automix_mode_balanced">균형</string>
-    <string name="automix_mode_balanced_subtitle">ìŠ¤ë ˆ드 2개 · 속도, 발열, ë°°í„°ë¦¬ì˜ ê· í˜•ì„ ë§žì¶˜ 권장 설정</string>
+    <string name="automix_mode_balanced_subtitle">스레드 2개 · 속도, 발열, 배터리의 균형을 맞춘 권장 설정</string>
     <string name="automix_mode_performance">성능</string>
     <string name="automix_mode_performance_subtitle">ìŠ¤ë ˆ드 4개 · 가장 빠른 분석 · 높은 발열 및 배터리 사용</string>
     <string name="skip_silence">무음 건너뛰기</string>
@@ -384,7 +384,7 @@
     <string name="hide_song_status">음악 상태 숨김</string>
     <string name="show_queue_history">대기열 기록 표시</string>
     <string name="show_queue_history_subtitle">이전에 재생한 최대 25곡을 대기열의 지금 재생 중인 곡 위에 표시합니다</string>
-    <string name="hide_song_status_subtitle">메인 í”Œë ˆ이어에서 “—에서 ìž¬ìƒ”, “—님이 ìž¬ìƒí•¨” ë“±ì˜ 문구를 ìˆ¨ê¹ë‹ˆ다</string>
+    <string name="hide_song_status_subtitle">메인 플레이어에서 “—에서 ìž¬ìƒ”, “—님이 ìž¬ìƒí•¨” 등의 문구를 숨깁니다</string>
     <string name="off">끔</string>
     <string name="low">낮음</string>
     <string name="medium">보통</string>
@@ -669,7 +669,7 @@
     <string name="sharing_listens">내가 듣는 음악 공유</string>
     <string name="show_what_playing">지금 듣는 곡 표시</string>
     <string name="signed_in_as">%1$s 계정으로 로그인함</string>
-    <string name="signing_in">ë¡œê·¸ì¸í•˜는 ì¤‘…</string>
+    <string name="signing_in">로그인하는 ì¤‘…</string>
     <string name="sleep_timer">수면 타이머</string>
     <string name="sources_no_lossless">켜진 소스 중 무손실 오디오를 지원하는 소스가 없습니다. 트랜스코딩 없이 무손실 파일을 재생하려면 애드온을 추가하세요.</string>
     <string name="sources_order_footer">해당 소스에 음악이 없거나 연결할 수 없으면, Muse에서 다음 소스 연결을 시도합니다. YouTube보다 상위에 있는 소스에서 더 나은 버전을 제공하는 경우 기존 음원을 교체할 수 있습니다.</string>
@@ -829,7 +829,7 @@
     <string name="webdav_subtitle">내 서버의 음악</string>
     <string name="webdav_not_configured">소스에서 서버에 연결하세요</string>
     <string name="webdav_empty">WebDAV 서버에서 오디오 파일을 찾을 수 없습니다. 설정에서 URL을 확인하세요.</string>
-    <string name="webdav_description">WebDAV 음악 폴더를 Muse에 ì§€ì •í•˜세요 — Nextcloud 음악 ê²½ë¡œë‚˜ WebDAV를 ì‘ë‹µí•˜는 아무 ì„œë²„ë‚˜ 연결할 ìˆ˜ ìžˆìŠµë‹ˆ다.</string>
+    <string name="webdav_description">WebDAV 음악 폴더를 Muse에 지정하세요 — Nextcloud 음악 경로나 WebDAV를 응답하는 아무 서버나 연결할 수 있습니다.</string>
     <string name="webdav_server_url">서버 URL</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">연결 해제</string>
@@ -846,7 +846,7 @@
     <string name="smb_subtitle">파일 공유로 음악 듣기</string>
     <string name="smb_not_configured">소스에서 공유 서버를 연결하세요</string>
     <string name="smb_empty">SMB 공유 서버에서 오디오 파일을 찾을 수 없습니다. 소스에서 서버를 확인하세요.</string>
-    <string name="smb_description">공유 음악 폴더를 Muse에 ì§€ì •í•˜세요 — NAS ë˜ëŠ” SMB를 ì‘ë‹µí•˜는 Windows 공유 í´ë”ë‚˜ 연결할 ìˆ˜ ìžˆìŠµë‹ˆ다.</string>
+    <string name="smb_description">공유 음악 폴더를 Muse에 지정하세요 — NAS 또는 SMB를 응답하는 Windows 공유 폴더나 연결할 수 있습니다.</string>
     <string name="smb_server_hint">nas.local 또는 192.168.1.10:4445</string>
     <string name="smb_share_hint">공유 서버 이름, 예: Music</string>
     <string name="smb_folder_hint">공유 서버 내 폴더, 예: media/music (선택)</string>
@@ -872,7 +872,7 @@
     <string name="version_cut_aligned">정렬됨</string>
     <string name="automix_enabled_subtitle">모든 음악 간의 전환을 타이밍에 맞춰 자연스럽게 연결합니다. 폰이 뜨거워지거나 재생이 끊기면 설정을 끄세요.</string>
     <string name="automix_disabled_subtitle">슬라이더 없이 자연스러운 타이밍에 전환을 시도합니다. 저사양 기기에서는 성능이 떨어질 수 있습니다.</string>
-    <string name="automix_models_downloading">Automix 다운로드 중(%1$d MB)… %2$d%%. 완료될 때까지 곡은 ì¼ë°˜ í¬ë¡œìŠ¤íŽ˜이드로 ë„˜ì–´ê°‘ë‹ˆ다.</string>
+    <string name="automix_models_downloading">Automix 다운로드 중(%1$d MB)… %2$d%%. 완료될 때까지 곡은 일반 크로스페이드로 넘어갑니다.</string>
     <string name="automix_model">Automix 모델</string>
     <string name="automix_model_missing">다운로드되지 않았습니다. Automix를 켜면 받아오며, 지금 다운로드할 수도 있습니다.</string>
     <string name="automix_model_download">다운로드 (%1$d MB)</string>
@@ -933,8 +933,8 @@
     <string name="listen_together_in_party">íŒŒí‹° ì¤‘ · %1$s</string>
     <string name="listen_together_sign_in_footer">함께 듣기를 이용하려면, 누가 들어왔는지 확인할 수 있도록 계정이 필요합니다.</string>
     <string name="listen_together_server">파티 서버</string>
-    <string name="listen_together_server_online">ì˜¨ë¼ì¸ · %1$d ms</string>
-    <string name="listen_together_server_online_fallback">ì˜¨ë¼ì¸ (기본 폴백) · %1$d ms</string>
+    <string name="listen_together_server_online">온라인 · %1$d ms</string>
+    <string name="listen_together_server_online_fallback">온라인 (기본 폴백) · %1$d ms</string>
     <string name="listen_together_server_offline">지금은 연결할 수 없습니다</string>
     <string name="listen_together_server_checking">확인 ì¤‘…</string>
     <string name="listen_together_server_unknown">눌러서 확인</string>
@@ -980,7 +980,7 @@
     <string name="listen_together_members_footer">파티에서 기기 %1$d대를 다룰 수 있습니다. 참여한 누구나 음악을 제어할 수 있습니다.</string>
     <string name="listen_together_you">나</string>
     <string name="listen_together_host">호스트</string>
-    <string name="listen_together_away">자리 비움 — 자리는 ìœ ì§€ë©ë‹ˆ다</string>
+    <string name="listen_together_away">자리 비움 — 자리는 유지됩니다</string>
     <string name="listen_together_landing_title">파티 시작</string>
     <string name="listen_together_landing_subtitle">음악은 함께 들으면 더 즐겁습니다. 친구들이 어디 있든, 초대해 실시간으로 곡을 같이 듣고 추가하세요.</string>
     <string name="listen_together_create_action">파티 생성</string>
@@ -1249,7 +1249,7 @@
     <string name="no_video_version">이 노래의 동영상 버전을 찾을 수 없습니다</string>
     <string name="version_switch_in_party">함께 듣기에서는 모두가 같은 버전을 듣습니다</string>
     <string name="addon_blocked_title">이 노래를 재생할 수 없음</string>
-    <string name="addon_blocked_quality">%1$sì˜ ì˜¤ë””ì˜¤ í’ˆì§ˆ이 %2$s(으)로 ì„¤ì •ë˜어 ìžˆìŠµë‹ˆ다. %3$sì˜ ë…¸ëž˜는 무손실로만 ìž¬ìƒë©ë‹ˆ다. 이 ë…¸ëž˜를 ìž¬ìƒí•˜려면 설정 → ì˜¤ë””ì˜¤ í’ˆì§ˆ에서 ë³€ê²½í•˜세요.</string>
+    <string name="addon_blocked_quality">%1$s의 오디오 품질이 %2$s(으)로 설정되어 있습니다. %3$s의 노래는 무손실로만 재생됩니다. 이 노래를 재생하려면 설정 → 오디오 품질에서 변경하세요.</string>
     <string name="download_addon_left_out_title">%1$s 없이 다운로드 중</string>
     <string name="download_addon_not_allowed">%1$s에서 다운로드를 허용하지 않아 다른 소스에서 노래를 저장합니다.</string>
     <string name="download_addon_needs_lossless_output">%1$s은(는) 유선, USB 또는 LDAC급 헤드폰이 연결된 경우에만 음악을 제공합니다. 연결될 때까지 다운로드에서 제외되므로 다른 소스에서 노래를 저장합니다.</string>
@@ -1259,7 +1259,7 @@
     <string name="font_default">기본</string>
     <string name="font_legacy">이전</string>
     <string name="font_default_subtitle">SF Pro Display · Apple Music êµµê¸°</string>
-    <string name="font_legacy_subtitle">SF Pro Display · ê¸°ì¡´ì˜ 굵은 굵기</string>
+    <string name="font_legacy_subtitle">SF Pro Display · 기존의 굵은 굵기</string>
     <string name="font_footer">이전 글꼴은 앱이 Apple Music에 맞춰지기 전에 쓰던 더 굵고 촘촘한 글꼴을 되돌립니다.</string>
     <string name="bit_perfect_output">비트 퍼펙트 출력</string>
     <string name="bit_perfect_bypassed_footer">비트 퍼펙트 출력이 준비되어 흐리게 표시된 설정은 우회되고 Dolby Atmos 버전은 요청되지 않습니다. DAC를 분리하거나 모드를 끄면 다시 작동합니다.</string>
@@ -1284,12 +1284,12 @@
     <string name="bit_perfect_confirm_title">비트 퍼펙트 출력을 켤까요?</string>
     <string name="bit_perfect_confirm_message">DAC에 음악이 최대 레벨로 전달되며 휴대전화의 음량 버튼이 작동하지 않을 수 있습니다. 재생하기 전에 DAC나 앰프의 음량을 낮추세요.</string>
     <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$dë¹„íŠ¸</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d비트 · DAC ìµœëŒ€ì¹˜, 이 íŠ¸ëž™ì˜ 포맷에서 ë³€í™˜됨</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d비트 · DAC 최대치, 이 트랙의 포맷에서 변환됨</string>
     <string name="bit_perfect_status_inexact">%1$s · ì •í™•í•˜지 않음: 이 소스는 무손실 PCM이 ì•„ë‹™ë‹ˆ다</string>
     <string name="bit_perfect_status_waiting">지원되는 출력에서 무손실 트랙을 기다리는 중</string>
     <string name="bit_perfect_status_unavailable">이 트랙에서 사용할 수 없음(%1$s)</string>
     <string name="find_a_playlist">재생목록 찾기</string>
-    <string name="no_playlists_match">“%1$s”와(과) ì¼ì¹˜í•˜는 재생목록이 ì—†ìŠµë‹ˆ다</string>
+    <string name="no_playlists_match">“%1$s”와(과) 일치하는 재생목록이 없습니다</string>
     <string name="hide_lyrics_preview">가사 숨기기</string>
     <string name="hide_lyrics_preview_subtitle">플레이어의 가사 줄을 숨깁니다</string>
     <string name="show_total_duration">전체 재생 시간 표시</string>
@@ -1319,7 +1319,7 @@
     <string name="drive_sign_in_again_subtitle">Google 드라이브 액세스 권한이 삭제되었습니다. 계속 백업하려면 다시 로그인하세요.</string>
     <string name="drive_sign_in_again">로그인</string>
     <string name="drive_restore_header">복원</string>
-    <string name="drive_backup_footer">백업은 Google ë“œë¼ì´ë¸Œì˜ ìˆ¨ê²¨ì§„ 앱 폴더에 ë³´ê´€ë˜며 드라이브 저장용량에 í¬í•¨ë©ë‹ˆ다. ë¹„ë°€ë²ˆí˜¸ì™€ 로그인 정보는 í¬í•¨ë˜지 ì•ŠìŠµë‹ˆ다. ì‚­ì œí•˜려면 드라이브 → 설정 → 앱 관리를 여세요.</string>
+    <string name="drive_backup_footer">백업은 Google 드라이브의 숨겨진 앱 폴더에 보관되며 드라이브 저장용량에 포함됩니다. 비밀번호와 로그인 정보는 포함되지 않습니다. 삭제하려면 드라이브 → 설정 → 앱 관리를 여세요.</string>
     <string name="drive_restore_connect_first">먼저 Google 계정을 연결하세요</string>
     <string name="drive_restore_action">복원</string>
     <string name="drive_disconnect_confirm_title">Google 드라이브 연결을 해제할까요?</string>
@@ -1405,10 +1405,10 @@
     <string name="replay_year_all_day">하루 종일</string>
     <string name="replay_year_all_day_detail">아침이든 낮이든 밤이든, 늘 무언가가 재생 중이었어요.</string>
     <string name="replay_year_genres_start">올해의 사운드</string>
-    <string name="replay_year_artist_start">ì˜¬í•´ì˜ 톱 ì•„í‹°ìŠ¤íŠ¸ëŠ”…</string>
+    <string name="replay_year_artist_start">올해의 톱 ì•„í‹°ìŠ¤íŠ¸ëŠ”…</string>
     <string name="replay_year_minutes_together">함께한 %1$s분</string>
     <string name="replay_year_top_artists">톱 아티스트</string>
-    <string name="replay_year_song_start">그리고 ì˜¬í•´ì˜ ê³¡ì€…</string>
+    <string name="replay_year_song_start">그리고 올해의 ê³¡ì€…</string>
     <plurals name="replay_year_played_times">
         <item quantity="other">%1$s회 재생</item>
     </plurals>

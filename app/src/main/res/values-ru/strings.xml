@@ -526,7 +526,7 @@
         <item quantity="few">%1$d минуты</item>
         <item quantity="many">%1$d минут</item>
     </plurals>
-    <string name="biggest_day_note">Ð’Ð°Ñˆ самый насыщенный день был %1$s — %2$s Ð¿Ñ€Ð¾ÑÐ»ÑƒÑˆивания.</string>
+    <string name="biggest_day_note">Ваш самый насыщенный день был %1$s — %2$s прослушивания.</string>
     <string name="close_replay">Закрыть Replay</string>
     <string name="couldnt_draw_picture">Не удалось создать изображение</string>
     <string name="default_replay_holder">Слушатель Muse</string>
@@ -1342,8 +1342,8 @@
     <string name="import_spotify">Импорт из Spotify</string>
     <string name="import_spotify_subtitle">Из ссылки на плейлист</string>
     <string name="local_playlist_subtitle">%1$d треков · На этом устройстве</string>
-    <string name="lossless_output_permission_denied">Ð Ð°Ð·Ñ€ÐµÑˆение «Устройства Ð¿Ð¾Ð±Ð»Ð¸Ð·Ð¾ÑÑ‚Ð¸» выключено</string>
-    <string name="lossless_output_permission_denied_detail">Нажмите, чтобы открыть настройки и Ñ€Ð°Ð·Ñ€ÐµÑˆить «Устройства Ð¿Ð¾Ð±Ð»Ð¸Ð·Ð¾ÑÑ‚Ð¸» — без него мы не сможем определить Ð²Ð°Ñˆ кодек Bluetooth</string>
+    <string name="lossless_output_permission_denied">Разрешение «Устройства Ð¿Ð¾Ð±Ð»Ð¸Ð·Ð¾ÑÑ‚Ð¸» выключено</string>
+    <string name="lossless_output_permission_denied_detail">Нажмите, чтобы открыть настройки и разрешить «Устройства Ð¿Ð¾Ð±Ð»Ð¸Ð·Ð¾ÑÑ‚Ð¸» — без него мы не сможем определить ваш кодек Bluetooth</string>
     <string name="recent_album">Недавний альбом</string>
     <string name="recent_ep">Недавний EP</string>
     <string name="recent_single">Недавний сингл</string>

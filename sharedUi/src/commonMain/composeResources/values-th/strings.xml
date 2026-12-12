@@ -36,7 +36,7 @@
     <string name="instrumental">บรรเลง</string>
     <string name="like">ถูกใจ</string>
     <string name="listen_together">ฟังด้วยกัน</string>
-    <string name="listen_together_away">à¹„à¸¡à¹ˆà¸­à¸¢à¸¹à¹ˆ — à¸—à¸µà¹ˆà¸™à¸±à¹ˆà¸‡à¸¢à¸±à¸‡à¸–à¸¹à¸à¸ˆองไว้</string>
+    <string name="listen_together_away">ไม่อยู่ — ที่นั่งยังถูกจองไว้</string>
     <string name="listen_together_host">เจ้าของปาร์ตี้</string>
     <string name="listen_together_in_party">à¸­à¸¢à¸¹à¹ˆà¹ƒà¸™à¸›à¸²à¸£à¹Œà¸•à¸µà¹‰ · %1$s</string>
     <string name="listen_together_jam">แจมของ %1$s</string>
@@ -84,7 +84,7 @@
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">ผู้ให้บริการปัจจุบัน</string>
     <string name="lyrics_provider_fetching">à¸à¸³à¸¥à¸±à¸‡à¸”à¸¶à¸‡à¹€à¸™à¸·à¹‰à¸­à¹€à¸žà¸¥à¸‡…</string>
-    <string name="lyrics_provider_found">พบเนื้อเพลง · à¹à¸•à¸°à¹€à¸žà¸·à¹ˆอใช้</string>
+    <string name="lyrics_provider_found">พบเนื้อเพลง · แตะเพื่อใช้</string>
     <string name="lyrics_provider_not_fetched">แตะเพื่อดึงข้อมูล</string>
     <string name="lyrics_provider_not_found">ไม่พบเนื้อเพลง</string>
     <string name="lyrics_romanization_unavailable">ไม่สามารถแปลงเนื้อเพลงนี้เป็นอักษรโรมันได้</string>
@@ -150,7 +150,7 @@
     <string name="playlist_action">เพลย์ลิสต์</string>
     <string name="playlists">เพลย์ลิสต์</string>
     <string name="recent_search_edit">แก้ไข “%1$s”</string>
-    <string name="recent_search_remove">นำ “%1$s” à¸­à¸­à¸à¸ˆà¸²à¸à¸à¸²à¸£à¸„à¹‰à¸™à¸«à¸²à¸¥à¹ˆาสุด</string>
+    <string name="recent_search_remove">นำ “%1$s” ออกจากการค้นหาล่าสุด</string>
     <string name="recent_searches">การค้นหาล่าสุด</string>
     <string name="replay_subtitle">เพลง ศิลปิน อัลบั้ม และแนวเพลงยอดนิยมของคุณ</string>
     <string name="retry">ลองใหม่</string>
