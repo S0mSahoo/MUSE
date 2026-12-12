@@ -374,6 +374,7 @@ internal fun InlineQueue(
     onHidePlayer: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val haptics = rememberHaptics()
     val listState = rememberLazyListState()
     val density = LocalDensity.current
     var footerHeight by remember { mutableStateOf(0.dp) }
