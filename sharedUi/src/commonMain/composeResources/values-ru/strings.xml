@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">Ð°Ð½Ð°Ð»Ð¸Ð· Ð·Ð°Ð²ÐµÑ€ÑˆÑ‘Ð½</string>
-    <string name="analysis_in_progress">Ð°Ð½Ð°Ð»Ð¸Ð·Ð¸Ñ€ÑƒÐµÑ‚ÑÑâ€¦</string>
-    <string name="analysis_refining">Ð°Ð½Ð°Ð»Ð¸Ð· Ð·Ð°Ð²ÐµÑ€ÑˆÑ‘Ð½, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑâ€¦</string>
+    <string name="analysis_in_progress">Ð°Ð½Ð°Ð»Ð¸Ð·Ð¸Ñ€ÑƒÐµÑ‚ÑÑ…</string>
+    <string name="analysis_refining">Ð°Ð½Ð°Ð»Ð¸Ð· Ð·Ð°Ð²ÐµÑ€ÑˆÑ‘Ð½, ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
     <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="automix_analysis_status">ÐÐ²Ñ‚Ð¾Ð¼Ð¸ÐºÑ Â· ÑÑ‚Ð° Ð¿ÐµÑÐ½Ñ: %1$s Â· ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð°Ñ: %2$s</string>
+    <string name="automix_analysis_status">ÐÐ²Ñ‚Ð¾Ð¼Ð¸ÐºÑ · ÑÑ‚Ð° Ð¿ÐµÑÐ½Ñ: %1$s · ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð°Ñ: %2$s</string>
     <string name="automix_not_supported_video">Automix Ð½Ðµ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶Ð¸Ð²Ð°ÐµÑ‚ÑÑ Ð´Ð»Ñ Ð²Ð¸Ð´ÐµÐ¾-Ñ‚Ñ€ÐµÐºÐ¾Ð²</string>
-    <string name="automix_stopped_in_party">Automix: Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½ Ð² Ñ€ÐµÐ¶Ð¸Ð¼Ðµ Â«Ð¡Ð»ÑƒÑˆÐ°Ñ‚ÑŒ Ð²Ð¼ÐµÑÑ‚ÐµÂ»</string>
+    <string name="automix_stopped_in_party">Automix: Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½ Ð² Ñ€ÐµÐ¶Ð¸Ð¼Ðµ «СлушаÑ‚ÑŒ Ð²Ð¼ÐµÑÑ‚Ðµ»</string>
     <string name="autoplay">ÐÐ²Ñ‚Ð¾Ð²Ð¾ÑÐ¿Ñ€Ð¾Ð¸Ð·Ð²ÐµÐ´ÐµÐ½Ð¸Ðµ</string>
     <string name="autoplay_empty_description">ÐŸÐ¾Ñ…Ð¾Ð¶Ð°Ñ Ð¼ÑƒÐ·Ñ‹ÐºÐ° Ð±ÑƒÐ´ÐµÑ‚ Ð¿Ñ€Ð¾Ð´Ð¾Ð»Ð¶Ð°Ñ‚ÑŒ Ð¸Ð³Ñ€Ð°Ñ‚ÑŒ</string>
     <string name="autoplay_off">ÐÐ²Ñ‚Ð¾Ð²Ð¾ÑÐ¿Ñ€Ð¾Ð¸Ð·Ð²ÐµÐ´ÐµÐ½Ð¸Ðµ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¾</string>
@@ -18,7 +18,7 @@
     <string name="cancel">ÐžÑ‚Ð¼ÐµÐ½Ð°</string>
     <string name="cast">Cast</string>
     <string name="cast_casting">Casting</string>
-    <string name="cast_connecting">Connectingâ€¦</string>
+    <string name="cast_connecting">Connecting…</string>
     <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$d ÐºÐ°Ð½.</string>
     <string name="choose_lyrics_provider">Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ð¸ÑÑ‚Ð¾Ñ‡Ð½Ð¸Ðº Ñ‚ÐµÐºÑÑ‚Ð¾Ð²</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ Ñ‚ÐµÐºÑÑ‚ Ð¿ÐµÑÐ½Ð¸</string>
     <string name="data_saver">Data-Saver</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
-    <string name="downgraded_from">â†“ Ñ %1$s</string>
+    <string name="downgraded_from">↓ Ñ %1$s</string>
     <string name="drag_to_reorder">ÐŸÐµÑ€ÐµÑ‚Ð°Ñ‰Ð¸Ñ‚Ðµ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ð¿Ð¾Ñ€ÑÐ´Ð¾Ðº</string>
     <string name="failed">ÐžÑˆÐ¸Ð±ÐºÐ°</string>
     <string name="hi_res_lossless">Hi-Res Lossless</string>
@@ -36,14 +36,14 @@
     <string name="instrumental">Ð˜Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚Ð°Ð»</string>
     <string name="like">ÐÑ€Ð°Ð²Ð¸Ñ‚ÑÑ</string>
     <string name="listen_together">Ð¡Ð»ÑƒÑˆÐ°Ñ‚ÑŒ Ð²Ð¼ÐµÑÑ‚Ðµ</string>
-    <string name="listen_together_away">ÐžÑ‚Ð¾ÑˆÑ‘Ð» â€” Ð¼ÐµÑÑ‚Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾</string>
+    <string name="listen_together_away">ÐžÑ‚Ð¾ÑˆÑ‘Ð» — Ð¼ÐµÑÑ‚Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾</string>
     <string name="listen_together_host">Ð¥Ð¾ÑÑ‚</string>
-    <string name="listen_together_in_party">Ð’ Ð²ÐµÑ‡ÐµÑ€Ð¸Ð½ÐºÐµ Â· %1$s</string>
+    <string name="listen_together_in_party">Ð’ Ð²ÐµÑ‡ÐµÑ€Ð¸Ð½ÐºÐµ · %1$s</string>
     <string name="listen_together_jam">Ð”Ð¶ÐµÐ¼ %1$s</string>
     <string name="listen_together_jam_unnamed">Ð¡Ð»ÑƒÑˆÐ°ÐµÐ¼ Ð²Ð¼ÐµÑÑ‚Ðµ</string>
     <string name="listen_together_manage">Ð£Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ</string>
     <string name="listen_together_open">Ð¡Ð»ÑƒÑˆÐ°Ñ‚ÑŒ Ð²Ð¼ÐµÑÑ‚Ðµ</string>
-    <string name="listen_together_open_count">Ð¡Ð»ÑƒÑˆÐ°ÐµÐ¼ Ð²Ð¼ÐµÑÑ‚Ðµ Â· %1$d</string>
+    <string name="listen_together_open_count">Ð¡Ð»ÑƒÑˆÐ°ÐµÐ¼ Ð²Ð¼ÐµÑÑ‚Ðµ · %1$d</string>
     <string name="listen_together_you">Ð’Ñ‹</string>
     <string name="mixing">Ð¡Ð²ÐµÐ´ÐµÐ½Ð¸Ðµ</string>
     <string name="lossless">Ð‘ÐµÐ· Ð¿Ð¾Ñ‚ÐµÑ€ÑŒ</string>
@@ -83,8 +83,8 @@
     <string name="lyrics_offset_description">Positive values show lyrics later</string>
     <string name="lyrics_offset_reset">Reset</string>
     <string name="lyrics_provider_current">Ð¢ÐµÐºÑƒÑ‰Ð¸Ð¹ Ð¸ÑÑ‚Ð¾Ñ‡Ð½Ð¸Ðº</string>
-    <string name="lyrics_provider_fetching">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ñ‚ÐµÐºÑÑ‚Ð°â€¦</string>
-    <string name="lyrics_provider_found">Ð¢ÐµÐºÑÑ‚ Ð½Ð°Ð¹Ð´ÐµÐ½ Â· ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ</string>
+    <string name="lyrics_provider_fetching">Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ñ‚ÐµÐºÑÑ‚Ð°…</string>
+    <string name="lyrics_provider_found">Ð¢ÐµÐºÑÑ‚ Ð½Ð°Ð¹Ð´ÐµÐ½ · ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ</string>
     <string name="lyrics_provider_not_fetched">ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð·Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚ÑŒ</string>
     <string name="lyrics_provider_not_found">Ð¢ÐµÐºÑÑ‚ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½</string>
     <string name="lyrics_romanization_unavailable">Ð¢Ñ€Ð°Ð½ÑÐ»Ð¸Ñ‚ÐµÑ€Ð°Ñ†Ð¸Ñ Ð½ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð° Ð´Ð»Ñ ÑÑ‚Ð¾Ð³Ð¾ Ñ‚ÐµÐºÑÑ‚Ð°</string>
@@ -114,13 +114,13 @@
     <string name="repeat_off">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½</string>
     <string name="repeat_one">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€ Ð¾Ð´Ð½Ð¾Ð¹ Ð¿ÐµÑÐ½Ð¸</string>
     <string name="romanize_lyrics">Ð¢Ñ€Ð°Ð½ÑÐ»Ð¸Ñ‚ÐµÑ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ñ‚ÐµÐºÑÑ‚</string>
-    <string name="romanizing_lyrics">Ð¢Ñ€Ð°Ð½ÑÐ»Ð¸Ñ‚ÐµÑ€Ð°Ñ†Ð¸Ñ Ñ‚ÐµÐºÑÑ‚Ð°â€¦</string>
+    <string name="romanizing_lyrics">Ð¢Ñ€Ð°Ð½ÑÐ»Ð¸Ñ‚ÐµÑ€Ð°Ñ†Ð¸Ñ Ñ‚ÐµÐºÑÑ‚Ð°…</string>
     <string name="show_original_lyrics">ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð¾Ñ€Ð¸Ð³Ð¸Ð½Ð°Ð»</string>
     <string name="shuffle_off">ÐŸÐµÑ€ÐµÐ¼ÐµÑˆÐ¸Ð²Ð°Ð½Ð¸Ðµ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¾</string>
     <string name="shuffle_on">ÐŸÐµÑ€ÐµÐ¼ÐµÑˆÐ¸Ð²Ð°Ð½Ð¸Ðµ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¾</string>
     <string name="stereo">Ð¡Ñ‚ÐµÑ€ÐµÐ¾</string>
     <string name="translate_lyrics">ÐŸÐµÑ€ÐµÐ²ÐµÑÑ‚Ð¸ Ñ‚ÐµÐºÑÑ‚</string>
-    <string name="translating_lyrics_to">ÐŸÐµÑ€ÐµÐ²Ð¾Ð´ Ð½Ð° %1$sâ€¦</string>
+    <string name="translating_lyrics_to">ÐŸÐµÑ€ÐµÐ²Ð¾Ð´ Ð½Ð° %1$s…</string>
     <string name="up_next">Ð”Ð°Ð»ÐµÐµ</string>
     <string name="upgrading_quality">Ð£Ð»ÑƒÑ‡ÑˆÐµÐ½Ð¸Ðµ ÐºÐ°Ñ‡ÐµÑÑ‚Ð²Ð°</string>
     <string name="waiting">Ð¾Ð¶Ð¸Ð´Ð°Ð½Ð¸Ðµ</string>
@@ -129,7 +129,7 @@
     <string name="wired_headphones">Wired headphones</string>
     <string name="usb_audio">USB audio</string>
     <string name="hdmi_output">HDMI</string>
-    <string name="personal_phone">%1$sâ€™s Phone</string>
+    <string name="personal_phone">%1$s’s Phone</string>
     <string name="this_phone">This phone</string>
     <string name="albums">ÐÐ»ÑŒÐ±Ð¾Ð¼Ñ‹</string>
     <string name="artists">Ð˜ÑÐ¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»Ð¸</string>
@@ -149,8 +149,8 @@
     <string name="playlist">Ð¿Ð»ÐµÐ¹Ð»Ð¸ÑÑ‚</string>
     <string name="playlist_action">ÐŸÐ»ÐµÐ¹Ð»Ð¸ÑÑ‚</string>
     <string name="playlists">ÐŸÐ»ÐµÐ¹Ð»Ð¸ÑÑ‚Ñ‹</string>
-    <string name="recent_search_edit">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Â«%1$sÂ»</string>
-    <string name="recent_search_remove">Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Â«%1$sÂ» Ð¸Ð· Ð½ÐµÐ´Ð°Ð²Ð½Ð¸Ñ… Ð·Ð°Ð¿Ñ€Ð¾ÑÐ¾Ð²</string>
+    <string name="recent_search_edit">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ «%1$s»</string>
+    <string name="recent_search_remove">Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ «%1$s» Ð¸Ð· Ð½ÐµÐ´Ð°Ð²Ð½Ð¸Ñ… Ð·Ð°Ð¿Ñ€Ð¾ÑÐ¾Ð²</string>
     <string name="recent_searches">ÐÐµÐ´Ð°Ð²Ð½Ð¸Ðµ Ð·Ð°Ð¿Ñ€Ð¾ÑÑ‹</string>
     <string name="replay_subtitle">Ð’Ð°ÑˆÐ¸ Ð»ÑŽÐ±Ð¸Ð¼Ñ‹Ðµ Ð¿ÐµÑÐ½Ð¸, Ð¸ÑÐ¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»Ð¸, Ð°Ð»ÑŒÐ±Ð¾Ð¼Ñ‹ Ð¸ Ð¶Ð°Ð½Ñ€Ñ‹</string>
     <string name="retry">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ</string>
@@ -197,7 +197,7 @@
     <string name="import_spotify_subtitle">Ð˜Ð· ÑÑÑ‹Ð»ÐºÐ¸ Ð½Ð° Ð¿Ð»ÐµÐ¹Ð»Ð¸ÑÑ‚</string>
     <string name="search_library_empty">ÐŸÐ¾Ð¸ÑÐº Ñ‚Ñ€ÐµÐºÐ¾Ð² Ð² Ð¿Ð°Ð¿ÐºÐµ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¹ Ð¼ÑƒÐ·Ñ‹ÐºÐ¸.</string>
     <string name="search_library_hint">Ð¢Ñ€ÐµÐºÐ¸, Ð¸ÑÐ¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»Ð¸ Ð¸ Ð°Ð»ÑŒÐ±Ð¾Ð¼Ñ‹</string>
-    <string name="search_library_no_results">Ð’ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¹ Ð¼ÑƒÐ·Ñ‹ÐºÐµ Ð½ÐµÑ‚ Ð½Ð¸Ñ‡ÐµÐ³Ð¾, ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÑŽÑ‰ÐµÐ³Ð¾ Ñ Â«%1$sÂ».</string>
+    <string name="search_library_no_results">Ð’ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¹ Ð¼ÑƒÐ·Ñ‹ÐºÐµ Ð½ÐµÑ‚ Ð½Ð¸Ñ‡ÐµÐ³Ð¾, ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÑŽÑ‰ÐµÐ³Ð¾ Ñ «%1$s».</string>
     <string name="add_to_queue">Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ð² Ð¾Ñ‡ÐµÑ€ÐµÐ´ÑŒ</string>
     <string name="queue_selected_count">Ð’Ñ‹Ð±Ñ€Ð°Ð½Ð¾: %1$d</string>
     <string name="queue_select_all">Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ð²ÑÐµ</string>
