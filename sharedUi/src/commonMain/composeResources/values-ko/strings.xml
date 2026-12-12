@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="analysis_complete">ë¶„ì„ë¨</string>
-    <string name="analysis_in_progress">ë¶„ì„ ì¤‘â€¦</string>
-    <string name="analysis_refining">ë¶„ì„ë¨, ê°œì„  ì¤‘â€¦</string>
+    <string name="analysis_in_progress">ë¶„ì„ ì¤‘…</string>
+    <string name="analysis_refining">ë¶„ì„ë¨, ê°œì„  ì¤‘…</string>
     <string name="audio_output">ì˜¤ë””ì˜¤ ì¶œë ¥</string>
     <string name="audio_output_playing">ì—¬ê¸°ì„œ ìž¬ìƒ</string>
     <string name="audio_pipeline">ì˜¤ë””ì˜¤ íŒŒì´í”„ë¼ì¸</string>
-    <string name="automix_analysis_status">ìžë™ ë¯¹ìŠ¤ Â· ì´ë²ˆ ê³¡: %1$s Â· ë‹¤ìŒ: %2$s</string>
+    <string name="automix_analysis_status">ìžë™ ë¯¹ìŠ¤ · ì´ë²ˆ ê³¡: %1$s · ë‹¤ìŒ: %2$s</string>
     <string name="automix_not_supported_video">ë¹„ë””ì˜¤ ìŒì•…ì€ ìžë™ ë¯¹ìŠ¤ë¥¼ ì§€ì›í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤</string>
     <string name="automix_stopped_in_party">ìžë™ ë¯¹ìŠ¤: í•¨ê»˜ ë“£ê¸°ì—ì„œ ì¤‘ì§€ë¨</string>
     <string name="autoplay">ìžë™ ìž¬ìƒ</string>
@@ -18,7 +18,7 @@
     <string name="cancel">ì·¨ì†Œ</string>
     <string name="cast">ìºìŠ¤íŠ¸</string>
     <string name="cast_casting">ìºìŠ¤íŒ… ì¤‘</string>
-    <string name="cast_connecting">ì—°ê²° ì¤‘â€¦</string>
+    <string name="cast_connecting">ì—°ê²° ì¤‘…</string>
     <string name="cast_row_subtitle">Chromecast ë° Google Cast ìŠ¤í”¼ì»¤</string>
     <string name="channel_count">%1$d ì±„ë„</string>
     <string name="choose_lyrics_provider">ê°€ì‚¬ ì œê³µìž ì„ íƒ</string>
@@ -26,7 +26,7 @@
     <string name="close_lyrics">ê°€ì‚¬ ë‹«ê¸°</string>
     <string name="data_saver">ë°ì´í„° ì ˆì•½</string>
     <string name="decrease_lyrics_offset">ê°€ì‚¬ ì˜¤í”„ì…‹ ì¤„ì´ê¸°</string>
-    <string name="downgraded_from">%1$sì—ì„œ â†“</string>
+    <string name="downgraded_from">%1$sì—ì„œ ↓</string>
     <string name="drag_to_reorder">ë“œëž˜ê·¸í•˜ì—¬ ìˆœì„œ ë³€ê²½</string>
     <string name="failed">ì‹¤íŒ¨</string>
     <string name="hi_res_lossless">ê³ í•´ìƒë„ ë¬´ì†ì‹¤</string>
@@ -36,14 +36,14 @@
     <string name="instrumental">ë°˜ì£¼</string>
     <string name="like">ì¢‹ì•„ìš”</string>
     <string name="listen_together">í•¨ê»˜ ë“£ê¸°</string>
-    <string name="listen_together_away">ìžë¦¬ ë¹„ì›€ â€” ìžë¦¬ëŠ” ìœ ì§€ë©ë‹ˆë‹¤</string>
+    <string name="listen_together_away">ìžë¦¬ ë¹„ì›€ — ìžë¦¬ëŠ” ìœ ì§€ë©ë‹ˆë‹¤</string>
     <string name="listen_together_host">í˜¸ìŠ¤íŠ¸</string>
-    <string name="listen_together_in_party">íŒŒí‹° ì¤‘ Â· %1$s</string>
+    <string name="listen_together_in_party">íŒŒí‹° ì¤‘ · %1$s</string>
     <string name="listen_together_jam">%1$sì˜ ìž¼</string>
     <string name="listen_together_jam_unnamed">í•¨ê»˜ ë“£ê¸°</string>
     <string name="listen_together_manage">ê´€ë¦¬</string>
     <string name="listen_together_open">í•¨ê»˜ ë“£ê¸°</string>
-    <string name="listen_together_open_count">í•¨ê»˜ ë“£ê¸° Â· %1$d</string>
+    <string name="listen_together_open_count">í•¨ê»˜ ë“£ê¸° · %1$d</string>
     <string name="listen_together_you">ë‚˜</string>
     <string name="mixing">ë¯¹ì‹± ì¤‘</string>
     <string name="lossless">ë¬´ì†ì‹¤</string>
@@ -83,8 +83,8 @@
     <string name="lyrics_offset_description">ì–‘ìˆ˜ ê°’ì€ ê°€ì‚¬ë¥¼ ë” ëŠ¦ê²Œ í‘œì‹œí•©ë‹ˆë‹¤</string>
     <string name="lyrics_offset_reset">ìž¬ì„¤ì •</string>
     <string name="lyrics_provider_current">í˜„ìž¬ ì œê³µìž</string>
-    <string name="lyrics_provider_fetching">ê°€ì‚¬ë¥¼ ê°€ì ¸ì˜¤ëŠ” ì¤‘â€¦</string>
-    <string name="lyrics_provider_found">ê°€ì‚¬ ì°¾ìŒ Â· ëˆŒëŸ¬ì„œ ì‚¬ìš©</string>
+    <string name="lyrics_provider_fetching">ê°€ì‚¬ë¥¼ ê°€ì ¸ì˜¤ëŠ” ì¤‘…</string>
+    <string name="lyrics_provider_found">ê°€ì‚¬ ì°¾ìŒ · ëˆŒëŸ¬ì„œ ì‚¬ìš©</string>
     <string name="lyrics_provider_not_fetched">ëˆŒëŸ¬ì„œ ê°€ì ¸ì˜¤ê¸°</string>
     <string name="lyrics_provider_not_found">ê°€ì‚¬ë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŒ</string>
     <string name="lyrics_romanization_unavailable">ì´ ê°€ì‚¬ëŠ” ë¡œë§ˆìž í‘œê¸°ë¥¼ ì‚¬ìš©í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤</string>
@@ -115,13 +115,13 @@
     <string name="repeat_off">ë°˜ë³µ ë”</string>
     <string name="repeat_one">í•œ ê³¡ ë°˜ë³µ</string>
     <string name="romanize_lyrics">ê°€ì‚¬ ë¡œë§ˆìž í‘œê¸°</string>
-    <string name="romanizing_lyrics">ê°€ì‚¬ ë¡œë§ˆìž í‘œê¸° ì¤‘â€¦</string>
+    <string name="romanizing_lyrics">ê°€ì‚¬ ë¡œë§ˆìž í‘œê¸° ì¤‘…</string>
     <string name="show_original_lyrics">ì›ë³¸ ê°€ì‚¬ ë³´ê¸°</string>
     <string name="shuffle_off">ì…”í”Œ ë”</string>
     <string name="shuffle_on">ì…”í”Œ ì¼¬</string>
     <string name="stereo">ìŠ¤í…Œë ˆì˜¤</string>
     <string name="translate_lyrics">ê°€ì‚¬ ë²ˆì—­</string>
-    <string name="translating_lyrics_to">%1$s ë²ˆì—­ ì¤‘â€¦</string>
+    <string name="translating_lyrics_to">%1$s ë²ˆì—­ ì¤‘…</string>
     <string name="up_next">ë‹¤ìŒ ê³¡</string>
     <string name="upgrading_quality">ìŒì§ˆ ì—…ê·¸ë ˆì´ë“œ ì¤‘</string>
     <string name="waiting">ëŒ€ê¸° ì¤‘</string>
@@ -151,8 +151,8 @@
     <string name="playlist">ìž¬ìƒëª©ë¡</string>
     <string name="playlist_action">ìž¬ìƒëª©ë¡</string>
     <string name="playlists">ìž¬ìƒëª©ë¡</string>
-    <string name="recent_search_edit">â€œ%1$sâ€ ìˆ˜ì •</string>
-    <string name="recent_search_remove">ìµœê·¼ ê²€ìƒ‰ì–´ì—ì„œ â€œ%1$sâ€ ì‚­ì œ</string>
+    <string name="recent_search_edit">“%1$s” ìˆ˜ì •</string>
+    <string name="recent_search_remove">ìµœê·¼ ê²€ìƒ‰ì–´ì—ì„œ “%1$s” ì‚­ì œ</string>
     <string name="recent_searches">ìµœê·¼ ê²€ìƒ‰ì–´</string>
     <string name="replay_subtitle">ê°€ìž¥ ë§Žì´ ë“¤ì€ ê³¡, ì•„í‹°ìŠ¤íŠ¸, ì•¨ë²” ë° ìž¥ë¥´</string>
     <string name="retry">ë‹¤ì‹œ ì‹œë„</string>
@@ -164,8 +164,8 @@
     <string name="search_library_hint">ìŒì•…, ì•„í‹°ìŠ¤íŠ¸, ì•¨ë²”</string>
     <string name="search_addons_hint">ì• ë“œì˜¨ ê²€ìƒ‰</string>
     <string name="search_addons_empty">í™œì„±í™”ëœ ëª¨ë“  ì• ë“œì˜¨ì„ í•œ ë²ˆì— ê²€ìƒ‰í•©ë‹ˆë‹¤. íŠ¸ëž™ì€ ì• ë“œì˜¨ì—ì„œ ì§ì ‘ ìž¬ìƒë©ë‹ˆë‹¤.</string>
-    <string name="search_addons_no_results">â€œ%1$sâ€ í¬í•¨ ì• ë“œì˜¨ì´ ì—†ìŠµë‹ˆë‹¤.</string>
-    <string name="search_library_no_results">â€œ%1$sâ€ì— ë§žëŠ” ë¡œì»¬ ìŒì•…ì´ ì—†ìŠµë‹ˆë‹¤.</string>
+    <string name="search_addons_no_results">“%1$s” í¬í•¨ ì• ë“œì˜¨ì´ ì—†ìŠµë‹ˆë‹¤.</string>
+    <string name="search_library_no_results">“%1$s”에 ë§žëŠ” ë¡œì»¬ ìŒì•…ì´ ì—†ìŠµë‹ˆë‹¤.</string>
     <string name="selected">ì„ íƒë¨</string>
     <string name="share">ê³µìœ </string>
     <string name="shelf_artists_on_the_rise">ë– ì˜¤ë¥´ëŠ” ì•„í‹°ìŠ¤íŠ¸</string>
