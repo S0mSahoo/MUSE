@@ -13,8 +13,6 @@ internal object AutoMixVisualFeed {
     private var armedAtMs = 0L
     private var terminalAtMs = 0L
 
-    private const val COMPLETED_RELEASE_GRACE_MS = 1_500L
-    private const val CANCELLED_RELEASE_GRACE_MS = 500L
 
     fun arm(outgoing: AutoMixVisualTrack, incoming: AutoMixVisualTrack): Long {
         val id = ++generation
@@ -105,17 +103,26 @@ internal object AutoMixVisualFeed {
      * must not be released on the terminal reveal frames: completion ends the
      * audio mix before Compose has necessarily finished presenting that frame.
      */
-    fun canReleaseCanvasDecoders(nowMs: Long = SystemClock.elapsedRealtime()): Boolean {
-        val current = mutableState.value ?: return true
-        return when (current.phase) {
+    fun canReleaseCanvasDecoders(nowMs: Long = SystemClock.elapsedRealtime()): Boolean =
+        AutoMixCanvasReleasePolicy.canRelease(mutableState.value?.phase, nowMs, terminalAtMs)
+}
+
+/** Pure timing policy kept separate so the transition/teardown boundary is regression-tested. */
+internal object AutoMixCanvasReleasePolicy {
+    const val COMPLETED_RELEASE_GRACE_MS = 1_500L
+    const val CANCELLED_RELEASE_GRACE_MS = 500L
+
+    fun canRelease(phase: AutoMixVisualPhase?, nowMs: Long, terminalAtMs: Long): Boolean {
+        if (phase == null) return true
+        return when (phase) {
             // A standby decoder is actively being prepared; the controller
             // cancels or starts this generation when the preparation ends.
-            AutoMixVisualPhase.ARMED -> false
-            AutoMixVisualPhase.MIXING -> false
+            AutoMixVisualPhase.ARMED, AutoMixVisualPhase.MIXING -> false
             AutoMixVisualPhase.COMPLETED ->
                 terminalAtMs > 0L && nowMs - terminalAtMs >= COMPLETED_RELEASE_GRACE_MS
             AutoMixVisualPhase.CANCELLED ->
                 terminalAtMs > 0L && nowMs - terminalAtMs >= CANCELLED_RELEASE_GRACE_MS
         }
     }
+}
 }
