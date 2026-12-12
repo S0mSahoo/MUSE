@@ -46,7 +46,8 @@ object AutomixModels {
      * below, so new weights need a new app version, not just new assets. On
      * disk they keep the plain names.
      */
-    private const val RELEASE_URL = ""
+    private const val RELEASE_URL =
+        "https://github.com/kushagrasinghx/BitChord/releases/latest/download/model_"
 
     val BEAT = Model(
         BeatTracker.MODEL_ASSET,
