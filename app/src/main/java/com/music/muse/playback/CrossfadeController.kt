@@ -918,7 +918,7 @@ class CrossfadeController(
         // An exclusive DAC session can carry only one unchanged stream. If it
         // becomes ready during an AutoMix (including loop mix), stop the
         // two-player transition before another tick writes into both sinks.
-        if (BitPerfectOutput.ready.value && smartFadeActive) {
+        if (BitPerfectOutput.ready.value && (smartFadeActive || visualGeneration != null)) {
             bail()
             return
         }
