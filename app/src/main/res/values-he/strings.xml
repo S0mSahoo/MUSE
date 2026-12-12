@@ -6,11 +6,11 @@
     <string name="download_channel_description">×©×™×¨×™× ×©× ×©×ž×¨×™× ×‘×ª×™×§×™×™×ª ×”×ž×•×–×™×§×” ×©×œ×š</string>
     <string name="download_notification_title">×ž×•×¨×™×“</string>
     <string name="download_notification_starting">×ž×ª×—×™×œ</string>
-    <string name="download_notification_queued">%1$s Â· ×¢×•×“ %2$d ×‘×ª×•×¨</string>
+    <string name="download_notification_queued">%1$s · ×¢×•×“ %2$d ×‘×ª×•×¨</string>
     <string name="upload_channel_name">×”×¢×œ××•×ª</string>
     <string name="upload_channel_description">×©×™×¨×™× ×©× ×©×œ×—×™× ×œ×©×¨×ª ×”-WebDAV ×©×œ×›×</string>
     <string name="upload_notification_title">×ž×¢×œ×”</string>
-    <string name="upload_notification_queued">%1$s Â· ×¢×•×“ %2$d ×‘×ª×•×¨</string>
+    <string name="upload_notification_queued">%1$s · ×¢×•×“ %2$d ×‘×ª×•×¨</string>
     <plurals name="uploading_song_count">
         <item quantity="one">×ž×¢×œ×” ×©×™×¨ ××—×“</item>
         <item quantity="two">×ž×¢×œ×” %1$d ×©×™×¨×™×</item>
@@ -71,8 +71,8 @@
     <string name="recent_searches">×—×™×¤×•×©×™× ××—×¨×•× ×™×</string>
     <string name="clear">× ×™×§×•×™</string>
     <string name="search_hint">××ž× ×™×, ×©×™×¨×™×, ×ž×™×œ×•×ª ×©×™×¨ ×•×¢×•×“</string>
-    <string name="recent_search_edit">×¢×¨×™×›×ª â€œ%1$sâ€</string>
-    <string name="recent_search_remove">×”×¡×¨×ª â€œ%1$sâ€ ×ž×”×—×™×¤×•×©×™× ×”××—×¨×•× ×™×</string>
+    <string name="recent_search_edit">×¢×¨×™×›×ª “%1$s”</string>
+    <string name="recent_search_remove">×”×¡×¨×ª “%1$s” ×ž×”×—×™×¤×•×©×™× ×”××—×¨×•× ×™×</string>
     <string name="storage_required_save">× ×“×¨×©×ª ×’×™×©×” ×œ××—×¡×•×Ÿ ×›×“×™ ×œ×©×ž×•×¨ ×©×™×¨×™×</string>
     <string name="storage_required_read">× ×“×¨×© ××™×©×•×¨ ××—×¡×•×Ÿ ×›×“×™ ×œ×§×¨×•× ×§×•×‘×¦×™ ××•×“×™×• ×ž×§×•×ž×™×™×</string>
     <string name="sharing_coming_soon">×©×™×ª×•×£ ×™×’×™×¢ ×‘×§×¨×•×‘</string>
@@ -89,7 +89,7 @@
     <string name="add_module_source">×”×•×¡×¤×ª ×ž×§×•×¨ ×ž×•×“×•×œ</string>
     <string name="remove_source">×”×¡×¨×ª ×ž×§×•×¨ ×–×”</string>
     <string name="test">×‘×“×™×§×”</string>
-    <string name="testing">×‘×•×“×§â€¦</string>
+    <string name="testing">×‘×•×“×§…</string>
     <string name="connected">×ž×—×•×‘×¨</string>
     <string name="account_integrations">×—×©×‘×•×Ÿ &amp; ××™× ×˜×’×¨×¦×™×•×ª</string>
     <string name="youtube_premium_audio">××•×“×™×• ×©×œ YouTube Premium</string>
@@ -110,7 +110,7 @@
     <string name="update_available">×¢×“×›×•×Ÿ ×–×ž×™×Ÿ: ×’×¨×¡×” %1$s</string>
     <string name="software_update">×¢×“×›×•×Ÿ ×ª×•×›× ×”</string>
     <string name="update_available_body">Muse %1$s ×–×ž×™×Ÿ ×œ×”×•×¨×“×”.</string>
-    <string name="update_downloading_body">×ž×•×¨×™×“ ××ª Muse %1$sâ€¦</string>
+    <string name="update_downloading_body">×ž×•×¨×™×“ ××ª Muse %1$s…</string>
     <string name="update_ready_body">Muse %1$s ×ž×•×›×Ÿ ×œ×”×ª×§× ×”.</string>
     <string name="update_failed_body">×œ× × ×™×ª×Ÿ ×”×™×” ×œ×”×•×¨×™×“ ××ª Muse %1$s.</string>
     <string name="download_now">×”×•×¨×“×” ×¢×›×©×™×•</string>
@@ -120,18 +120,18 @@
     <string name="try_again">× ×¡×” ×©×•×‘</string>
     <string name="open_releases_page">×¤×ª×™×—×ª ×“×£ ×”×’×¨×¡××•×ª</string>
     <string name="whats_new">×ž×” ×—×“×©</string>
-    <string name="log_copied">×”×™×•×ž×Ÿ ×”×•×¢×ª×§ Â· %1$d ×©×•×¨×•×ª</string>
+    <string name="log_copied">×”×™×•×ž×Ÿ ×”×•×¢×ª×§ · %1$d ×©×•×¨×•×ª</string>
     <string name="sign_in_youtube_music">×”×ª×—×‘×¨×•×ª ×œ-YouTube Music</string>
     <string name="sign_in_discord">×”×ª×—×‘×¨×•×ª ×œ-Discord</string>
     <string name="personalized_recommendations">×§×‘×œ ×”×ž×œ×¦×•×ª ×ž×•×ª××ž×•×ª ××™×©×™×ª ×¢×‘×•×¨×š</string>
     <string name="play_next">× ×’×Ÿ ×”×‘×</string>
     <string name="queue">×ª×•×¨ ×”×”×©×ž×¢×”</string>
     <string name="source_setup_required">×”×§×© ×›×“×™ ×œ×¡×™×™× ××ª ×”×”×’×“×¨×”</string>
-    <string name="source_unreachable">×œ× × ×™×ª×Ÿ ×œ×”×ª×—×‘×¨ ×›×¨×’×¢ Â· %1$s</string>
-    <string name="checking">×‘×•×“×§â€¦</string>
+    <string name="source_unreachable">×œ× × ×™×ª×Ÿ ×œ×”×ª×—×‘×¨ ×›×¨×’×¢ · %1$s</string>
+    <string name="checking">×‘×•×“×§…</string>
     <string name="failed">× ×›×©×œ</string>
-    <string name="widget_square_label">×ž×ª× ×’×Ÿ ×›×¢×ª 2Ã—2</string>
-    <string name="widget_wide_label">×ž×ª× ×’×Ÿ ×›×¢×ª 4Ã—2</string>
+    <string name="widget_square_label">×ž×ª× ×’×Ÿ ×›×¢×ª 2×2</string>
+    <string name="widget_wide_label">×ž×ª× ×’×Ÿ ×›×¢×ª 4×2</string>
     <string name="widget_square_description">×¢×˜×™×¤×ª ××œ×‘×•× ×¢× ×¤×§×“×™ ×”×¤×¢×œ×”, ×‘×¨×™×‘×•×¢.</string>
     <string name="widget_wide_description">×¢×˜×™×¤×ª ××œ×‘×•× ×¢× ×¤×¨×˜×™ ×”×¨×¦×•×¢×” ×•×¤×§×“×™ ×”×¤×¢×œ×”, ×‘×¨×•×—×‘ ×ž×œ×.</string>
     <string name="widget_play">×”×¤×¢×œ×”</string>
@@ -143,14 +143,14 @@
     <string name="widget_open_muse">×¤×ª×™×—×ª Muse</string>
     <string name="widget_preview_title">×©× ×”×©×™×¨</string>
     <string name="widget_preview_artist">××ž×Ÿ</string>
-    <string name="widget_pill_label">×ž×ª× ×’×Ÿ ×›×¢×ª 4Ã—1</string>
+    <string name="widget_pill_label">×ž×ª× ×’×Ÿ ×›×¢×ª 4×1</string>
     <string name="widget_pill_description">×”×¨×¦×•×¢×” ×¢× ×œ×™×™×§, ×¢×¨×‘×•×‘ ×•×¤×§×“×™ ×”×¤×¢×œ×”, ×‘×©×•×¨×” ××—×ª.</string>
     <string name="widget_preview_pill">×©× ×”×©×™×¨ - ××ž×Ÿ</string>
     <string name="download_quality">××™×›×•×ª ×”×•×¨×“×”</string>
     <string name="download_wifi_only">×”×•×¨×“×” ×‘-Wi-Fi ×‘×œ×‘×“</string>
     <string name="spatial_audio">××•×“×™×• ×ž×¨×—×‘×™</string>
     <string name="spatial_audio_subtitle">×ž×¨×—×™×‘ ×¨×¦×•×¢×•×ª ×¡×˜×¨×™××• ×œ×ª×—×•×©×” ×¡×•×—×¤×ª ×™×•×ª×¨</string>
-    <string name="spatial_audio_atmos_subtitle">×ž×•×©×”×” ×¢×‘×•×¨ ×”×¨×¦×•×¢×” ×”×–×• â€” Dolby Atmos ×›×‘×¨ ×ž×¨×—×‘×™</string>
+    <string name="spatial_audio_atmos_subtitle">×ž×•×©×”×” ×¢×‘×•×¨ ×”×¨×¦×•×¢×” ×”×–×• — Dolby Atmos ×›×‘×¨ ×ž×¨×—×‘×™</string>
     <string name="animated_cover_cellular">×”×¤×¢×œ×ª ×¢×˜×™×¤×” ×ž×•× ×¤×©×ª ×‘×¨×©×ª ×”×¡×œ×•×œ×¨×™×ª</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">×”×©×™×¨×™×, ×”××ž× ×™×, ×”××œ×‘×•×ž×™× ×•×”×–\'×× ×¨×™× ×”×ž×•×‘×™×œ×™× ×©×œ×š</string>
@@ -238,7 +238,7 @@
     <string name="hide_status_bar_in_player">×”×¡×ª×¨×ª ×©×•×¨×ª ×”×ž×¦×‘ ×‘× ×’×Ÿ</string>
     <string name="hide_status_bar_in_player_subtitle">×ž×¡×ª×™×¨ ××ª ×”×©×¢×•×Ÿ, ×”×¡×•×œ×œ×” ×•×¡×ž×œ×™ ×”×”×ª×¨××•×ª ×›×©×”× ×’×Ÿ ×”×¨××©×™ ×¤×ª×•×—</string>
     <string name="hide_song_status">×”×¡×ª×¨×ª ×¡×˜×˜×•×¡ ×”×©×™×¨</string>
-    <string name="hide_song_status_subtitle">×ž×¡×ª×™×¨ ××ª ×”×˜×§×¡×˜ â€ž×ž×•×©×ž×¢ ×ž×ª×•×šâ€ ××• â€ž×”×•×©×ž×¢ ×¢×œ ×™×“×™â€ ×‘× ×’×Ÿ ×”×¨××©×™</string>
+    <string name="hide_song_status_subtitle">×ž×¡×ª×™×¨ ××ª ×”×˜×§×¡×˜ „מושמע ×ž×ª×•×š” ××• „הושמע ×¢×œ ×™×“×™” ×‘× ×’×Ÿ ×”×¨××©×™</string>
     <string name="off">×›×‘×•×™</string>
     <string name="low">× ×ž×•×š</string>
     <string name="medium">×‘×™× ×•× ×™</string>
@@ -332,9 +332,9 @@
     <string name="pinned_playlist_limit">× ×™×ª×Ÿ ×œ× ×¢×•×¥ ×¨×§ %1$d ×¨×©×™×ž×•×ª ×”×©×ž×¢×”</string>
     <string name="downloaded_playlist">×¨×©×™×ž×ª ×”×©×ž×¢×” ×©×”×•×¨×“×”</string>
     <string name="library_sign_in_description">×”×™×›× ×¡ ×œ×—×©×‘×•×Ÿ ×”×’×•×’×œ ×©×œ×š ×›×“×™ ×œ×¨××•×ª ××ª ×”×©×™×¨×™× ×©××”×‘×ª, ×¨×©×™×ž×•×ª ×”×”×©×ž×¢×” ×•×”×™×¡×˜×•×¨×™×™×ª ×”-YouTube Music.</string>
-    <string name="downloads_progress">×”×•×¨×“×•×ª Â· %1$d%%</string>
-    <string name="downloads_finished">×”×•×¨×“×•×ª Â· ×”×¡×ª×™×™×ž×•</string>
-    <string name="downloading_progress">×ž×•×¨×™×“ Â· %1$d%%</string>
+    <string name="downloads_progress">×”×•×¨×“×•×ª · %1$d%%</string>
+    <string name="downloads_finished">×”×•×¨×“×•×ª · ×”×¡×ª×™×™×ž×•</string>
+    <string name="downloading_progress">×ž×•×¨×™×“ · %1$d%%</string>
     <string name="starting">×ž×ª×—×™×œ</string>
     <string name="saved_to_muse_folder">× ×©×ž×¨ ×‘-Music/Muse</string>
     <string name="nothing_downloading">×©×•× ×“×‘×¨ ×œ× ×™×•×¨×“</string>
@@ -354,7 +354,7 @@
     <string name="who_can_see_it">×ž×™ ×™×›×•×œ ×œ×¨××•×ª ××ª ×–×”</string>
     <string name="about_artist">××•×“×•×ª ×”××ž×Ÿ</string>
     <string name="about_album">××•×“×•×ª ×”××œ×‘×•×</string>
-    <string name="nothing_matches">×©×•× ×“×‘×¨ ×›××Ÿ ×œ× ×ª×•×× ×œ-â€œ%1$sâ€</string>
+    <string name="nothing_matches">×©×•× ×“×‘×¨ ×›××Ÿ ×œ× ×ª×•×× ×œ-“%1$s”</string>
     <string name="close_search">×¡×’×•×¨ ×—×™×¤×•×©</string>
     <string name="less">×¤×—×•×ª</string>
     <string name="song_count_with_minutes">%1$s, %2$d ×“×§×•×ª</string>
@@ -392,8 +392,8 @@
     <string name="preview">×ª×¦×•×’×” ×ž×§×“×™×ž×”</string>
     <string name="prioritize_syllable_lyrics">×ª×¢×“×•×£ ×ž×™×œ×™× ×œ×¤×™ ×”×‘×¨×•×ª</string>
     <string name="prioritize_syllable_lyrics_subtitle">×”×ž×©×š ×œ×—×¤×© ×ž×¢×‘×¨ ×œ×”×ª××ž×” ×©×œ ×©×•×¨×” ×œ×ž×™×œ×™× ×ž×™×œ×” ×‘×ž×™×œ×”</string>
-    <string name="quality_hourly">%1$s Â· %2$s</string>
-    <string name="quality_per_track">%1$s Â· %2$s ×œ×¨×¦×•×¢×”</string>
+    <string name="quality_hourly">%1$s · %2$s</string>
+    <string name="quality_per_track">%1$s · %2$s ×œ×¨×¦×•×¢×”</string>
     <string name="queued">×‘×ª×•×¨</string>
     <string name="remove">×”×¡×¨</string>
     <string name="remove_from_liked">×”×¡×¨ ×ž×ž×•×–×™×§×” ×©××”×‘×ª×™</string>
@@ -423,7 +423,7 @@
     <string name="sharing_listens">×ž×©×ª×£ ××ª ×”×”××–× ×•×ª ×©×œ×š</string>
     <string name="show_what_playing">×”×¨××” ×ž×” ×× ×™ ×ž× ×’×Ÿ</string>
     <string name="signed_in_as">×ž×—×•×‘×¨ ×›-%1$s</string>
-    <string name="signing_in">×ž×ª×—×‘×¨â€¦</string>
+    <string name="signing_in">×ž×ª×—×‘×¨…</string>
     <string name="sleep_timer">×˜×™×™×ž×¨ ×©×™× ×”</string>
     <string name="sleep_timer_custom">×ž×•×ª×× ××™×©×™×ª</string>
     <string name="start_sleep_timer">×”×¤×¢×œ ×˜×™×™×ž×¨</string>
@@ -487,7 +487,7 @@
     <string name="lyrics_share_canvas">×§× ×‘×¡</string>
     <string name="lyrics_share_video">×•×™×“××•</string>
     <string name="lyrics_share_image">×ª×ž×•× ×”</string>
-    <string name="lyrics_share_saving">×©×•×ž×¨â€¦</string>
+    <string name="lyrics_share_saving">×©×•×ž×¨…</string>
     <string name="lyrics_share_gradient">×ž×¢×‘×¨ ×¦×‘×¢</string>
     <string name="lyrics_share_show_logo">×”×¦×’×ª ×”×œ×•×’×• ×©×œ Muse</string>
     <string name="listening_shape">×“×¤×•×¡ ×”×”××–× ×” ×©×œ×š</string>
@@ -560,26 +560,26 @@
     <string name="artist">××ž×Ÿ</string>
     <string name="webdav">WebDAV</string>
     <string name="webdav_subtitle">×ž×•×–×™×§×” ×‘×©×¨×ª ×©×œ×›×</string>
-    <string name="webdav_not_configured">×—×‘×¨×• ×©×¨×ª ×‘×§×˜×¢ â€ž×ž×§×•×¨×•×ªâ€</string>
+    <string name="webdav_not_configured">×—×‘×¨×• ×©×¨×ª ×‘×§×˜×¢ „מקורו×ª”</string>
     <string name="webdav_empty">×œ× × ×ž×¦××• ×§×•×‘×¦×™ ×©×ž×¢ ×‘×©×¨×ª ×”-WebDAV. ×‘×“×§×• ××ª ×”×›×ª×•×‘×ª ×‘×”×’×“×¨×•×ª.</string>
-    <string name="webdav_description">×›×•×•× ×• ××ª Muse ×œ×ª×™×§×™×™×ª ×ž×•×–×™×§×” ×‘-WebDAV â€” ×ª×™×§×™×™×ª ×”×ž×•×–×™×§×” ×©×œ×›× ×‘-Nextcloud ××• ×›×œ ×©×¨×ª ×©×ª×•×ž×š ×‘-WebDAV.</string>
+    <string name="webdav_description">×›×•×•× ×• ××ª Muse ×œ×ª×™×§×™×™×ª ×ž×•×–×™×§×” ×‘-WebDAV — ×ª×™×§×™×™×ª ×”×ž×•×–×™×§×” ×©×œ×›× ×‘-Nextcloud ××• ×›×œ ×©×¨×ª ×©×ª×•×ž×š ×‘-WebDAV.</string>
     <string name="webdav_server_url">×›×ª×•×‘×ª ×”×©×¨×ª</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">× ×™×ª×•×§</string>
     <string name="webdav_test_failed">××™×Ÿ ×’×™×©×”: %1$s</string>
     <string name="upload_to_webdav">×”×¢×œ××” ×œ-WebDAV</string>
-    <string name="webdav_conflict_title">â€ž%1$sâ€ ×›×‘×¨ × ×ž×¦× ×‘×©×¨×ª</string>
+    <string name="webdav_conflict_title">„%1$s” ×›×‘×¨ × ×ž×¦× ×‘×©×¨×ª</string>
     <string name="webdav_conflict_message">×œ×“×¨×•×¡, ××• ×œ×©×ž×•×¨ ××ª ×©× ×™ ×”×¢×•×ª×§×™×?</string>
     <string name="webdav_overwrite">×“×¨×™×¡×”</string>
     <string name="webdav_keep_both">×©×ž×™×¨×ª ×©× ×™×”×</string>
     <string name="webdav_skip">×“×™×œ×•×’</string>
     <string name="webdav_apply_to_all">×”×—×œ×” ×¢×œ ×”×›×•×œ</string>
-    <string name="webdav_upload_summary">%1$d ×”×•×¢×œ×• Â· %2$d ×“×•×œ×’×• Â· %3$d × ×›×©×œ×•</string>
+    <string name="webdav_upload_summary">%1$d ×”×•×¢×œ×• · %2$d ×“×•×œ×’×• · %3$d × ×›×©×œ×•</string>
     <string name="smb">SMB</string>
     <string name="smb_subtitle">×ž×•×–×™×§×” ×‘×ª×™×§×™×™×” ×ž×©×•×ª×¤×ª</string>
-    <string name="smb_not_configured">×—×‘×¨×• ×ª×™×§×™×™×” ×ž×©×•×ª×¤×ª ×‘×§×˜×¢ â€ž×ž×§×•×¨×•×ªâ€</string>
-    <string name="smb_empty">×œ× × ×ž×¦××• ×§×•×‘×¦×™ ×©×ž×¢ ×‘×ª×™×§×™×™×ª ×”-SMB. ×‘×“×§×• ××ª ×”×©×¨×ª ×‘×§×˜×¢ â€ž×ž×§×•×¨×•×ªâ€.</string>
-    <string name="smb_description">×›×•×•× ×• ××ª Muse ×œ×ª×™×§×™×™×ª ×ž×•×–×™×§×” ×ž×©×•×ª×¤×ª â€” NAS ××• ×©×™×ª×•×£ Windows ×“×¨×š SMB.</string>
+    <string name="smb_not_configured">×—×‘×¨×• ×ª×™×§×™×™×” ×ž×©×•×ª×¤×ª ×‘×§×˜×¢ „מקורו×ª”</string>
+    <string name="smb_empty">×œ× × ×ž×¦××• ×§×•×‘×¦×™ ×©×ž×¢ ×‘×ª×™×§×™×™×ª ×”-SMB. ×‘×“×§×• ××ª ×”×©×¨×ª ×‘×§×˜×¢ „מקורו×ª”.</string>
+    <string name="smb_description">×›×•×•× ×• ××ª Muse ×œ×ª×™×§×™×™×ª ×ž×•×–×™×§×” ×ž×©×•×ª×¤×ª — NAS ××• ×©×™×ª×•×£ Windows ×“×¨×š SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">×©× ×”×©×™×ª×•×£, ×œ×ž×©×œ Music</string>
     <string name="smb_folder_hint">×ª×™×§×™×™×” (××•×¤×¦×™×•× ×œ×™)</string>
@@ -594,17 +594,17 @@
     <string name="downloading">×ž×•×¨×™×“</string>
     <string name="delete_playlist">×ž×—×§ ×¨×©×™×ž×ª ×”×©×ž×¢×”</string>
     <string name="delete_download">×ž×—×§ ×”×•×¨×“×”</string>
-    <string name="delete_playlist_confirmation">×œ×ž×—×•×§ ××ª â€œ%1$sâ€? ×”×§×© ×©×•×‘ ×œ××™×©×•×¨.</string>
-    <string name="delete_download_confirmation">×œ×”×¡×™×¨ ××ª â€œ%1$sâ€ ×ž×”×ž×›×©×™×¨? ×”×§×© ×©×•×‘ ×œ××™×©×•×¨.</string>
+    <string name="delete_playlist_confirmation">×œ×ž×—×•×§ ××ª “%1$s”? ×”×§×© ×©×•×‘ ×œ××™×©×•×¨.</string>
+    <string name="delete_download_confirmation">×œ×”×¡×™×¨ ××ª “%1$s” ×ž×”×ž×›×©×™×¨? ×”×§×© ×©×•×‘ ×œ××™×©×•×¨.</string>
     <string name="running">×¤×•×¢×œ</string>
-    <string name="version_alignment_status">%1$s Â· %2$s</string>
+    <string name="version_alignment_status">%1$s · %2$s</string>
     <string name="version_cut_not_fetched">×œ× ×”×•×‘×</string>
     <string name="version_cut_fetching">×ž×‘×™×</string>
     <string name="version_cut_measuring">×ž× ×ª×—</string>
     <string name="version_cut_aligned">×ž×™×•×©×¨</string>
     <string name="automix_enabled_subtitle">×ž×ª×–×ž×Ÿ ×•×ž×©×œ×‘ ×›×œ ×ž×¢×‘×¨ ×ž×”×¨×¦×•×¢×•×ª ×¢×¦×ž×Ÿ. ×›×‘×” ×–××ª ×× ×”×˜×œ×¤×•×Ÿ ×ž×ª×—×ž× ××• ×”×”×¤×¢×œ×” ×ž×’×ž×’×ž×ª.</string>
     <string name="automix_disabled_subtitle">×ž×ª×–×ž×Ÿ ×•×ž×©×œ×‘ ×ž×¢×‘×¨×™× ×‘××•×¤×Ÿ ××•×˜×•×ž×˜×™, ×œ×œ× ×ž×—×•×•×Ÿ. ×”×‘×™×¦×•×¢×™× ×¢×©×•×™×™× ×œ×”×©×ª× ×•×ª ×‘×ž×›×©×™×¨×™× ××™×˜×™×™×.</string>
-    <string name="automix_models_downloading">×ž×•×¨×™×“ ××ª Automix (%1$d MB)â€¦ %2$d%%. ×¢×“ ×”×¡×™×•× ×”×©×™×¨×™× ×™×ª×—×œ×¤×• ×‘×ž×¢×‘×¨ ×¨×’×™×œ.</string>
+    <string name="automix_models_downloading">×ž×•×¨×™×“ ××ª Automix (%1$d MB)… %2$d%%. ×¢×“ ×”×¡×™×•× ×”×©×™×¨×™× ×™×ª×—×œ×¤×• ×‘×ž×¢×‘×¨ ×¨×’×™×œ.</string>
     <string name="automix_model">×ž×•×“×œ Automix</string>
     <string name="automix_model_missing">×œ× ×”×•×¨×“. Automix ×™×•×¨×™×“ ××•×ª×• ×›×©×ª×¤×¢×™×œ ××•×ª×•, ××• ×”×•×¨×“ ××•×ª×• ×¢×›×©×™×•.</string>
     <string name="automix_model_download">×”×•×¨×“×” (%1$d MB)</string>
@@ -637,8 +637,8 @@
     <string name="this_year">×”×©× ×”</string>
     <string name="all_time">×›×œ ×”×–×ž×Ÿ</string>
     <plurals name="downloads_failed_count">
-        <item quantity="one">×”×•×¨×“×•×ª Â· %1$d × ×›×©×œ×”</item>
-        <item quantity="other">×”×•×¨×“×•×ª Â· %1$d × ×›×©×œ×•</item>
+        <item quantity="one">×”×•×¨×“×•×ª · %1$d × ×›×©×œ×”</item>
+        <item quantity="other">×”×•×¨×“×•×ª · %1$d × ×›×©×œ×•</item>
     </plurals>
     <plurals name="download_waiting_count">
         <item quantity="one">%1$d ×ž×ž×ª×™× ×”</item>
@@ -673,8 +673,8 @@
         <item quantity="other">%1$d ×©×™×¨×™× ×”×•×¡×¨×•</item>
     </plurals>
     <plurals name="log_copied_line_count">
-        <item quantity="one">×™×•×ž×Ÿ ×”×•×¢×ª×§ Â· ×©×•×¨×” %1$d</item>
-        <item quantity="other">×™×•×ž×Ÿ ×”×•×¢×ª×§ Â· %1$d ×©×•×¨×•×ª</item>
+        <item quantity="one">×™×•×ž×Ÿ ×”×•×¢×ª×§ · ×©×•×¨×” %1$d</item>
+        <item quantity="other">×™×•×ž×Ÿ ×”×•×¢×ª×§ · %1$d ×©×•×¨×•×ª</item>
     </plurals>
     <plurals name="minute_count">
         <item quantity="one">×“×§×” %1$d</item>
@@ -701,13 +701,13 @@
     <!-- Listen together -->
     <string name="listen_together">×œ×”××–×™×Ÿ ×‘×™×—×“</string>
     <string name="listen_together_subtitle">×©×ª×¤×• ×§×•×“ ×•× ×’× ×• ××ª ××•×ª×” ×ž×•×–×™×§×”, ×™×—×“</string>
-    <string name="listen_together_in_party">×‘×ž×¡×™×‘×” Â· %1$s</string>
+    <string name="listen_together_in_party">×‘×ž×¡×™×‘×” · %1$s</string>
     <string name="listen_together_sign_in_footer">×”××–× ×” ×ž×©×•×ª×¤×ª ×“×•×¨×©×ª ×—×©×‘×•×Ÿ, ×›×“×™ ×©×›×œ ×ž×™ ×©×‘×ž×¡×™×‘×” ×™×¨××” ×ž×™ ×¢×•×“ × ×ž×¦× ×‘×”.</string>
     <string name="listen_together_server">×©×¨×ª ×”×ž×¡×™×‘×”</string>
-    <string name="listen_together_server_online">×ž×—×•×‘×¨ Â· %1$d ×ž×´×©</string>
-    <string name="listen_together_server_online_fallback">×ž×—×•×‘×¨ (×’×™×‘×•×™ ×‘×¨×™×¨×ª ×ž×—×“×œ) Â· %1$d ×ž×´×©</string>
+    <string name="listen_together_server_online">×ž×—×•×‘×¨ · %1$d ×ž×´×©</string>
+    <string name="listen_together_server_online_fallback">×ž×—×•×‘×¨ (×’×™×‘×•×™ ×‘×¨×™×¨×ª ×ž×—×“×œ) · %1$d ×ž×´×©</string>
     <string name="listen_together_server_offline">×œ× × ×™×ª×Ÿ ×œ×”×’×™×¢ ××œ×™×• ×›×¨×’×¢</string>
-    <string name="listen_together_server_checking">×‘×‘×“×™×§×”â€¦</string>
+    <string name="listen_together_server_checking">×‘×‘×“×™×§×”…</string>
     <string name="listen_together_server_unknown">×”×§×™×©×• ×œ×‘×“×™×§×”</string>
     <string name="listen_together_custom_server">×©×™×ž×•×© ×‘×©×¨×ª ×©×œ×›×</string>
     <string name="listen_together_custom_server_footer">×”×©××™×¨×• ×¨×™×§ ×›×“×™ ×œ×”×©×ª×ž×© ×‘×©×¨×ª ×”×ž×•×‘× ×”. ×× ××ª× ×ž×¨×™×¦×™× ×¢×•×ª×§ ×ž×©×œ×›×, ×›×œ ×ž×™ ×©×‘×ž×¡×™×‘×” ×¦×¨×™×š ×œ×”×¤× ×•×ª ×œ××•×ª×• ×©×¨×ª.</string>
@@ -721,11 +721,11 @@
     <string name="listen_together_profile">×¤×¨×•×¤×™×œ ×”×ž×¡×™×‘×” ×©×œ×›×</string>
     <string name="listen_together_nickname_hint">×›×™× ×•×™ ×œ×ž×¡×™×‘×” ×”×–×•</string>
     <string name="listen_together_party_size">×’×•×“×œ ×”×ž×¡×™×‘×”</string>
-    <string name="listen_together_party_size_subtitle">×‘×—×¨×• 2â€“10 ×ž××–×™× ×™×</string>
+    <string name="listen_together_party_size_subtitle">×‘×—×¨×• 2–10 ×ž××–×™× ×™×</string>
     <string name="listen_together_host_controls">×¨×§ ××ª× ×™×›×•×œ×™× ×œ×©× ×•×ª ××ª ×”×§×™×‘×•×œ×ª ××• ×œ×”×¡×™×¨ ×ž××–×™× ×™×</string>
     <string name="listen_together_remove">×”×¡×¨×”</string>
     <string name="listen_together_activity">×¤×¢×™×œ×•×ª ××—×¨×•× ×”</string>
-    <string name="listen_together_activity_footer">×”×¡×©×Ÿ ×”×–×” ×‘×œ×‘×“ Â· ×”×—×“×© ×‘×™×•×ª×¨ ×§×•×“× Â· ×¢×“ 100 ×¤×¢×•×œ×•×ª</string>
+    <string name="listen_together_activity_footer">×”×¡×©×Ÿ ×”×–×” ×‘×œ×‘×“ · ×”×—×“×© ×‘×™×•×ª×¨ ×§×•×“× · ×¢×“ 100 ×¤×¢×•×œ×•×ª</string>
     <string name="listen_together_activity_played">×”×ª×—×™×œ/×” ×”×©×ž×¢×”</string>
     <string name="listen_together_activity_paused">×”×©×”×”/×ª×” ×”×©×ž×¢×”</string>
     <string name="listen_together_activity_seeked">×“×™×œ×’/×” ×‘×ª×•×š ×”×¨×¦×•×¢×”</string>
@@ -744,21 +744,21 @@
     <string name="listen_together_code">×§×•×“ ×”×ž×¡×™×‘×”</string>
     <string name="listen_together_code_footer">×”×§×¨×™××• ××•×ª×• ××• ×©×œ×—×• ××•×ª×•. ×”××•×ª×™×•×ª O ×•-I ××™× ×Ÿ ×‘×©×™×ž×•×©, ×•×œ×›×Ÿ O ×”×™× ×ª×ž×™×“ ××¤×¡.</string>
     <string name="copy_code">×”×¢×ª×§×ª ×”×§×•×“</string>
-    <string name="listen_together_share_text">×ª××–×™× ×• ××™×ª×™ ×‘-Muse â€” ×§×•×“ ×ž×¡×™×‘×” %1$s</string>
+    <string name="listen_together_share_text">×ª××–×™× ×• ××™×ª×™ ×‘-Muse — ×§×•×“ ×ž×¡×™×‘×” %1$s</string>
     <string name="listen_together_now_playing">×ž×ª× ×’×Ÿ ×›×¢×ª</string>
     <string name="listen_together_nothing_playing">×¢×•×“ ×œ× ×ž×ª× ×’×Ÿ ×›×œ×•×</string>
-    <string name="listen_together_listening">×ž××–×™× ×™× Â· %1$d ×ž×ª×•×š %2$d</string>
+    <string name="listen_together_listening">×ž××–×™× ×™× · %1$d ×ž×ª×•×š %2$d</string>
     <string name="listen_together_members_footer">×‘×ž×¡×™×‘×” ×™×© ×ž×§×•× ×œ-%1$d ×ž×›×©×™×¨×™×. ×›×œ ×ž×™ ×©× ×ž×¦× ×‘×” ×™×›×•×œ ×œ×©×œ×•×˜ ×‘×ž×•×–×™×§×”.</string>
     <string name="listen_together_you">××ª×</string>
     <string name="listen_together_host">×ž××¨×—</string>
-    <string name="listen_together_away">×ž×¨×•×—×§ â€” ×”×ž×§×•× × ×©×ž×¨</string>
+    <string name="listen_together_away">×ž×¨×•×—×§ — ×”×ž×§×•× × ×©×ž×¨</string>
     <string name="listen_together_landing_title">×”×ª×—×œ×ª ×ž×¡×™×‘×”</string>
     <string name="listen_together_landing_subtitle">×›×™ ×ž×•×–×™×§×” × ×©×ž×¢×ª ×˜×•×‘ ×™×•×ª×¨ ×‘×™×—×“. ×”×–×ž×™× ×• ×—×‘×¨×™× ×œ×”××–×™×Ÿ ×•×œ×”×•×¡×™×£ ×©×™×¨×™× ×‘×–×ž×Ÿ ××ž×ª, ××™×¤×” ×©×”× ×œ× ×™×”×™×•.</string>
     <string name="listen_together_create_action">×™×¦×™×¨×ª ×ž×¡×™×‘×”</string>
     <string name="listen_together_join_existing">×”×¦×˜×¨×¤×•×ª ×œ×ž×¡×™×‘×” ×§×™×™×ž×ª</string>
     <string name="listen_together_create_sheet_subtitle">×‘×—×¨×• ××™×š ×ª×•×¤×™×¢×•, ×•×›×ž×” ×× ×©×™× ×™×•×›×œ×• ×œ×”×¦×˜×¨×£.</string>
-    <string name="listen_together_creating">×™×•×¦×¨â€¦</string>
-    <string name="listen_together_joining">×ž×¦×˜×¨×£â€¦</string>
+    <string name="listen_together_creating">×™×•×¦×¨…</string>
+    <string name="listen_together_joining">×ž×¦×˜×¨×£…</string>
     <string name="listen_together_full">×”×ž×¡×™×‘×” ×”×–×• ×ž×œ××”</string>
     <string name="listen_together_join_question">×œ×”×¦×˜×¨×£ ×œ×ž×¡×™×‘×” ×©×œ %1$s?</string>
     <string name="listen_together_join_question_unnamed">×œ×”×¦×˜×¨×£ ×œ×ž×¡×™×‘×” ×”×–×•?</string>
@@ -774,9 +774,9 @@
     <string name="listen_together_host_only_notice">×¨×§ ×”×ž××¨×—/×ª ×™×›×•×œ/×” ×œ×©×œ×•×˜ ×‘×ž×•×–×™×§×”</string>
     <string name="listen_together_leave">×™×¦×™××” ×ž×”×ž×¡×™×‘×”</string>
     <string name="listen_together_leave_subtitle">×”××—×¨×™× ×ž×ž×©×™×›×™× ×œ×”××–×™×Ÿ</string>
-    <string name="listen_together_reconnecting">×ž×ª×—×‘×¨ ×ž×—×“×©â€¦</string>
-    <string name="listen_together_syncing_clock">×ž×•×“×“ ××ª ×”×©×¢×•×Ÿâ€¦</string>
-    <string name="listen_together_in_sync">×ž×¡×•× ×›×¨×Ÿ Â· %1$d ×ž×´×© ×”×œ×•×š ×•×©×•×‘</string>
+    <string name="listen_together_reconnecting">×ž×ª×—×‘×¨ ×ž×—×“×©…</string>
+    <string name="listen_together_syncing_clock">×ž×•×“×“ ××ª ×”×©×¢×•×Ÿ…</string>
+    <string name="listen_together_in_sync">×ž×¡×•× ×›×¨×Ÿ · %1$d ×ž×´×© ×”×œ×•×š ×•×©×•×‘</string>
     <string name="listen_together_custom_server_dialog_title">×œ×”×¦×˜×¨×£ ×œ×ž×¡×™×‘×” ×‘×©×¨×ª ×ž×•×ª×× ××™×©×™×ª?</string>
     <string name="listen_together_custom_server_dialog_message">×”×ž×¡×™×‘×” ×”×–×• ×ž×ª××¨×—×ª ×‘×©×¨×ª ×—×™×¦×•× ×™:\n\n%1$s\n\n×œ×”×—×œ×™×£ ××ª ×©×¨×ª ×”×ž×¡×™×‘×•×ª ×•×œ×”×¦×˜×¨×£ ×œ×ž×¡×™×‘×” %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">×”×—×œ×¤×” ×•×”×¦×˜×¨×¤×•×ª</string>
@@ -785,7 +785,7 @@
     <string name="listen_together_switch_failed_stayed_in_party">×œ× × ×™×ª×Ÿ ×œ×”×¦×˜×¨×£ ×œ×ž×¡×™×‘×”: %1$s. × ×©××¨×ª× ×‘×ž×¡×™×‘×” %2$s.</string>
     <string name="listen_together_switch_failed">×œ× × ×™×ª×Ÿ ×œ×”×¦×˜×¨×£ ×œ×ž×¡×™×‘×”: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
-    <string name="listen_together_server_offline_dash">â€”</string>
+    <string name="listen_together_server_offline_dash">—</string>
     <string name="listen_together_invalid_server_url">×›×ª×•×‘×ª ×©×¨×ª ×œ× ×ª×§×™× ×”. ×”×–×™× ×• ×›×ª×•×‘×ª ×ª×§×™× ×” (×œ×ž×©×œ https://your-server.com)</string>
     <string name="listen_together_err_whitespace">×›×ª×•×‘×ª ×”×©×¨×ª ×œ× ×™×›×•×œ×” ×œ×›×œ×•×œ ×¨×•×•×—×™×</string>
     <string name="listen_together_err_invalid_path">×›×ª×•×‘×ª ×”×©×¨×ª ×›×•×œ×œ×ª × ×ª×™×‘ ×œ× ×ª×§×™×Ÿ</string>
@@ -795,10 +795,10 @@
     <string name="listen_together_err_invalid_port">×¤×•×¨×˜ ×”×©×¨×ª ×—×™×™×‘ ×œ×”×™×•×ª ×‘×™×Ÿ 1 ×œ-65535</string>
     <string name="listen_together_custom_server_connected">×ž×—×•×‘×¨ ×œ×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª</string>
     <string name="listen_together_custom_server_unreachable_fallback">××™×Ÿ ×’×™×©×” ×œ×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª. × ×¢×©×” ×©×™×ž×•×© ×‘×©×¨×ª ×”×’×™×‘×•×™ ×”×ž×•×’×“×¨ ×›×‘×¨×™×¨×ª ×ž×—×“×œ.</string>
-    <string name="listen_together_status_custom_online">×ž×—×•×‘×¨ ×œ×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª Â· %1$d ×ž×´×©</string>
-    <string name="listen_together_status_custom_fallback">××™×Ÿ ×’×™×©×” ×œ×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª Â· ×©×™×ž×•×© ×‘×’×™×‘×•×™ ×‘×¨×™×¨×ª ×”×ž×—×“×œ (%1$d ×ž×´×©)</string>
+    <string name="listen_together_status_custom_online">×ž×—×•×‘×¨ ×œ×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª · %1$d ×ž×´×©</string>
+    <string name="listen_together_status_custom_fallback">××™×Ÿ ×’×™×©×” ×œ×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª · ×©×™×ž×•×© ×‘×’×™×‘×•×™ ×‘×¨×™×¨×ª ×”×ž×—×“×œ (%1$d ×ž×´×©)</string>
     <string name="listen_together_status_all_offline">×’× ×”×©×¨×ª ×”×ž×•×ª×× ××™×©×™×ª ×•×’× ×©×¨×ª ×‘×¨×™×¨×ª ×”×ž×—×“×œ ×œ× ×ž×—×•×‘×¨×™×</string>
-    <string name="listen_together_top_bar_fallback">×’×™×‘×•×™ Â· %1$s</string>
+    <string name="listen_together_top_bar_fallback">×’×™×‘×•×™ · %1$s</string>
 
     <string name="vietnamese">×•×™×™×˜× ××ž×™×ª</string>
 
@@ -820,20 +820,20 @@
 
     <string name="add_addon_detail">×—×‘×¨ ××ª Muse ×œ×©×¨×ª ×ª×•×¡×¤×™×</string>
 
-    <string name="addon_url_description">×”×“×‘×§ ××ª ×›×ª×•×‘×ª ×”-URL ×©×œ ×”×ª×•×¡×£ â€” ×ª×™×§×™×™×ª ×©×•×¨×© ××• manifest.json.</string>
+    <string name="addon_url_description">×”×“×‘×§ ××ª ×›×ª×•×‘×ª ×”-URL ×©×œ ×”×ª×•×¡×£ — ×ª×™×§×™×™×ª ×©×•×¨×© ××• manifest.json.</string>
 
 
     <string name="automix_mode_balanced">×ž××•×–×Ÿ</string>
 
-    <string name="automix_mode_balanced_subtitle">2 ×ª×”×œ×™×›×•× ×™× Â· ××™×–×•×Ÿ ×ž×•×ž×œ×¥ ×‘×™×Ÿ ×ž×”×™×¨×•×ª ×œ×¡×•×œ×œ×”</string>
+    <string name="automix_mode_balanced_subtitle">2 ×ª×”×œ×™×›×•× ×™× · ××™×–×•×Ÿ ×ž×•×ž×œ×¥ ×‘×™×Ÿ ×ž×”×™×¨×•×ª ×œ×¡×•×œ×œ×”</string>
 
     <string name="automix_mode_efficient">×—×¡×›×•× ×™</string>
 
-    <string name="automix_mode_efficient_subtitle">×ª×”×œ×™×›×•×Ÿ 1 Â· ×¦×¨×™×›×ª ×¡×•×œ×œ×” ×•×—×™×ž×•× ×ž×™× ×™×ž×œ×™×™×</string>
+    <string name="automix_mode_efficient_subtitle">×ª×”×œ×™×›×•×Ÿ 1 · ×¦×¨×™×›×ª ×¡×•×œ×œ×” ×•×—×™×ž×•× ×ž×™× ×™×ž×œ×™×™×</string>
 
     <string name="automix_mode_performance">×‘×™×¦×•×¢×™×</string>
 
-    <string name="automix_mode_performance_subtitle">4 ×ª×”×œ×™×›×•× ×™× Â· × ×™×ª×•×— ×ž×”×™×¨ ×‘×™×•×ª×¨ Â· ×©×™×ž×•×© ×ž×•×’×‘×¨ ×‘×¡×•×œ×œ×”</string>
+    <string name="automix_mode_performance_subtitle">4 ×ª×”×œ×™×›×•× ×™× · × ×™×ª×•×— ×ž×”×™×¨ ×‘×™×•×ª×¨ · ×©×™×ž×•×© ×ž×•×’×‘×¨ ×‘×¡×•×œ×œ×”</string>
 
 
     <string name="automix_performance">×‘×™×¦×•×¢×™ Automix</string>
@@ -854,7 +854,7 @@
 
     <string name="card_views_format">%1$s ×¦×¤×™×•×ª</string>
 
-    <string name="channel_session_unavailable">××™×Ÿ ×¢×“×™×™×Ÿ ×¡×©×Ÿ ×›××Ÿ â€” ×¤×ª×— ×ª×—×™×œ×” ××ª YouTube Music</string>
+    <string name="channel_session_unavailable">××™×Ÿ ×¢×“×™×™×Ÿ ×¡×©×Ÿ ×›××Ÿ — ×¤×ª×— ×ª×—×™×œ×” ××ª YouTube Music</string>
 
     <string name="channel_switch_instructions">×”×—×œ×£ ×‘××ž×¦×¢×•×ª ×”××•×•×˜××¨, ×•××– ×œ×—×¥ ×¢×œ \'×”×©×ª×ž×© ×‘×¢×¨×•×¥ ×–×”\'</string>
 
@@ -865,7 +865,7 @@
     <string name="convert_to_audio">×”×ž×¨ ×œ××•×“×™×•</string>
     <string name="convert_to_video">×”×ž×¨×” ×œ×•×•×™×“××•</string>
 
-    <string name="converting_to_audio">×ž×ž×™×¨ ×œ××•×“×™×•â€¦</string>
+    <string name="converting_to_audio">×ž×ž×™×¨ ×œ××•×“×™×•…</string>
 
     <string name="current_account">×—×©×‘×•×Ÿ × ×•×›×—×™</string>
 
@@ -930,7 +930,7 @@
     <string name="pipeline_loudness_gain">×”×’×‘×¨</string>
     <string name="pipeline_loudness_measured">× ×ž×“×“</string>
     <string name="pipeline_bit_exact">×–×”×” ×‘×¨×ž×ª ×”×‘×™×˜</string>
-    <string name="loudness_measuring">×ž×•×“×“â€¦</string>
+    <string name="loudness_measuring">×ž×•×“×“…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
@@ -1037,7 +1037,7 @@
 
     <string name="source_already_added">×›×‘×¨ × ×•×¡×£ ×‘×ª×•×¨ %1$s</string>
 
-    <string name="source_skipped_by_quality">×œ× ×‘×©×™×ž×•×© ×‘-%1$s Â· ××™×›×•×ª ×”×•×’×“×¨×” ×œ-%2$s</string>
+    <string name="source_skipped_by_quality">×œ× ×‘×©×™×ž×•×© ×‘-%1$s · ××™×›×•×ª ×”×•×’×“×¨×” ×œ-%2$s</string>
 
     <string name="source_unrecognised">Muse ×œ× ×–×™×”×” ××ª ×”×§×™×©×•×¨ ×”×–×”</string>
 
@@ -1102,7 +1102,7 @@
 
     <string name="settings_search_hint">Search settings</string>
 
-    <string name="settings_search_empty">No settings match â€œ%1$sâ€</string>
+    <string name="settings_search_empty">No settings match “%1$s”</string>
 
 
     <string name="content_preferences">Content Preferences</string>
@@ -1214,9 +1214,9 @@
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devicesâ€¦</string>
+    <string name="cast_searching">Looking for devices…</string>
     <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connectingâ€¦</string>
+    <string name="cast_device_connecting">Connecting…</string>
     <string name="cast_device_connected">Casting</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_track_unsupported">This track can\'t be cast</string>
@@ -1296,9 +1296,9 @@
 
 
 
-    <string name="source_needs_lossless_output">×“×•×¨×© ×¤×œ×˜ ×œ×œ× ××•×‘×“×Ÿ Â· ×”×©×ª×ž×©×• ×‘×ž×›×©×™×¨ ×©×ª×•×ž×š ×‘××•×“×™×• ×œ×œ× ××•×‘×“×Ÿ</string>
-    <string name="source_needs_lossless_bt_codec">×“×•×¨×© ×¤×œ×˜ ×œ×œ× ××•×‘×“×Ÿ Â· ×”â€‘Bluetooth ×ž×©×ª×ž×© ×‘â€‘%1$s; ×”×©×ª×ž×©×• ×‘×ž×›×©×™×¨ ×©×ª×•×ž×š ×‘××•×“×™×• ×œ×œ× ××•×‘×“×Ÿ</string>
-    <string name="source_needs_lossless_bt_unknown">×“×•×¨×© ×¤×œ×˜ ×œ×œ× ××•×‘×“×Ÿ Â· ×œ× × ×™×ª×Ÿ ×œ×“×¢×ª ×‘××™×–×” ×§×•×“×§ Bluetooth × ×¢×©×” ×©×™×ž×•×©</string>
+    <string name="source_needs_lossless_output">×“×•×¨×© ×¤×œ×˜ ×œ×œ× ××•×‘×“×Ÿ · ×”×©×ª×ž×©×• ×‘×ž×›×©×™×¨ ×©×ª×•×ž×š ×‘××•×“×™×• ×œ×œ× ××•×‘×“×Ÿ</string>
+    <string name="source_needs_lossless_bt_codec">×“×•×¨×© ×¤×œ×˜ ×œ×œ× ××•×‘×“×Ÿ · ×”‑Bluetooth ×ž×©×ª×ž×© ×‘‑%1$s; ×”×©×ª×ž×©×• ×‘×ž×›×©×™×¨ ×©×ª×•×ž×š ×‘××•×“×™×• ×œ×œ× ××•×‘×“×Ÿ</string>
+    <string name="source_needs_lossless_bt_unknown">×“×•×¨×© ×¤×œ×˜ ×œ×œ× ××•×‘×“×Ÿ · ×œ× × ×™×ª×Ÿ ×œ×“×¢×ª ×‘××™×–×” ×§×•×“×§ Bluetooth × ×¢×©×” ×©×™×ž×•×©</string>
     <string name="source_downloads_on">×”×•×¨×“×•×ª ×ž×•×ª×¨×•×ª</string>
     <string name="source_downloads_off">×”×–×¨×ž×” ×‘×œ×‘×“</string>
     <string name="lossless_output_permission">×‘×“×™×§×ª ×§×•×“×§ Bluetooth</string>
@@ -1318,9 +1318,9 @@
     <string name="clear_song_cache_warning">×›×œ ×”×©×™×¨×™× ×‘×ž×˜×ž×•×Ÿ ×™×™×ž×—×§×• ×•×ª×™×§×™×™×ª ×”×©×™×¨×™× ×‘×ž×˜×ž×•×Ÿ ×ª×ª×¨×•×§×Ÿ. ×”× ×™×•×–×¨×ž×• ×©×•×‘ ×‘×¤×¢× ×”×‘××” ×©×ª× ×’×Ÿ ××•×ª×.</string>
     <string name="import_spotify">×™×™×‘×•× ×ž-Spotify</string>
     <string name="import_spotify_subtitle">×ž×§×™×©×•×¨ ×œ×¤×œ×™×™×œ×™×¡×˜</string>
-    <string name="local_playlist_subtitle">%1$d ×©×™×¨×™× Â· ×‘×ž×›×©×™×¨ ×–×”</string>
+    <string name="local_playlist_subtitle">%1$d ×©×™×¨×™× · ×‘×ž×›×©×™×¨ ×–×”</string>
     <string name="lossless_output_permission_denied">×”×¨×©××ª ×ž×›×©×™×¨×™× ×‘×§×¨×‘×ª ×ž×§×•× ×›×‘×•×™×”</string>
-    <string name="lossless_output_permission_denied_detail">×”×§×™×©×• ×œ×¤×ª×™×—×ª ×”×”×’×“×¨×•×ª ×•×œ××™×©×•×¨ ×ž×›×©×™×¨×™× ×‘×§×¨×‘×ª ×ž×§×•× â€” ×‘×œ×¢×“×™×” ×œ× × ×•×›×œ ×œ×–×”×•×ª ××ª ×ž×§×•×“×“ ×”-Bluetooth ×©×œ×›×</string>
+    <string name="lossless_output_permission_denied_detail">×”×§×™×©×• ×œ×¤×ª×™×—×ª ×”×”×’×“×¨×•×ª ×•×œ××™×©×•×¨ ×ž×›×©×™×¨×™× ×‘×§×¨×‘×ª ×ž×§×•× — ×‘×œ×¢×“×™×” ×œ× × ×•×›×œ ×œ×–×”×•×ª ××ª ×ž×§×•×“×“ ×”-Bluetooth ×©×œ×›×</string>
     <string name="recent_album">××œ×‘×•× ××—×¨×•×Ÿ</string>
     <string name="recent_ep">EP ××—×¨×•×Ÿ</string>
     <string name="recent_single">×¡×™× ×’×œ ××—×¨×•×Ÿ</string>
@@ -1332,13 +1332,13 @@
     <string name="spotify_import_button">×™×™×‘×•×</string>
     <string name="spotify_import_description">×”×“×‘×™×§×• ×§×™×©×•×¨ ×œ×¤×œ×™×™×œ×™×¡×˜ ×¦×™×‘×•×¨×™. ×”×©×™×¨×™× ×™×•×ª××ž×• ×‘-YouTube Music.</string>
     <string name="spotify_import_description_local">×”×“×‘×™×§×• ×§×™×©×•×¨ ×œ×¤×œ×™×™×œ×™×¡×˜ ×¦×™×‘×•×¨×™. ×”×©×™×¨×™× ×™×•×ª××ž×• ×‘-YouTube Music ×•×™×™×©×ž×¨×• ×‘×ž×›×©×™×¨ ×–×”.</string>
-    <string name="spotify_import_done">â€ž%1$sâ€ ×™×•×‘××”</string>
+    <string name="spotify_import_done">„%1$s” ×™×•×‘××”</string>
     <string name="spotify_import_empty_playlist">××™×Ÿ ×©×™×¨×™× ×‘×¤×œ×™×™×œ×™×¡×˜ ×–×”</string>
     <string name="spotify_import_failed">×™×™×‘×•× ×”×¤×œ×™×™×œ×™×¡×˜ × ×›×©×œ: %1$s</string>
-    <string name="spotify_import_fetching">×§×•×¨× ××ª ×”×¤×œ×™×™×œ×™×¡×˜ ×©×œ Spotifyâ€¦</string>
-    <string name="spotify_import_hint">open.spotify.com/playlist/â€¦</string>
+    <string name="spotify_import_fetching">×§×•×¨× ××ª ×”×¤×œ×™×™×œ×™×¡×˜ ×©×œ Spotify…</string>
+    <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">×–×”×• ×œ× ×§×™×©×•×¨ ×œ×¤×œ×™×™×œ×™×¡×˜ ×©×œ Spotify.</string>
-    <string name="spotify_import_local_fallback">×œ× × ×™×ª×Ÿ ×”×™×” ×œ×™×¦×•×¨ ××•×ª×” ×‘-YouTube Music, ×•×œ×›×Ÿ â€ž%1$sâ€ × ×©×ž×¨×” ×‘×ž×›×©×™×¨ ×–×”.</string>
+    <string name="spotify_import_local_fallback">×œ× × ×™×ª×Ÿ ×”×™×” ×œ×™×¦×•×¨ ××•×ª×” ×‘-YouTube Music, ×•×œ×›×Ÿ „%1$s” × ×©×ž×¨×” ×‘×ž×›×©×™×¨ ×–×”.</string>
     <string name="spotify_import_matching">×ž×ª××™× ×©×™×¨×™× %1$d ×ž×ª×•×š %2$d</string>
     <string name="spotify_import_none">××£ ××—×“ ×ž×”×©×™×¨×™× ×”×œ×œ×• ×œ× × ×ž×¦× ×‘-YouTube Music.</string>
     <string name="spotify_import_title">×™×™×‘×•× ×¤×œ×™×™×œ×™×¡×˜ ×ž-Spotify</string>
@@ -1351,10 +1351,10 @@
     <string name="artist_signatures_subtitle">×ž×¦×™×’ ×—×ª×™×ž×” ×‘×›×ª×‘ ×™×“ ×›××©×¨ ×œ-Apple Music ××™×Ÿ ×œ×•×’×• ×›×•×ª×¨×ª</string>
     <string name="artist_signatures_url">×›×ª×•×‘×ª API ×©×œ ×—×ª×™×ž×•×ª</string>
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
-    <string name="artist_signatures_unconfigured">×œ× ×ž×•×’×“×¨ â€” ×”×§×© ×›×“×™ ×œ×”×’×“×™×¨ ××ª ×›×ª×•×‘×ª ×”-API</string>
+    <string name="artist_signatures_unconfigured">×œ× ×ž×•×’×“×¨ — ×”×§×© ×›×“×™ ×œ×”×’×“×™×¨ ××ª ×›×ª×•×‘×ª ×”-API</string>
     <string name="artist_signatures_test_failed">×œ× × ×™×ª×Ÿ ×”×™×” ×œ×”×ª×—×‘×¨ ×œ-API ×‘×›×ª×•×‘×ª ×–×•</string>
     <string name="search_source_addons">×ª×•×¡×¤×™×</string>
-    <string name="search_addons_none">××™×Ÿ ×ª×•×¡×¤×™× ×ž×•×¤×¢×œ×™×. ××¤×©×¨ ×œ×”×•×¡×™×£ ××—×“ ×‘×”×’×“×¨×•×ª â† ×ž×§×•×¨×•×ª.</string>
+    <string name="search_addons_none">××™×Ÿ ×ª×•×¡×¤×™× ×ž×•×¤×¢×œ×™×. ××¤×©×¨ ×œ×”×•×¡×™×£ ××—×“ ×‘×”×’×“×¨×•×ª ← ×ž×§×•×¨×•×ª.</string>
     <string name="app_icon">×¡×ž×œ ×”××¤×œ×™×§×¦×™×”</string>
     <string name="app_icon_default">×‘×¨×™×¨×ª ×ž×—×“×œ</string>
     <string name="show_queue_history">×”×¦×’×ª ×”×™×¡×˜×•×¨×™×™×ª ×”×ª×•×¨</string>
@@ -1406,7 +1406,7 @@
     <string name="remove_from_history">×”×¡×¨×” ×ž×”×”×™×¡×˜×•×¨×™×”</string>
     <string name="remove_from_history_failed">×œ× × ×™×ª×Ÿ ×œ×”×¡×™×¨ ×ž×”×”×™×¡×˜×•×¨×™×”</string>
     <string name="addon_blocked_title">×œ× × ×™×ª×Ÿ ×œ× ×’×Ÿ ××ª ×”×©×™×¨ ×”×–×”</string>
-    <string name="addon_blocked_quality">××™×›×•×ª ×”××•×“×™×• ×‘-%1$s ×ž×•×’×“×¨×ª ×œ-%2$s. ×©×™×¨×™× ×ž-%3$s ×ž×ª× ×’× ×™× ×¨×§ ×‘-Lossless â€” ×™×© ×œ×©× ×•×ª ×–××ª ×‘×”×’×“×¨×•×ª â†’ ××™×›×•×ª ××•×“×™×• ×›×“×™ ×œ× ×’×Ÿ ××ª ×”×©×™×¨.</string>
+    <string name="addon_blocked_quality">××™×›×•×ª ×”××•×“×™×• ×‘-%1$s ×ž×•×’×“×¨×ª ×œ-%2$s. ×©×™×¨×™× ×ž-%3$s ×ž×ª× ×’× ×™× ×¨×§ ×‘-Lossless — ×™×© ×œ×©× ×•×ª ×–××ª ×‘×”×’×“×¨×•×ª → ××™×›×•×ª ××•×“×™×• ×›×“×™ ×œ× ×’×Ÿ ××ª ×”×©×™×¨.</string>
     <string name="download_addon_left_out_title">×ž×•×¨×™×“ ×‘×œ×™ %1$s</string>
     <string name="download_addon_not_allowed">%1$s ×œ× ×ž××¤×©×¨ ×”×•×¨×“×•×ª, ×•×œ×›×Ÿ ×”×©×™×¨×™× ×©×œ×š × ×©×ž×¨×™× ×ž×”×ž×§×•×¨×•×ª ×”××—×¨×™× ×©×œ×š.</string>
     <string name="download_addon_needs_lossless_output">%1$s ×ž×¡×¤×§ ×ž×•×–×™×§×” ×¨×§ ×›×©×ž×—×•×‘×¨×•×ª ××•×–× ×™×•×ª ×—×•×˜×™×•×ª, USB ××• ×‘×¨×ž×ª LDAC. ×”×”×•×¨×“×•×ª ×ž×“×œ×’×•×ª ×¢×œ×™×• ×¢×“ ×©×™×ª×—×‘×¨×• ××•×–× ×™×•×ª ×›××œ×”, ×•×œ×›×Ÿ ×”×©×™×¨×™× ×©×œ×š × ×©×ž×¨×™× ×ž×”×ž×§×•×¨×•×ª ×”××—×¨×™× ×©×œ×š.</string>
@@ -1415,8 +1415,8 @@
     <string name="font">×’×•×¤×Ÿ</string>
     <string name="font_default">×‘×¨×™×¨×ª ×ž×—×“×œ</string>
     <string name="font_legacy">×§×œ××¡×™</string>
-    <string name="font_default_subtitle">SF Pro Display Â· ×ž×©×§×œ×™ Apple Music</string>
-    <string name="font_legacy_subtitle">SF Pro Display Â· ×”×ž×©×§×œ×™× ×”×¢×‘×™× ×”×ž×§×•×¨×™×™×</string>
+    <string name="font_default_subtitle">SF Pro Display · ×ž×©×§×œ×™ Apple Music</string>
+    <string name="font_legacy_subtitle">SF Pro Display · ×”×ž×©×§×œ×™× ×”×¢×‘×™× ×”×ž×§×•×¨×™×™×</string>
     <string name="font_footer">×”××¤×©×¨×•×ª ×§×œ××¡×™ ×ž×—×–×™×¨×” ××ª ×”×’×•×¤×Ÿ ×”×¢×‘×” ×•×”×¦×¤×•×£ ×™×•×ª×¨ ×©×”××¤×œ×™×§×¦×™×” ×”×©×ª×ž×©×” ×‘×• ×œ×¤× ×™ ×©×”×•×ª××ž×” ×œ-Apple Music.</string>
     <string name="bit_perfect_output">×¤×œ×˜ Bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">×¤×œ×˜ Bit-perfect ×ž×•×›×Ÿ, ×•×œ×›×Ÿ ×”×”×’×“×¨×•×ª ×”×ž×¢×•×ž×¢×ž×•×ª ××™× ×Ÿ ×¤×¢×™×œ×•×ª ×•×œ× ×ž×ª×‘×§×©×•×ª ×’×¨×¡××•×ª Dolby Atmos. ×”×Ÿ ×™×¤×¢×œ×• ×©×•×‘ ×›×©×”-DAC ×™× ×•×ª×§ ××• ×›×©×”×ž×¦×‘ ×™×™×›×‘×”.</string>
@@ -1440,13 +1440,13 @@
     <string name="convert_for_limited_dac_subtitle">×ž×ž×™×¨ ×¨×¦×•×¢×•×ª ×©×ž×¢×œ ×œ×ž×’×‘×œ×ª ×”-DAC ×©×œ×š ×œ×¤×•×¨×ž×˜ ×”×’×‘×•×” ×‘×™×•×ª×¨ ×©×œ×•. ×™×™×ª×›×Ÿ ×©×”×¨×¦×•×¢×•×ª ×™×ª×—×™×œ×• ×œ××˜ ×™×•×ª×¨, ×•×”×Ÿ ×œ× ×™×”×™×• Bit-perfect ×‘×™×—×¡ ×œ×ž×§×•×¨.</string>
     <string name="bit_perfect_confirm_title">×œ×”×¤×¢×™×œ ×¤×œ×˜ Bit-perfect?</string>
     <string name="bit_perfect_confirm_message">×”-DAC ×ž×§×‘×œ ××ª ×”×ž×•×–×™×§×” ×‘×¢×•×¦×ž×” ×ž×œ××”, ×•×™×™×ª×›×Ÿ ×©×›×¤×ª×•×¨×™ ×¢×•×¦×ž×ª ×”×§×•×œ ×©×œ ×”×˜×œ×¤×•×Ÿ ×™×¤×¡×™×§×• ×œ×¢×‘×•×“. ×™×© ×œ×”× ×ž×™×š ××ª ×”-DAC ××• ×”×ž×’×‘×¨ ×œ×¤× ×™ ×”×”×©×ž×¢×”.</string>
-    <string name="bit_perfect_status_active">%1$s Â· %2$s kHz Â· %3$d-bit</string>
-    <string name="bit_perfect_status_dac_limited">%1$s Â· %2$s kHz Â· %3$d-bit Â· ×ž×§×¡×™×ž×•× ×”-DAC, ×”×•×ž×¨ ×ž×”×¤×•×¨×ž×˜ ×©×œ ×”×¨×¦×•×¢×”</string>
-    <string name="bit_perfect_status_inexact">%1$s Â· ×œ× ×ž×“×•×™×§: ×”×ž×§×•×¨ ×”×–×” ××™× ×• PCM ×œ×œ× ××•×‘×“×Ÿ</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-bit</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · ×ž×§×¡×™×ž×•× ×”-DAC, ×”×•×ž×¨ ×ž×”×¤×•×¨×ž×˜ ×©×œ ×”×¨×¦×•×¢×”</string>
+    <string name="bit_perfect_status_inexact">%1$s · ×œ× ×ž×“×•×™×§: ×”×ž×§×•×¨ ×”×–×” ××™× ×• PCM ×œ×œ× ××•×‘×“×Ÿ</string>
     <string name="bit_perfect_status_waiting">×ž×ž×ª×™×Ÿ ×œ×¨×¦×•×¢×ª Lossless ×‘×™×¦×™××” × ×ª×ž×›×ª</string>
     <string name="bit_perfect_status_unavailable">×œ× ×–×ž×™×Ÿ ×¢×‘×•×¨ ×¨×¦×•×¢×” ×–×• (%1$s)</string>
     <string name="find_a_playlist">×—×™×¤×•×© ×¤×œ×™×™×œ×™×¡×˜</string>
-    <string name="no_playlists_match">××™×Ÿ ×¤×œ×™×™×œ×™×¡×˜×™× ×©×ª×•××ž×™× ×œÖ¾â€œ%1$sâ€</string>
+    <string name="no_playlists_match">××™×Ÿ ×¤×œ×™×™×œ×™×¡×˜×™× ×©×ª×•××ž×™× ×œÖ¾“%1$s”</string>
     <string name="hide_lyrics_preview">×”×¡×ª×¨×ª ×ž×™×œ×•×ª ×”×©×™×¨</string>
     <string name="hide_lyrics_preview_subtitle">×ž×¡×ª×™×¨ ××ª ×©×•×¨×ª ×ž×™×œ×•×ª ×”×©×™×¨ ×‘× ×’×Ÿ</string>
     <string name="show_total_duration">×”×¦×’×ª ×ž×©×š ×›×•×œ×œ</string>
@@ -1473,11 +1473,11 @@
     <string name="drive_sign_in_again_subtitle">×”×’×™×©×” ×œ-Google Drive ×”×•×¡×¨×”. ×™×© ×œ×”×ª×—×‘×¨ ×ž×—×“×© ×›×“×™ ×œ×”×ž×©×™×š ×œ×’×‘×•×ª.</string>
     <string name="drive_sign_in_again">×”×ª×—×‘×¨×•×ª</string>
     <string name="drive_restore_header">×©×—×–×•×¨</string>
-    <string name="drive_backup_footer">×”×’×™×‘×•×™×™× × ×©×ž×¨×™× ×‘×ª×™×§×™×™×ª ××¤×œ×™×§×¦×™×” ×ž×•×¡×ª×¨×ª ×‘-Google Drive ×©×œ×š ×•× ×¡×¤×¨×™× ×‘× ×¤×— ×”××—×¡×•×Ÿ. ×¡×™×¡×ž××•×ª ×•×”×ª×—×‘×¨×•×™×•×ª ××™× ×Ÿ × ×›×œ×œ×•×ª ×œ×¢×•×œ×. ×œ×ž×—×™×§×”, ×™×© ×œ×¤×ª×•×— Drive â†’ ×”×’×“×¨×•×ª â†’ × ×™×”×•×œ ××¤×œ×™×§×¦×™×•×ª.</string>
+    <string name="drive_backup_footer">×”×’×™×‘×•×™×™× × ×©×ž×¨×™× ×‘×ª×™×§×™×™×ª ××¤×œ×™×§×¦×™×” ×ž×•×¡×ª×¨×ª ×‘-Google Drive ×©×œ×š ×•× ×¡×¤×¨×™× ×‘× ×¤×— ×”××—×¡×•×Ÿ. ×¡×™×¡×ž××•×ª ×•×”×ª×—×‘×¨×•×™×•×ª ××™× ×Ÿ × ×›×œ×œ×•×ª ×œ×¢×•×œ×. ×œ×ž×—×™×§×”, ×™×© ×œ×¤×ª×•×— Drive → ×”×’×“×¨×•×ª → × ×™×”×•×œ ××¤×œ×™×§×¦×™×•×ª.</string>
     <string name="drive_restore_connect_first">×™×© ×œ×—×‘×¨ ×§×•×“× ×—×©×‘×•×Ÿ Google</string>
     <string name="drive_restore_action">×©×—×–×•×¨</string>
     <string name="drive_disconnect_confirm_title">×œ× ×ª×§ ××ª Google Drive?</string>
-    <string name="drive_backup_restoring">×ž×©×—×–×¨â€¦</string>
+    <string name="drive_backup_restoring">×ž×©×—×–×¨…</string>
     <string name="drive_frequency_daily">×™×•×ž×™</string>
     <string name="drive_frequency_weekly">×©×‘×•×¢×™</string>
     <string name="drive_frequency_monthly">×—×•×“×©×™</string>
@@ -1488,7 +1488,7 @@
     <string name="drive_choose_device_subtitle">×’×™×‘×•×™ ×›×ž×›×©×™×¨ ×—×“×©, ××• ×©×—×–×•×¨ ×›×ž×›×©×™×¨ ×©×›×‘×¨ × ×ž×¦× ×‘-Drive</string>
     <string name="drive_device_not_set">×‘×—×™×¨×ª ×ž×›×©×™×¨</string>
     <string name="drive_device_synced">×¡×•× ×›×¨×Ÿ ×‘-%1$s</string>
-    <string name="drive_devices_checking">×ž×—×¤×© ×ž×›×©×™×¨×™×â€¦</string>
+    <string name="drive_devices_checking">×ž×—×¤×© ×ž×›×©×™×¨×™×…</string>
     <string name="drive_devices_failed">×œ× × ×™×ª×Ÿ ×œ×˜×¢×•×Ÿ ×ž×›×©×™×¨×™×: %1$s</string>
     <string name="drive_devices_footer">×”×”××–× ×” ×ž×›×œ ×”×ž×›×©×™×¨×™× ×ž×¦×˜×‘×¨×ª ×‘-Replay. ×™×© ×œ×”×§×™×© ×¢×œ ×ž×›×©×™×¨ ×›×“×™ ×œ×ž×—×•×§ ××ª ×”×’×™×‘×•×™ ×©×œ×•.</string>
     <string name="drive_devices_header">×ž×›×©×™×¨×™×</string>
@@ -1504,17 +1504,17 @@
     <string name="drive_rename">×©×™× ×•×™ ×©×</string>
     <string name="drive_rename_title">×©×™× ×•×™ ×©× ×”×˜×œ×¤×•×Ÿ ×”×–×”</string>
     <string name="drive_rename_message">×”×ž×›×©×™×¨×™× ×”××—×¨×™× ×©×œ×š ×™×¦×™×’×• ××ª ×”×˜×œ×¤×•×Ÿ ×”×–×” ×‘×©× ×–×”.</string>
-    <string name="drive_restore_as_done">×ž×¡×ª× ×›×¨×Ÿ ×¢×›×©×™×• ×‘×ª×•×¨ %1$s Â· %2$s</string>
+    <string name="drive_restore_as_done">×ž×¡×ª× ×›×¨×Ÿ ×¢×›×©×™×• ×‘×ª×•×¨ %1$s · %2$s</string>
     <string name="drive_restore_as_footer">×”×˜×œ×¤×•×Ÿ ×”×–×” ×”×•×¤×š ×œ×ž×›×©×™×¨ ×©× ×‘×—×¨: ×”×™×¡×˜×•×¨×™×™×ª ×”×”××–× ×” ×•×”×”×’×“×¨×•×ª ×©×œ×• ×ž×—×œ×™×¤×•×ª ××ª ××œ×• ×©×œ ×”×˜×œ×¤×•×Ÿ ×”×–×”.</string>
     <string name="drive_restore_as_header">×©×—×–×•×¨ ×‘×ª×•×¨</string>
     <string name="drive_restore_as_subtitle">×‘×—×™×¨×ª ×ž×›×©×™×¨ ×ž×”-Drive ×©×œ×š ×›×“×™ ×œ×”×ž×©×™×š ×‘×ª×•×¨×•</string>
     <string name="drive_restore_as_title">×©×—×–×•×¨ ×‘×ª×•×¨ ×ž×›×©×™×¨ ××—×¨</string>
     <string name="drive_sync_done">×¡×•× ×›×¨×Ÿ ×›×¨×’×¢</string>
-    <string name="drive_sync_downloading">×ž×•×¨×™×“ ×ž-%1$s Â· %2$d ×ž×ª×•×š %3$d</string>
+    <string name="drive_sync_downloading">×ž×•×¨×™×“ ×ž-%1$s · %2$d ×ž×ª×•×š %3$d</string>
     <string name="drive_sync_failed">×”×¡× ×›×¨×•×Ÿ × ×›×©×œ: %1$s</string>
     <string name="drive_sync_last">×¡× ×›×¨×•×Ÿ ××—×¨×•×Ÿ</string>
     <string name="drive_sync_now">×¡× ×›×¨×•×Ÿ ×¢×›×©×™×•</string>
-    <string name="drive_sync_preparing">×ž×›×™×Ÿ ×¡× ×›×¨×•×Ÿâ€¦</string>
+    <string name="drive_sync_preparing">×ž×›×™×Ÿ ×¡× ×›×¨×•×Ÿ…</string>
     <string name="drive_sync_uploading">×ž×¢×œ×” ×—×•×“×© %1$d ×ž×ª×•×š %2$d</string>
     <string name="drive_this_phone">×”×˜×œ×¤×•×Ÿ ×”×–×”</string>
     <string name="drive_this_phone_header">×”×˜×œ×¤×•×Ÿ ×”×–×”</string>
@@ -1532,7 +1532,7 @@
     <string name="show_best_part">×›×¤×ª×•×¨ ×”×—×œ×§ ×”×˜×•×‘ ×‘×™×•×ª×¨</string>
     <string name="show_best_part_subtitle">×›×¤×ª×•×¨ ×¢×œ ×”×¢×˜×™×¤×” ×©×ž×“×œ×’ ×œ×—×œ×§ ×‘×©×™×¨ ×©×ž×©×ž×™×¢×™× ×©×•×‘ ×”×›×™ ×”×¨×‘×”</string>
     <string name="replay_year_open">×¤×ª×™×—×ª ×”-Replay ×©×œ×š %1$s</string>
-    <string name="replay_year_building">×‘×•× ×™× ××ª ×”×©× ×” ×©×œ×šâ€¦</string>
+    <string name="replay_year_building">×‘×•× ×™× ××ª ×”×©× ×” ×©×œ×š…</string>
     <string name="replay_year_opener_start">×”-</string>
     <string name="replay_year_opener_end">×©×œ×š ×‘-Muse</string>
     <string name="replay_year_opener_detail">×‘×•××• × ×¡×ª×›×œ ××—×•×¨×” ×¢×œ ×ž×” ×©×”×©×ž×¢×ª.</string>
@@ -1559,12 +1559,12 @@
     <string name="replay_year_daytime">×—×•×œ× ×‘×©×¢×•×ª ×”×™×•×</string>
     <string name="replay_year_daytime_detail">×”×ž×•×–×™×§×” ×”×ž×©×™×›×” ×œ× ×’×Ÿ ××¦×œ×š ×œ××•×¨×š ×›×œ ×”×™×•×.</string>
     <string name="replay_year_all_day">×ž×¡×‘×™×‘ ×œ×©×¢×•×Ÿ</string>
-    <string name="replay_year_all_day_detail">×‘×•×§×¨, ×¦×”×¨×™×™× ××• ×œ×™×œ×” â€“ ×ª×ž×™×“ ×ž×©×”×• ×”×ª× ×’×Ÿ.</string>
+    <string name="replay_year_all_day_detail">×‘×•×§×¨, ×¦×”×¨×™×™× ××• ×œ×™×œ×” – ×ª×ž×™×“ ×ž×©×”×• ×”×ª× ×’×Ÿ.</string>
     <string name="replay_year_genres_start">×”×¡××•× ×“ ×©×œ×š ×”×©× ×”</string>
-    <string name="replay_year_artist_start">×”××ž×Ÿ ×”×ž×•×‘×™×œ ×©×œ×š ×”×©× ×” ×”×™×”â€¦</string>
+    <string name="replay_year_artist_start">×”××ž×Ÿ ×”×ž×•×‘×™×œ ×©×œ×š ×”×©× ×” ×”×™×”…</string>
     <string name="replay_year_minutes_together">%1$s ×“×§×•×ª ×‘×™×—×“</string>
     <string name="replay_year_top_artists">×”××ž× ×™× ×”×ž×•×‘×™×œ×™× ×©×œ×š</string>
-    <string name="replay_year_song_start">×•×”×©×™×¨ ×©×œ ×”×©× ×” ×©×œ×šâ€¦</string>
+    <string name="replay_year_song_start">×•×”×©×™×¨ ×©×œ ×”×©× ×” ×©×œ×š…</string>
     <plurals name="replay_year_played_times">
         <item quantity="one">×”×•×©×ž×¢ ×¤×¢× ××—×ª</item>
         <item quantity="two">×”×•×©×ž×¢ %1$s ×¤×¢×ž×™×</item>
