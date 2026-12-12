@@ -3040,6 +3040,10 @@ fun NowPlayingScreen(
                             } else {
                                 0
                             },
+                            refreshFrameEveryMs = if (
+                                standby || !canvasOwnsAmbient || fullscreen || tabletArtworkBackdrop || lyricsOpen || queueOpen ||
+                                queueDragging || dockMoving
+                            ) null else meshRefreshMs,
                             onFrameCaptured = {
                                 if (!standby && canvasOwnsAmbient && !fullscreen && !tabletArtworkBackdrop &&
                                     !lyricsOpen && !queueOpen && !queueDragging
