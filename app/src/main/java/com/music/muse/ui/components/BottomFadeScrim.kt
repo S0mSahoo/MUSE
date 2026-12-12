@@ -122,10 +122,11 @@ private val TAP_GUARD_MARGIN = 8.dp
  * which played it, or opened it, out of a tap meant for the bar.
  *
  * Drawn after the page and before the bars, so the bars still take their own
- * touches and the page gets none here. Full width, gaps included: the space
- * beside the pill and between the bars is where a near miss lands. Scrolls
- * started on the strip are swallowed too — the page scrolls from anywhere
- * above it — which is how a tab bar behaves on iOS as well.
+ * touches and the page gets none here. The caller constrains its width to the
+ * floating-bar column: gaps between controls remain guarded, while the wider
+ * landscape gutters outside that column pass touches through to the page.
+ * Scrolls started on the strip are swallowed too — the page scrolls from
+ * anywhere above it — which is how a tab bar behaves on iOS as well.
  *
  * Only the bottom: the fade at the top, over the status bar, guards nothing.
  *
