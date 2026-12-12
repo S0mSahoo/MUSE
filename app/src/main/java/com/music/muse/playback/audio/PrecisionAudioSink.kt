@@ -768,7 +768,6 @@ class PrecisionAudioSink(
      * or delayed, and the exclusive bit-perfect sink never reaches this method.
      */
     private fun publishLiveAudioBands(block: AudioBlock) {
-        if (!isAudible()) return
         if (!AppSettings.liveAudioVisualizer.value) {
             if (visualLastPublishNanos != 0L) LiveAudioVisualFeed.clear()
             visualLastPublishNanos = 0L
