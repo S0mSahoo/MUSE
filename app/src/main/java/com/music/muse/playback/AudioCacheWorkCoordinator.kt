@@ -6,6 +6,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * Tracks every background coroutine that can write audio bytes into SimpleCache.
@@ -21,11 +23,12 @@ internal class AudioCacheWorkCoordinator {
 
     fun launch(
         scope: CoroutineScope,
+        context: CoroutineContext = EmptyCoroutineContext,
         block: suspend CoroutineScope.() -> Unit,
     ): Job? = synchronized(lock) {
         if (activeClears > 0) return null
 
-        val job = scope.launch(start = CoroutineStart.LAZY, block = block)
+        val job = scope.launch(context = context, start = CoroutineStart.LAZY, block = block)
         jobs += job
         job.invokeOnCompletion {
             synchronized(lock) { jobs.remove(job) }
