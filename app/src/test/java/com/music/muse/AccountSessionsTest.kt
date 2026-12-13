@@ -13,8 +13,11 @@ class AccountSessionsTest {
     private val a = GoogleAccountSession("a", "cookie-a", profiles = listOf(
         YouTubeProfile("a-personal", "Personal"), YouTubeProfile("a-brand", "Brand"),
     ))
-    private val b = GoogleAccountSession("b", "cookie-b", profiles = listOf(
+    private val b = GoogleAccountSession("b", "cookie-b", activeProfileId = "b-brand", profiles = listOf(
         YouTubeProfile("b-personal", "Personal"), YouTubeProfile("b-brand", "Brand"),
+    ))
+    private val c = GoogleAccountSession("c", "cookie-c", profiles = listOf(
+        YouTubeProfile("c-personal", "Personal"),
     ))
 
     @Test fun `profiles retain account then profile ordering`() {
@@ -30,12 +33,12 @@ class AccountSessionsTest {
     }
 
     @Test fun `removing an inactive account preserves the active session and profile`() {
-        val accounts = listOf(a, b)
-        val selection = accountRemovalSelection(accounts, activeAccountId = "b", removedAccountId = "a")
+        val accounts = listOf(a, b, c)
+        val selection = accountRemovalSelection(accounts, activeAccountId = "b", removedAccountId = "c")
 
-        assertEquals(listOf(b), selection.remainingAccounts)
+        assertEquals(listOf(a, b), selection.remainingAccounts)
         assertEquals(b, selection.activeSession)
-        assertEquals("b-brand", selection.activeSession?.activeProfileId ?: b.profiles.last().profileId)
+        assertEquals("b-brand", selection.activeSession?.activeProfileId)
         org.junit.Assert.assertFalse(selection.activeAccountRemoved)
     }
 
