@@ -522,3 +522,39 @@ func TestTrackFromWirePreservesValidDuration(t *testing.T) {
 		t.Fatalf("valid duration was not preserved: %#v", track)
 	}
 }
+
+func TestPositionAtSaturatesInsteadOfOverflowing(t *testing.T) {
+	ps := NewPlaybackState()
+	ps.PositionMs = math.MaxInt64 - 5
+	ps.AnchorMs = 100
+	ps.IsPlaying = true
+
+	if got := ps.PositionAt(110); got != math.MaxInt64 {
+		t.Fatalf("PositionAt overflowed: got %d, want MaxInt64", got)
+	}
+}
+
+func TestPlaybackPositionsClampToTrackDuration(t *testing.T) {
+	ps := NewPlaybackState()
+	ps.Track = &Track{VideoId: "track", DurationMs: func() *int64 { v := int64(1000); return &v }()}
+
+	ps.Seek(nil, 1500)
+	if ps.PositionMs != 1000 {
+		t.Fatalf("Seek position = %d, want track duration 1000", ps.PositionMs)
+	}
+	ps.Play(nil, func() *int64 { v := int64(2000); return &v }())
+	if ps.PositionMs != 1000 {
+		t.Fatalf("Play position = %d, want track duration 1000", ps.PositionMs)
+	}
+	ps.Pause(nil, func() *int64 { v := int64(3000); return &v }())
+	if ps.PositionMs != 1000 {
+		t.Fatalf("Pause position = %d, want track duration 1000", ps.PositionMs)
+	}
+	ps.SetTrack(nil, ps.Track, 4000, false, nil, nil)
+	if ps.PositionMs != 1000 {
+		t.Fatalf("SetTrack position = %d, want track duration 1000", ps.PositionMs)
+	}
+	if got := ps.PositionAt(ps.AnchorMs); got != 1000 {
+		t.Fatalf("paused PositionAt = %d, want track duration 1000", got)
+	}
+}
