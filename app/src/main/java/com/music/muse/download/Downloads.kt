@@ -1148,6 +1148,14 @@ object Downloads {
             // entry just before it leaves the running map. Do not report that
             // saved track as interrupted if service shutdown lands in between.
             val stopped = stoppedDownloadRecovery(ids, pendingJobs, _saved.value.keys)
+            // The file may have been recorded just before the worker clears
+            // its journal entry. Remove that stale entry too, or recovery will
+            // keep waking the service for a download that is already complete.
+            var completedJournalChanged = false
+            stopped.completed.forEach { id ->
+                if (pendingJobs.remove(id) != null) completedJournalChanged = true
+            }
+            if (completedJournalChanged) persistPendingLocked()
             // Restore the queue in the journal's order. pendingJobs is a
             // LinkedHashMap and survives both this call and process death, so
             // the restarted drain picks up where this one stopped rather than
