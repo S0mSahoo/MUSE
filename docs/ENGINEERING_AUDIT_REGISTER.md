@@ -250,7 +250,7 @@
 - **Risk:** A five-minute deadline may be too short for unusually large uploads; validate against realistic WebDAV payloads and keep upload cancellation working.
 - **Dependencies:** PR #87 cancellation-aware WebDAV calls; PR #93 CI.
 - **Tests:** `AddonTransportAuthTest`; `WebDavTest`.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-016 — Listen Together deployment blueprint still references BitChord paths/names
 
@@ -302,7 +302,7 @@
 | 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
-| 5 | Network/source integrations | In progress; AUD-015 and AUD-020 plus their CI remain open |
+| 5 | Network/source integrations | In progress; AUD-020 and its CI remain open |
 | 6 | UI / Compose performance | Not yet audited |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
@@ -311,4 +311,4 @@
 
 ## Update log
 
-- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#90 and their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
+- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91 and their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
