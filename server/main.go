@@ -614,6 +614,7 @@ func handleLeaveParty(w http.ResponseWriter, r *http.Request) {
 		"type":   protocol.FrameBye,
 		"reason": "left",
 	})
+	hubInst.CloseMember(p.Code, memberId)
 	hubInst.Broadcast(p.Code, membersFrame, memberId)
 
 	jsonResponse(w, http.StatusOK, map[string]bool{"ok": true})
@@ -922,10 +923,24 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 	_ = conn.SetReadDeadline(time.Now().Add(time.Duration(config.ConnectionIdleMs) * time.Millisecond))
 
 	p.Lock()
-	p.MarkConnected(member, true)
+	// Membership can be revoked while the WebSocket upgrade is in progress.
+	// Re-authenticate and register the socket under the same party lock so a
+	// concurrent leave/kick cannot slip between the check and hub attachment.
+	currentMember, authErr := p.Authenticate(token)
+	if authErr != nil || currentMember != member {
+		p.Unlock()
+		_ = conn.Close()
+		return
+	}
+	p.MarkConnected(currentMember, true)
+	sc, previous := hubInst.AttachDeferredClose(p.Code, member.MemberId, conn)
 	p.Unlock()
 
-	sc := hubInst.Attach(p.Code, member.MemberId, conn)
+	// Closing a replaced socket may wait for an in-flight write, so do it only
+	// after releasing the party lock.
+	if previous != nil && previous != sc {
+		_ = previous.Close()
+	}
 
 	// Send welcome frame
 	p.Lock()
@@ -971,6 +986,13 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 	}
 
 	p.Lock()
+	// A leave or kick revokes the member immediately, even if its old socket
+	// has not observed the bye frame or close yet.
+	if p.Members[member.MemberId] != member {
+		p.Unlock()
+		_ = sc.Close()
+		return
+	}
 	defer p.Unlock()
 	if !p.SpendFrameBudget(member) {
 		_ = sc.WriteJSON(map[string]interface{}{
