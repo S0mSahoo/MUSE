@@ -1157,7 +1157,7 @@ object Downloads {
      * interrupted as before.
      */
     internal fun onStopped(context: Context) {
-        val (completed, recoverable, abandoned) = synchronized(lock) {
+        val (recoverable, abandoned) = synchronized(lock) {
             val ids = LinkedHashSet(pending.keys)
             ids += running.keys
             pending.clear()
@@ -1172,6 +1172,10 @@ object Downloads {
             var completedJournalChanged = false
             stopped.completed.forEach { id ->
                 if (pendingJobs.remove(id) != null) completedJournalChanged = true
+                _active.update { it - id }
+                // Settle while holding the queue lock so a new enqueue can
+                // never be overwritten by a late Done update from this stop.
+                DownloadSession.done(id)
             }
             if (completedJournalChanged) persistPendingLocked()
             // All workers from this drain are now invalidated; no completion
@@ -1182,14 +1186,7 @@ object Downloads {
             // the restarted drain picks up where this one stopped rather than
             // in whatever order the old workers happened to be holding.
             stopped.recoverable.forEach { job -> pending[job.videoId] = job.toSong() }
-            Triple(stopped.completed, stopped.recoverable, stopped.abandoned)
-        }
-        // The worker may have been destroyed after the saved record appeared
-        // but before it published Done and removed its active row. Complete
-        // that last part here too; both updates are idempotent.
-        completed.forEach { id ->
-            _active.update { it - id }
-            DownloadSession.done(id)
+            stopped.recoverable to stopped.abandoned
         }
         if (recoverable.isNotEmpty()) {
             recoverable.forEach { job ->
