@@ -202,9 +202,7 @@ func (p *PlaybackState) SetTrack(
 	memberName *string,
 ) {
 	p.Track = track
-	if positionMs < 0 {
-		positionMs = 0
-	}
+	positionMs = p.clampPosition(positionMs)
 	p.PositionMs = positionMs
 	p.IsPlaying = isPlaying && track != nil
 	lead := int64(0)
