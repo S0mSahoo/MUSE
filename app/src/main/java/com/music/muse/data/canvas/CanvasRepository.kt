@@ -52,7 +52,14 @@ object CanvasRepository {
      * it resolves a beat after the track starts. A miss reached without it is
      * therefore provisional; everything else is final.
      */
-    private class Entry(val artwork: CanvasArtwork?, val withAlbum: Boolean)
+    private class Entry(
+        val artwork: CanvasArtwork?,
+        val withAlbum: Boolean,
+        val cachedAtMs: Long = System.currentTimeMillis(),
+    ) {
+        fun isFresh(nowMs: Long = System.currentTimeMillis()): Boolean =
+            canvasCacheEntryIsFresh(nowMs - cachedAtMs, artwork != null)
+    }
 
     private val cache = object : LinkedHashMap<String, Entry>(CACHE_SIZE, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Entry>) =
@@ -235,10 +242,14 @@ object CanvasRepository {
         lookUp: suspend () -> CanvasArtwork?,
     ): CanvasArtwork? = lock.withLock {
         synchronized(cache) {
-            cache[key]?.let {
-                if (it.reusable(withAlbum) &&
-                    !(AppSettings.disableSpotifyCanvas.value && it.artwork?.source == CanvasSource.SPOTIFY)
-                ) return@withLock it.artwork
+            cache[key]?.let { entry ->
+                if (!entry.isFresh()) {
+                    cache.remove(key)
+                } else if (entry.reusable(withAlbum) &&
+                    !(AppSettings.disableSpotifyCanvas.value && entry.artwork?.source == CanvasSource.SPOTIFY)
+                ) {
+                    return@withLock entry.artwork
+                }
             }
         }
         val found = withContext(Dispatchers.IO) { lookUp() }
@@ -312,4 +323,16 @@ internal suspend fun <T> canvasSourceOrNull(
 } catch (failure: Exception) {
     onFailure(failure)
     null
+}
+
+
+/** Positive artwork can be reused longer; misses must be retried as provider indexes refresh. */
+internal const val CANVAS_POSITIVE_CACHE_TTL_MS = 6L * 60 * 60 * 1000
+
+/** A cached miss is provisional: providers may publish new artwork after the last lookup. */
+internal const val CANVAS_NEGATIVE_CACHE_TTL_MS = 10L * 60 * 1000
+
+internal fun canvasCacheEntryIsFresh(ageMs: Long, hasArtwork: Boolean): Boolean {
+    val ttl = if (hasArtwork) CANVAS_POSITIVE_CACHE_TTL_MS else CANVAS_NEGATIVE_CACHE_TTL_MS
+    return ageMs in 0 until ttl
 }
