@@ -166,6 +166,19 @@ object Http {
         .build()
 
     /**
+     * Module index and script downloads have their own queue and whole-call
+     * deadline. They share the transport's DNS and connection pool but cannot
+     * occupy playback's dispatcher slots or inherit WebDAV credentials.
+     */
+    val moduleClient: OkHttpClient = transportClient.newBuilder()
+        .dispatcher(Dispatcher().apply {
+            maxRequests = 8
+            maxRequestsPerHost = 4
+        })
+        .callTimeout(45, TimeUnit.SECONDS)
+        .build()
+
+    /**
      * The shared client plus the WebDAV credential for requests aimed at the
      * configured server. WebDAV listings, its media fetches and WebDAV cover
      * loads use this client; addon and module endpoints use [transportClient].
