@@ -481,7 +481,6 @@ object AppleMusicCanvas {
      * track: if Apple has changed the page shape, hammering it on every skip
      * fixes nothing and makes every canvas lookup pay for the round trip.
      */
-    @Synchronized
     private suspend fun token(): String? = tokenMutex.withLock {
         val now = System.currentTimeMillis()
         cachedToken?.let { if (now < tokenExpiresAtMs - 60_000) return@withLock it }
