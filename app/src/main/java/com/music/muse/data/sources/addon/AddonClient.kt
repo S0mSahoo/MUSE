@@ -1,6 +1,7 @@
 package com.music.muse.data.sources.addon
 
 import com.music.muse.data.Http
+import com.music.muse.download.awaitResponse
 import com.music.muse.data.TrackLog
 import com.music.muse.data.settings.AppSettings
 import com.music.muse.data.sources.DeviceCodecs
@@ -388,7 +389,9 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                 .build()
 
             var redirect: String? = null
-            val wait = client.newCall(request).execute().use { response ->
+            val requestStartedAt = System.nanoTime()
+            val wait = try {
+                client.newCall(request).awaitResponse().use { response ->
                 if (response.code in 300..399) {
                     // Followed by hand because OkHttp strips only Authorization;
                     // the addon's token and proof are custom headers and would
@@ -409,6 +412,10 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                         else -> retryAfterMs(response.header("Retry-After"), attempt)
                     }
                 }
+                }
+            } finally {
+                val elapsedMs = (System.nanoTime() - requestStartedAt) / 1_000_000
+                TrackLog.d(TAG, "addon HTTP " + redact(currentUrl) + " completed in " + elapsedMs + "ms")
             }
             redirect?.let { next ->
                 redirects++
