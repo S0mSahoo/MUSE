@@ -12,6 +12,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executor
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 class BoundedContextPersistenceTest {
 
@@ -326,6 +330,70 @@ class BoundedContextPersistenceTest {
         }
     }
 
+    @Test
+    fun `queued saves coalesce to the newest queue snapshot`() {
+        val executor = QueuedExecutor()
+        BoundedContextPersistence.initForTesting(prefs, executor)
+        val older = persistenceState("older", 1_000L)
+        val newest = persistenceState("newest", 2_000L)
+
+        BoundedContextPersistence.save(older)
+        BoundedContextPersistence.save(newest)
+        assertEquals(1, executor.queuedCount())
+
+        executor.runAll()
+        assertEquals(newest, BoundedContextPersistence.load())
+    }
+
+    @Test
+    fun `clear wins over an immediate snapshot whose encoding finishes later`() {
+        val state = persistenceState("stale", 9_000L)
+        val encodeStarted = CountDownLatch(1)
+        val allowEncodeToFinish = CountDownLatch(1)
+        val failure = AtomicReference<Throwable?>()
+        val saver = Thread {
+            try {
+                BoundedContextPersistence.saveImmediately(state) {
+                    encodeStarted.countDown()
+                    if (!allowEncodeToFinish.await(2, TimeUnit.SECONDS)) {
+                        throw AssertionError("timed out waiting to finish the test encode")
+                    }
+                    BoundedContextPersistence.encode(it)
+                }
+            } catch (error: Throwable) {
+                failure.set(error)
+            }
+        }
+
+        saver.start()
+        assertTrue("the immediate save should enter encoding", encodeStarted.await(2, TimeUnit.SECONDS))
+        BoundedContextPersistence.clearImmediately()
+        allowEncodeToFinish.countDown()
+        saver.join(2_000L)
+
+        assertFalse("the immediate save should finish", saver.isAlive)
+        failure.get()?.let { throw AssertionError("the immediate save failed", it) }
+        assertNull("a stale encoding must not resurrect a cleared queue", BoundedContextPersistence.load())
+        assertTrue(prefs.getAll().isEmpty())
+    }
+
+    @Test
+    fun `a new save arriving during encoding is drained by the scheduled writer`() {
+        val executor = QueuedExecutor()
+        BoundedContextPersistence.initForTesting(prefs, executor)
+        val first = persistenceState("first", 1_000L)
+        val second = persistenceState("second", 2_000L)
+
+        BoundedContextPersistence.save(first)
+        executor.runNextAndPauseAfterFirstTaskStart {
+            BoundedContextPersistence.save(second)
+        }
+        executor.runAll()
+
+        assertEquals(second, BoundedContextPersistence.load())
+        assertEquals(0, executor.queuedCount())
+    }
+
     private fun context(
         songs: List<Song>,
         source: QueueSource,
@@ -382,6 +450,47 @@ class BoundedContextPersistenceTest {
         thumbnailUrl = "https://img/$id",
         durationText = "3:21",
     )
+
+    private fun persistenceState(entryId: String, positionMs: Long): BoundedContextPersistence.State {
+        val source = QueueSource("Persisted", PlaybackSourceType.BROWSE, "persisted")
+        val canonical = listOf(song("persisted-track"))
+        return state(
+            canonical = canonical,
+            source = source,
+            window = QueueWindow(1).startAt(0).snapshot(),
+            entries = listOf(entry(entryId, QueueTier.CONTEXT, 0, 0L)),
+            currentIndex = 0,
+            positionMs = positionMs,
+            sourceSnapshot = context(canonical, source),
+        )
+    }
+
+    private class QueuedExecutor : Executor {
+        private val tasks = java.util.ArrayDeque<Runnable>()
+
+        override fun execute(command: Runnable) {
+            tasks.addLast(command)
+        }
+
+        fun queuedCount(): Int = tasks.size
+
+        fun runNextAndPauseAfterFirstTaskStart(onFirstStart: () -> Unit) {
+            val first = tasks.removeFirst()
+            val controlled = Runnable {
+                onFirstStart()
+                first.run()
+            }
+            controlled.run()
+        }
+
+        fun runNext() {
+            tasks.removeFirst().run()
+        }
+
+        fun runAll() {
+            while (tasks.isNotEmpty()) runNext()
+        }
+    }
 
     private class FakeSharedPreferences : SharedPreferences {
         private val data = mutableMapOf<String, Any?>()
