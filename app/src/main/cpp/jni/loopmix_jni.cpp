@@ -9,10 +9,12 @@
 #include <algorithm>
 #include <atomic>
 #include <condition_variable>
+#include <cstddef>
 #include <memory>
 #include <mutex>
 #include <new>
 #include <unordered_map>
+#include <utility>
 
 #include "loopmix/loop_mix_renderer.h"
 
@@ -28,7 +30,7 @@ struct RendererEntry {
   Renderer* renderer;
   std::mutex mutex;
   std::condition_variable idle;
-  size_t activeCalls = 0;
+  std::size_t activeCalls = 0;
   bool closing = false;
 };
 
@@ -45,7 +47,7 @@ class RendererLease {
   RendererLease(const RendererLease&) = delete;
   RendererLease& operator=(const RendererLease&) = delete;
   RendererLease(RendererLease&& other) noexcept = default;
-  RendererLease& operator=(RendererLease&& other) noexcept = default;
+  RendererLease& operator=(RendererLease&&) = delete;
 
   ~RendererLease() {
     if (!entry_) return;
