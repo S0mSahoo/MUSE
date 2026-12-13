@@ -38,6 +38,33 @@ fun adjacentProfile(
     return items.getOrNull(index + if (forward) 1 else -1)
 }
 
+/** The selection that should remain after removing one Google account. */
+internal data class AccountRemovalSelection(
+    val remainingAccounts: List<GoogleAccountSession>,
+    val activeSession: GoogleAccountSession?,
+    val activeAccountRemoved: Boolean,
+)
+
+/**
+ * Remove an account without changing identities unless the active account
+ * itself was removed. When persisted selection is absent or stale, the first
+ * account is the effective active session, matching [AuthStore.activeSession].
+ */
+internal fun accountRemovalSelection(
+    accounts: List<GoogleAccountSession>,
+    activeAccountId: String?,
+    removedAccountId: String,
+): AccountRemovalSelection {
+    val effectiveActiveId = activeAccountId
+        ?.takeIf { id -> accounts.any { it.accountId == id } }
+        ?: accounts.firstOrNull()?.accountId
+    val activeAccountRemoved = effectiveActiveId == removedAccountId
+    val remaining = accounts.filterNot { it.accountId == removedAccountId }
+    val activeSession = remaining.firstOrNull { it.accountId == effectiveActiveId }
+        ?: remaining.firstOrNull()
+    return AccountRemovalSelection(remaining, activeSession, activeAccountRemoved)
+}
+
 internal fun sessionId(cookie: String, dataSyncId: String?): String =
     dataSyncId?.takeIf { it.isNotBlank() } ?: sha256(cookie).take(24)
 
