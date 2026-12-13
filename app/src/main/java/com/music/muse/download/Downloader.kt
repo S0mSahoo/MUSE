@@ -398,7 +398,7 @@ object Downloader {
         if (statusCode != 206) {
             error("Range download expected HTTP 206, received HTTP $statusCode")
         }
-        val match = Regex("""bytes (\\d+)-(\\d+)/(\\d+)""", RegexOption.IGNORE_CASE)
+        val match = Regex("""bytes (\d+)-(\d+)/(\d+)""", RegexOption.IGNORE_CASE)
             .matchEntire(contentRange.orEmpty())
             ?: error("Range download returned an invalid Content-Range")
         val start = match.groupValues[1].toLongOrNull()
