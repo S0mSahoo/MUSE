@@ -3,14 +3,13 @@ package com.music.muse
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.w3c.dom.Element
 import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 class CredentialBackupPolicyTest {
 
-    private fun rules(path: String): String = File("src/main/res/xml/$path").readText()
-
-    /** Current credential, source-auth and party-identity preference stores. */
-    private val excluded = listOf(
+    private val credentialStores = listOf(
         "muse_tester.xml",
         "muse_tester_secure.xml",
         "muse_addon_auth.xml",
@@ -22,28 +21,70 @@ class CredentialBackupPolicyTest {
         "muse_listen_together.xml",
         "muse_party_secret.xml",
         "muse_party_secret_plain.xml",
+        "muse_drive_backup.xml",
     )
 
-    @Test
-    fun `credential and session stores are excluded from backups`() {
-        val backup = rules("backup_rules.xml")
-        excluded.forEach { name -> assertTrue("$name missing from backup_rules", backup.contains(name)) }
+    private val localSessionStores = listOf(
+        "muse_last_played.xml",
+        "muse_bounded_context.xml",
+        "muse_party_queue_stash.xml",
+    )
+
+    private fun document(path: String) =
+        DocumentBuilderFactory.newInstance().apply {
+            setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+            setFeature("http://xml.org/sax/features/external-general-entities", false)
+            setFeature("http://xml.org/sax/features/external-parameter-entities", false)
+            isXIncludeAware = false
+            isExpandEntityReferences = false
+        }.newDocumentBuilder().parse(File("src/main/res/xml/$path"))
+
+    private fun excluded(document: org.w3c.dom.Document, section: String): Set<String> {
+        val parent = document.getElementsByTagName(section).item(0) as Element
+        val nodes = parent.getElementsByTagName("exclude")
+        return (0 until nodes.length).mapNotNull { index ->
+            (nodes.item(index) as? Element)?.getAttribute("path")
+        }.toSet()
     }
 
     @Test
-    fun `legacy and current extraction rules exclude credential stores`() {
-        val extraction = rules("data_extraction_rules.xml")
-        excluded.forEach { name -> assertTrue("$name missing from data_extraction_rules", extraction.contains(name)) }
-    }
-
-    @Test
-    fun `settings stay in backup now that their credentials live in AuthStore`() {
-        // AppSettings moves every credential into the encrypted AuthStore
-        // (moveSecretsOutOfSettings), so the settings file itself is safe to
-        // back up — excluding it would cost every user their settings on a
-        // device transfer.
-        listOf("backup_rules.xml", "data_extraction_rules.xml").forEach { file ->
-            assertFalse("muse_settings.xml must stay in $file", rules(file).contains("muse_settings.xml"))
+    fun legacyFullBackupExcludesEveryCredentialAndLocalSessionStore() {
+        val rules = excluded(document("backup_rules.xml"), "full-backup-content")
+        (credentialStores + localSessionStores).forEach { name ->
+            assertTrue("$name must be excluded from legacy full backup", name in rules)
         }
+    }
+
+    @Test
+    fun cloudBackupAndDeviceTransferBothExcludeEveryCredentialStore() {
+        val rules = document("data_extraction_rules.xml")
+        val cloud = excluded(rules, "cloud-backup")
+        val transfer = excluded(rules, "device-transfer")
+        credentialStores.forEach { name ->
+            assertTrue("$name must be excluded from cloud backup", name in cloud)
+            assertTrue("$name must be excluded from device transfer", name in transfer)
+        }
+    }
+
+    @Test
+    fun localPlaybackStateIsNotRestoredFromCloudOrDeviceTransfer() {
+        val rules = document("data_extraction_rules.xml")
+        val cloud = excluded(rules, "cloud-backup")
+        val transfer = excluded(rules, "device-transfer")
+        localSessionStores.forEach { name ->
+            assertTrue("$name must be excluded from cloud backup", name in cloud)
+            assertTrue("$name must be excluded from device transfer", name in transfer)
+        }
+    }
+
+    @Test
+    fun ordinarySettingsRemainEligibleForBackup() {
+        val legacy = excluded(document("backup_rules.xml"), "full-backup-content")
+        val rules = document("data_extraction_rules.xml")
+        val cloud = excluded(rules, "cloud-backup")
+        val transfer = excluded(rules, "device-transfer")
+        assertFalse("muse_settings.xml must remain backed up", "muse_settings.xml" in legacy)
+        assertFalse("muse_settings.xml must remain cloud backed up", "muse_settings.xml" in cloud)
+        assertFalse("muse_settings.xml must remain transferable", "muse_settings.xml" in transfer)
     }
 }
