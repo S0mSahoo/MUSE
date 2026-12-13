@@ -920,11 +920,23 @@ func (s *PartyStore) All() []*Party {
 }
 
 func (s *PartyStore) Sweep(now int64) []*Party {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	// Copy the room pointers before taking any party lock. Holding the global
+	// store lock while waiting on a busy room would stall unrelated joins,
+	// previews, and lookups behind that one room's WebSocket work.
+	type entry struct {
+		code  string
+		party *Party
+	}
+	s.mu.RLock()
+	entries := make([]entry, 0, len(s.parties))
+	for code, party := range s.parties {
+		entries = append(entries, entry{code: code, party: party})
+	}
+	s.mu.RUnlock()
 
 	var changed []*Party
-	for code, party := range s.parties {
+	for _, item := range entries {
+		party := item.party
 		party.Lock()
 		gone := party.ExpiredMembers(now)
 		for _, m := range gone {
@@ -934,7 +946,14 @@ func (s *PartyStore) Sweep(now int64) []*Party {
 		party.Unlock()
 
 		if expired {
-			delete(s.parties, code)
+			// A room can be removed and its code reused after the snapshot. Delete
+			// only the exact instance swept, never a replacement stored under the
+			// same code.
+			s.mu.Lock()
+			if s.parties[item.code] == party {
+				delete(s.parties, item.code)
+			}
+			s.mu.Unlock()
 			continue
 		}
 		if len(gone) > 0 {
