@@ -68,7 +68,7 @@ class PendingDownloadTest {
         val stopped = stoppedDownloadRecovery(
             ids = linkedSetOf("completed", "queued", "ephemeral"),
             jobs = jobs,
-            savedIds = setOf("completed"),
+            completedIds = setOf("completed"),
         )
 
         assertEquals(setOf("completed"), stopped.completed)
@@ -81,7 +81,7 @@ class PendingDownloadTest {
         val stopped = stoppedDownloadRecovery(
             ids = linkedSetOf("saved-a", "saved-b"),
             jobs = emptyMap(),
-            savedIds = setOf("saved-a", "saved-b"),
+            completedIds = setOf("saved-a", "saved-b"),
         )
 
         assertEquals(setOf("saved-a", "saved-b"), stopped.completed)
