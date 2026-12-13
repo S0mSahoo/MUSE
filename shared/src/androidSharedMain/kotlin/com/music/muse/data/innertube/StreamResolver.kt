@@ -904,6 +904,8 @@ object StreamResolver {
                 }
                 verdict
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             TrackLog.w(TAG, "probe failed: ${e.message}")
             Probe.UNREACHABLE
