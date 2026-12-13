@@ -78,7 +78,7 @@ class CancellableManifestRequestTest {
             val firstByteRead = CompletableDeferred<Unit>()
             val request = launch {
                 withContext(Dispatchers.IO) {
-                    call.awaitResponse().use { response ->
+                    call.useResponse { response ->
                         val source = requireNotNull(response.body).byteStream()
                         assertEquals('a'.code, source.read())
                         firstByteRead.complete(Unit)
