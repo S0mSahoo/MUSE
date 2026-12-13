@@ -773,3 +773,68 @@ func TestWebSocketReconnectKeepsReplacementConnected(t *testing.T) {
 		t.Fatal("old socket cleanup marked the replacement connection offline")
 	}
 }
+
+func TestReplacedWebSocketCannotApplyQueuedPlaybackControl(t *testing.T) {
+	upgrader := websocket.Upgrader{CheckOrigin: func(*http.Request) bool { return true }}
+	serverConns := make(chan *websocket.Conn, 2)
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		conn, err := upgrader.Upgrade(w, r, nil)
+		if err != nil {
+			return
+		}
+		serverConns <- conn
+	}))
+	defer ts.Close()
+
+	dialPair := func() (*websocket.Conn, *websocket.Conn) {
+		u, _ := url.Parse(ts.URL)
+		u.Scheme = "ws"
+		client, _, err := websocket.DefaultDialer.Dial(u.String(), nil)
+		if err != nil {
+			t.Fatalf("dial websocket pair: %v", err)
+		}
+		return <-serverConns, client
+	}
+	oldServerConn, oldClient := dialPair()
+	defer oldClient.Close()
+	newServerConn, newClient := dialPair()
+	defer newClient.Close()
+
+	// Use a unique hub key so this test can safely share the process-wide
+	// hub with any WebSocket handlers still finishing cleanup from other tests.
+	p := party.NewParty(fmt.Sprintf("STALE-%d", time.Now().UnixNano()))
+	member, err := p.Join("stale-user", "stale-device", "Stale", nil, "")
+	if err != nil {
+		t.Fatalf("join party: %v", err)
+	}
+
+	oldSafe, _ := hubInst.AttachDeferredClose(p.Code, member.MemberId, oldServerConn)
+	newSafe, previous := hubInst.AttachDeferredClose(p.Code, member.MemberId, newServerConn)
+	if previous != oldSafe {
+		t.Fatal("new socket did not replace the old socket")
+	}
+	if err := previous.Close(); err != nil {
+		t.Fatalf("close replaced socket: %v", err)
+	}
+
+	// Simulate a frame that the old read loop decoded just before replacement,
+	// but could not process until after the new socket became current.
+	handleSocketFrame(p, member, oldSafe, map[string]interface{}{
+		"type":   protocol.FrameControl,
+		"action": protocol.ActionPlay,
+	})
+
+	p.Lock()
+	isPlaying := p.Playback.IsPlaying
+	p.Unlock()
+	if isPlaying {
+		t.Fatal("a replaced socket applied a queued playback command")
+	}
+	if !hubInst.IsCurrent(p.Code, member.MemberId, newSafe) {
+		t.Fatal("replacement socket stopped being current")
+	}
+	if !hubInst.Detach(p.Code, member.MemberId, newSafe) {
+		t.Fatal("could not detach test replacement socket")
+	}
+	_ = newSafe.Close()
+}

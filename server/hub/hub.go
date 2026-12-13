@@ -87,6 +87,17 @@ func (h *Hub) Detach(code, memberId string, sc *SafeConn) bool {
 	return true
 }
 
+// IsCurrent reports whether sc is still the socket registered for this member.
+// Callers coordinating party state should acquire the party lock first, matching
+// the lock order used by WebSocket attach and detach.
+func (h *Hub) IsCurrent(code, memberId string, sc *SafeConn) bool {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+
+	room := h.sockets[code]
+	return room != nil && room[memberId] == sc
+}
+
 func (h *Hub) DropParty(code string) {
 	h.mu.Lock()
 	room := h.sockets[code]
