@@ -66,7 +66,7 @@ class EncryptedPrefsRecoveryTest {
         val memorySecureStore = InMemorySharedPreferences()
         EncryptedPrefs.factoryForTests = { _, _ -> memorySecureStore }
 
-        val store = AuthStore(context)
+        val store = AuthStore(context, AUTH_STORE, AUTH_LEGACY)
 
         assertTrue(store.isSecureStorageAvailable)
         assertEquals("legacy-session-cookie", store.cookie)
