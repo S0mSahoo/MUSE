@@ -1,0 +1,286 @@
+# MUSE Engineering Audit Register
+
+**Last updated:** 2026-12-14  
+**Scope:** Ten-phase repository engineering initiative. This register records known findings, their evidence, dependencies, tests, and current status. Update it after every merged PR; add newly discovered small issues without duplicating an existing record.
+
+## Status and sequencing rules
+
+- **Pending** — identified, not yet implemented.
+- **In progress** — implementation or CI validation is underway.
+- **Fixed** — implementation is merged and its required automated checks passed.
+- **Verified** — final verification, including the planned device pass where applicable, is complete.
+- Device validation is intentionally deferred until the programme's final validation pass. A **Fixed** entry is not a claim that physical-device testing is complete.
+- **Phase 1 (release/update infrastructure) is explicitly deferred to the very end.** Do not start it early. Do not add an unsigned production APK build step; inspect signed-release logs instead.
+
+## Audit entries
+
+### AUD-001 — In-app updater has no release endpoint
+
+- **Priority:** P1
+- **Category:** Phase 1 — Release/update
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/AppUpdateChecker.kt`, `LATEST_RELEASE_URL` and the early return in `checkForUpdate()` (around lines 56–79).
+- **Problem:** `LATEST_RELEASE_URL` is blank, so the update checker exits before checking GitHub Releases.
+- **Evidence:** The current source has `LATEST_RELEASE_URL = ""`; `checkForUpdate()` returns when it is blank.
+- **Impact:** Users cannot discover or install a published update through the in-app updater.
+- **Proposed solution:** At the final Phase 1 pass, point the checker at the canonical latest-release API and verify ABI-specific selection, universal fallback, SHA-256/size verification, package identity, version ordering, and installer handoff.
+- **Risk:** Incorrect asset naming or update metadata can make valid releases invisible or select an incompatible APK.
+- **Dependencies:** Phase 1 is deferred until Phases 2–10 are complete; depends on the final signed-release asset contract.
+- **Tests:** Existing `AppUpdateChecker` version/asset-selection unit tests; add end-to-end release metadata and installer compatibility coverage during Phase 1.
+- **Status:** Pending
+
+### AUD-002 — Signed APKs are not published as GitHub Release assets
+
+- **Priority:** P1
+- **Category:** Phase 1 — Release/update
+- **Exact file / location:** `.github/workflows/android.yml`, `Build Signed Prod Release APK` and `Upload APK Artifact` (around lines 64–71).
+- **Problem:** The workflow builds signed production APKs but uploads them as a workflow artifact; it does not publish ABI APKs and a universal APK as GitHub Release assets with checksums.
+- **Evidence:** The workflow ends with `actions/upload-artifact@v4` and the `muse-prod-release-signed` artifact.
+- **Impact:** The updater has no release assets to discover, and users lack a stable release-download/checksum contract.
+- **Proposed solution:** In the final Phase 1 pass, publish signed ABI-specific and universal APK assets with the expected `Muse-` naming and SHA-256 metadata; verify upgrade/install compatibility.
+- **Risk:** Incorrect signing, naming, or ABI selection can prevent installation or break upgrades.
+- **Dependencies:** AUD-001; valid release-signing material; Phase 1 remains deferred.
+- **Tests:** Release workflow validation, asset-manifest tests, checksum verification, and signed APK install/upgrade checks.
+- **Status:** Pending
+
+### AUD-003 — Release signing workflow currently fails validation
+
+- **Priority:** P1
+- **Category:** Phase 1 — Release/update
+- **Exact file / location:** `.github/workflows/android.yml`, `Validate release signing material` (around lines 35–59).
+- **Problem:** The current release workflow run failed during signing-material validation.
+- **Evidence:** Release workflow run `49156841280` failed at signing-material validation; the workflow validates the keystore, alias, and private-key password before building.
+- **Impact:** A signed production APK cannot currently be produced by that workflow run.
+- **Proposed solution:** At the final Phase 1 pass, inspect the failed step logs and validate the configured signing inputs. Do not expose, print, or replace signing secrets, and do not add an unsigned production build as a workaround.
+- **Risk:** Mishandling signing material can compromise release identity or block future updates.
+- **Dependencies:** AUD-001 and AUD-002; explicitly deferred to the end of the programme.
+- **Tests:** Re-run the signed release workflow after correcting the underlying configuration; verify the APK signature and package identity.
+- **Status:** Pending
+
+### AUD-004 — LoopMix splice diagnostics used an expensive lag scan
+
+- **Priority:** P2
+- **Category:** Phase 2 — Native audio / LoopMix
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/loopmix/LoopMixPort.kt`, `spliceLag()`.
+- **Problem:** The diagnostic splice-correlation path used a nested sample/lag scan.
+- **Evidence:** PR #74 replaced the scan with the existing FFT-backed correlation engine and added a focused correlation test.
+- **Impact:** The previous diagnostic path performed unnecessary work on a real-time-adjacent audio path.
+- **Proposed solution:** Implemented with the FFT correlation engine; retain the normalized-correlation and silence/bounds regression coverage.
+- **Risk:** Correlation changes can alter diagnostic alignment results if normalization or lag bounds regress.
+- **Dependencies:** Existing `VersionAudioAligner` correlation implementation.
+- **Tests:** `LoopMixPortSpliceCorrelationTest`; native LoopMix tests in CI.
+- **Status:** Fixed
+
+### AUD-005 — LoopMix JNI/native lifecycle needed stronger ownership and concurrency protection
+
+- **Priority:** P1
+- **Category:** Phase 2 — Native audio / LoopMix
+- **Exact file / location:** `app/src/main/cpp/jni/loopmix_jni.cpp`, `native/loopmix/loop_mix_renderer.cpp`, `native/loopmix/loop_mix_renderer.h`.
+- **Problem:** JNI staging, array pinning, exception translation, and renderer lifecycle/concurrent close paths needed hardening.
+- **Evidence:** PR #78 preallocated native staging, bounded JNI array pinning to the copy, translated native exceptions, and added lifecycle/concurrency tests.
+- **Impact:** Unbounded JNI pinning or unsafe teardown can stall the runtime or cause native crashes.
+- **Proposed solution:** Implemented; retain the bounded-copy and concurrent render/disarm/release/close invariants.
+- **Risk:** Native regressions may be device/ABI-specific despite host/native CI passing.
+- **Dependencies:** Final device validation pass; do not perform device testing early.
+- **Tests:** `LoopMixRendererLifecycleTest`; `native/loopmix/tests/loop_mix_renderer_test.cpp`; native LoopMix CI.
+- **Status:** Fixed
+
+### AUD-006 — Credential storage fallback and backup/restore policy needed fail-closed behavior
+
+- **Priority:** P1
+- **Category:** Phase 3 — Security / credentials
+- **Exact file / location:** `app/src/main/java/com/music/muse/auth/AuthStore.kt`, `app/src/main/java/com/music/muse/auth/EncryptedPrefs.kt`, `app/src/main/java/com/music/muse/data/listentogether/ListenTogether.kt`, `app/src/main/java/com/music/muse/data/settings/AppSettings.kt`.
+- **Problem:** Keystore failure, credential migration, backup/device-transfer exclusions, and recovery behavior required explicit fail-closed handling.
+- **Evidence:** PR #81 removed disk-backed plaintext fallback when Keystore is unavailable, retained memory-only usability, added transactional migration/readback verification, and aligned backup/device-transfer exclusions.
+- **Impact:** A weak fallback could persist secrets in plaintext or lose credentials during migration/recovery.
+- **Proposed solution:** Implemented; retain memory-only fallback and transactional migration guarantees.
+- **Risk:** Keystore and restore behavior can vary by Android version/device; final device/upgrade validation remains required.
+- **Dependencies:** Final device validation pass.
+- **Tests:** `EncryptedPrefsRecoveryTest`; `CredentialBackupPolicyTest`.
+- **Status:** Fixed
+
+### AUD-007 — Playback lifecycle, cancellation, queue ownership, and output recovery needed hardening
+
+- **Priority:** P1
+- **Category:** Phase 4 — Playback reliability
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt`, `CrossfadeController.kt`, `DirectSourceGate.kt`, `DirectSourceWindow.kt`, `PlaybackRecoveryState.kt`, and `AudioCache.kt`.
+- **Problem:** Playback ownership and cancellation boundaries, stale prefetch invalidation, recovery single-flight behavior, output-engine rebuild/rollback, and teardown needed coordinated protection.
+- **Evidence:** PR #83 merged the lifecycle/reliability hardening and added `docs/PLAYBACK_ARCHITECTURE.md`.
+- **Impact:** Stale work, duplicate recovery, or unsafe player replacement can cause playback stalls, glitches, or resource leaks.
+- **Proposed solution:** Implementation merged; preserve ownership/cancellation contracts and recovery generation checks.
+- **Risk:** Route changes, focus interruptions, Bluetooth/USB switching, and service recreation still require physical-device verification.
+- **Dependencies:** Device validation is deferred to the final pass, as requested.
+- **Tests:** `DirectSourceWindowTest`; `PlaybackRecoveryStateTest`; Android unit tests and instrumented-test compilation.
+- **Status:** Fixed
+
+### AUD-008 — Module network requests lacked a whole-call deadline
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/sources/module/ModuleSandboxPolicy.kt` and `QuickJsExecutor.kt`, module fetch client configuration.
+- **Problem:** Per-read timeouts alone allow a server to keep a response alive by trickling bytes.
+- **Evidence:** PR #84 added a 45-second whole-call deadline and explicit connect/read/write bounds for module fetches.
+- **Impact:** A remote module could occupy a bounded QuickJS engine indefinitely.
+- **Proposed solution:** Implemented with a dedicated module fetch deadline.
+- **Risk:** Too-short deadlines could reject legitimate large/slow module downloads; the 2 MiB module bound remains in force.
+- **Dependencies:** Module sandbox byte/redirect limits.
+- **Tests:** `ModuleSandboxPolicyTest`; Android unit tests.
+- **Status:** Fixed
+
+### AUD-009 — QuickJS pool retirement could close an interpreter in active use
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/sources/module/QuickJsExecutor.kt`, pool retirement, unload, LRU eviction, and fetch binding.
+- **Problem:** Pool retirement needed to distinguish idle engines from checked-out engines and wake waiters; module `fetch` needed coroutine cancellation.
+- **Evidence:** PR #85 added retirement-safe engine disposal, free-channel closure, and cancellation-aware fetch.
+- **Impact:** Unsafe close can race native-backed JavaScript execution; uncancelled fetch can retain a VM until timeout.
+- **Proposed solution:** Implemented; retain serialized retirement/release and cancellation propagation.
+- **Risk:** Native QuickJS lifecycle issues can evade JVM-only tests.
+- **Dependencies:** Module sandbox limits; final device validation.
+- **Tests:** Android unit suite, instrumented-test compilation, development APK build.
+- **Status:** Fixed
+
+### AUD-010 — Downloads and addon fan-out could starve playback request slots
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `shared/src/androidSharedMain/kotlin/com/music/muse/data/Http.kt`, `app/src/main/java/com/music/muse/download/Downloader.kt`, `app/src/main/java/com/music/muse/data/sources/addon/AddonClient.kt`.
+- **Problem:** Download and addon requests shared playback's dispatcher capacity; addon latency was not observable.
+- **Evidence:** PR #86 added a bounded download dispatcher and a separate addon dispatcher while retaining shared DNS/connection pooling; addon calls now log redacted endpoint latency.
+- **Impact:** Large downloads or addon fan-out could delay playback and source resolution.
+- **Proposed solution:** Implemented with isolated dispatchers and shared connection pooling.
+- **Risk:** Dispatcher limits that are too low can reduce download/addon throughput; validate contention in the final device pass.
+- **Dependencies:** Transport credential isolation; final device validation.
+- **Tests:** `AddonTransportAuthTest`; Android unit tests.
+- **Status:** Fixed
+
+### AUD-011 — WebDAV calls did not consistently propagate coroutine cancellation
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/webdav/WebDavClient.kt`.
+- **Problem:** Synchronous OkHttp calls inside suspend operations could continue after their owner was cancelled; `runCatching` could turn cancellation into an ordinary failure.
+- **Evidence:** PR #87 moved calls to the cancellation-aware response bridge and explicitly rethrows `CancellationException`.
+- **Impact:** Cancelled WebDAV work could keep sockets/IO workers occupied and continue after the user leaves the operation.
+- **Proposed solution:** Implemented; preserve cancellation through all result wrappers.
+- **Risk:** Server-specific PROPFIND/PUT behavior still needs interoperability coverage.
+- **Dependencies:** Existing WebDAV authentication and request policy.
+- **Tests:** `WebDavTest`; Android unit tests.
+- **Status:** Fixed
+
+### AUD-012 — Stream probes and NewPipe fallback calls were not promptly cancellable
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `shared/src/androidSharedMain/kotlin/com/music/muse/data/OkHttpCancellation.kt` and `shared/src/androidSharedMain/kotlin/com/music/muse/data/innertube/StreamResolver.kt`.
+- **Problem:** Blocking probe/NewPipe requests were bounded by timeouts but were not tied to the owning coroutine; cancellation could leave resolver work running.
+- **Evidence:** PR #88 added a cancellation-aware response bridge, a scoped registry for blocking NewPipe calls, late-registration race handling, and cancellation propagation from stream probes.
+- **Impact:** Stale resolver work can occupy IO workers and delay queue/read-ahead work.
+- **Proposed solution:** Implemented with per-operation call scopes; unrelated requests are not cancelled.
+- **Risk:** The NewPipe integration relies on its synchronous Downloader executing on the scoped calling thread; retain the call-scope regression tests.
+- **Dependencies:** Stream resolver coalescing and service lifecycle cancellation.
+- **Tests:** `CancellableManifestRequestTest`; Android unit tests and instrumented-test compilation.
+- **Status:** Fixed
+
+### AUD-013 — Module index/script downloads shared the transport dispatcher and swallowed cancellation
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `shared/src/androidSharedMain/kotlin/com/music/muse/data/Http.kt` and `app/src/main/java/com/music/muse/data/sources/module/ModuleManager.kt`.
+- **Problem:** Module index and script downloads used synchronous calls inside suspend functions and shared playback's dispatcher; `runCatching` could swallow cancellation.
+- **Evidence:** PR #89 added a dedicated module dispatcher and whole-call timeout, used cancellation-aware response handling, and rethrew cancellation.
+- **Impact:** Module catalogue work could occupy playback capacity or outlive its owner.
+- **Proposed solution:** Implemented with an eight-request/four-per-host module dispatcher and a 45-second call deadline.
+- **Risk:** The deadline must remain aligned with module size and sandbox limits.
+- **Dependencies:** Module sandbox policy and shared transport pool.
+- **Tests:** `ModuleManagerCancellationTest`; `AddonTransportAuthTest`.
+- **Status:** Fixed
+
+### AUD-014 — Canvas provider traffic shared playback capacity and cached misses indefinitely
+
+- **Priority:** P2
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `shared/src/androidSharedMain/kotlin/com/music/muse/data/Http.kt`, `app/src/main/java/com/music/muse/data/canvas/CanvasHttp.kt`, `CanvasRepository.kt`, `SpotifyCanvas.kt`, `SpotifyToken.kt`, and `SpotifyCanvasQuery.kt`.
+- **Problem:** Optional artwork/token requests used shared request capacity without a whole-call deadline; negative Canvas results could remain cached until LRU eviction; Spotify request paths needed cancellation propagation.
+- **Evidence:** PR #90 adds a dedicated Canvas dispatcher and 20-second whole-call deadline, 10-minute negative/6-hour positive cache TTLs, and cancellation-aware Spotify search/token/query-hash paths.
+- **Impact:** Slow artwork providers can compete with playback; stale misses can hide newly published artwork; cancelled Spotify lookups can be incorrectly cached.
+- **Proposed solution:** Dedicated unauthenticated Canvas transport, explicit cache expiry, and cancellation-aware Spotify paths.
+- **Risk:** Provider-specific rate limits and token behavior need regression coverage; the legacy synchronous Canvas helper paths should remain bounded and not be reintroduced into new suspend code.
+- **Dependencies:** PR #88 and #89 are merged; PR #90 CI must pass.
+- **Tests:** `CanvasRepositoryCacheTest`; `SpotifyCanvasQueryTest`; `AddonTransportAuthTest`.
+- **Status:** In progress
+
+### AUD-015 — Apple Music, Tidal, and Community Canvas requests were still synchronous
+
+- **Priority:** P2
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/canvas/AppleMusicCanvas.kt`, `TidalCanvas.kt`, `CommunityCanvas.kt`, `CanvasRepository.kt`, and `CanvasHttp.kt`.
+- **Problem:** These providers still used synchronous GETs; cancellation of the owning lookup could leave requests running until the transport deadline. Apple token refresh and Community manifest refresh also needed coroutine-safe serialization.
+- **Evidence:** PR #91 converts provider methods and HTTP helpers to suspend/cancellable calls, replaces JVM monitor locking across network suspension with coroutine Mutexes, and preserves cancellation through CanvasRepository fallbacks.
+- **Impact:** Optional artwork work can outlive the caller and delay other provider lookups.
+- **Proposed solution:** Implemented in PR #91; validate the full Android suite before merging.
+- **Risk:** Provider API changes can affect matching/fallback order; keep existing provider matching tests.
+- **Dependencies:** PR #90 Canvas transport branch; PR #91 CI.
+- **Tests:** Existing `CanvasSourceCancellationTest`, Community/Tidal provider tests, and Android unit suite.
+- **Status:** In progress
+
+### AUD-016 — Listen Together deployment blueprint still references BitChord paths/names
+
+- **Priority:** P2
+- **Category:** Phase 7 — Listen Together server
+- **Exact file / location:** `server/render.yaml`, root-directory comment and `rootDir: backend` (around lines 1–20).
+- **Problem:** The Render blueprint still names BitChord and points at the old `backend` directory rather than the current MUSE server layout.
+- **Evidence:** The current blueprint header and service name reference BitChord; `rootDir` is `backend`.
+- **Impact:** A deployment from this blueprint may build the wrong service or fail to find the server.
+- **Proposed solution:** During Phase 7, align the blueprint name, root directory, build/start commands, and environment variables with the current Listen Together server.
+- **Risk:** Incorrect deployment settings can break production server availability.
+- **Dependencies:** Confirm the current deployment provider and server directory before editing.
+- **Tests:** Validate the Render blueprint and run the server build/tests using the configured root directory.
+- **Status:** Pending
+
+### AUD-017 — CI does not yet include a dedicated Android lint/static-analysis gate
+
+- **Priority:** P2
+- **Category:** Phase 9 — Testing / CI
+- **Exact file / location:** `.github/workflows/check.yml`, Android job steps.
+- **Problem:** CI runs Android unit tests, instrumented-test compilation, and a development APK build, but does not currently run a dedicated Android lint/static-analysis gate.
+- **Evidence:** The current workflow's Android steps cover tests, instrumented-test compilation, dev APK build, and artifact/report upload.
+- **Impact:** Some code-quality, manifest, resource, and static-analysis regressions may not be caught by the required PR checks.
+- **Proposed solution:** During Phase 9, add a focused lint/static-analysis gate with measured runtime; keep the CI fast and do not add the rejected unsigned production APK step.
+- **Risk:** Adding expensive checks can lengthen CI; select targeted tasks and avoid duplicating existing compilation work.
+- **Dependencies:** Phase 9 CI review and baseline runtime measurements.
+- **Tests:** Verify the selected lint/static-analysis Gradle tasks locally and in PR CI.
+- **Status:** Pending
+
+### AUD-018 — Final physical-device and performance verification remains outstanding
+
+- **Priority:** P1
+- **Category:** Phase 9 — Testing / CI
+- **Exact file / location:** `.github/workflows/check.yml` and the final device-validation checklist to be maintained with the programme.
+- **Problem:** Current PR CI compiles instrumented tests but does not execute the full final device matrix or sustained-playback/performance checks.
+- **Evidence:** The workflow compiles instrumented tests; the initiative explicitly defers device validation until the end.
+- **Impact:** Hardware-specific regressions in audio routing, focus, Bluetooth/USB transitions, service recreation, and long playback may remain undetected.
+- **Proposed solution:** Run one consolidated final device pass after Phases 1–10, covering LoopMix, crossfade continuity, route changes, focus/noisy interruptions, service recreation, network loss/recovery, and long-duration playback.
+- **Risk:** Device/OS/route combinations can expose issues not reproduced in emulator or host CI.
+- **Dependencies:** Completion of Phases 1–10; do not start device validation early.
+- **Tests:** Final physical-device matrix and playback/performance soak tests.
+- **Status:** Pending
+
+## Phase coverage snapshot
+
+| Phase | Scope | Current state |
+|---|---|---|
+| 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
+| 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
+| 3 | Security / credentials | Core hardening merged; final device validation pending |
+| 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
+| 5 | Network/source integrations | In progress; AUD-014–015 and their CI remain open |
+| 6 | UI / Compose performance | Not yet audited |
+| 7 | Listen Together server | Known Render blueprint issue AUD-016 |
+| 8 | Build / dependencies | Not yet audited |
+| 9 | Testing / CI | AUD-017–018 pending |
+| 10 | Cleanup / documentation | Not yet audited |
+
+## Update log
+
+- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#89 and their regression-test evidence. Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
