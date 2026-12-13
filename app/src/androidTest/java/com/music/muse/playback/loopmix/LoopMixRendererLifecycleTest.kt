@@ -72,8 +72,11 @@ class LoopMixRendererLifecycleTest {
         assertFalse("render thread did not stop after disarm/close", worker.isAlive)
         assertNull("concurrent native lifecycle call failed", failure.get())
 
-        // A stale wrapper call after close must be a safe no-op.
+        // A stale wrapper call after close must overwrite the reusable sink
+        // buffer with silence rather than replaying the previous callback's PCM.
+        output.fill(1f)
         renderer.render(0L, output, 0, 4_096)
+        assertTrue("retired renderer must not leave stale samples in the sink buffer", output.all { it == 0f })
     }
 
     private fun deck(samples: FloatArray, releaseAt: Double) = LoopMixRenderer.DeckSetup(
