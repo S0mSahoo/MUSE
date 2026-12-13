@@ -60,6 +60,36 @@ class PendingDownloadTest {
     }
 
     @Test
+    fun completedSavedTrackIsNotReportedAsAbandonedDuringShutdown() {
+        val jobs = linkedMapOf(
+            "completed" to PendingDownload.from(song("completed"), null),
+            "queued" to PendingDownload.from(song("queued"), "album"),
+        )
+        val stopped = stoppedDownloadRecovery(
+            ids = linkedSetOf("completed", "queued", "ephemeral"),
+            jobs = jobs,
+            completedIds = setOf("completed"),
+        )
+
+        assertEquals(setOf("completed"), stopped.completed)
+        assertEquals(listOf("queued"), stopped.recoverable.map { it.videoId })
+        assertEquals(setOf("ephemeral"), stopped.abandoned)
+    }
+
+    @Test
+    fun allCompletedInFlightIdsAreExcludedFromInterruptionReports() {
+        val stopped = stoppedDownloadRecovery(
+            ids = linkedSetOf("saved-a", "saved-b"),
+            jobs = emptyMap(),
+            completedIds = setOf("saved-a", "saved-b"),
+        )
+
+        assertEquals(setOf("saved-a", "saved-b"), stopped.completed)
+        assertTrue(stopped.recoverable.isEmpty())
+        assertTrue(stopped.abandoned.isEmpty())
+    }
+
+    @Test
     fun stoppedDrainDropsEveryIdWithoutAJournalEntry() {
         val jobs = linkedMapOf("a" to PendingDownload.from(song("a"), null))
         val recovered = recoverableDownloads(linkedSetOf("ephemeral"), jobs)

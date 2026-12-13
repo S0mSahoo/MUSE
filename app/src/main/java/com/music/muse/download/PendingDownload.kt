@@ -97,3 +97,40 @@ internal fun recoverableDownloads(
     ids: Collection<String>,
     jobs: Map<String, PendingDownload>,
 ): List<PendingDownload> = jobs.values.filter { it.videoId in ids }
+
+
+/**
+ * Classify the work visible to a stopping download service.
+ *
+ * A worker can finish its file, publish it in [Downloads.saved], and remove
+ * its durable journal entry just before the service removes the worker from
+ * its in-flight map. If the service is destroyed in that small handoff window,
+ * the in-flight id is neither pending nor journaled, but it is already done.
+ * Such an id must not be reported as an interrupted download. The completed
+ * ids are supplied by the live drain, rather than the persistent saved index:
+ * that index can still contain a stale entry for a file the user deleted.
+ */
+internal data class StoppedDownloadRecovery(
+    val completed: Set<String>,
+    val recoverable: List<PendingDownload>,
+    val abandoned: Set<String>,
+)
+
+internal fun stoppedDownloadRecovery(
+    ids: Collection<String>,
+    jobs: Map<String, PendingDownload>,
+    completedIds: Set<String>,
+): StoppedDownloadRecovery {
+    val inFlight = LinkedHashSet(ids)
+    // These live completion markers exclude only work completed in this
+    // drain; stale historical saved-file records cannot be mistaken for a
+    // successful job in the current service run.
+    val completed = inFlight.filterTo(LinkedHashSet()) { it in completedIds }
+    val unfinished = inFlight.filterNot { it in completed }
+    val recoverable = recoverableDownloads(unfinished, jobs)
+    val recoverableIds = recoverable.mapTo(HashSet()) { it.videoId }
+    val abandoned = unfinished
+        .filterNot { it in recoverableIds }
+        .toCollection(LinkedHashSet())
+    return StoppedDownloadRecovery(completed, recoverable, abandoned)
+}
