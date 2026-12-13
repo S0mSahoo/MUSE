@@ -85,6 +85,15 @@ internal class AudioCacheWorkCoordinator {
         writers.joinAll()
     }
 
+    /**
+     * Release a clear fence whenever its removal coroutine completes, including
+     * cancellation before it enters a mutex-protected body. invokeOnCompletion
+     * also runs immediately when the job has already completed.
+     */
+    fun endClearWhenComplete(clearJob: Job) {
+        clearJob.invokeOnCompletion { endClear() }
+    }
+
     fun endClear() {
         synchronized(lock) {
             check(activeClears > 0) { "Audio cache clear fence is not active" }
