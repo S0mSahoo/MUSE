@@ -36,7 +36,7 @@ class AccountTransitionJournalTest {
         assertEquals("account-b", afterRestart.to)
         assertEquals(42L, afterRestart.startedAt)
         assertTrue(store.journal().hasPending())
-        assertTrue(store.record.orEmpty().contains("\"to\":\"account-b\""))
+        assertTrue(store.record.orEmpty().startsWith("1|"))
     }
 
     @Test
