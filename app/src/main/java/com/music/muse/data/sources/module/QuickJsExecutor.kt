@@ -123,6 +123,9 @@ internal object QuickJsExecutor {
     private fun retire(pool: Pool) {
         val idle = synchronized(pool.lifecycleLock) {
             pool.retired = true
+            // Wake callers waiting for a free engine; a retired pool must not
+            // strand them after checked-out engines close instead of returning.
+            pool.free.close()
             buildList {
                 while (true) {
                     val engine = pool.free.tryReceive().getOrNull() ?: break
