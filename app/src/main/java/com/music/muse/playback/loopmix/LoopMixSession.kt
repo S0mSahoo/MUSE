@@ -95,8 +95,11 @@ class LoopMixSession private constructor(
     }
 
     fun close() {
-        outPort.disarm()
-        inPort.disarm()
+        // A build can be cancelled after the renderer is created but before
+        // the session is attached to either sink. Those ports are not
+        // initialised yet, but the native renderer still has to be released.
+        if (::outPort.isInitialized) outPort.disarm()
+        if (::inPort.isInitialized) inPort.disarm()
         renderer.close()
     }
 
