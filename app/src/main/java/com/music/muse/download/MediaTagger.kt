@@ -451,9 +451,9 @@ object MediaTagger {
         return try {
             val request = okhttp3.Request.Builder().url(url).build()
             Http.client.newCall(request).useResponse { response ->
-                if (!response.isSuccessful) return null
-                val raw = response.body?.bytes() ?: return null
-                val bitmap = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: return null
+                if (!response.isSuccessful) return@useResponse null
+                val raw = response.body?.bytes() ?: return@useResponse null
+                val bitmap = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: return@useResponse null
                 val scaled = downscale(bitmap, COVER_MAX_SIDE)
                 val out = ByteArrayOutputStream()
                 scaled.compress(Bitmap.CompressFormat.JPEG, 92, out)
