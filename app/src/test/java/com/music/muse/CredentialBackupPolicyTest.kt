@@ -76,8 +76,8 @@ class CredentialBackupPolicyTest {
     @Test
     fun localPlaybackStateIsNotRestoredFromCloudOrDeviceTransfer() {
         val rules = document("data_extraction_rules.xml")
-        val cloud = excluded(rules, "cloud-backup")
-        val transfer = excluded(rules, "device-transfer")
+        val cloud = excludedSharedPreferences(rules, "cloud-backup")
+        val transfer = excludedSharedPreferences(rules, "device-transfer")
         localSessionStores.forEach { name ->
             assertTrue("$name must be excluded from cloud backup", name in cloud)
             assertTrue("$name must be excluded from device transfer", name in transfer)
@@ -109,10 +109,10 @@ class CredentialBackupPolicyTest {
 
     @Test
     fun ordinarySettingsRemainEligibleForBackup() {
-        val legacy = excluded(document("backup_rules.xml"), "full-backup-content")
+        val legacy = excludedSharedPreferences(document("backup_rules.xml"), "full-backup-content")
         val rules = document("data_extraction_rules.xml")
-        val cloud = excluded(rules, "cloud-backup")
-        val transfer = excluded(rules, "device-transfer")
+        val cloud = excludedSharedPreferences(rules, "cloud-backup")
+        val transfer = excludedSharedPreferences(rules, "device-transfer")
         assertFalse("muse_settings.xml must remain backed up", "muse_settings.xml" in legacy)
         assertFalse("muse_settings.xml must remain cloud backed up", "muse_settings.xml" in cloud)
         assertFalse("muse_settings.xml must remain transferable", "muse_settings.xml" in transfer)
