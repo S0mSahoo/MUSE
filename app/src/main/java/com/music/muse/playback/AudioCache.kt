@@ -315,21 +315,20 @@ object AudioCache {
         analysisHeadWant.clear()
         renditionKeys.clear()
 
-        scope.launch {
+        val clearJob = scope.launch {
             clearMutex.withLock {
-                try {
-                    // CacheWriter cancellation is cooperative. Join every
-                    // writer before removing spans, otherwise a direct or
-                    // analysis fetch can publish bytes after the deletion pass.
-                    workCoordinator.cancelAndJoin(writers)
-                    cache.keys.toList().forEach { runCatching { cache.removeResource(it) } }
-                    _contentsChanged.value++
-                } finally {
-                    workCoordinator.endClear()
-                }
+                // CacheWriter cancellation is cooperative. Join every
+                // writer before removing spans, otherwise a direct or
+                // analysis fetch can publish bytes after the deletion pass.
+                workCoordinator.cancelAndJoin(writers)
+                cache.keys.toList().forEach { runCatching { cache.removeResource(it) } }
+                _contentsChanged.value++
             }
             withContext(Dispatchers.Main) { onComplete() }
         }
+        // Attach cleanup to Job completion, not the mutex body: cancellation
+        // while waiting to acquire clearMutex must release the fence too.
+        workCoordinator.endClearWhenComplete(clearJob)
     }
 
     /**
