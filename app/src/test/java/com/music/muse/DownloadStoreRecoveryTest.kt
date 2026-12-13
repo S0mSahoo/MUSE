@@ -28,6 +28,18 @@ class DownloadStoreRecoveryTest {
     }
 
     @Test
+    fun reclaimPartFilesTreatsAnUncreatedDirectoryAsEmpty() {
+        val root = Files.createTempDirectory("muse-download-recovery-empty").toFile()
+        try {
+            val missing = File(root, "not-created")
+            assertEquals(0, DownloadStore.reclaimPartFiles(missing))
+            assertFalse(missing.exists())
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
     fun mediaStoreCleanupMatchesOnlyTheExactMuseFolder() {
         assertTrue(DownloadStore.isMuseDownloadRelativePath("Music/Muse"))
         assertTrue(DownloadStore.isMuseDownloadRelativePath("Music/Muse/"))
