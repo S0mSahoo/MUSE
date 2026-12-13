@@ -2557,7 +2557,13 @@ class CrossfadeController(
         val id = item.mediaId
         if (!lyricsAsked.add(id)) return
         scope.launch(Dispatchers.IO) {
-            val lines = runCatching { syncedLines(item, durationMs) }.getOrNull()
+            val lines = try {
+                syncedLines(item, durationMs)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
             // Only line-synced lyrics say where a voice is; plain text says nothing about time.
             val spans = lines?.takeIf { found -> found.count { it.timeMs > 0 } >= 4 }?.let { found ->
                 LoopMix.sungSpans(
@@ -2716,7 +2722,7 @@ class CrossfadeController(
             val builtSession = AtomicReference<LoopMixSession?>()
             try {
                 val session = withContext(Dispatchers.Default) {
-                    runCatching {
+                    try {
                         LoopMixSession.build(plan, outItem.mediaId, inItem.mediaId, sampleRate, inLevel) { side, from, to ->
                             if (side == LoopMix.Side.OUT) {
                                 loopRegion(outItem, durationMs, from, to, sampleRate)
@@ -2724,9 +2730,12 @@ class CrossfadeController(
                                 loopRegion(inItem, nextDurationMs, from, to, sampleRate)
                             }
                         }
-                    }.onFailure { Log.w(TAG, "loop build failed", it) }
-                        .getOrNull()
-                        .also(builtSession::set)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Throwable) {
+                        Log.w(TAG, "loop build failed", failure)
+                        null
+                    }.also(builtSession::set)
                 }
                 if (phase != Phase.LOOP_ARMING || outgoing !== out) return@launch
                 if (session == null) {
