@@ -8,6 +8,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import okhttp3.Callback
 import okhttp3.Response
 import java.io.IOException
@@ -21,9 +22,16 @@ import kotlin.coroutines.resumeWithException
  */
 class OkHttpCallScope {
     private val calls = ConcurrentHashMap.newKeySet<Call>()
+    private val cancelled = AtomicBoolean(false)
 
     fun register(call: Call) {
+        if (cancelled.get()) {
+            call.cancel()
+            return
+        }
         calls.add(call)
+        // Close the race where cancel() runs between the first check and add().
+        if (cancelled.get() && calls.remove(call)) call.cancel()
     }
 
     fun release(call: Call) {
@@ -31,6 +39,7 @@ class OkHttpCallScope {
     }
 
     fun cancel() {
+        cancelled.set(true)
         calls.toList().forEach { it.cancel() }
     }
 }
