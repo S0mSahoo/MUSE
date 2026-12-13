@@ -1,5 +1,6 @@
 package com.music.muse.data.canvas
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -119,6 +120,34 @@ class SpotifyCanvasQueryTest {
         assertEquals(2, fetches)
         assertEquals(hash, hashes.canvasHash(forceRefresh = true))
         assertEquals(4, fetches)
+    }
+
+    @Test
+    fun cancelledQueryHashLookupDoesNotCacheANegativeResult() = runBlocking {
+        var cancelledOnce = false
+        val html = """<script src="https://open.spotifycdn.com/cdn/build/web-player/app.js"></script>"""
+        val script = """["canvas","query","$hash"]"""
+        val hashes = SpotifyCanvasQuery.QueryHashes(
+            fetch = { url ->
+                if (!cancelledOnce) {
+                    cancelledOnce = true
+                    throw CancellationException("test cancellation")
+                }
+                when (url) {
+                    "https://open.spotify.com/" -> html
+                    "https://open.spotifycdn.com/cdn/build/web-player/app.js" -> script
+                    else -> null
+                }
+            },
+        )
+
+        try {
+            hashes.canvasHash()
+            throw AssertionError("the first lookup should be cancelled")
+        } catch (_: CancellationException) {
+            // Expected: a cancelled lookup must not start the negative-cache TTL.
+        }
+        assertEquals(hash, hashes.canvasHash())
     }
 
     @Test
