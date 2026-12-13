@@ -134,7 +134,16 @@ internal object EncryptedPrefs {
             Log.w(TAG, "${unmatched.size} of ${entries.size} entries from $plainName did not read back; keeping the plain copy")
             return
         }
-        context.deleteSharedPreferences(plainName)
+        if (!context.deleteSharedPreferences(plainName)) {
+            // A failed unlink must not leave credential values in a reusable
+            // plaintext file. Clear and verify the legacy store as a fallback.
+            val cleared = context.getSharedPreferences(plainName, Context.MODE_PRIVATE)
+                .edit().clear().commit()
+            if (!cleared || context.getSharedPreferences(plainName, Context.MODE_PRIVATE).all.isNotEmpty()) {
+                Log.w(TAG, "could not remove the migrated plaintext values from $plainName")
+                return
+            }
+        }
         Log.d(TAG, "moved ${entries.size} entries from $plainName into $name")
     }
 
