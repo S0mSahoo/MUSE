@@ -1035,6 +1035,10 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 	var broadcasts []map[string]interface{}
 	var kickTarget string
 
+	// Serialize each party's WebSocket responses without holding its state
+	// mutex during network I/O. This preserves event order across members.
+	p.LockOutbound()
+	defer p.UnlockOutbound()
 	p.Lock()
 	// A leave or kick revokes the member immediately, even if its old socket
 	// has not observed the bye frame or close yet.
