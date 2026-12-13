@@ -43,6 +43,7 @@ import com.music.muse.data.sources.SourceRegistry
 import com.music.muse.data.stats.ArtistFacts
 import com.music.muse.data.stats.ListeningStats
 import com.music.muse.download.Downloads
+import com.music.muse.download.DownloadStore
 import com.music.muse.download.PlaylistSync
 import androidx.work.Configuration
 import kotlinx.coroutines.CoroutineScope
@@ -185,6 +186,11 @@ class MuseApplication : Application(), SingletonImageLoader.Factory, Configurati
         // including the orphan reclamation, which treats the record as its list
         // of live files — still sees a fully loaded one.
         val recordInit = thread(name = "startup-records") {
+            // A process kill bypasses Pending.abort(), leaving private/legacy
+            // .part files or MediaStore IS_PENDING rows behind. Reclaim those
+            // before Downloads.init schedules journal recovery, so a restarted
+            // transfer never competes with its abandoned destination.
+            DownloadStore.reclaimIncompleteTransfers(this)
             Downloads.init(this)
         }
         // The device's own listening record. Opened here rather than in
