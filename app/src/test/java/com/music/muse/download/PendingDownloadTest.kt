@@ -19,6 +19,12 @@ class PendingDownloadTest {
     )
 
     @Test
+    fun serviceShutdownPreservesTheJournalButExplicitCancellationDiscardsIt() {
+        assertFalse(DownloadCancellationPolicy.PRESERVE_FOR_RECOVERY.discardPendingRecord)
+        assertTrue(DownloadCancellationPolicy.DISCARD_PENDING_RECORD.discardPendingRecord)
+    }
+
+    @Test
     fun codecPreservesOrderAndReconstructionFieldsAcrossRestart() {
         val jobs = listOf(
             PendingDownload.from(song("a"), "album", enqueuedAt = 1L),

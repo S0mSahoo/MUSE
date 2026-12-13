@@ -145,7 +145,13 @@ class DownloadService : Service() {
 
             // Its own job, so one track can be cancelled out from under the
             // loop without taking the rest of the queue with it.
-            val job = scope.launch { Downloads.run(this@DownloadService, song) }
+            val job = scope.launch {
+                Downloads.run(
+                    this@DownloadService,
+                    song,
+                    cancellationPolicy = DownloadCancellationPolicy.PRESERVE_FOR_RECOVERY,
+                )
+            }
             Downloads.onRunning(song.videoId, job)
             job.join()
             Downloads.onIdle(song.videoId)
