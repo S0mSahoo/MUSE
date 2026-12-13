@@ -55,14 +55,14 @@ internal object EncryptedPrefs {
             val staleKeyset = isUnverifiable(failure) &&
                 appContext.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
             if (!staleKeyset) throw failure
-            Log.w(TAG, "$name's keyset cannot be opened on this device (\${describe(failure)}); recreating securely")
+            Log.w(TAG, "$name's keyset cannot be opened on this device (${describe(failure)}); recreating securely")
             appContext.deleteSharedPreferences(name)
             create(appContext, name)
         }
         plainName?.let { moveIn(appContext, it, encrypted, name) }
         encrypted
     }.onFailure {
-        Log.w(TAG, "Secure preferences $name unavailable; credentials will remain in memory only: \${describe(it)}")
+        Log.w(TAG, "Secure preferences $name unavailable; credentials will remain in memory only: ${describe(it)}")
     }.getOrNull()?.also { secureOpened[name] = it }
 
     private fun resolve(context: Context, name: String, plainName: String): SharedPreferences {
