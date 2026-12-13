@@ -107,6 +107,11 @@ struct Deck {
 
 class Renderer {
  public:
+  // PrecisionAudioSink processes decoder PCM in blocks of at most 4096 frames.
+  // LoopMix render calls share that bound; keep it explicit so prepare() can
+  // allocate every working buffer before the playback thread starts.
+  static constexpr int kMaxRenderFrames = 4096;
+
   Renderer(int sampleRate);
 
   Deck& deck(int index) { return decks_[index]; }
@@ -128,6 +133,7 @@ class Renderer {
   void renderDeck(Deck& deck, int64_t frame, int frames);
 
   int sampleRate_;
+  int preparedMaxFrames_ = 0;
   Deck decks_[2];
   std::vector<float> inLeft_, inRight_, outLeft_, outRight_;
   std::vector<float> mixLeft_, mixRight_;
