@@ -68,6 +68,62 @@ data class BluetoothTelemetry(
 }
 
 /**
+ * Owns one asynchronous Bluetooth profile-proxy request at a time.
+ *
+ * The Android profile service can call back after its owner has stopped. A
+ * generation token makes that late callback stale, so the owner can close the
+ * proxy rather than retaining a service binding after teardown.
+ */
+internal class BluetoothProfileProxyGate<T : Any> {
+    private var generation = 0L
+    private var started = false
+    private var requestPending = false
+    private var proxy: T? = null
+
+    @Synchronized
+    fun beginRequest(): Long? {
+        started = true
+        if (proxy != null || requestPending) return null
+        requestPending = true
+        generation += 1
+        return generation
+    }
+
+    @Synchronized
+    fun accept(requestGeneration: Long, candidate: T): Boolean {
+        if (!started || requestGeneration != generation || !requestPending) return false
+        proxy = candidate
+        requestPending = false
+        return true
+    }
+
+    @Synchronized
+    fun fail(requestGeneration: Long) {
+        if (started && requestGeneration == generation) requestPending = false
+    }
+
+    @Synchronized
+    fun disconnected(requestGeneration: Long): Boolean {
+        if (!started || requestGeneration != generation) return false
+        proxy = null
+        requestPending = false
+        return true
+    }
+
+    @Synchronized
+    fun current(): T? = proxy
+
+    /** Stop accepting callbacks and hand the currently owned proxy to the caller. */
+    @Synchronized
+    fun stop(): T? {
+        started = false
+        requestPending = false
+        generation += 1
+        return proxy.also { proxy = null }
+    }
+}
+
+/**
  * Authoritative, non-blocking tracker monitoring Bluetooth A2DP codec and configuration changes.
  *
  * Features:
@@ -83,7 +139,7 @@ class BluetoothAudioTracker(private val context: Context) {
     private val _telemetry = MutableStateFlow(BluetoothTelemetry())
     val telemetry: StateFlow<BluetoothTelemetry> = _telemetry.asStateFlow()
 
-    private var a2dpProfile: BluetoothA2dp? = null
+    private val profileProxy = BluetoothProfileProxyGate<BluetoothA2dp>()
     private var isReceiverRegistered: Boolean = false
 
     private fun hasBluetoothConnectPermission(): Boolean {
@@ -97,19 +153,47 @@ class BluetoothAudioTracker(private val context: Context) {
         }
     }
 
-    private val profileListener = object : BluetoothProfile.ServiceListener {
+    private fun profileListenerFor(requestGeneration: Long) = object : BluetoothProfile.ServiceListener {
         override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
-            if (profile == BluetoothProfile.A2DP) {
-                a2dpProfile = proxy as? BluetoothA2dp
+            if (profile != BluetoothProfile.A2DP) return
+            val a2dp = proxy as? BluetoothA2dp
+            if (a2dp != null && profileProxy.accept(requestGeneration, a2dp)) {
                 refreshCurrentDevice()
+            } else {
+                // stop() may have run while Android was binding the profile.
+                // A late callback must not resurrect this tracker or leak the
+                // profile proxy beyond the service that requested it.
+                closeProfileProxy(proxy)
             }
         }
 
         override fun onServiceDisconnected(profile: Int) {
-            if (profile == BluetoothProfile.A2DP) {
-                a2dpProfile = null
+            if (profile == BluetoothProfile.A2DP && profileProxy.disconnected(requestGeneration)) {
                 _telemetry.value = BluetoothTelemetry()
             }
+        }
+    }
+
+    private fun requestProfileProxy() {
+        val requestGeneration = profileProxy.beginRequest() ?: return
+        val requested = try {
+            BluetoothAdapter.getDefaultAdapter()?.getProfileProxy(
+                context,
+                profileListenerFor(requestGeneration),
+                BluetoothProfile.A2DP,
+            ) ?: false
+        } catch (e: Throwable) {
+            Log.w(TAG, "Failed to bind A2DP profile proxy", e)
+            false
+        }
+        if (!requested) profileProxy.fail(requestGeneration)
+    }
+
+    private fun closeProfileProxy(proxy: BluetoothProfile) {
+        try {
+            BluetoothAdapter.getDefaultAdapter()?.closeProfileProxy(BluetoothProfile.A2DP, proxy)
+        } catch (e: Throwable) {
+            Log.w(TAG, "Failed to close A2DP profile proxy", e)
         }
     }
 
@@ -166,16 +250,8 @@ class BluetoothAudioTracker(private val context: Context) {
             }
         }
 
-        try {
-            val adapter = BluetoothAdapter.getDefaultAdapter()
-            adapter?.getProfileProxy(context, profileListener, BluetoothProfile.A2DP)
-        } catch (e: Throwable) {
-            Log.w(TAG, "Failed to bind A2DP profile proxy", e)
-        }
-
-        if (a2dpProfile != null) {
-            refreshCurrentDevice()
-        }
+        requestProfileProxy()
+        if (profileProxy.current() != null) refreshCurrentDevice()
     }
 
     /**
@@ -189,14 +265,10 @@ class BluetoothAudioTracker(private val context: Context) {
             }
             isReceiverRegistered = false
         }
-        val proxy = a2dpProfile
-        if (proxy != null) {
-            try {
-                BluetoothAdapter.getDefaultAdapter()?.closeProfileProxy(BluetoothProfile.A2DP, proxy)
-            } catch (_: Throwable) {
-            }
-            a2dpProfile = null
-        }
+        // Invalidate an outstanding getProfileProxy callback before releasing
+        // the current proxy. Android may deliver onServiceConnected after this
+        // method returns; the generation check closes that stale proxy.
+        profileProxy.stop()?.let(::closeProfileProxy)
         _telemetry.value = BluetoothTelemetry()
     }
 
@@ -205,7 +277,7 @@ class BluetoothAudioTracker(private val context: Context) {
      * Uses BLUETOOTH_CONNECT permission when granted; falls back safely to AudioManager if not.
      */
     fun refreshCurrentDevice() {
-        val a2dp = a2dpProfile ?: return
+        val a2dp = profileProxy.current() ?: return
 
         if (!hasBluetoothConnectPermission()) {
             val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? android.media.AudioManager
