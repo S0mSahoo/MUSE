@@ -307,12 +307,21 @@ internal object QuickJsExecutor {
      * in the pool it never joined.
      */
     private suspend fun acquire(moduleId: String, pool: Pool): QuickJs {
-        pool.free.tryReceive().getOrNull()?.let { return it }
+        synchronized(pool.lifecycleLock) {
+            check(!pool.retired) { "Module $moduleId was unloaded" }
+            pool.free.tryReceive().getOrNull()?.let { return it }
+        }
 
         val mine = pool.lock.withLock {
-            if (pool.started >= ENGINES_PER_MODULE) return@withLock false
-            pool.started++
-            true
+            synchronized(pool.lifecycleLock) {
+                check(!pool.retired) { "Module $moduleId was unloaded" }
+                if (pool.started >= ENGINES_PER_MODULE) {
+                    false
+                } else {
+                    pool.started++
+                    true
+                }
+            }
         }
         if (!mine) return pool.free.receive()
 
