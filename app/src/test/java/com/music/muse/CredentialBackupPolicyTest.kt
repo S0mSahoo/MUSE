@@ -44,17 +44,19 @@ class CredentialBackupPolicyTest {
             isExpandEntityReferences = false
         }.newDocumentBuilder().parse(File("src/main/res/xml/$path"))
 
-    private fun excluded(document: org.w3c.dom.Document, section: String): Set<String> {
+    private fun excludedSharedPreferences(document: org.w3c.dom.Document, section: String): Set<String> {
         val parent = document.getElementsByTagName(section).item(0) as Element
         val nodes = parent.getElementsByTagName("exclude")
         return (0 until nodes.length).mapNotNull { index ->
-            (nodes.item(index) as? Element)?.getAttribute("path")
+            (nodes.item(index) as? Element)
+                ?.takeIf { it.getAttribute("domain") == "sharedpref" }
+                ?.getAttribute("path")
         }.toSet()
     }
 
     @Test
     fun legacyFullBackupExcludesEveryCredentialAndLocalSessionStore() {
-        val rules = excluded(document("backup_rules.xml"), "full-backup-content")
+        val rules = excludedSharedPreferences(document("backup_rules.xml"), "full-backup-content")
         (credentialStores + localSessionStores).forEach { name ->
             assertTrue("$name must be excluded from legacy full backup", name in rules)
         }
@@ -63,8 +65,8 @@ class CredentialBackupPolicyTest {
     @Test
     fun cloudBackupAndDeviceTransferBothExcludeEveryCredentialStore() {
         val rules = document("data_extraction_rules.xml")
-        val cloud = excluded(rules, "cloud-backup")
-        val transfer = excluded(rules, "device-transfer")
+        val cloud = excludedSharedPreferences(rules, "cloud-backup")
+        val transfer = excludedSharedPreferences(rules, "device-transfer")
         credentialStores.forEach { name ->
             assertTrue("$name must be excluded from cloud backup", name in cloud)
             assertTrue("$name must be excluded from device transfer", name in transfer)
