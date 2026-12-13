@@ -53,9 +53,15 @@ object BoundedContextPersistence {
 
     /** Test-only dependency injection; production uses [init]. */
     @Synchronized
-    internal fun initForTesting(testPrefs: SharedPreferences) {
+    internal fun initForTesting(
+        testPrefs: SharedPreferences,
+        testWriter: Executor = Executor { it.run() },
+    ) {
         prefs = testPrefs
-        writer = Executor { it.run() }
+        writer = testWriter
+        pending = null
+        writerScheduled = false
+        generation = 0L
     }
 
     /**
@@ -69,39 +75,68 @@ object BoundedContextPersistence {
         Thread(runnable, "bounded-context-save").apply { isDaemon = true }
     }
     private var pending: State? = null
+    private var writerScheduled = false
 
-    /** Bumped by every clear and synchronous write, so an older queued write is dropped. */
+    /** Invalidates encodes that began before a newer save or clear. */
     private var generation = 0L
 
     fun save(state: State) {
-        synchronized(this) {
-            val queued = pending != null
+        val scheduleWriter = synchronized(this) {
+            generation += 1
             pending = state
-            if (queued) return
+            if (writerScheduled) {
+                false
+            } else {
+                writerScheduled = true
+                true
+            }
         }
-        writer.execute(::flushPending)
+        if (scheduleWriter) writer.execute(::flushPending)
     }
 
+    /**
+     * One scheduled worker drains the latest pending snapshot. If a newer save
+     * arrives while encoding is in progress, the old encode is discarded and
+     * the same worker immediately picks up the newer state.
+     */
     private fun flushPending() {
-        val (state, startedAt) = synchronized(this) {
-            val next = pending ?: return
-            pending = null
-            next to generation
-        }
-        val encoded = encode(state) ?: return
-        synchronized(this) {
-            if (startedAt != generation) return
-            write(state, encoded).apply()
+        while (true) {
+            val task = synchronized(this) {
+                val next = pending
+                if (next == null) {
+                    writerScheduled = false
+                    return
+                }
+                pending = null
+                next to generation
+            }
+            val encoded = encode(task.first)
+            synchronized(this) {
+                if (task.second == generation && encoded != null) {
+                    write(task.first, encoded).apply()
+                }
+                if (pending == null) {
+                    writerScheduled = false
+                    return
+                }
+            }
         }
     }
 
-    fun saveImmediately(state: State) {
-        synchronized(this) {
+    fun saveImmediately(state: State) = saveImmediately(state, ::encode)
+
+    /** Encoder seam keeps the generation race deterministic in JVM tests. */
+    internal fun saveImmediately(state: State, encodeState: (State) -> String?) {
+        val writeGeneration = synchronized(this) {
             generation += 1
             pending = null
+            generation
         }
-        val encoded = encode(state) ?: return
-        synchronized(this) { write(state, encoded).commit() }
+        val encoded = encodeState(state) ?: return
+        synchronized(this) {
+            if (writeGeneration != generation) return
+            write(state, encoded).commit()
+        }
     }
 
     private fun write(state: State, encoded: String): SharedPreferences.Editor =
