@@ -1,6 +1,8 @@
 package com.music.muse.playback.loopmix
 
 import androidx.media3.common.C
+import androidx.media3.common.util.UnstableApi
+import com.music.muse.playback.smart.VersionAudioAligner
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -140,32 +142,30 @@ class LoopMixPort {
      * best matches the song it takes over from, and the correlation there.
      * Null before the capture, or for silence.
      */
+    @OptIn(UnstableApi::class)
     fun spliceLag(maxLag: Int = 960): Pair<Int, Double>? {
-        if (!spliceCaptured) return null
-        var best = 0
-        var bestScore = Double.NEGATIVE_INFINITY
-        var bestNorm = 0.0
-        for (lag in -maxLag..maxLag) {
-            var dot = 0.0
-            var song = 0.0
-            var deck = 0.0
-            val from = maxOf(0, -lag)
-            val to = minOf(SPLICE_CAPTURE, SPLICE_CAPTURE - lag)
-            for (i in from until to) {
-                val a = spliceSong[i].toDouble()
-                val b = spliceDeck[i + lag].toDouble()
-                dot += a * b
-                song += a * a
-                deck += b * b
-            }
-            val norm = kotlin.math.sqrt(song * deck)
-            if (norm > 0 && dot / norm > bestScore) {
-                bestScore = dot / norm
-                best = lag
-                bestNorm = norm
-            }
+        if (!spliceCaptured || maxLag < 0) return null
+
+        // The same FFT-backed correlation engine already used by version alignment
+        // computes every lag in O(n log n), avoiding ~15.7M sample operations for
+        // the default 8192-frame capture and ±960-frame search.
+        //
+        // The samples are individual PCM frames, so a 1ms hop makes maxLagFrames
+        // equal to maxLag when expressed as maxLag / 1000 seconds. Its centered
+        // normalized correlation is also less sensitive to DC offset than the
+        // previous raw dot-product normalization. This is diagnostic only; the
+        // measured lag is still reported, never applied to playback.
+        val correlation = VersionAudioAligner.crossCorrelate(
+            sourceEnv = spliceSong,
+            targetEnv = spliceDeck,
+            hopMs = 1.0,
+            maxLagSec = maxLag / 1000.0,
+        )
+        return if (correlation.confidence <= -1.0) {
+            null
+        } else {
+            correlation.lagFrames to correlation.confidence
         }
-        return if (bestNorm > 0) best to bestScore else null
     }
 
     companion object {
