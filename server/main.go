@@ -106,10 +106,12 @@ func main() {
 		serverErrors <- server.ListenAndServe()
 	}()
 
+	serverStopped := false
 	select {
 	case <-ctx.Done():
 		log.Printf("Shutdown signal received")
 	case err := <-serverErrors:
+		serverStopped = true
 		if err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Printf("HTTP server stopped unexpectedly: %v", err)
 		}
@@ -128,8 +130,10 @@ func main() {
 	hubInst.CloseAll()
 	background.Wait()
 
-	if err := <-serverErrors; err != nil && !errors.Is(err, http.ErrServerClosed) {
-		log.Printf("HTTP server stopped: %v", err)
+	if !serverStopped {
+		if err := <-serverErrors; err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Printf("HTTP server stopped: %v", err)
+		}
 	}
 }
 
