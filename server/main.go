@@ -1004,15 +1004,22 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 
 	// Read loop
 	defer func() {
-		hubInst.Detach(p.Code, member.MemberId, sc)
-		_ = sc.Close()
-
+		// Keep detach and the connected-state transition under the party lock,
+		// matching the lock order used when a replacement socket is attached.
+		// Otherwise an old socket can mark its newly connected replacement offline.
 		p.Lock()
-		p.MarkConnected(member, false)
-		mFrame := membersFrame(p)
+		detached := hubInst.Detach(p.Code, member.MemberId, sc)
+		var mFrame map[string]interface{}
+		if detached {
+			p.MarkConnected(member, false)
+			mFrame = membersFrame(p)
+		}
 		p.Unlock()
 
-		hubInst.Broadcast(p.Code, mFrame, "")
+		_ = sc.Close()
+		if detached {
+			hubInst.Broadcast(p.Code, mFrame, "")
+		}
 	}()
 
 	for {

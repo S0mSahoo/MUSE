@@ -70,20 +70,21 @@ func (h *Hub) AttachDeferredClose(code, memberId string, conn *websocket.Conn) (
 	return sc, prev
 }
 
-func (h *Hub) Detach(code, memberId string, sc *SafeConn) {
+// Detach removes sc only when it is still the member's current socket.
+// A replaced connection must not detach or mark offline its replacement.
+func (h *Hub) Detach(code, memberId string, sc *SafeConn) bool {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 
 	room, ok := h.sockets[code]
-	if !ok {
-		return
+	if !ok || room[memberId] != sc {
+		return false
 	}
-	if room[memberId] == sc {
-		delete(room, memberId)
-	}
+	delete(room, memberId)
 	if len(room) == 0 {
 		delete(h.sockets, code)
 	}
+	return true
 }
 
 func (h *Hub) DropParty(code string) {
