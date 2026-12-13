@@ -15,7 +15,6 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -85,9 +84,7 @@ object DirectSourceGate {
         AppSettings.directSourceStream.value && !ListenTogether.state.value.inParty &&
             SourceResolver.directAddons().isNotEmpty()
 
-    private data class Open(val playing: Set<String>, val next: String?)
-
-    private val open = MutableStateFlow(Open(emptySet(), null))
+    private val window = DirectSourceWindow()
 
     /**
      * What is audible right now: the session's track and, mid-crossfade, the
@@ -97,21 +94,13 @@ object DirectSourceGate {
      * @return whether anything changed.
      */
     fun onPlaying(mediaIds: Set<String>): Boolean {
-        val now = open.value
-        if (now.playing == mediaIds) return false
-        open.value = Open(mediaIds, now.next?.takeIf { it in mediaIds })
-        return true
+        return window.onPlaying(mediaIds)
     }
 
     /** Opens the window on [mediaId]. Returns false when it was already open. */
     fun openNext(mediaId: String): Boolean {
-        val now = open.value
-        if (now.next == mediaId || mediaId in now.playing) return false
-        open.value = now.copy(next = mediaId)
-        return true
+        return window.openNext(mediaId)
     }
-
-    private fun Open.admits(mediaId: String) = mediaId in playing || mediaId == next
 
     /**
      * Blocks a resolve for [mediaId] until it is playing or next inside the
@@ -123,13 +112,29 @@ object DirectSourceGate {
      * leaves a loader parked here.
      */
     suspend fun awaitOpen(mediaId: String) {
-        if (bypass.get() == true || !isActive() || open.value.admits(mediaId)) return
+        if (bypass.get() == true || !isActive() || window.state.value.admits(mediaId)) return
         TrackLog.d(TAG, "holding $mediaId until it is within ${WINDOW_MS / 1000}s of playing", about = mediaId)
-        combine(open, AppSettings.directSourceStream, ListenTogether.state) { state, on, party ->
+        combine(window.state, AppSettings.directSourceStream, ListenTogether.state) { state, on, party ->
             !on || party.inParty || state.admits(mediaId)
         }
             .first { it }
         TrackLog.d(TAG, "released $mediaId", about = mediaId)
+    }
+
+    /**
+     * Clears grants owned by a service instance. The gate is process-wide so
+     * its state otherwise survives service destruction; a later service must
+     * not inherit the old player's current/next admission window.
+     */
+    fun closeNext() {
+        window.closeNext()
+    }
+
+    fun reset() {
+        window.reset()
+        readyCheck = null
+        lookups.values.forEach { it.work.cancel() }
+        lookups.clear()
     }
 
     /** How much of the next track has to be on disk before it counts as ready to blend into. */
