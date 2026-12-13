@@ -16,7 +16,7 @@ internal class DirectSourceWindow {
     fun onPlaying(mediaIds: Set<String>): Boolean {
         val previous = mutableState.value
         if (previous.playing == mediaIds) return false
-        mutableState.value = State(mediaIds, previous.next?.takeIf { it in mediaIds })
+        mutableState.value = State(mediaIds, null)
         return true
     }
 
