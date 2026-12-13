@@ -1,6 +1,7 @@
 package com.music.muse.data.sources.addon
 
 import com.music.muse.data.Http
+import com.music.muse.download.awaitResponse
 import com.music.muse.data.TrackLog
 import com.music.muse.data.settings.AppSettings
 import com.music.muse.data.sources.DeviceCodecs
@@ -15,6 +16,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.util.concurrent.TimeUnit
@@ -387,7 +389,9 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                 .build()
 
             var redirect: String? = null
-            val wait = client.newCall(request).execute().use { response ->
+            val requestStartedAt = System.nanoTime()
+            val wait = try {
+                client.newCall(request).awaitResponse().use { response ->
                 if (response.code in 300..399) {
                     // Followed by hand because OkHttp strips only Authorization;
                     // the addon's token and proof are custom headers and would
@@ -408,6 +412,10 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                         else -> retryAfterMs(response.header("Retry-After"), attempt)
                     }
                 }
+                }
+            } finally {
+                val elapsedMs = (System.nanoTime() - requestStartedAt) / 1_000_000
+                TrackLog.d(TAG, "addon HTTP " + redact(currentUrl) + " completed in " + elapsedMs + "ms")
             }
             redirect?.let { next ->
                 redirects++
@@ -592,6 +600,14 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
          */
         internal val client: OkHttpClient by lazy {
             Http.transportClient.newBuilder()
+                // A slow or numerous addon fan-out must not occupy the
+                // playback/Innertube dispatcher's global request slots.
+                // Keep the shared connection pool and DNS, but cap addon work
+                // independently from audio streaming and offline transfers.
+                .dispatcher(Dispatcher().apply {
+                    maxRequests = 16
+                    maxRequestsPerHost = 4
+                })
                 .followRedirects(false)
                 .followSslRedirects(false)
                 .readTimeout(60, TimeUnit.SECONDS)
