@@ -4971,6 +4971,7 @@ class PlaybackService : MediaLibraryService() {
             StreamChoice.forget(it)
         }
         NerdStats.clearDeclared(mediaId)
+        recoveryState.clearAttempts(mediaId)
         TrackLog.w(
             "Muse",
             "$mediaId $why; falling back to YouTube audio",
