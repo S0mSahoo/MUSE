@@ -16,7 +16,7 @@ class CanvasSourceCancellationTest {
 
         try {
             runBlocking {
-                canvasSourceOrNull<String> { throw cancellation }
+                canvasSourceOrNull<String>(source = { throw cancellation })
             }
             throw AssertionError("cancellation should propagate")
         } catch (actual: CancellationException) {
@@ -40,7 +40,7 @@ class CanvasSourceCancellationTest {
 
     @Test
     fun successfulProviderResultPassesThrough() = runBlocking {
-        val result = canvasSourceOrNull { "canvas" }
+        val result = canvasSourceOrNull(source = { "canvas" })
         assertTrue(result == "canvas")
     }
 }
