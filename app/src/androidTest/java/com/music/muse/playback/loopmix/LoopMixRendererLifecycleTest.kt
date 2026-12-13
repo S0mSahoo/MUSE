@@ -79,6 +79,26 @@ class LoopMixRendererLifecycleTest {
         assertTrue("retired renderer must not leave stale samples in the sink buffer", output.all { it == 0f })
     }
 
+    @Test
+    fun oversizedRenderBlockProducesSilence() {
+        assumeTrue("native LoopMix library is unavailable", LoopMixRenderer.available)
+
+        val sampleRate = 48_000
+        val samples = FloatArray(sampleRate * 2) { index -> sin(index * 0.03125).toFloat() }
+        val renderer = LoopMixRenderer(sampleRate)
+        try {
+            renderer.setDeck(LoopMixRenderer.OUT, deck(samples, releaseAt = 1e18))
+            renderer.prepare()
+
+            val oversized = FloatArray((4_096 + 1) * 2) { 1f }
+            renderer.render(0L, oversized, 0, 4_096 + 1)
+
+            assertTrue("unsupported oversized blocks must not replay old PCM", oversized.all { it == 0f })
+        } finally {
+            renderer.close()
+        }
+    }
+
     private fun deck(samples: FloatArray, releaseAt: Double) = LoopMixRenderer.DeckSetup(
         left = samples,
         right = samples,
