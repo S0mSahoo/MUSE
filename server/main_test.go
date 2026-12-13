@@ -16,7 +16,6 @@ import (
 
 	"github.com/S0mSahoo/MUSE/server/clock"
 	"github.com/S0mSahoo/MUSE/server/config"
-	"github.com/S0mSahoo/MUSE/server/hub"
 	"github.com/S0mSahoo/MUSE/server/party"
 	"github.com/S0mSahoo/MUSE/server/presence"
 	"github.com/S0mSahoo/MUSE/server/protocol"
@@ -776,13 +775,6 @@ func TestWebSocketReconnectKeepsReplacementConnected(t *testing.T) {
 }
 
 func TestReplacedWebSocketCannotApplyQueuedPlaybackControl(t *testing.T) {
-	originalHub := hubInst
-	hubInst = hub.NewHub()
-	defer func() {
-		hubInst.CloseAll()
-		hubInst = originalHub
-	}()
-
 	upgrader := websocket.Upgrader{CheckOrigin: func(*http.Request) bool { return true }}
 	serverConns := make(chan *websocket.Conn, 2)
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -808,7 +800,9 @@ func TestReplacedWebSocketCannotApplyQueuedPlaybackControl(t *testing.T) {
 	newServerConn, newClient := dialPair()
 	defer newClient.Close()
 
-	p := party.NewParty("STALE1")
+	// Use a unique hub key so this test can safely share the process-wide
+	// hub with any WebSocket handlers still finishing cleanup from other tests.
+	p := party.NewParty(fmt.Sprintf("STALE-%d", time.Now().UnixNano()))
 	member, err := p.Join("stale-user", "stale-device", "Stale", nil, "")
 	if err != nil {
 		t.Fatalf("join party: %v", err)
@@ -839,4 +833,8 @@ func TestReplacedWebSocketCannotApplyQueuedPlaybackControl(t *testing.T) {
 	if !hubInst.IsCurrent(p.Code, member.MemberId, newSafe) {
 		t.Fatal("replacement socket stopped being current")
 	}
+	if !hubInst.Detach(p.Code, member.MemberId, newSafe) {
+		t.Fatal("could not detach test replacement socket")
+	}
+	_ = newSafe.Close()
 }
