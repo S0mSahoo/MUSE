@@ -1,6 +1,8 @@
 package com.music.muse.data.webdav
 
 import com.music.muse.data.Http
+import com.music.muse.download.useResponse
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType
@@ -56,12 +58,12 @@ object WebDavClient {
                 require(WebDavConfig.isConfigured(target)) { "Enter a http(s) server URL" }
                 WebDavConfig.cleartextRefusal(target, cleartextAllowed = com.music.muse.data.sources.cleartextPermitted(target))?.let { error(it) }
                 val request = propfindRequest(target, depth = "0", username, password)
-                Http.client.newCall(request).execute().use { response ->
+                Http.client.newCall(request).useResponse { response ->
                     if (response.code !in 200..299 && response.code != 207) {
                         throw WebDavException("Server answered ${response.code}")
                     }
                 }
-            }
+            }.onFailure { if (it is CancellationException) throw it }
         }
 
     /**
@@ -105,7 +107,7 @@ object WebDavClient {
                 }
             }
             Listing(foundAudio.values.toList(), foundImages.values.toList())
-        }
+        }.onFailure { if (it is CancellationException) throw it }
     }
 
     suspend fun listAudioFiles(
@@ -144,14 +146,14 @@ object WebDavClient {
             runCatching {
                 val builder = Request.Builder().url(fileUrl).head()
                 WebDavConfig.basicAuthHeader(username, password)?.let { builder.header("Authorization", it) }
-                Http.client.newCall(builder.build()).execute().use { response ->
+                Http.client.newCall(builder.build()).useResponse { response ->
                     when (response.code) {
                         200 -> true
                         404 -> false
                         else -> throw WebDavException("Exists check failed with ${response.code}")
                     }
                 }
-            }
+            }.onFailure { if (it is CancellationException) throw it }
         }
 
     sealed interface PutResult {
@@ -188,13 +190,13 @@ object WebDavClient {
             val builder = Request.Builder().url(fileUrl).put(body)
             if (!overwrite) builder.header("If-None-Match", "*")
             WebDavConfig.basicAuthHeader(username, password)?.let { builder.header("Authorization", it) }
-            Http.client.newCall(builder.build()).execute().use { response ->
+            Http.client.newCall(builder.build()).useResponse { response ->
                 when (response.code) {
                     in 200..299 -> PutResult.Uploaded
                     412 -> PutResult.AlreadyExists
                     else -> throw WebDavException("Upload failed with ${response.code}")
                 }
-            }
+            }.onFailure { if (it is CancellationException) throw it }
         }
     }
 
@@ -208,18 +210,18 @@ object WebDavClient {
             runCatching {
                 val builder = Request.Builder().url(dirUrl).method("MKCOL", null)
                 WebDavConfig.basicAuthHeader(username, password)?.let { builder.header("Authorization", it) }
-                Http.client.newCall(builder.build()).execute().use { response ->
+                Http.client.newCall(builder.build()).useResponse { response ->
                     if (response.code !in 200..299 && response.code != 405) {
                         throw WebDavException("Could not create folder (${response.code})")
                     }
                 }
-            }
+            }.onFailure { if (it is CancellationException) throw it }
         }
 
-    private fun propfind(dirUrl: String, username: String, password: String): Result<List<Entry>> {
+    private suspend fun propfind(dirUrl: String, username: String, password: String): Result<List<Entry>> {
         return runCatching {
             val request = propfindRequest(dirUrl, depth = "1", username, password)
-            Http.client.newCall(request).execute().use { response ->
+            Http.client.newCall(request).useResponse { response ->
                 if (response.code != 207 && response.code !in 200..299) {
                     throw WebDavException("Listing failed with ${response.code}")
                 }
@@ -227,7 +229,7 @@ object WebDavClient {
                 if (body.isBlank()) return@runCatching emptyList()
                 parseMultistatus(body, dirUrl)
             }
-        }
+        }.onFailure { if (it is CancellationException) throw it }
     }
 
     /**
