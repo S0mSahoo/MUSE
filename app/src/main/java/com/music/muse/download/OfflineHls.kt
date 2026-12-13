@@ -19,6 +19,33 @@ import java.security.MessageDigest
  * put in a fresh MP4 (notably FLAC and Dolby variants).
  */
 internal object OfflineHls {
+    /**
+     * This writer stores one complete media playlist, not a master playlist or
+     * a general HLS session. Reject unsupported shapes before treating playlist
+     * URIs as media segments. Inspect every key declaration independently:
+     * checking for METHOD=NONE anywhere in the document could let a different
+     * AES-encrypted key declaration slip through.
+     */
+    internal fun validateMediaPlaylist(playlist: String) {
+        if (!playlist.startsWith("#EXTM3U")) error("Invalid HLS playlist")
+        val lines = playlist.lineSequence().map(String::trim).toList()
+        if (lines.any {
+                it.startsWith("#EXT-X-STREAM-INF:", ignoreCase = true) ||
+                    it.startsWith("#EXT-X-I-FRAME-STREAM-INF:", ignoreCase = true) ||
+                    it.startsWith("#EXT-X-MEDIA:", ignoreCase = true)
+            }
+        ) {
+            error("HLS master playlists cannot be saved as media playlists")
+        }
+        val keyDeclarations = lines.filter {
+            it.startsWith("#EXT-X-KEY:", ignoreCase = true) ||
+                it.startsWith("#EXT-X-SESSION-KEY:", ignoreCase = true)
+        }
+        if (keyDeclarations.any { !Regex("""\bMETHOD\s*=\s*NONE\b""", RegexOption.IGNORE_CASE).containsMatchIn(it) }) {
+            error("Encrypted HLS cannot be saved")
+        }
+    }
+
     suspend fun save(
         context: Context,
         id: String,
@@ -39,10 +66,7 @@ internal object OfflineHls {
                 if (!response.isSuccessful) error("HLS playlist failed (HTTP ${response.code})")
                 response.body?.string() ?: error("Empty HLS playlist")
             }
-            if (!playlist.startsWith("#EXTM3U")) error("Invalid HLS playlist")
-            if (playlist.contains("#EXT-X-KEY:") && !playlist.contains("METHOD=NONE")) {
-                error("Encrypted HLS cannot be saved")
-            }
+            validateMediaPlaylist(playlist)
             val base = url.toHttpUrlOrNull() ?: error("Invalid HLS URL")
             val references = playlist.lineSequence().map(String::trim).filter {
                 it.isNotEmpty() && !it.startsWith('#')
