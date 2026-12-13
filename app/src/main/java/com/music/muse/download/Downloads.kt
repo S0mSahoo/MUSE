@@ -1139,7 +1139,7 @@ object Downloads {
      * interrupted as before.
      */
     internal fun onStopped(context: Context) {
-        val (recoverable, abandoned) = synchronized(lock) {
+        val (completed, recoverable, abandoned) = synchronized(lock) {
             val ids = LinkedHashSet(pending.keys)
             ids += running.keys
             pending.clear()
@@ -1161,7 +1161,14 @@ object Downloads {
             // the restarted drain picks up where this one stopped rather than
             // in whatever order the old workers happened to be holding.
             stopped.recoverable.forEach { job -> pending[job.videoId] = job.toSong() }
-            stopped.recoverable to stopped.abandoned
+            Triple(stopped.completed, stopped.recoverable, stopped.abandoned)
+        }
+        // The worker may have been destroyed after the saved record appeared
+        // but before it published Done and removed its active row. Complete
+        // that last part here too; both updates are idempotent.
+        completed.forEach { id ->
+            _active.update { it - id }
+            DownloadSession.done(id)
         }
         if (recoverable.isNotEmpty()) {
             recoverable.forEach { job ->
