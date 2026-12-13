@@ -3663,11 +3663,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun removeAccount(accountId: String) {
-        val fallback = authStore.removeAccount(accountId)
+        val removingActiveAccount = authStore.activeSession?.accountId == accountId
+        val activeAfterRemoval = authStore.removeAccount(accountId)
         forgetListenerCache(accountId)
         _googleAccounts.value = authStore.sessions
-        if (fallback == null) { signOut(); return }
-        selectProfile(fallback.accountId, fallback.activeProfileId ?: fallback.profiles.firstOrNull()?.profileId ?: return)
+
+        // Removing an inactive login is registry maintenance, not an account
+        // switch. Preserve the active profile and all of its live UI/session state.
+        if (!removingActiveAccount) return
+        if (activeAfterRemoval == null) {
+            signOut()
+            return
+        }
+        val profileId = activeAfterRemoval.activeProfileId
+            ?: activeAfterRemoval.profiles.firstOrNull()?.profileId
+            ?: return
+        selectProfile(activeAfterRemoval.accountId, profileId)
+        // selectProfile snapshots the outgoing session before activating the
+        // replacement. The account being removed must not be re-cached there.
+        forgetListenerCache(accountId)
     }
 
     /**

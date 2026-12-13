@@ -133,13 +133,21 @@ class AuthStore(context: Context) {
     }
 
     fun removeAccount(accountId: String): GoogleAccountSession? {
-        val remaining = sessions.filterNot { it.accountId == accountId }
-        replaceSessions(remaining)
-        val fallback = remaining.firstOrNull()
-        select(fallback?.accountId.orEmpty(), fallback?.activeProfileId)
-        prefs.edit().putString(KEY_COOKIE, fallback?.cookie).apply()
-        BrowserSession.clearGoogleCookies()
-        return fallback
+        val currentSessions = sessions
+        val previousActiveId = activeAccountId
+        val selection = accountRemovalSelection(currentSessions, previousActiveId, accountId)
+        replaceSessions(selection.remainingAccounts)
+
+        val active = selection.activeSession
+        // An inactive account is isolated from the live browser and request
+        // session. Do not rewrite active identity state or clear WebView cookies
+        // unless that active account was the one removed.
+        if (selection.activeAccountRemoved || previousActiveId != active?.accountId) {
+            select(active?.accountId.orEmpty(), active?.activeProfileId)
+            prefs.edit().putString(KEY_COOKIE, active?.cookie).apply()
+        }
+        if (selection.activeAccountRemoved) BrowserSession.clearGoogleCookies()
+        return active
     }
 
     val isSignedIn: Boolean
