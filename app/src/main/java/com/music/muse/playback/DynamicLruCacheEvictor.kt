@@ -108,7 +108,15 @@ class DynamicLruCacheEvictor(
      * the next write to notice — otherwise a lowered limit only takes effect
      * whenever the listener next happens to play something.
      */
-    fun applyNow(cache: Cache) = evictCache(cache, 0)
+    fun applyNow(cache: Cache) {
+        // SimpleCache invokes all CacheEvictor callbacks while holding its
+        // own monitor. Use that same monitor here: taking a separate evictor
+        // lock would invert the callback lock order (cache -> evictor) and
+        // could deadlock against cache.removeSpan().
+        synchronized(cache) {
+            evictCache(cache, 0)
+        }
+    }
 
     private fun evictCache(cache: Cache, requiredSpace: Long) {
         while (currentSize + requiredSpace > maxBytes) {
