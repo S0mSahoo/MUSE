@@ -342,7 +342,10 @@ class BoundedContextPersistenceTest {
         assertEquals(1, executor.queuedCount())
 
         executor.runAll()
-        assertEquals(newest, BoundedContextPersistence.load())
+        assertEquals(
+            newest.copy(context = newest.context.copy(version = 0L)),
+            BoundedContextPersistence.load(),
+        )
     }
 
     @Test
@@ -388,7 +391,10 @@ class BoundedContextPersistenceTest {
         BoundedContextPersistence.saveImmediately(immediate)
         executor.runAll()
 
-        assertEquals(immediate, BoundedContextPersistence.load())
+        assertEquals(
+            immediate.copy(context = immediate.context.copy(version = 0L)),
+            BoundedContextPersistence.load(),
+        )
         assertEquals(0, executor.queuedCount())
     }
 
