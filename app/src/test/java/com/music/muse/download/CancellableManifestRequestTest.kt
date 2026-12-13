@@ -23,6 +23,19 @@ import java.io.ByteArrayOutputStream
 class CancellableManifestRequestTest {
 
     @Test
+    fun callRegisteredAfterScopeCancellationIsCancelledImmediately() {
+        val scope = OkHttpCallScope()
+        scope.cancel()
+        val call = OkHttpClient().newCall(
+            Request.Builder().url("http://localhost/late-call").build(),
+        )
+
+        scope.register(call)
+
+        assertTrue("a call registered after cancellation must not start", call.isCanceled())
+    }
+
+    @Test
     fun blockingExtractorCallScopeCancelsOnlyRegisteredCalls() = runBlocking {
         MockWebServer().use { server ->
             server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
