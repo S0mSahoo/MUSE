@@ -617,7 +617,7 @@ internal object QuickJsExecutor {
         }
     }.getOrDefault(emptyMap())
 
-    private const val MODULE_FETCH_TIMEOUT_SECONDS = 45L
+    private const val MODULE_FETCH_TIMEOUT_SECONDS = ModuleSandboxPolicy.NETWORK_CALL_TIMEOUT_SECONDS
 
     private const val MODULE_USER_AGENT =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
