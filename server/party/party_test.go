@@ -550,6 +550,10 @@ func TestPlaybackPositionsClampToTrackDuration(t *testing.T) {
 	if ps.PositionMs != 1000 {
 		t.Fatalf("Pause position = %d, want track duration 1000", ps.PositionMs)
 	}
+	ps.SetTrack(nil, ps.Track, 4000, false, nil, nil)
+	if ps.PositionMs != 1000 {
+		t.Fatalf("SetTrack position = %d, want track duration 1000", ps.PositionMs)
+	}
 	if got := ps.PositionAt(ps.AnchorMs); got != 1000 {
 		t.Fatalf("paused PositionAt = %d, want track duration 1000", got)
 	}
