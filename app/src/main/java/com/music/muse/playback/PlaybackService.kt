@@ -7995,44 +7995,47 @@ class PlaybackService : MediaLibraryService() {
             configuredFloatOutput = enableFloat
             activeFilter = transitionFilterA
             spareFilter = transitionFilterB
-            newActive = buildPlayer(
+            val active = buildPlayer(
                 spatialAudioProcessorA,
                 equalizerProcessorA,
                 transitionFilterA,
                 loudnessA,
                 ownsSession = true,
             )
-            newSpare = buildPlayer(
+            newActive = active
+            val standby = buildPlayer(
                 spatialAudioProcessorB,
                 equalizerProcessorB,
                 transitionFilterB,
                 loudnessB,
                 ownsSession = false,
             )
-            player = newActive
-            spare = newSpare
-            newSpare.audioSessionId = newActive.audioSessionId
-            AppSettings.audioSessionId.value = newActive.audioSessionId
-            applySettings(newActive)
-            applySettings(newSpare)
-            newActive.repeatMode = repeatMode
+            newSpare = standby
+            player = active
+            spare = standby
+            standby.audioSessionId = active.audioSessionId
+            AppSettings.audioSessionId.value = active.audioSessionId
+            applySettings(active)
+            applySettings(standby)
+            active.repeatMode = repeatMode
             applyEqualizer()
             applySpatialAudioEnabled()
             if (items.isNotEmpty()) {
-                newActive.setMediaItems(items, index.coerceIn(items.indices), position)
+                active.setMediaItems(items, index.coerceIn(items.indices), position)
                 // Listener attachment follows setMediaItems, so initialise the
                 // current track's loudness explicitly on this replacement deck.
                 setupLoudness(items.getOrNull(index.coerceIn(items.indices))?.mediaId)
             }
-            newActive.addListener(playbackListener)
-            newActive.addAnalyticsListener(formatListener)
+            active.addListener(playbackListener)
+            active.addAnalyticsListener(formatListener)
 
-            newCrossfade = createCrossfadeController()
-            crossfade = newCrossfade
-            newCrossfade.start()
-            switchSessionPlayer(newActive, newCrossfade)
+            val controller = createCrossfadeController()
+            newCrossfade = controller
+            crossfade = controller
+            controller.start()
+            switchSessionPlayer(active, controller)
             applyOutputRoute()
-            if (items.isNotEmpty()) newActive.prepare()
+            if (items.isNotEmpty()) active.prepare()
         } catch (failure: Exception) {
             // Keep the existing engine usable if a new renderer/sink cannot be
             // constructed or configured for the requested route. The old decks
