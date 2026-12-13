@@ -9,6 +9,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -94,6 +96,29 @@ class AudioCacheWorkCoordinatorTest {
         assertNotNull(writer)
         withTimeout(2_000) { resumed.await() }
         writer!!.join()
+        scope.cancel()
+    }
+
+    @Test
+    fun cancelledClearJobReleasesItsFenceEvenBeforeItGetsTheMutex() = runBlocking {
+        val coordinator = AudioCacheWorkCoordinator()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        val clearMutex = Mutex()
+        clearMutex.lock()
+
+        val snapshot = coordinator.beginClear()
+        val clearJob = scope.launch { clearMutex.withLock { } }
+        coordinator.endClearWhenComplete(clearJob)
+        clearJob.cancel()
+        clearJob.join()
+
+        val resumed = CompletableDeferred<Unit>()
+        val writer = coordinator.launch(scope) { resumed.complete(Unit) }
+        assertNotNull("a cancelled clear must not leave the cache write fence raised", writer)
+        withTimeout(2_000) { resumed.await() }
+        writer!!.join()
+
+        clearMutex.unlock()
         scope.cancel()
     }
 
