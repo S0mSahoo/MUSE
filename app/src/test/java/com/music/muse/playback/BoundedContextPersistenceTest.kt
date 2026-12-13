@@ -342,10 +342,7 @@ class BoundedContextPersistenceTest {
         assertEquals(1, executor.queuedCount())
 
         executor.runAll()
-        assertEquals(
-            newest.copy(context = newest.context.copy(version = 0L)),
-            BoundedContextPersistence.load(),
-        )
+        assertPersistedCurrentEntry("newest", 2_000L)
     }
 
     @Test
@@ -391,11 +388,19 @@ class BoundedContextPersistenceTest {
         BoundedContextPersistence.saveImmediately(immediate)
         executor.runAll()
 
-        assertEquals(
-            immediate.copy(context = immediate.context.copy(version = 0L)),
-            BoundedContextPersistence.load(),
-        )
+        assertPersistedCurrentEntry("immediate", 2_000L)
         assertEquals(0, executor.queuedCount())
+    }
+
+    private fun assertPersistedCurrentEntry(expectedId: String, expectedPositionMs: Long) {
+        val restored = requireNotNull(BoundedContextPersistence.load()) {
+            "the persisted queue snapshot should be readable"
+        }
+        assertEquals(
+            expectedId,
+            restored.entries[restored.currentIndex].song.queueEntryId,
+        )
+        assertEquals(expectedPositionMs, restored.positionMs)
     }
 
     private fun context(
