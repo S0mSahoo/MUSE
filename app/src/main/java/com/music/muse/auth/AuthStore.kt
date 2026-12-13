@@ -31,20 +31,24 @@ class AuthStore(context: Context) {
     private val prefs: SharedPreferences = securePrefs ?: InMemorySharedPreferences()
 
     /**
-     * Writes a credential atomically and verifies its readback. When Keystore
-     * is unavailable, [prefs] is process-local memory, so migration can remove
-     * the legacy plaintext copy without creating another disk-backed fallback.
+     * Writes a credential and verifies its readback. Legacy migration requests
+     * a synchronous commit before deleting its old copy; routine session
+     * updates retain apply() so startup and UI actions do not block on disk.
+     * When Keystore is unavailable, [prefs] is process-local memory.
      */
-    private fun writeCredential(key: String, value: String?): Boolean = try {
+    private fun writeCredential(
+        key: String,
+        value: String?,
+        synchronous: Boolean = false,
+    ): Boolean = try {
         val editor = prefs.edit()
         if (value.isNullOrEmpty()) editor.remove(key) else editor.putString(key, value)
-        if (!editor.commit()) {
-            false
-        } else if (value.isNullOrEmpty()) {
-            !prefs.contains(key)
+        if (synchronous) {
+            if (!editor.commit()) return false
         } else {
-            prefs.getString(key, null) == value
+            editor.apply()
         }
+        if (value.isNullOrEmpty()) !prefs.contains(key) else prefs.getString(key, null) == value
     } catch (failure: Exception) {
         Log.w("Muse", "Could not persist AuthStore credential $key (${failure.javaClass.simpleName})")
         false
@@ -189,7 +193,7 @@ class AuthStore(context: Context) {
     fun settingSecret(key: String): String? = prefs.getString(SETTING_PREFIX + key, null)
 
     fun setSettingSecret(key: String, value: String?): Boolean =
-        writeCredential(SETTING_PREFIX + key, value)
+        writeCredential(SETTING_PREFIX + key, value, synchronous = true)
 
     fun hasSettingSecret(key: String): Boolean =
         prefs.contains(SETTING_PREFIX + key)
