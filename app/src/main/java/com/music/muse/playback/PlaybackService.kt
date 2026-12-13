@@ -610,6 +610,7 @@ class PlaybackService : MediaLibraryService() {
     private var currentAudioInputFormat: Format? = null
     private val outputDeviceCallback = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(addedDevices: Array<AudioDeviceInfo>) {
+            if (!AudioRouting.shouldReconfigureForDevices(addedDevices.map { it.isSink })) return
             queueUndoRouteRevision++
             invalidateQueueUndo()
             // Plugging something in moves the music to it. Always — a choice
@@ -621,6 +622,7 @@ class PlaybackService : MediaLibraryService() {
             requestOutputReconfiguration()
         }
         override fun onAudioDevicesRemoved(removedDevices: Array<AudioDeviceInfo>) {
+            if (!AudioRouting.shouldReconfigureForDevices(removedDevices.map { it.isSink })) return
             queueUndoRouteRevision++
             invalidateQueueUndo()
             // A chosen output that has been unplugged is no longer a choice.
