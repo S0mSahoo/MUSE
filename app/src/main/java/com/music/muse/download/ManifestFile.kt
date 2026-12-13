@@ -60,7 +60,7 @@ internal object ManifestFile {
             val request = Request.Builder().url(target).apply {
                 headers.forEach { (name, value) -> header(name, value) }
             }.build()
-            return Http.client.newCall(request).awaitResponse().use { response ->
+            return Http.client.newCall(request).useResponse { response ->
                 if (!response.isSuccessful) error("Segment failed (HTTP ${response.code})")
                 response.body?.bytes() ?: error("Empty segment")
             }
