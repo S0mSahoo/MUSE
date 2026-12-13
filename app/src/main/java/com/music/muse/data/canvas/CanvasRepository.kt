@@ -334,5 +334,5 @@ internal const val CANVAS_NEGATIVE_CACHE_TTL_MS = 10L * 60 * 1000
 
 internal fun canvasCacheEntryIsFresh(ageMs: Long, hasArtwork: Boolean): Boolean {
     val ttl = if (hasArtwork) CANVAS_POSITIVE_CACHE_TTL_MS else CANVAS_NEGATIVE_CACHE_TTL_MS
-    return ageMs in 0 until ttl
+    return ageMs >= 0L && ageMs < ttl
 }
