@@ -43,12 +43,13 @@ class AuthStore(context: Context) {
     ): Boolean = try {
         val editor = prefs.edit()
         if (value.isNullOrEmpty()) editor.remove(key) else editor.putString(key, value)
-        if (synchronous) {
-            if (!editor.commit()) return false
-        } else {
+        val committed = if (synchronous) editor.commit() else {
             editor.apply()
+            true
         }
-        if (value.isNullOrEmpty()) !prefs.contains(key) else prefs.getString(key, null) == value
+        if (!committed) false
+        else if (value.isNullOrEmpty()) !prefs.contains(key)
+        else prefs.getString(key, null) == value
     } catch (failure: Exception) {
         Log.w("Muse", "Could not persist AuthStore credential $key (${failure.javaClass.simpleName})")
         false
