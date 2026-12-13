@@ -1,5 +1,6 @@
 package com.music.muse.data.canvas
 
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -94,7 +95,7 @@ class SpotifyCanvasQueryTest {
     }
 
     @Test
-    fun queryHashLookupCachesSuccessfulResultAndRefreshesOnDemand() {
+    fun queryHashLookupCachesSuccessfulResultAndRefreshesOnDemand() = runBlocking {
         var now = 1_000L
         var fetches = 0
         val html = """<script src="https://open.spotifycdn.com/cdn/build/web-player/app.js"></script>"""
