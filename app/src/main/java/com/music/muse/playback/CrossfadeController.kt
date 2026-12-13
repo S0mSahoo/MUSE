@@ -35,6 +35,7 @@ import com.music.muse.playback.smart.TransitionStyle
 import com.music.muse.playback.smart.TransitionTrackInfo
 import com.music.muse.playback.smart.echoTailSeconds
 import com.music.muse.playback.smart.planTransition
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
