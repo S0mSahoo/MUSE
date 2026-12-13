@@ -73,12 +73,12 @@ internal object EncryptedPrefs {
                 val staleKeyset = isUnverifiable(failure) &&
                     appContext.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
                 if (!staleKeyset) throw failure
-                Log.w(TAG, "$name has an unverifiable keyset (\${describe(failure)}); recreating securely")
+                Log.w(TAG, "$name has an unverifiable keyset (${describe(failure)}); recreating securely")
                 appContext.deleteSharedPreferences(name)
                 factory(appContext, name)
             }
         } catch (failure: Exception) {
-            Log.w(TAG, "Secure preferences $name unavailable; no disk fallback will be used (\${describe(failure)})")
+            Log.w(TAG, "Secure preferences $name unavailable; no disk fallback will be used (${describe(failure)})")
             return null
         }
 
@@ -88,7 +88,7 @@ internal object EncryptedPrefs {
             } catch (failure: Exception) {
                 // Keep the legacy source intact for a later verified retry. It
                 // is never returned to callers or used as an active fallback.
-                Log.w(TAG, "Could not complete legacy migration into $name (\${describe(failure)})")
+                Log.w(TAG, "Could not complete legacy migration into $name (${describe(failure)})")
             }
         }
         secureOpened[name] = encrypted
