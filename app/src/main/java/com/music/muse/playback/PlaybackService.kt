@@ -4892,7 +4892,9 @@ class PlaybackService : MediaLibraryService() {
                 // is what the report describes and what "it was stuck on my
                 // phone too" means. Moving on is the only honest answer.
                 skipReason(verdict, error, neverStarted, attempts)?.let { reason ->
-                    withContext(Dispatchers.Main) { skipPastUnplayable(mediaId, reason) }
+                    withContext(Dispatchers.Main) {
+                        if (recoveryState.isCurrent(ticket)) skipPastUnplayable(mediaId, reason)
+                    }
                 }
                 return@launch
             }
@@ -5049,6 +5051,7 @@ class PlaybackService : MediaLibraryService() {
             "$mediaId was downloaded but $uri is gone; streaming it instead",
             about = mediaId,
         )
+        recoveryState.clearAttempts(mediaId)
         // Not claimed as [retryingMediaId], unlike the seek-and-prepare retry
         // below: that flag exists to stop a retry against the *same* stream
         // refilling its own attempt budget, and this is a different source
@@ -5118,6 +5121,7 @@ class PlaybackService : MediaLibraryService() {
             "$mediaId was served a manifest through a progressive source; reopening it as $mime",
             about = mediaId,
         )
+        recoveryState.clearAttempts(mediaId)
         // Not claimed as [retryingMediaId], on the same reasoning as
         // [restreamMissingLocalFile]: that flag stops a retry against the same
         // stream refilling its own budget, and this is the first attempt this
