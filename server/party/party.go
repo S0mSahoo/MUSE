@@ -116,21 +116,32 @@ func NewPlaybackState() *PlaybackState {
 	}
 }
 
+// clampPosition keeps externally supplied playhead values within the track
+// and prevents a negative position from leaking into the playback timeline.
+func (p *PlaybackState) clampPosition(positionMs int64) int64 {
+	if positionMs < 0 {
+		return 0
+	}
+	if p.Track != nil && p.Track.DurationMs != nil && *p.Track.DurationMs > 0 &&
+		positionMs > *p.Track.DurationMs {
+		return *p.Track.DurationMs
+	}
+	return positionMs
+}
+
 func (p *PlaybackState) PositionAt(serverMs int64) int64 {
-	if !p.IsPlaying {
-		return p.PositionMs
-	}
-	elapsed := serverMs - p.AnchorMs
-	if elapsed < 0 {
-		elapsed = 0
-	}
-	pos := p.PositionMs + elapsed
-	if p.Track != nil && p.Track.DurationMs != nil && *p.Track.DurationMs > 0 {
-		if pos > *p.Track.DurationMs {
-			return *p.Track.DurationMs
+	position := p.PositionMs
+	if p.IsPlaying && serverMs > p.AnchorMs {
+		elapsed := serverMs - p.AnchorMs
+		// Saturate before addition: a valid int64 seek near MaxInt64 must not
+		// wrap negative as the playhead advances.
+		if elapsed < 0 || position > math.MaxInt64-elapsed {
+			position = math.MaxInt64
+		} else {
+			position += elapsed
 		}
 	}
-	return pos
+	return p.clampPosition(position)
 }
 
 func (p *PlaybackState) touch(memberId *string) {
@@ -151,9 +162,7 @@ func (p *PlaybackState) Play(memberId *string, positionMs *int64) {
 	if positionMs != nil {
 		startAt = *positionMs
 	}
-	if startAt < 0 {
-		startAt = 0
-	}
+	startAt = p.clampPosition(startAt)
 	p.PositionMs = startAt
 	p.IsPlaying = true
 	p.AnchorMs = now + int64(config.PlayLeadMs)
@@ -166,9 +175,7 @@ func (p *PlaybackState) Pause(memberId *string, positionMs *int64) {
 	if positionMs != nil {
 		pauseAt = *positionMs
 	}
-	if pauseAt < 0 {
-		pauseAt = 0
-	}
+	pauseAt = p.clampPosition(pauseAt)
 	p.PositionMs = pauseAt
 	p.IsPlaying = false
 	p.AnchorMs = now
@@ -176,9 +183,7 @@ func (p *PlaybackState) Pause(memberId *string, positionMs *int64) {
 }
 
 func (p *PlaybackState) Seek(memberId *string, positionMs int64) {
-	if positionMs < 0 {
-		positionMs = 0
-	}
+	positionMs = p.clampPosition(positionMs)
 	p.PositionMs = positionMs
 	lead := int64(0)
 	if p.IsPlaying {
