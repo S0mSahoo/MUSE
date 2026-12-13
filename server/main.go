@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,9 +12,12 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"os"
+	"os/signal"
 	"sort"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -48,8 +52,19 @@ var (
 )
 
 func main() {
-	go startHeartbeatTicker()
-	go startPresenceSweeper()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	var background sync.WaitGroup
+	background.Add(2)
+	go func() {
+		defer background.Done()
+		startHeartbeatTicker(ctx)
+	}()
+	go func() {
+		defer background.Done()
+		startPresenceSweeper(ctx)
+	}()
 
 	mux := http.NewServeMux()
 
@@ -86,8 +101,35 @@ func main() {
 		WriteTimeout:      20 * time.Second,
 		IdleTimeout:       60 * time.Second,
 	}
-	if err := server.ListenAndServe(); err != nil {
-		log.Fatalf("Server stopped: %v", err)
+	serverErrors := make(chan error, 1)
+	go func() {
+		serverErrors <- server.ListenAndServe()
+	}()
+
+	select {
+	case <-ctx.Done():
+		log.Printf("Shutdown signal received")
+	case err := <-serverErrors:
+		if err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Printf("HTTP server stopped unexpectedly: %v", err)
+		}
+		stop()
+	}
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := server.Shutdown(shutdownCtx); err != nil {
+		log.Printf("HTTP graceful shutdown failed: %v", err)
+		_ = server.Close()
+	}
+	// Hijacked WebSocket connections are not managed by http.Server.Shutdown.
+	// Close the hub after HTTP handlers have drained so connected clients are
+	// also released during process termination.
+	hubInst.CloseAll()
+	background.Wait()
+
+	if err := <-serverErrors; err != nil && !errors.Is(err, http.ErrServerClosed) {
+		log.Printf("HTTP server stopped: %v", err)
 	}
 }
 
@@ -1324,20 +1366,41 @@ func membersFrame(p *party.Party) map[string]interface{} {
 
 // startPresenceSweeper refreshes the live counts. A pass over 10k installs is
 // well under a millisecond, and stats reads never wait on it.
-func startPresenceSweeper() {
+func startPresenceSweeper(ctx context.Context) {
 	ticker := time.NewTicker(15 * time.Second)
 	defer ticker.Stop()
-	for range ticker.C {
-		presenceTracker.Sweep(clock.NowMs())
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			presenceTracker.Sweep(clock.NowMs())
+		}
 	}
 }
 
-func startHeartbeatTicker() {
+func startHeartbeatTicker(ctx context.Context) {
 	interval := time.Duration(config.StateHeartbeatMs) * time.Millisecond
 	if interval < 1*time.Second {
 		interval = 1 * time.Second
 	}
-	runHeartbeatPasses(interval, 0, heartbeatPass)
+	runHeartbeatLoop(ctx, interval, heartbeatPass)
+}
+
+// runHeartbeatLoop is the production, cancellable counterpart to
+// runHeartbeatPasses. It keeps passes sequential while allowing shutdown to
+// stop the ticker without waiting for another heartbeat interval.
+func runHeartbeatLoop(ctx context.Context, interval time.Duration, pass func()) {
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			pass()
+		}
+	}
 }
 
 // runHeartbeatPasses drives [pass] from a ticker. Passes are strictly
