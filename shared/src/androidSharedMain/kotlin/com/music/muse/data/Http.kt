@@ -152,6 +152,20 @@ object Http {
     val transportClient: OkHttpClient = baseClient
 
     /**
+     * Optional motion-artwork providers and their token lookups have a
+     * dedicated queue and whole-call deadline. They share DNS and the
+     * connection pool with the app transport, but cannot occupy playback's
+     * dispatcher slots or inherit WebDAV credentials.
+     */
+    val canvasClient: OkHttpClient = transportClient.newBuilder()
+        .dispatcher(Dispatcher().apply {
+            maxRequests = 8
+            maxRequestsPerHost = 4
+        })
+        .callTimeout(20, TimeUnit.SECONDS)
+        .build()
+
+    /**
      * The shared client plus the WebDAV credential for requests aimed at the
      * configured server. WebDAV listings, its media fetches and WebDAV cover
      * loads use this client; addon and module endpoints use [transportClient].
