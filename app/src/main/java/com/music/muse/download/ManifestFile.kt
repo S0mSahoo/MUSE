@@ -56,11 +56,11 @@ internal object ManifestFile {
         sink: OutputStream,
         onProgress: (Long, Long) -> Unit,
     ): Unit = withContext(Dispatchers.IO) {
-        suspend fun fetch(target: String): ByteArray {
+        fun fetch(target: String): ByteArray {
             val request = Request.Builder().url(target).apply {
                 headers.forEach { (name, value) -> header(name, value) }
             }.build()
-            return Http.client.newCall(request).awaitResponse().use { response ->
+            return Http.client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) error("Segment failed (HTTP ${response.code})")
                 response.body?.bytes() ?: error("Empty segment")
             }
