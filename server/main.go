@@ -1368,9 +1368,31 @@ func activityFrame(member *party.Member, action string, frame map[string]interfa
 }
 
 func queueFrame(p *party.Party) map[string]interface{} {
+	queue := p.Playback.QueueToWire()
+	// Queue snapshots are broadcast after the party lock is released. Copy the
+	// slice and track values so a subsequent queue mutation cannot race with
+	// JSON encoding of this frame.
+	items := p.Playback.Queue
+	snapshot := make([]*party.Track, len(items))
+	for i, track := range items {
+		if track == nil {
+			continue
+		}
+		copied := *track
+		if track.ThumbnailUrl != nil {
+			thumbnail := *track.ThumbnailUrl
+			copied.ThumbnailUrl = &thumbnail
+		}
+		if track.DurationMs != nil {
+			duration := *track.DurationMs
+			copied.DurationMs = &duration
+		}
+		snapshot[i] = &copied
+	}
+	queue["items"] = snapshot
 	return map[string]interface{}{
 		"type":     protocol.FrameQueue,
-		"queue":    p.Playback.QueueToWire(),
+		"queue":    queue,
 		"serverMs": clock.NowMs(),
 	}
 }
