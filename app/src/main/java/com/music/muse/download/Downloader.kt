@@ -7,18 +7,11 @@ import com.music.muse.data.innertube.StreamResolver
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import okhttp3.Call
-import okhttp3.Callback
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
-import okhttp3.Response
-import java.io.IOException
 import java.io.OutputStream
 import kotlin.coroutines.coroutineContext
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 
 /**
  * Pulls a resolved stream onto disk.
@@ -179,7 +172,7 @@ object Downloader {
             .apply { headers.forEach { (name, value) -> header(name, value) } }
             .build()
 
-        Http.client.newCall(request).execute().use { response ->
+        Http.client.newCall(request).awaitResponse().use { response ->
             if (response.code !in 200..299) error("Download failed (HTTP ${response.code})")
             val body = response.body ?: error("Download failed: empty response")
             val total = response.header("Content-Length")?.toLongOrNull()?.takeIf { it > 0 }
@@ -296,20 +289,6 @@ object Downloader {
         }.getOrNull()
     }
 
-    /** [Call.execute], but given up on — and the call cancelled — when the coroutine is. */
-    private suspend fun Call.awaitResponse(): Response = suspendCancellableCoroutine { continuation ->
-        continuation.invokeOnCancellation { cancel() }
-        enqueue(object : Callback {
-            override fun onFailure(call: Call, e: IOException) {
-                if (continuation.isActive) continuation.resumeWithException(e)
-            }
-
-            override fun onResponse(call: Call, response: Response) {
-                if (continuation.isActive) continuation.resume(response) else response.close()
-            }
-        })
-    }
-
     /** [probe]'s judgement, apart from the request so it can be tested on bytes alone. */
     internal fun sniff(head: ByteArray, contentType: String, statedCodec: String?, totalBytes: Long?): Probe? {
         val type = contentType.lowercase()
@@ -363,7 +342,7 @@ object Downloader {
                 }
                 .build(),
         )
-        .execute()
+        .awaitResponse()
 
     /**
      * How many bytes the whole track is.
@@ -373,7 +352,7 @@ object Downloader {
      * don't — the extraction failsafe can produce one — and reads the total out
      * of the `Content-Range` header of a one-byte response.
      */
-    private fun contentLength(url: String): Long? {
+    private suspend fun contentLength(url: String): Long? {
         url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
             ?.takeIf { it > 0 }
             ?.let { return it }
