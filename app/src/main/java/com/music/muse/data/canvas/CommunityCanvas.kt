@@ -39,6 +39,7 @@ object CommunityCanvas {
     private val manifestMutex = Mutex()
     @Volatile private var entries: List<Entry> = emptyList()
     @Volatile private var fetchedAtMs = 0L
+    @Volatile private var hasFetchedManifest = false
 
     suspend fun search(title: String, artist: String, album: String?): CanvasArtwork? {
         val index = manifest().ifEmpty { return null }
@@ -133,13 +134,14 @@ object CommunityCanvas {
 
     private suspend fun manifest(): List<Entry> = manifestMutex.withLock {
         val now = System.currentTimeMillis()
-        if (entries.isNotEmpty() && now - fetchedAtMs < TTL_MS) return@withLock entries
+        if (hasFetchedManifest && now - fetchedAtMs < TTL_MS) return@withLock entries
 
         val body = canvasGetCancellable(MANIFEST, mapOf("User-Agent" to CANVAS_UA))
         if (body == null) {
-            // Serve whatever we already have rather than losing canvas
-            // entirely for the next half hour because one fetch failed.
-            fetchedAtMs = now
+            // Serve an existing manifest rather than losing canvas because one
+            // refresh failed. If we have never fetched successfully, leave the
+            // timestamp untouched so the next lookup can retry.
+            if (hasFetchedManifest) fetchedAtMs = now
             return@withLock entries
         }
 
@@ -161,6 +163,7 @@ object CommunityCanvas {
             entries = parsed
         }
         fetchedAtMs = now
+        hasFetchedManifest = true
         entries
     }
 }
