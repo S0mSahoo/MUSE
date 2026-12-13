@@ -3,6 +3,7 @@ package com.music.muse.data.innertube
 import com.music.muse.data.MonotonicClock
 import com.music.muse.data.TrackLog
 import com.music.muse.data.Http
+import com.music.muse.data.useCancellableResponse
 import com.music.muse.data.NerdStats
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -860,7 +861,7 @@ object StreamResolver {
      * [PlayerClient.forStreamUrl] — so this tests the request that matters
      * rather than a more favourable version of it.
      */
-    private fun probe(url: String): Probe {
+    private suspend fun probe(url: String): Probe {
         val length = url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
         val start = if (length != null && length > AUTH_BOUNDARY_BYTES + PROBE_READ_BYTES) AUTH_BOUNDARY_BYTES else 0L
         // A host with no range cap of its own reports Long.MAX_VALUE, which
@@ -878,7 +879,7 @@ object StreamResolver {
         val sentHeaders = mediaHeadersFor(url)
         sentHeaders.forEach { (name, value) -> builder.header(name, value) }
         return try {
-            prober.newCall(builder.build()).execute().use { response ->
+            prober.newCall(builder.build()).useCancellableResponse { response ->
                 val contentType = response.header("Content-Type")
                 val verdict = when {
                     response.code in REFUSAL_CODES -> Probe.REFUSED
