@@ -31,7 +31,7 @@ class OkHttpCallScope {
     }
 
     fun cancel() {
-        calls.toList().forEach(Call::cancel)
+        calls.toList().forEach { it.cancel() }
     }
 }
 
