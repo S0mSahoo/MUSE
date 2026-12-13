@@ -30,17 +30,44 @@ class AuthStore(context: Context) {
     private val prefs: SharedPreferences = securePrefs ?: InMemorySharedPreferences()
 
     private val transitionJournal = AccountTransitionJournal(
-        fromKey = KEY_PENDING_TRANSITION_FROM,
-        toKey = KEY_PENDING_TRANSITION_TO,
-        startedKey = KEY_TRANSITION_STARTED_AT,
-        readString = { prefs.getString(it, null) },
-        writeString = { key, value ->
-            prefs.edit().apply {
-                if (value == null) remove(key) else putString(key, value)
-            }.apply()
+        readRecord = {
+            // Read the single-record format first. Older app versions used
+            // three separate keys; keep accepting that shape until the next
+            // successful begin/clear atomically replaces it.
+            prefs.getString(KEY_PENDING_TRANSITION, null) ?: run {
+                val legacyTarget = prefs.getString(KEY_PENDING_TRANSITION_TO, null)
+                    ?.takeIf { it.isNotBlank() }
+                legacyTarget?.let { target ->
+                    AccountTransitionJournal.encode(
+                        AccountTransition(
+                            from = prefs.getString(KEY_PENDING_TRANSITION_FROM, null),
+                            to = target,
+                            startedAt = prefs.getLong(KEY_TRANSITION_STARTED_AT, 0L),
+                        ),
+                    )
+                }
+            }
         },
-        readLong = { prefs.getLong(it, 0L) },
-        writeLong = { key, value -> prefs.edit().putLong(key, value).apply() },
+        writeRecord = { record ->
+            val editor = prefs.edit()
+            if (record == null) editor.remove(KEY_PENDING_TRANSITION)
+            else editor.putString(KEY_PENDING_TRANSITION, record)
+            // Remove the legacy tuple in the same editor transaction so it
+            // can never shadow or outlive the new atomic record.
+            editor.remove(KEY_PENDING_TRANSITION_FROM)
+                .remove(KEY_PENDING_TRANSITION_TO)
+                .remove(KEY_TRANSITION_STARTED_AT)
+            if (record == null) {
+                // A stale record is safe to replay: recovery notices that its
+                // target is already active. Clearing can therefore stay async.
+                editor.apply()
+                true
+            } else {
+                // begin() is called from Dispatchers.IO. Do not start tearing
+                // down the old account unless the complete record is durable.
+                runCatching { editor.commit() }.getOrDefault(false)
+            }
+        },
     )
 
     var cookie: String?
@@ -289,6 +316,7 @@ class AuthStore(context: Context) {
         private const val KEY_CHANNEL_DATASYNC_ID = "channel_datasync_id"
         private const val KEY_CHANNEL_NAME = "channel_name"
         private const val KEY_CHANNEL_AUTH_USER = "channel_auth_user"
+        private const val KEY_PENDING_TRANSITION = "pending_account_transition_v2"
         private const val KEY_PENDING_TRANSITION_FROM = "pending_transition_from"
         private const val KEY_PENDING_TRANSITION_TO = "pending_transition_to"
         private const val KEY_TRANSITION_STARTED_AT = "transition_started_at"
