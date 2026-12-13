@@ -2,6 +2,7 @@ package com.music.muse.data.canvas
 
 import com.music.muse.data.DebugLog as Log
 import com.music.muse.data.Http
+import com.music.muse.download.awaitResponse
 import com.music.muse.data.settings.AppSettings
 import com.google.protobuf.CodedInputStream
 import com.google.protobuf.CodedOutputStream
@@ -112,7 +113,7 @@ object SpotifyCanvas {
      * title and artist credit. Some web-player payload variants omit those
      * fields; in that case the REST search is used instead of trusting rank 1.
      */
-    private fun searchViaPathfinder(title: String, artist: String, album: String?, token: String): TrackHit? {
+    private suspend fun searchViaPathfinder(title: String, artist: String, album: String?, token: String): TrackHit? {
         if (disabled()) return null
         val clientToken = SpotifyToken.clientToken()
         if (clientToken == null) {
@@ -210,7 +211,7 @@ object SpotifyCanvas {
     private fun JsonObject.readText(key: String): String? =
         (this[key] as? JsonPrimitive)?.contentOrNull
 
-    private fun searchViaRest(title: String, artist: String, album: String?, token: String): TrackHit? {
+    private suspend fun searchViaRest(title: String, artist: String, album: String?, token: String): TrackHit? {
         if (disabled()) return null
         val query = listOfNotNull(title, artist, album).joinToString(" ")
         val url = SEARCH_URL.toHttpUrl().newBuilder()
@@ -303,7 +304,7 @@ object SpotifyCanvas {
         return null
     }
 
-    private fun firstTrackUri(albumId: String, token: String): String? {
+    private suspend fun firstTrackUri(albumId: String, token: String): String? {
         if (disabled()) return null
         val url = "$ALBUM_TRACKS_URL/$albumId/tracks".toHttpUrl().newBuilder()
             .addQueryParameter("limit", "1")
@@ -326,7 +327,7 @@ object SpotifyCanvas {
      * minting one succeeds; omitted otherwise rather than failing the call,
      * since some of these endpoints still answer without it.
      */
-    private fun authHeaders(token: String): Map<String, String> {
+    private suspend fun authHeaders(token: String): Map<String, String> {
         val headers = mutableMapOf("Authorization" to "Bearer $token", "User-Agent" to CANVAS_UA)
         if (!disabled()) SpotifyToken.clientToken()?.let { headers["Client-Token"] = it }
         return headers
@@ -353,7 +354,7 @@ object SpotifyCanvas {
      * playable MP4, including a no-canvas answer: a video Canvas can be present
      * there in a representation this parser cannot play directly.
      */
-    private fun fetchCanvasUrl(trackUri: String, token: String): String? =
+    private suspend fun fetchCanvasUrl(trackUri: String, token: String): String? =
         when (val answer = fetchCanvasViaPathfinder(trackUri, token)) {
             is SpotifyCanvasQuery.Answer.Found -> {
                 Log.d(TAG, "pathfinder canvas (${answer.type ?: "no type"}) for $trackUri")
@@ -375,7 +376,7 @@ object SpotifyCanvas {
             }
         }
 
-    private fun fetchCanvasViaPathfinder(trackUri: String, token: String, isRetry: Boolean = false): SpotifyCanvasQuery.Answer {
+    private suspend fun fetchCanvasViaPathfinder(trackUri: String, token: String, isRetry: Boolean = false): SpotifyCanvasQuery.Answer {
         if (disabled()) return SpotifyCanvasQuery.Answer.Failed("Spotify Canvas disabled")
         val hash = queryHashes.canvasHash(forceRefresh = isRetry)
         if (disabled()) return SpotifyCanvasQuery.Answer.Failed("Spotify Canvas disabled")
@@ -389,10 +390,13 @@ object SpotifyCanvas {
             .build()
         if (disabled()) return SpotifyCanvasQuery.Answer.Failed("Spotify Canvas disabled")
         val (code, body) = runCatching {
-            Http.client.newCall(request).execute().use { response ->
+            Http.canvasClient.newCall(request).awaitResponse().use { response ->
                 response.code to if (response.isSuccessful) response.body?.string() else null
             }
-        }.getOrElse { return SpotifyCanvasQuery.Answer.Failed("request threw: ${it.message}") }
+        }.getOrElse {
+            if (it is CancellationException) throw it
+            return SpotifyCanvasQuery.Answer.Failed("request threw: ${it.message}")
+        }
         if (disabled()) return SpotifyCanvasQuery.Answer.Failed("Spotify Canvas disabled")
         if (body == null) return SpotifyCanvasQuery.Answer.Failed("http $code")
 
@@ -408,7 +412,7 @@ object SpotifyCanvas {
 
     internal data class CanvasHit(val id: String?, val url: String, val trackUri: String?)
 
-    private fun fetchCanvasViaCanvaz(trackUri: String, token: String): String? {
+    private suspend fun fetchCanvasViaCanvaz(trackUri: String, token: String): String? {
         if (disabled()) return null
         val requestBody = encodeCanvasRequest(trackUri)
             .toRequestBody("application/protobuf".toMediaType())
@@ -429,7 +433,10 @@ object SpotifyCanvas {
                 }
                 if (response.isSuccessful) response.body?.bytes() else null
             }
-        }.onFailure { Log.w(TAG, "canvaz-cache request threw: ${it.message}") }.getOrNull() ?: return null
+        }.onFailure {
+            if (it is CancellationException) throw it
+            Log.w(TAG, "canvaz-cache request threw: ${it.message}")
+        }.getOrNull() ?: return null
 
         if (disabled()) return null
         // The structured parse first — it can tell this track's own clip apart
