@@ -674,11 +674,15 @@ object ListenTogether {
             // can be read back. Removing it first loses the party session if
             // Keystore is unavailable or the asynchronous write never lands.
             if (secure != null) {
-                val persisted = secure.edit().putString(KEY_TOKEN, legacy).commit() &&
-                    secure.getString(KEY_TOKEN, null) == legacy
-                if (persisted) {
-                    prefs.edit().remove(KEY_TOKEN).commit()
-                } else {
+                val persisted = migrateLegacySecret(
+                    value = legacy,
+                    writeSecureVerified = { value ->
+                        secure.edit().putString(KEY_TOKEN, value).commit() &&
+                            secure.getString(KEY_TOKEN, null) == value
+                    },
+                    removeLegacy = { prefs.edit().remove(KEY_TOKEN).commit() },
+                )
+                if (!persisted) {
                     Log.w(TAG, "could not verify migration of the party token; keeping the legacy copy")
                 }
             }
