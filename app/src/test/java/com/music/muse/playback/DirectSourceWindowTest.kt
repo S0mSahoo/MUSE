@@ -32,6 +32,19 @@ class DirectSourceWindowTest {
     }
 
     @Test
+    fun cancelledPrefetchCanReopenTheSameNextTrackOnResume() {
+        val window = DirectSourceWindow()
+        window.onPlaying(setOf("current"))
+        assertTrue(window.openNext("next"))
+
+        window.closeNext()
+
+        assertFalse(window.state.value.admits("next"))
+        assertTrue(window.openNext("next"))
+        assertTrue(window.state.value.admits("next"))
+    }
+
+    @Test
     fun serviceResetClosesStalePlaybackAndPrefetchGrants() {
         val window = DirectSourceWindow()
         window.onPlaying(setOf("old-current"))
