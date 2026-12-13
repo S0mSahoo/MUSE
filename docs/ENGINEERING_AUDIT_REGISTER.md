@@ -222,7 +222,7 @@
 - **Risk:** Provider-specific rate limits and token behavior need regression coverage; the legacy synchronous Canvas helper paths should remain bounded and not be reintroduced into new suspend code.
 - **Dependencies:** PR #88 and #89 are merged; PR #90 CI must pass.
 - **Tests:** `CanvasRepositoryCacheTest`; `SpotifyCanvasQueryTest`; `AddonTransportAuthTest`.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-015 — Apple Music, Tidal, and Community Canvas requests were still synchronous
 
@@ -236,6 +236,20 @@
 - **Risk:** Provider API changes can affect matching/fallback order; keep existing provider matching tests.
 - **Dependencies:** PR #90 Canvas transport branch; PR #91 CI.
 - **Tests:** Existing `CanvasSourceCancellationTest`, Community/Tidal provider tests, and Android unit suite.
+- **Status:** In progress
+
+### AUD-020 — WebDAV control-plane requests need their own dispatcher and whole-call deadline
+
+- **Priority:** P2
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `shared/src/androidSharedMain/kotlin/com/music/muse/data/Http.kt` and `app/src/main/java/com/music/muse/data/webdav/WebDavClient.kt`.
+- **Problem:** WebDAV cancellation was propagated, but protocol requests still used the general authenticated client/dispatcher without a whole-call deadline; a slow/trickling server could retain request capacity for too long.
+- **Evidence:** PR #93 adds a dedicated authenticated WebDAV client with an 8-request/4-per-host dispatcher, 60-second write timeout, and five-minute whole-call deadline while leaving ExoPlayer's media client unchanged.
+- **Impact:** Long WebDAV operations could compete with media requests or remain active indefinitely.
+- **Proposed solution:** Implemented in PR #93; retain shared connection pooling and the WebDAV-only authentication interceptor.
+- **Risk:** A five-minute deadline may be too short for unusually large uploads; validate against realistic WebDAV payloads and keep upload cancellation working.
+- **Dependencies:** PR #87 cancellation-aware WebDAV calls; PR #93 CI.
+- **Tests:** `AddonTransportAuthTest`; `WebDavTest`.
 - **Status:** In progress
 
 ### AUD-016 — Listen Together deployment blueprint still references BitChord paths/names
@@ -288,7 +302,7 @@
 | 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
-| 5 | Network/source integrations | In progress; AUD-014–015 and their CI remain open |
+| 5 | Network/source integrations | In progress; AUD-015 and AUD-020 plus their CI remain open |
 | 6 | UI / Compose performance | Not yet audited |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
@@ -297,4 +311,4 @@
 
 ## Update log
 
-- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#89 and their regression-test evidence, including single-flight/cache behavior. Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
+- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#90 and their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
