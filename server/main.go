@@ -1054,6 +1054,13 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 		_ = sc.Close()
 		return
 	}
+	// A replaced socket can still have a frame already read and waiting for
+	// these locks. Closing the old connection cannot revoke that in-memory
+	// frame, so only the currently registered socket may mutate party state.
+	if !hubInst.IsCurrent(p.Code, member.MemberId, sc) {
+		p.Unlock()
+		return
+	}
 	if !p.SpendFrameBudget(member) {
 		directFrames = append(directFrames, map[string]interface{}{
 			"type": protocol.FrameError, "error": "rate_limited", "message": "Too many messages at once.",
