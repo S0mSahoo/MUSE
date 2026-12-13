@@ -364,6 +364,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(4000L) {
                 YtMusicRepository.recents().getOrNull()
             } ?: emptyList()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
@@ -391,6 +393,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(4000L) {
                 YtMusicRepository.quickPicks(excludeSongIds = recentsIds).getOrNull()
             } ?: emptyList()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
@@ -482,6 +486,8 @@ class PlaybackService : MediaLibraryService() {
                     }
                     ?: YtMusicRepository.browseSongs("FEmusic_liked_videos").getOrNull()?.takeIf { it.songs.isNotEmpty() }
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             null
         }
@@ -509,6 +515,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(HOME_NETWORK_TIMEOUT_MS) {
                 YtMusicRepository.home().getOrNull()
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             null
         } ?: return null
@@ -534,7 +542,9 @@ class PlaybackService : MediaLibraryService() {
                     )
                 }
         } ?: emptyList()
-    } catch (_: Exception) {
+    } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
         emptyList()
     }
 
@@ -599,7 +609,9 @@ class PlaybackService : MediaLibraryService() {
                 if (freshCount > 0) {
                     session.notifyChildrenChanged(browser, parentId, freshCount, params)
                 }
-            } catch (_: Exception) {
+            } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                 // The existing snapshot remains usable when revalidation fails.
             }
         }
@@ -4450,9 +4462,7 @@ class PlaybackService : MediaLibraryService() {
         // unplayable track. [retryingMediaId] is the one case that must not
         // reset; everything else still does.
         val becameCurrent = mediaItem?.mediaId
-        if (becameCurrent == null || becameCurrent != retryingMediaId) {
-            recoveries.clear()
-        }
+        recoveryState.onTrackBecameCurrent(becameCurrent, retryingMediaId)
         retryingMediaId = null
 
         // Where the wait starts, for the log in onIsPlayingChanged — unless
@@ -4605,7 +4615,7 @@ class PlaybackService : MediaLibraryService() {
      * that fails the same way every time stops rather than loops. Reset when
      * the queue genuinely moves on, not when a track merely re-prepares.
      */
-    private val recoveries = mutableMapOf<String, Int>()
+    private val recoveryState = PlaybackRecoveryState()
 
     /**
      * The track [recoverFrom] is about to seek-and-prepare, so that the
@@ -4722,8 +4732,11 @@ class PlaybackService : MediaLibraryService() {
         val mediaId = item.mediaId
         val uri = item.localConfiguration?.uri
         val position = player.currentPosition.coerceAtLeast(0L)
-        val attempts = recoveries.getOrDefault(mediaId, 0) + 1
-        recoveries[mediaId] = attempts
+        val ticket = recoveryState.begin(mediaId) ?: run {
+            TrackLog.d("Muse", "ignoring duplicate playback failure while $mediaId is recovering", about = mediaId)
+            return
+        }
+        val attempts = ticket.attempt
         TrackLog.w(
             "Muse",
             "playback failed for $mediaId at ${position}ms (${error.errorCodeName}), attempt $attempts",
@@ -4749,6 +4762,7 @@ class PlaybackService : MediaLibraryService() {
         if (error.errorCode == PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND &&
             restreamMissingLocalFile(player, item, uri, position)
         ) {
+            recoveryState.finish(ticket)
             return
         }
         // A manifest read as audio is not a broken stream, and everything below
@@ -4757,7 +4771,7 @@ class PlaybackService : MediaLibraryService() {
         // an attempt spent on the same stream, it is the same stream opened
         // correctly for the first time.
         if (error.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED &&
-            replayAsManifest(player, item, uri, position)
+            replayAsManifest(player, item, uri, position, ticket)
         ) {
             return
         }
@@ -4766,7 +4780,7 @@ class PlaybackService : MediaLibraryService() {
         // again. Rebuild it as an explicit YouTube request instead. This also
         // clears a DASH/HLS MIME left on an upgraded item, which otherwise makes
         // Media3 parse YouTube's WebM bytes as a manifest forever.
-        if (fallbackFailedAlternativeToYouTube(item, uri, position, error)) return
+        if (fallbackFailedAlternativeToYouTube(item, uri, position, error, ticket)) return
         // Giving up on the *retry*, not on everything below it.
         //
         // A track that has exhausted its attempts is not finished with.
@@ -4868,10 +4882,13 @@ class PlaybackService : MediaLibraryService() {
         // connection may be back by then.
         val networkFault = isNetworkFault(error)
         scope.launch(TrackLog.about(mediaId)) {
-            // Long enough for the released source to let go of the cache keys
-            // about to be removed, short enough to read as a stutter.
-            delay(RECOVERY_DELAY_MS)
-            uri?.let { withContext(Dispatchers.IO) { AudioCache.discard(it, keepComplete = networkFault) } }
+            try {
+                // Long enough for the released source to let go of the cache keys
+                // about to be removed, short enough to read as a stutter.
+                delay(RECOVERY_DELAY_MS)
+                if (!recoveryState.isCurrent(ticket)) return@launch
+                uri?.let { withContext(Dispatchers.IO) { AudioCache.discard(it, keepComplete = networkFault) } }
+                if (!recoveryState.isCurrent(ticket)) return@launch
             // The bytes go even when nothing is going to be prepared after
             // them. A half-filled entry whose owner has just been forgotten is
             // the seam this file's [StreamChoice] note is about: the next play
@@ -4887,11 +4904,14 @@ class PlaybackService : MediaLibraryService() {
                 // is what the report describes and what "it was stuck on my
                 // phone too" means. Moving on is the only honest answer.
                 skipReason(verdict, error, neverStarted, attempts)?.let { reason ->
-                    withContext(Dispatchers.Main) { skipPastUnplayable(mediaId, reason) }
+                    withContext(Dispatchers.Main) {
+                        if (recoveryState.isCurrent(ticket)) skipPastUnplayable(mediaId, reason)
+                    }
                 }
                 return@launch
             }
             withContext(Dispatchers.Main) {
+                if (!recoveryState.isCurrent(ticket)) return@withContext
                 val player = this@PlaybackService.player ?: return@withContext
                 if (player.currentMediaItem?.mediaId != mediaId) return@withContext
                 TrackLog.d("Muse", "retrying $mediaId from ${position}ms")
@@ -4901,6 +4921,9 @@ class PlaybackService : MediaLibraryService() {
                 retryingMediaId = mediaId
                 player.seekTo(player.currentMediaItemIndex, position)
                 player.prepare()
+            }
+            } finally {
+                recoveryState.finish(ticket)
             }
         }
     }
@@ -4914,6 +4937,7 @@ class PlaybackService : MediaLibraryService() {
         uri: Uri?,
         position: Long,
         error: PlaybackException,
+        ticket: PlaybackRecoveryState.Ticket,
     ): Boolean {
         val playbackUri = uri ?: return false
         // A track the listener picked from an addon is that addon's or nothing:
@@ -4929,6 +4953,7 @@ class PlaybackService : MediaLibraryService() {
             position = position,
             keepComplete = isNetworkFault(error),
             why = "failed on a higher-quality source",
+            ticket = ticket,
         )
     }
 
@@ -4947,6 +4972,7 @@ class PlaybackService : MediaLibraryService() {
         position: Long,
         keepComplete: Boolean,
         why: String,
+        ticket: PlaybackRecoveryState.Ticket? = null,
     ): Boolean {
         val videoId = playbackUri.getQueryParameter("v")
         val fallback = item.toYouTubeFallbackMediaItem() ?: return false
@@ -4959,7 +4985,7 @@ class PlaybackService : MediaLibraryService() {
             StreamChoice.forget(it)
         }
         NerdStats.clearDeclared(mediaId)
-        recoveries.remove(mediaId)
+        recoveryState.clearAttempts(mediaId)
         TrackLog.w(
             "Muse",
             "$mediaId $why; falling back to YouTube audio",
@@ -4967,15 +4993,21 @@ class PlaybackService : MediaLibraryService() {
         )
 
         scope.launch(TrackLog.about(mediaId)) {
-            delay(RECOVERY_DELAY_MS)
-            withContext(Dispatchers.IO) { AudioCache.discard(playbackUri, keepComplete = keepComplete) }
-            withContext(Dispatchers.Main) {
-                val live = this@PlaybackService.player ?: return@withContext
-                if (live.currentMediaItem?.mediaId != mediaId) return@withContext
-                swappingMediaId = mediaId
-                live.replaceMediaItem(live.currentMediaItemIndex, fallback)
-                live.seekTo(live.currentMediaItemIndex, position)
-                live.prepare()
+            try {
+                delay(RECOVERY_DELAY_MS)
+                if (ticket != null && !recoveryState.isCurrent(ticket)) return@launch
+                withContext(Dispatchers.IO) { AudioCache.discard(playbackUri, keepComplete = keepComplete) }
+                withContext(Dispatchers.Main) {
+                    if (ticket != null && !recoveryState.isCurrent(ticket)) return@withContext
+                    val live = this@PlaybackService.player ?: return@withContext
+                    if (live.currentMediaItem?.mediaId != mediaId) return@withContext
+                    swappingMediaId = mediaId
+                    live.replaceMediaItem(live.currentMediaItemIndex, fallback)
+                    live.seekTo(live.currentMediaItemIndex, position)
+                    live.prepare()
+                }
+            } finally {
+                ticket?.let(recoveryState::finish)
             }
         }
         return true
@@ -5031,12 +5063,12 @@ class PlaybackService : MediaLibraryService() {
             "$mediaId was downloaded but $uri is gone; streaming it instead",
             about = mediaId,
         )
+        recoveryState.clearAttempts(mediaId)
         // Not claimed as [retryingMediaId], unlike the seek-and-prepare retry
         // below: that flag exists to stop a retry against the *same* stream
         // refilling its own attempt budget, and this is a different source
         // entirely. Letting the transition clear the count is the right answer
         // here — a stream that has never been tried deserves the full budget.
-        recoveries.remove(mediaId)
         player.replaceMediaItem(player.currentMediaItemIndex, restreamed)
         player.seekTo(player.currentMediaItemIndex, position)
         player.prepare()
@@ -5085,6 +5117,7 @@ class PlaybackService : MediaLibraryService() {
         item: MediaItem,
         uri: Uri?,
         position: Long,
+        ticket: PlaybackRecoveryState.Ticket,
     ): Boolean {
         val mediaId = item.mediaId
         // Already declared, and still unreadable: this is a real failure and
@@ -5100,11 +5133,11 @@ class PlaybackService : MediaLibraryService() {
             "$mediaId was served a manifest through a progressive source; reopening it as $mime",
             about = mediaId,
         )
+        recoveryState.clearAttempts(mediaId)
         // Not claimed as [retryingMediaId], on the same reasoning as
         // [restreamMissingLocalFile]: that flag stops a retry against the same
         // stream refilling its own budget, and this is the first attempt this
         // stream has had that could possibly work.
-        recoveries.remove(mediaId)
         val declared = item.buildUpon()
             // MIME selects DashMediaSource/HlsMediaSource; the marker makes
             // Media3 actually rebuild rather than update ProgressiveMediaSource.
@@ -5112,16 +5145,22 @@ class PlaybackService : MediaLibraryService() {
             .setMimeType(mime)
             .build()
         scope.launch(TrackLog.about(mediaId)) {
-            withContext(Dispatchers.IO) { AudioCache.discard(playbackUri) }
-            withContext(Dispatchers.Main) {
-                val live = this@PlaybackService.player ?: return@withContext
-                // The queue can move while the discard runs, and replacing the
-                // current item then would rewrite whatever the listener skipped
-                // to instead.
-                if (live.currentMediaItem?.mediaId != mediaId) return@withContext
-                live.replaceMediaItem(live.currentMediaItemIndex, declared)
-                live.seekTo(live.currentMediaItemIndex, position)
-                live.prepare()
+            try {
+                if (!recoveryState.isCurrent(ticket)) return@launch
+                withContext(Dispatchers.IO) { AudioCache.discard(playbackUri) }
+                withContext(Dispatchers.Main) {
+                    if (!recoveryState.isCurrent(ticket)) return@withContext
+                    val live = this@PlaybackService.player ?: return@withContext
+                    // The queue can move while the discard runs, and replacing the
+                    // current item then would rewrite whatever the listener skipped
+                    // to instead.
+                    if (live.currentMediaItem?.mediaId != mediaId) return@withContext
+                    live.replaceMediaItem(live.currentMediaItemIndex, declared)
+                    live.seekTo(live.currentMediaItemIndex, position)
+                    live.prepare()
+                }
+            } finally {
+                recoveryState.finish(ticket)
             }
         }
         return true
@@ -6271,6 +6310,7 @@ class PlaybackService : MediaLibraryService() {
         // an unhandled exception in this service's scope.
         val fallback = scope.async(Dispatchers.IO + TrackLog.about(videoId)) {
             runCatching { StreamResolver.resolve(videoId) }
+                .onFailure { if (it is CancellationException) throw it }
         }
 
         // First past the post. A null because [lookup] won is a module miss; a
@@ -6308,7 +6348,9 @@ class PlaybackService : MediaLibraryService() {
         // few seconds in instead of a clean start, which is the trade this
         // whole path is built to make.
         if (quick != null && StreamContainer.isManifest(quick.url)) {
-            val url = runCatching { fallback.await().getOrThrow() }.getOrNull()
+            val url = runCatching { fallback.await().getOrThrow() }
+                .onFailure { if (it is CancellationException) throw it }
+                .getOrNull()
             if (url != null) {
                 TrackLog.d(
                     "Muse",
@@ -7226,7 +7268,13 @@ class PlaybackService : MediaLibraryService() {
         if (musicOnlyLookups[video.videoId]?.isActive == true) return
         musicOnlyLookups[video.videoId] = scope.launch {
             val audio = withTimeoutOrNull(MusicOnlyPlayback.ANSWER_TIMEOUT_MS) {
-                runCatching { YtMusicRepository.resolveAudio(video) }.getOrNull()
+                try {
+                    YtMusicRepository.resolveAudio(video)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    null
+                }
             }
             musicOnlyLookups.remove(video.videoId)
             if (audio == null || audio.videoId == video.videoId) {
@@ -7401,6 +7449,7 @@ class PlaybackService : MediaLibraryService() {
     private fun cancelPrefetch() {
         preferredPrefetchRequest = null
         AudioCache.cancel()
+        AudioCache.cancelDirect()
     }
 
     /**
@@ -7941,61 +7990,110 @@ class PlaybackService : MediaLibraryService() {
         val position = oldActive.currentPosition.coerceAtLeast(0L)
         val playWhenReady = oldActive.playWhenReady
         val repeatMode = oldActive.repeatMode
+        val previousFloatOutput = configuredFloatOutput
+        val previousActiveFilter = activeFilter
+        val previousSpareFilter = spareFilter
 
-        oldActive.playWhenReady = false
-        crossfade?.release()
-        oldActive.removeListener(playbackListener)
-        oldActive.removeAnalyticsListener(formatListener)
+        var newActive: ExoPlayer? = null
+        var newSpare: ExoPlayer? = null
+        var newCrossfade: CrossfadeController? = null
 
-        configuredFloatOutput = enableFloat
-        activeFilter = transitionFilterA
-        spareFilter = transitionFilterB
-        val newActive = buildPlayer(
-            spatialAudioProcessorA,
-            equalizerProcessorA,
-            transitionFilterA,
-            loudnessA,
-            ownsSession = true,
-        )
-        val newSpare = buildPlayer(
-            spatialAudioProcessorB,
-            equalizerProcessorB,
-            transitionFilterB,
-            loudnessB,
-            ownsSession = false,
-        )
-        player = newActive
-        spare = newSpare
-        newSpare.audioSessionId = newActive.audioSessionId
-        AppSettings.audioSessionId.value = newActive.audioSessionId
-        applySettings(newActive)
-        applySettings(newSpare)
-        newActive.repeatMode = repeatMode
-        applyEqualizer()
-        applySpatialAudioEnabled()
-        if (items.isNotEmpty()) {
-            newActive.setMediaItems(items, index.coerceIn(items.indices), position)
-            // By hand, because the listener is attached below this: the
-            // transition `setMediaItems` fires lands before anything is
-            // listening, so the ordinary setup path in [onTrackBecameCurrent]
-            // never runs for the track the rebuild resumes on.
-            setupLoudness(items.getOrNull(index.coerceIn(items.indices))?.mediaId)
+        try {
+            oldActive.playWhenReady = false
+            crossfade?.release()
+            oldActive.removeListener(playbackListener)
+            oldActive.removeAnalyticsListener(formatListener)
+
+            configuredFloatOutput = enableFloat
+            activeFilter = transitionFilterA
+            spareFilter = transitionFilterB
+            val active = buildPlayer(
+                spatialAudioProcessorA,
+                equalizerProcessorA,
+                transitionFilterA,
+                loudnessA,
+                ownsSession = true,
+            )
+            newActive = active
+            val standby = buildPlayer(
+                spatialAudioProcessorB,
+                equalizerProcessorB,
+                transitionFilterB,
+                loudnessB,
+                ownsSession = false,
+            )
+            newSpare = standby
+            player = active
+            spare = standby
+            standby.audioSessionId = active.audioSessionId
+            AppSettings.audioSessionId.value = active.audioSessionId
+            applySettings(active)
+            applySettings(standby)
+            active.repeatMode = repeatMode
+            applyEqualizer()
+            applySpatialAudioEnabled()
+            if (items.isNotEmpty()) {
+                active.setMediaItems(items, index.coerceIn(items.indices), position)
+                // Listener attachment follows setMediaItems, so initialise the
+                // current track's loudness explicitly on this replacement deck.
+                setupLoudness(items.getOrNull(index.coerceIn(items.indices))?.mediaId)
+            }
+            active.addListener(playbackListener)
+            active.addAnalyticsListener(formatListener)
+
+            val controller = createCrossfadeController()
+            newCrossfade = controller
+            crossfade = controller
+            controller.start()
+            switchSessionPlayer(active, controller)
+            applyOutputRoute()
+            if (items.isNotEmpty()) active.prepare()
+        } catch (failure: Exception) {
+            // Keep the existing engine usable if a new renderer/sink cannot be
+            // constructed or configured for the requested route. The old decks
+            // have not been retired yet, so the session can be put back without
+            // losing its queue or playhead.
+            runCatching { newCrossfade?.release() }
+            runCatching {
+                newActive?.removeListener(playbackListener)
+                newActive?.removeAnalyticsListener(formatListener)
+                newActive?.release()
+            }
+            runCatching { newSpare?.release() }
+
+            configuredFloatOutput = previousFloatOutput
+            activeFilter = previousActiveFilter
+            spareFilter = previousSpareFilter
+            player = oldActive
+            spare = oldSpare
+            setSessionOwner(oldActive, owns = true)
+            setSessionOwner(oldSpare, owns = false)
+            oldActive.addListener(playbackListener)
+            oldActive.addAnalyticsListener(formatListener)
+            AppSettings.audioSessionId.value = oldActive.audioSessionId
+
+            val restoredCrossfade = createCrossfadeController()
+            crossfade = restoredCrossfade
+            restoredCrossfade.start()
+            switchSessionPlayer(oldActive, restoredCrossfade)
+            runCatching { applyOutputRoute() }
+            oldActive.playWhenReady = playWhenReady
+            TrackLog.w(
+                "AUDIO_OUT",
+                "live output rebuild failed; kept the previous output configuration",
+                failure,
+                about = oldActive.currentMediaItem?.mediaId,
+            )
+            return
         }
-        newActive.addListener(playbackListener)
-        newActive.addAnalyticsListener(formatListener)
 
-        val newCrossfade = createCrossfadeController()
-        crossfade = newCrossfade
-        newCrossfade.start()
-        switchSessionPlayer(newActive, newCrossfade)
-        applyOutputRoute()
-        if (items.isNotEmpty()) newActive.prepare()
-        // Retire both old focus owners before the new one starts playing.
-        retireThenStart(oldActive, oldSpare, newActive, playWhenReady)
+        // Retire both old focus owners only after the MediaSession has moved to
+        // the fully prepared replacement deck.
+        retireThenStart(oldActive, oldSpare, requireNotNull(newActive), playWhenReady)
         TrackLog.i(
             "AUDIO_OUT",
             "live output switch: ${if (enableFloat) "PCM_FLOAT" else "PCM_16BIT"}",
-            about = newActive.currentMediaItem?.mediaId,
+            about = newActive?.currentMediaItem?.mediaId,
         )
     }
 
@@ -8696,6 +8794,8 @@ class PlaybackService : MediaLibraryService() {
         serviceLyricsJob = null
         serviceLyrics = null
         cancelPrefetch()
+        DirectSourceGate.reset()
+        recoveryState.reset()
         trackAnalyzer.release()
         loudnessRetryJob?.cancel()
         // The YouTube Music history entry for whatever was playing, closed out
@@ -9708,7 +9808,9 @@ class PlaybackService : MediaLibraryService() {
             scope.launch(Dispatchers.IO) {
                 try {
                     cachedHomeFeed()
-                } catch (_: Exception) {}
+                } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {}
             }
 
             return Futures.immediateFuture(LibraryResult.ofItem(rootItem, rootParams))
@@ -10024,7 +10126,9 @@ class PlaybackService : MediaLibraryService() {
                         shelf.items.mapNotNull { it.toMediaItemOrNull() }
                     }?.distinctBy { it.mediaId }
                 } ?: emptyList()
-            } catch (_: Exception) {
+            } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                 emptyList()
             }
 
@@ -10193,7 +10297,9 @@ class PlaybackService : MediaLibraryService() {
                                     YtMusicRepository.search(searchQuery, SearchFilter.SONGS).getOrNull()
                                         ?.mapNotNull { if (it is SearchResult.Track) it.song else null }
                                 } ?: emptyList()
-                            } catch (_: Exception) {
+                            } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                                 emptyList()
                             }
                         }
@@ -10209,7 +10315,9 @@ class PlaybackService : MediaLibraryService() {
                                 YtMusicRepository.browseSongs("VL$playlistId").getOrNull()?.songs
                                     ?: YtMusicRepository.browseSongs(playlistId).getOrNull()?.songs
                             } ?: emptyList()
-                        } catch (_: Exception) {
+                        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                             emptyList()
                         }
                         songs.forEach { songCache[it.videoId] = it }
@@ -10221,7 +10329,9 @@ class PlaybackService : MediaLibraryService() {
                             withTimeoutOrNull(3000L) {
                                 YtMusicRepository.browseSongs(browseId).getOrNull()?.songs
                             } ?: emptyList()
-                        } catch (_: Exception) {
+                        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                             emptyList()
                         }
                         songs.forEach { songCache[it.videoId] = it }
@@ -10256,7 +10366,9 @@ class PlaybackService : MediaLibraryService() {
                                         ?: YtMusicRepository.browseSongs(first.playlistId).getOrNull()?.songs
                                 } else null
                             } ?: emptyList()
-                        } catch (_: Exception) {
+                        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                             emptyList()
                         }
                         songs.forEach { songCache[it.videoId] = it }
@@ -10367,6 +10479,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(3_500L) {
                 YtMusicRepository.search(safeQuery, SearchFilter.ALL).getOrNull()
             } ?: emptyList()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
