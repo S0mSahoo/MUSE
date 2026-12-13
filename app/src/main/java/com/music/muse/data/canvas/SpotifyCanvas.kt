@@ -151,7 +151,7 @@ object SpotifyCanvas {
             "User-Agent" to CANVAS_UA,
         )
         if (disabled()) return null
-        val (code, body) = canvasGetWithStatus(url, headers)
+        val (code, body) = canvasGetWithStatusCancellable(url, headers)
         if (disabled()) return null
         if (body == null) {
             Log.w(TAG, "pathfinder search failed, http $code")
@@ -273,7 +273,7 @@ object SpotifyCanvas {
 
         val headers = authHeaders(token)
         if (disabled()) return null
-        val body = canvasGet(url, headers) ?: return null
+        val body = canvasGetCancellable(url, headers) ?: return null
         if (disabled()) return null
         val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
         val items = root["albums"]?.jsonObject?.get("items")?.jsonArray ?: return null
