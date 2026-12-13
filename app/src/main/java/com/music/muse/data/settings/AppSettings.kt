@@ -1006,13 +1006,19 @@ object AppSettings {
     private fun moveSecretsOutOfSettings() {
         val stale = SECRETS.filter { prefs.contains(it) }
         if (stale.isEmpty()) return
-        stale.forEach { key ->
+
+        // Keep the legacy value until the encrypted destination has committed
+        // and read it back. When Keystore is unavailable, AuthStore is memory
+        // only and the next launch must still be able to retry migration.
+        val migrated = stale.filter { key ->
             val value = prefs.getString(key, null)
-            if (!value.isNullOrEmpty() && !authStore.hasSettingSecret(key)) {
+            value.isNullOrEmpty() ||
+                authStore.hasSettingSecret(key) ||
                 authStore.setSettingSecret(key, value)
-            }
         }
-        prefs.edit().apply { stale.forEach { remove(it) } }.apply()
+        if (migrated.isNotEmpty()) {
+            prefs.edit().apply { migrated.forEach { remove(it) } }.apply()
+        }
     }
 
     private fun secret(key: String): String = authStore.settingSecret(key).orEmpty()
