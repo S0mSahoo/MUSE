@@ -54,6 +54,7 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlin.math.sin
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * A real crossfade: two tracks audible at once, the outgoing one falling as the
@@ -2709,27 +2710,35 @@ class CrossfadeController(
         )
         loopBuildJob = scope.launch {
             val began = SystemClock.elapsedRealtime()
-            val session = withContext(Dispatchers.Default) {
-                runCatching {
-                    LoopMixSession.build(plan, outItem.mediaId, inItem.mediaId, sampleRate, inLevel) { side, from, to ->
-                        if (side == LoopMix.Side.OUT) {
-                            loopRegion(outItem, durationMs, from, to, sampleRate)
-                        } else {
-                            loopRegion(inItem, nextDurationMs, from, to, sampleRate)
+            // withContext has prompt cancellation when it returns to this
+            // scope. A synchronous native build can finish after cancellation,
+            // so keep an explicit owner until armLoop has accepted the session.
+            val builtSession = AtomicReference<LoopMixSession?>()
+            try {
+                val session = withContext(Dispatchers.Default) {
+                    runCatching {
+                        LoopMixSession.build(plan, outItem.mediaId, inItem.mediaId, sampleRate, inLevel) { side, from, to ->
+                            if (side == LoopMix.Side.OUT) {
+                                loopRegion(outItem, durationMs, from, to, sampleRate)
+                            } else {
+                                loopRegion(inItem, nextDurationMs, from, to, sampleRate)
+                            }
                         }
-                    }
-                }.onFailure { Log.w(TAG, "loop build failed", it) }.getOrNull()
+                    }.onFailure { Log.w(TAG, "loop build failed", it) }
+                        .getOrNull()
+                        .also(builtSession::set)
+                }
+                if (phase != Phase.LOOP_ARMING || outgoing !== out) return@launch
+                if (session == null) {
+                    loopFallBack("the decks would not build")
+                    return@launch
+                }
+                Log.d(TAG, "loop decks built in ${SystemClock.elapsedRealtime() - began}ms")
+                armLoop(session, out, into, nextIndex, outPort, inPort)
+                builtSession.set(null) // armLoop now owns the session
+            } finally {
+                builtSession.getAndSet(null)?.close()
             }
-            if (phase != Phase.LOOP_ARMING || outgoing !== out) {
-                session?.close()
-                return@launch
-            }
-            if (session == null) {
-                loopFallBack("the decks would not build")
-                return@launch
-            }
-            Log.d(TAG, "loop decks built in ${SystemClock.elapsedRealtime() - began}ms")
-            armLoop(session, out, into, nextIndex, outPort, inPort)
         }
     }
 
@@ -2764,7 +2773,6 @@ class CrossfadeController(
         inPort.armIncoming(LoopMixPort.InArm((session.handoverTrack * 1_000_000).roundToLong()))
         into.prepare()
         session.attach(outPort, inPort)
-        loopSession = session
         loopIncomingStarted = false
         lastLoopPositionMs = -1L
         lastLoopBeat = -1
@@ -2775,6 +2783,7 @@ class CrossfadeController(
                 "${"%.3f".format(Locale.ROOT, session.handoverTrack)}s, mix ${"%.1f".format(Locale.ROOT, session.clock.elementAt)}s",
         )
         items.getOrNull(nextIndex)?.let(onArmAutoMixIncoming)
+        loopSession = session // transfer ownership only after arming completed
     }
 
     /** Waits for the outgoing sink to splice over to the renderer. */
