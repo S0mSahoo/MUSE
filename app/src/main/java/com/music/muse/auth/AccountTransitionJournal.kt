@@ -8,39 +8,52 @@
  */
 package com.music.muse.auth
 
+import org.json.JSONObject
+
 /**
- * Persisted journal for an in-flight account transition. Kept separate from
- * [AuthStore] so restart/recovery behavior can be exercised without opening
- * Android encrypted preferences.
+ * Persisted journal for an in-flight account transition. The complete
+ * transition is stored as one preference value so a process death cannot
+ * leave a partially-written from/to/timestamp tuple.
+ *
+ * [AuthStore] writes the begin record with a synchronous commit before any
+ * account state is detached. The callback is kept injectable so restart and
+ * failed-write behavior can be exercised without Android preferences.
  */
 internal class AccountTransitionJournal(
-    private val fromKey: String,
-    private val toKey: String,
-    private val startedKey: String,
-    private val readString: (String) -> String?,
-    private val writeString: (String, String?) -> Unit,
-    private val readLong: (String) -> Long,
-    private val writeLong: (String, Long) -> Unit,
+    private val readRecord: () -> String?,
+    private val writeRecord: (String?) -> Boolean,
     private val now: () -> Long = System::currentTimeMillis,
 ) {
-    fun begin(from: String?, to: String) {
+    /** Returns false when the target is invalid or the durable write failed. */
+    fun begin(from: String?, to: String): Boolean {
         // A blank target cannot be recovered or rolled back meaningfully.
-        if (to.isBlank()) return
-        writeString(fromKey, from)
-        writeString(toKey, to)
-        writeLong(startedKey, now())
+        if (to.isBlank()) return false
+        return writeRecord(encode(AccountTransition(from, to, now())))
     }
 
-    fun pending(): AccountTransition? {
-        val to = readString(toKey)?.takeIf { it.isNotBlank() } ?: return null
-        return AccountTransition(readString(fromKey), to, readLong(startedKey))
-    }
+    fun pending(): AccountTransition? = readRecord()?.let(::decode)
 
-    fun hasPending(): Boolean = readString(toKey)?.isNotBlank() == true
+    fun hasPending(): Boolean = pending() != null
 
-    fun clear() {
-        writeString(fromKey, null)
-        writeString(toKey, null)
-        writeLong(startedKey, 0L)
+    fun clear(): Boolean = writeRecord(null)
+
+    companion object {
+        internal fun encode(transition: AccountTransition): String = JSONObject().apply {
+            put("version", 1)
+            put("from", transition.from ?: JSONObject.NULL)
+            put("to", transition.to)
+            put("startedAt", transition.startedAt)
+        }.toString()
+
+        internal fun decode(record: String): AccountTransition? = runCatching {
+            val json = JSONObject(record)
+            val rawFrom = json.opt("from")
+            val from = if (rawFrom == null || rawFrom === JSONObject.NULL) null else rawFrom.toString()
+            AccountTransition(
+                from = from,
+                to = json.optString("to", ""),
+                startedAt = json.optLong("startedAt", 0L),
+            )
+        }.getOrNull()?.takeIf { it.to.isNotBlank() }
     }
 }
