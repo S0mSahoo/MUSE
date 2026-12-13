@@ -152,6 +152,20 @@ object Http {
     val transportClient: OkHttpClient = baseClient
 
     /**
+     * Large offline transfers must not occupy the playback transport's
+     * dispatcher queue. Keep the same DNS and connection pool (important for
+     * googlevideo URLs minted by Innertube), but give downloads their own,
+     * deliberately narrow concurrency budget. This client has no ambient
+     * WebDAV credential interceptor.
+     */
+    val downloadClient: OkHttpClient = transportClient.newBuilder()
+        .dispatcher(Dispatcher().apply {
+            maxRequests = 4
+            maxRequestsPerHost = 4
+        })
+        .build()
+
+    /**
      * The shared client plus the WebDAV credential for requests aimed at the
      * configured server. WebDAV listings, its media fetches and WebDAV cover
      * loads use this client; addon and module endpoints use [transportClient].
