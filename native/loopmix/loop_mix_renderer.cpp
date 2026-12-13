@@ -122,6 +122,23 @@ void Renderer::prepare() {
     deck.shelfDb = 0;
     deck.highPassFreq = 0;
   }
+
+  // All scratch storage is allocated here, never in render()/renderDeck().
+  // Stretch can request a larger seek window than a normal render block, so
+  // reserve the greater of its seek length and the worst-case 8x input rate.
+  preparedMaxFrames_ = kMaxRenderFrames;
+  int maxSeekLength = 0;
+  for (const Deck& deck : decks_) {
+    maxSeekLength = std::max(maxSeekLength, deck.stretch.seekLength());
+  }
+  const size_t inputCapacity = std::max<size_t>(
+      size_t(preparedMaxFrames_) * 8, size_t(std::max(0, maxSeekLength)));
+  inLeft_.resize(inputCapacity);
+  inRight_.resize(inputCapacity);
+  outLeft_.resize(preparedMaxFrames_);
+  outRight_.resize(preparedMaxFrames_);
+  mixLeft_.resize(preparedMaxFrames_);
+  mixRight_.resize(preparedMaxFrames_);
 }
 
 int64_t Renderer::firstFrame() const {
@@ -135,9 +152,12 @@ int64_t Renderer::firstFrame() const {
 }
 
 void Renderer::render(int64_t frame, float* interleaved, int frames) {
-  if (int(mixLeft_.size()) < frames) {
-    mixLeft_.resize(frames);
-    mixRight_.resize(frames);
+  if (interleaved == nullptr || frames <= 0) return;
+  // A caller exceeding the prepared audio-block contract gets silence rather
+  // than a render-thread allocation or an out-of-bounds write.
+  if (preparedMaxFrames_ <= 0 || frames > preparedMaxFrames_) {
+    std::fill(interleaved, interleaved + size_t(frames) * 2, 0.f);
+    return;
   }
   std::fill(mixLeft_.begin(), mixLeft_.begin() + frames, 0.f);
   std::fill(mixRight_.begin(), mixRight_.begin() + frames, 0.f);
@@ -171,9 +191,9 @@ void Renderer::renderDeck(Deck& deck, int64_t frame, int frames) {
     deck.heardPos = deck.knotHeard(frameStart);
     deck.readPos = deck.heardPos + inLatency + rate * outLatency;
     const int seekLength = deck.stretch.seekLength();
-    if (int(inLeft_.size()) < seekLength) {
-      inLeft_.resize(seekLength);
-      inRight_.resize(seekLength);
+    if (seekLength < 0 || size_t(seekLength) > inLeft_.size()) {
+      deck.finished = true;
+      return;
     }
     const int64_t first = int64_t(std::llround(deck.readPos)) - seekLength;
     for (int i = 0; i < seekLength; ++i) {
@@ -208,9 +228,10 @@ void Renderer::renderDeck(Deck& deck, int64_t frame, int frames) {
   const double readEnd = heardEnd + inLatency + rateEnd * outLatency;
   int inputSamples = int(std::floor(readEnd - deck.readPos));
   inputSamples = std::clamp(inputSamples, 0, frames * 8);
-  if (int(inLeft_.size()) < inputSamples) {
-    inLeft_.resize(inputSamples);
-    inRight_.resize(inputSamples);
+  if (inputSamples < 0 || size_t(inputSamples) > inLeft_.size() ||
+      frames > int(outLeft_.size())) {
+    deck.finished = true;
+    return;
   }
   const int64_t readFrom = int64_t(deck.readPos);
   for (int i = 0; i < inputSamples; ++i) {
@@ -220,10 +241,6 @@ void Renderer::renderDeck(Deck& deck, int64_t frame, int frames) {
   }
   deck.readPos += inputSamples;
 
-  if (int(outLeft_.size()) < frames) {
-    outLeft_.resize(frames);
-    outRight_.resize(frames);
-  }
   float* input[2] = {inLeft_.data(), inRight_.data()};
   float* output[2] = {outLeft_.data(), outRight_.data()};
   deck.stretch.process(input, inputSamples, output, frames);
