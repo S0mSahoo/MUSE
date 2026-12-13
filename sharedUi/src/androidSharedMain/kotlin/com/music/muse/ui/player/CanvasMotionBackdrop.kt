@@ -1,5 +1,6 @@
 package com.music.muse.ui.player
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -9,15 +10,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Canvas
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -51,9 +51,7 @@ internal fun CanvasMotionBackdrop(
 
     Canvas(modifier) {
         val image = blurredFrame ?: return@Canvas
-        val bitmapWidth = image.width
-        val bitmapHeight = image.height
-        if (bitmapWidth <= 0 || bitmapHeight <= 0 || size.width <= 0f || size.height <= 0f) {
+        if (image.width <= 0 || image.height <= 0 || size.width <= 0f || size.height <= 0f) {
             return@Canvas
         }
         val scale = maxOf(size.width / image.width, size.height / image.height)
@@ -69,10 +67,11 @@ internal fun CanvasMotionBackdrop(
 }
 
 /** Area-average the captured image to at most 36px, then apply a triangular stack blur. */
-private fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius: Int): ImageBitmap {
+private suspend fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius: Int): ImageBitmap {
     val sourceWidth = width
     val sourceHeight = height
     if (sourceWidth <= 0 || sourceHeight <= 0) return this
+    val context = currentCoroutineContext()
 
     val scale = maxDimension.toFloat() / max(sourceWidth, sourceHeight)
     val targetWidth = (sourceWidth * min(1f, scale)).roundToInt().coerceAtLeast(1)
@@ -82,6 +81,7 @@ private fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius: Int): 
 
     val reduced = IntArray(targetWidth * targetHeight)
     for (y in 0 until targetHeight) {
+        context.ensureActive()
         val top = y * sourceHeight / targetHeight
         val bottom = max(top + 1, (y + 1) * sourceHeight / targetHeight).coerceAtMost(sourceHeight)
         for (x in 0 until targetWidth) {
@@ -111,30 +111,20 @@ private fun ImageBitmap.downsampleAndStackBlur(maxDimension: Int, radius: Int): 
     }
 
     val horizontal = blurAxis(reduced, targetWidth, targetHeight, radius, horizontal = true)
+    // Avoid allocating the vertical-pass output if a newer Canvas frame has arrived.
+    context.ensureActive()
     val blurred = blurAxis(horizontal, targetWidth, targetHeight, radius, horizontal = false)
-    val output = ImageBitmap(targetWidth, targetHeight)
-    val canvas = Canvas(output)
-    val paint = Paint()
-    for (y in 0 until targetHeight) {
-        for (x in 0 until targetWidth) {
-            val pixel = blurred[y * targetWidth + x]
-            paint.color = Color(
-                red = ((pixel ushr 16) and 0xff) / 255f,
-                green = ((pixel ushr 8) and 0xff) / 255f,
-                blue = (pixel and 0xff) / 255f,
-                alpha = (pixel ushr 24) / 255f,
-            )
-            canvas.drawRect(x.toFloat(), y.toFloat(), (x + 1).toFloat(), (y + 1).toFloat(), paint)
-        }
-    }
-    return output
+    context.ensureActive()
+    return Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888).apply {
+        setPixels(blurred, 0, targetWidth, 0, 0, targetWidth, targetHeight)
+    }.asImageBitmap()
 }
 
 /**
  * One separable triangular blur pass. Its radius and weighting match the
  * StackBlur profile used by LastWave without allocating full-screen bitmaps.
  */
-private fun blurAxis(
+private suspend fun blurAxis(
     input: IntArray,
     width: Int,
     height: Int,
@@ -142,12 +132,14 @@ private fun blurAxis(
     horizontal: Boolean,
 ): IntArray {
     if (radius < 1) return input
+    val context = currentCoroutineContext()
     val output = IntArray(input.size)
     val lineCount = if (horizontal) height else width
     val lineLength = if (horizontal) width else height
     val weightSum = (radius + 1) * (radius + 1)
 
     for (line in 0 until lineCount) {
+        context.ensureActive()
         for (position in 0 until lineLength) {
             var a = 0
             var r = 0
@@ -157,7 +149,7 @@ private fun blurAxis(
                 val samplePosition = (position + offset).coerceIn(0, lineLength - 1)
                 val index = if (horizontal) line * width + samplePosition else samplePosition * width + line
                 val pixel = input[index]
-                val weight = radius + 1 - abs(offset)
+                val weight = radius + 1 - kotlin.math.abs(offset)
                 a += (pixel ushr 24) * weight
                 r += ((pixel ushr 16) and 0xff) * weight
                 g += ((pixel ushr 8) and 0xff) * weight
