@@ -5,6 +5,8 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.job
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
@@ -17,7 +19,7 @@ import kotlin.coroutines.EmptyCoroutineContext
  */
 internal class AudioCacheWorkCoordinator {
     private val lock = Any()
-    private val jobs = LinkedHashSet<Job>()
+    private val jobs = LinkedHashMap<Job, Int>()
     private var activeClears = 0
 
     fun launch(
@@ -28,9 +30,9 @@ internal class AudioCacheWorkCoordinator {
         if (activeClears > 0) return null
 
         val job = scope.launch(context = context, start = CoroutineStart.LAZY, block = block)
-        jobs += job
+        addLocked(job)
         job.invokeOnCompletion {
-            synchronized(lock) { jobs.remove(job) }
+            synchronized(lock) { removeLocked(job) }
         }
         job.start()
         job
@@ -43,7 +45,39 @@ internal class AudioCacheWorkCoordinator {
      */
     fun beginClear(): List<Job> = synchronized(lock) {
         activeClears += 1
-        jobs.toList()
+        jobs.keys.toList()
+    }
+
+    /**
+     * Track a suspending cache write owned by an existing caller coroutine.
+     * Used by upgrade auditions, whose warm-range work must finish before the
+     * audition starts but still has to be joined by a concurrent cache clear.
+     */
+    suspend fun <T> runTracked(block: suspend () -> T): T? {
+        val writer = currentCoroutineContext().job
+        val accepted = synchronized(lock) {
+            if (activeClears > 0) {
+                false
+            } else {
+                addLocked(writer)
+                true
+            }
+        }
+        if (!accepted) return null
+        return try {
+            block()
+        } finally {
+            synchronized(lock) { removeLocked(writer) }
+        }
+    }
+
+    private fun addLocked(job: Job) {
+        jobs[job] = (jobs[job] ?: 0) + 1
+    }
+
+    private fun removeLocked(job: Job) {
+        val references = jobs[job] ?: return
+        if (references <= 1) jobs.remove(job) else jobs[job] = references - 1
     }
 
     suspend fun cancelAndJoin(writers: List<Job>) {
