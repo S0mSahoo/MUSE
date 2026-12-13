@@ -4870,10 +4870,13 @@ class PlaybackService : MediaLibraryService() {
         // connection may be back by then.
         val networkFault = isNetworkFault(error)
         scope.launch(TrackLog.about(mediaId)) {
-            // Long enough for the released source to let go of the cache keys
-            // about to be removed, short enough to read as a stutter.
-            delay(RECOVERY_DELAY_MS)
-            uri?.let { withContext(Dispatchers.IO) { AudioCache.discard(it, keepComplete = networkFault) } }
+            try {
+                // Long enough for the released source to let go of the cache keys
+                // about to be removed, short enough to read as a stutter.
+                delay(RECOVERY_DELAY_MS)
+                if (!recoveryState.isCurrent(ticket)) return@launch
+                uri?.let { withContext(Dispatchers.IO) { AudioCache.discard(it, keepComplete = networkFault) } }
+                if (!recoveryState.isCurrent(ticket)) return@launch
             // The bytes go even when nothing is going to be prepared after
             // them. A half-filled entry whose owner has just been forgotten is
             // the seam this file's [StreamChoice] note is about: the next play
@@ -4894,6 +4897,7 @@ class PlaybackService : MediaLibraryService() {
                 return@launch
             }
             withContext(Dispatchers.Main) {
+                if (!recoveryState.isCurrent(ticket)) return@withContext
                 val player = this@PlaybackService.player ?: return@withContext
                 if (player.currentMediaItem?.mediaId != mediaId) return@withContext
                 TrackLog.d("Muse", "retrying $mediaId from ${position}ms")
@@ -4903,6 +4907,9 @@ class PlaybackService : MediaLibraryService() {
                 retryingMediaId = mediaId
                 player.seekTo(player.currentMediaItemIndex, position)
                 player.prepare()
+            }
+            } finally {
+                recoveryState.finish(ticket)
             }
         }
     }
@@ -4971,15 +4978,21 @@ class PlaybackService : MediaLibraryService() {
         )
 
         scope.launch(TrackLog.about(mediaId)) {
-            delay(RECOVERY_DELAY_MS)
-            withContext(Dispatchers.IO) { AudioCache.discard(playbackUri, keepComplete = keepComplete) }
-            withContext(Dispatchers.Main) {
-                val live = this@PlaybackService.player ?: return@withContext
-                if (live.currentMediaItem?.mediaId != mediaId) return@withContext
-                swappingMediaId = mediaId
-                live.replaceMediaItem(live.currentMediaItemIndex, fallback)
-                live.seekTo(live.currentMediaItemIndex, position)
-                live.prepare()
+            try {
+                delay(RECOVERY_DELAY_MS)
+                if (ticket != null && !recoveryState.isCurrent(ticket)) return@launch
+                withContext(Dispatchers.IO) { AudioCache.discard(playbackUri, keepComplete = keepComplete) }
+                withContext(Dispatchers.Main) {
+                    if (ticket != null && !recoveryState.isCurrent(ticket)) return@withContext
+                    val live = this@PlaybackService.player ?: return@withContext
+                    if (live.currentMediaItem?.mediaId != mediaId) return@withContext
+                    swappingMediaId = mediaId
+                    live.replaceMediaItem(live.currentMediaItemIndex, fallback)
+                    live.seekTo(live.currentMediaItemIndex, position)
+                    live.prepare()
+                }
+            } finally {
+                ticket?.let(recoveryState::finish)
             }
         }
         return true
@@ -5115,16 +5128,22 @@ class PlaybackService : MediaLibraryService() {
             .setMimeType(mime)
             .build()
         scope.launch(TrackLog.about(mediaId)) {
-            withContext(Dispatchers.IO) { AudioCache.discard(playbackUri) }
-            withContext(Dispatchers.Main) {
-                val live = this@PlaybackService.player ?: return@withContext
-                // The queue can move while the discard runs, and replacing the
-                // current item then would rewrite whatever the listener skipped
-                // to instead.
-                if (live.currentMediaItem?.mediaId != mediaId) return@withContext
-                live.replaceMediaItem(live.currentMediaItemIndex, declared)
-                live.seekTo(live.currentMediaItemIndex, position)
-                live.prepare()
+            try {
+                if (!recoveryState.isCurrent(ticket)) return@launch
+                withContext(Dispatchers.IO) { AudioCache.discard(playbackUri) }
+                withContext(Dispatchers.Main) {
+                    if (!recoveryState.isCurrent(ticket)) return@withContext
+                    val live = this@PlaybackService.player ?: return@withContext
+                    // The queue can move while the discard runs, and replacing the
+                    // current item then would rewrite whatever the listener skipped
+                    // to instead.
+                    if (live.currentMediaItem?.mediaId != mediaId) return@withContext
+                    live.replaceMediaItem(live.currentMediaItemIndex, declared)
+                    live.seekTo(live.currentMediaItemIndex, position)
+                    live.prepare()
+                }
+            } finally {
+                recoveryState.finish(ticket)
             }
         }
         return true
@@ -7413,6 +7432,7 @@ class PlaybackService : MediaLibraryService() {
     private fun cancelPrefetch() {
         preferredPrefetchRequest = null
         AudioCache.cancel()
+        AudioCache.cancelDirect()
     }
 
     /**
@@ -8708,6 +8728,8 @@ class PlaybackService : MediaLibraryService() {
         serviceLyricsJob = null
         serviceLyrics = null
         cancelPrefetch()
+        DirectSourceGate.reset()
+        recoveryState.reset()
         trackAnalyzer.release()
         loudnessRetryJob?.cancel()
         // The YouTube Music history entry for whatever was playing, closed out
