@@ -61,3 +61,27 @@ jobs:
         with:
           name: android-test-reports
           path: app/build/reports/tests/
+
+  server:
+    name: Listen Together Server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Race-tested server suite
+        run: go test -race ./...
+
+      - name: Build server
+        run: go build ./...
