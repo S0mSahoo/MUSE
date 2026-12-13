@@ -201,10 +201,16 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeRender(
   // Stereo interleaved: two floats per frame, and the whole destination range
   // must be inside the Java array before handing it to the native renderer.
   if (offsetFrames > samples / 2 || frames > samples / 2 - offsetFrames) return;
-  // Critical access: no copy of the block, and render() itself never calls back into Java.
+  // Render without pinning the Java array: Signalsmith may do substantial DSP work.
+  // The renderer's staging buffer is allocated by prepare(), before playback starts.
+  const float* rendered = lease.get()->renderToBuffer(frame, frames);
+  if (rendered == nullptr) return;
+
+  // Keep the critical section to the bounded stereo copy only. In particular, do not
+  // hold a pinned Java array while running the native audio renderer.
   auto* data = static_cast<jfloat*>(env->GetPrimitiveArrayCritical(interleaved, nullptr));
   if (data == nullptr) return;
-  lease.get()->render(frame, data + 2 * offsetFrames, frames);
+  std::copy_n(rendered, size_t(frames) * 2, data + size_t(offsetFrames) * 2);
   env->ReleasePrimitiveArrayCritical(interleaved, data, 0);
 }
 
