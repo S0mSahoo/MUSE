@@ -7978,61 +7978,107 @@ class PlaybackService : MediaLibraryService() {
         val position = oldActive.currentPosition.coerceAtLeast(0L)
         val playWhenReady = oldActive.playWhenReady
         val repeatMode = oldActive.repeatMode
+        val previousFloatOutput = configuredFloatOutput
+        val previousActiveFilter = activeFilter
+        val previousSpareFilter = spareFilter
 
-        oldActive.playWhenReady = false
-        crossfade?.release()
-        oldActive.removeListener(playbackListener)
-        oldActive.removeAnalyticsListener(formatListener)
+        var newActive: ExoPlayer? = null
+        var newSpare: ExoPlayer? = null
+        var newCrossfade: CrossfadeController? = null
 
-        configuredFloatOutput = enableFloat
-        activeFilter = transitionFilterA
-        spareFilter = transitionFilterB
-        val newActive = buildPlayer(
-            spatialAudioProcessorA,
-            equalizerProcessorA,
-            transitionFilterA,
-            loudnessA,
-            ownsSession = true,
-        )
-        val newSpare = buildPlayer(
-            spatialAudioProcessorB,
-            equalizerProcessorB,
-            transitionFilterB,
-            loudnessB,
-            ownsSession = false,
-        )
-        player = newActive
-        spare = newSpare
-        newSpare.audioSessionId = newActive.audioSessionId
-        AppSettings.audioSessionId.value = newActive.audioSessionId
-        applySettings(newActive)
-        applySettings(newSpare)
-        newActive.repeatMode = repeatMode
-        applyEqualizer()
-        applySpatialAudioEnabled()
-        if (items.isNotEmpty()) {
-            newActive.setMediaItems(items, index.coerceIn(items.indices), position)
-            // By hand, because the listener is attached below this: the
-            // transition `setMediaItems` fires lands before anything is
-            // listening, so the ordinary setup path in [onTrackBecameCurrent]
-            // never runs for the track the rebuild resumes on.
-            setupLoudness(items.getOrNull(index.coerceIn(items.indices))?.mediaId)
+        try {
+            oldActive.playWhenReady = false
+            crossfade?.release()
+            oldActive.removeListener(playbackListener)
+            oldActive.removeAnalyticsListener(formatListener)
+
+            configuredFloatOutput = enableFloat
+            activeFilter = transitionFilterA
+            spareFilter = transitionFilterB
+            newActive = buildPlayer(
+                spatialAudioProcessorA,
+                equalizerProcessorA,
+                transitionFilterA,
+                loudnessA,
+                ownsSession = true,
+            )
+            newSpare = buildPlayer(
+                spatialAudioProcessorB,
+                equalizerProcessorB,
+                transitionFilterB,
+                loudnessB,
+                ownsSession = false,
+            )
+            player = newActive
+            spare = newSpare
+            newSpare.audioSessionId = newActive.audioSessionId
+            AppSettings.audioSessionId.value = newActive.audioSessionId
+            applySettings(newActive)
+            applySettings(newSpare)
+            newActive.repeatMode = repeatMode
+            applyEqualizer()
+            applySpatialAudioEnabled()
+            if (items.isNotEmpty()) {
+                newActive.setMediaItems(items, index.coerceIn(items.indices), position)
+                // Listener attachment follows setMediaItems, so initialise the
+                // current track's loudness explicitly on this replacement deck.
+                setupLoudness(items.getOrNull(index.coerceIn(items.indices))?.mediaId)
+            }
+            newActive.addListener(playbackListener)
+            newActive.addAnalyticsListener(formatListener)
+
+            newCrossfade = createCrossfadeController()
+            crossfade = newCrossfade
+            newCrossfade.start()
+            switchSessionPlayer(newActive, newCrossfade)
+            applyOutputRoute()
+            if (items.isNotEmpty()) newActive.prepare()
+        } catch (failure: Exception) {
+            // Keep the existing engine usable if a new renderer/sink cannot be
+            // constructed or configured for the requested route. The old decks
+            // have not been retired yet, so the session can be put back without
+            // losing its queue or playhead.
+            runCatching { newCrossfade?.release() }
+            runCatching {
+                newActive?.removeListener(playbackListener)
+                newActive?.removeAnalyticsListener(formatListener)
+                newActive?.release()
+            }
+            runCatching { newSpare?.release() }
+
+            configuredFloatOutput = previousFloatOutput
+            activeFilter = previousActiveFilter
+            spareFilter = previousSpareFilter
+            player = oldActive
+            spare = oldSpare
+            setSessionOwner(oldActive, owns = true)
+            setSessionOwner(oldSpare, owns = false)
+            oldActive.addListener(playbackListener)
+            oldActive.addAnalyticsListener(formatListener)
+            AppSettings.audioSessionId.value = oldActive.audioSessionId
+
+            val restoredCrossfade = createCrossfadeController()
+            crossfade = restoredCrossfade
+            restoredCrossfade.start()
+            switchSessionPlayer(oldActive, restoredCrossfade)
+            runCatching { applyOutputRoute() }
+            oldActive.playWhenReady = playWhenReady
+            TrackLog.w(
+                "AUDIO_OUT",
+                "live output rebuild failed; kept the previous output configuration",
+                failure,
+                about = oldActive.currentMediaItem?.mediaId,
+            )
+            return
         }
-        newActive.addListener(playbackListener)
-        newActive.addAnalyticsListener(formatListener)
 
-        val newCrossfade = createCrossfadeController()
-        crossfade = newCrossfade
-        newCrossfade.start()
-        switchSessionPlayer(newActive, newCrossfade)
-        applyOutputRoute()
-        if (items.isNotEmpty()) newActive.prepare()
-        // Retire both old focus owners before the new one starts playing.
-        retireThenStart(oldActive, oldSpare, newActive, playWhenReady)
+        // Retire both old focus owners only after the MediaSession has moved to
+        // the fully prepared replacement deck.
+        retireThenStart(oldActive, oldSpare, requireNotNull(newActive), playWhenReady)
         TrackLog.i(
             "AUDIO_OUT",
-            "live output switch: ${if (enableFloat) "PCM_FLOAT" else "PCM_16BIT"}",
-            about = newActive.currentMediaItem?.mediaId,
+            "live output switch: \x24{if (enableFloat) "PCM_FLOAT" else "PCM_16BIT"}",
+            about = newActive?.currentMediaItem?.mediaId,
         )
     }
 
