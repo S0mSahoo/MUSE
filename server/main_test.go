@@ -754,8 +754,6 @@ func TestWebSocketReconnectKeepsReplacementConnected(t *testing.T) {
 	}
 
 	p.Lock()
-	member := p.Authenticate(token)
-	_ = member
 	connected := false
 	for _, m := range p.Members {
 		if m.Token == token {
