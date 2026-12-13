@@ -17,6 +17,7 @@ import (
 	"github.com/S0mSahoo/MUSE/server/clock"
 	"github.com/S0mSahoo/MUSE/server/config"
 	"github.com/S0mSahoo/MUSE/server/presence"
+	"github.com/S0mSahoo/MUSE/server/party"
 	"github.com/S0mSahoo/MUSE/server/protocol"
 )
 
