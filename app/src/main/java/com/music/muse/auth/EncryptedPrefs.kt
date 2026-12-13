@@ -7,84 +7,91 @@ import androidx.security.crypto.MasterKey
 import com.music.muse.data.DebugLog as Log
 
 /**
- * Encrypted preferences that repair themselves when their keyset stops
- * matching the device's Keystore.
+ * Keystore-backed preferences for credentials and other sensitive state.
  *
- * An [EncryptedSharedPreferences] file carries its Tink keyset wrapped by a
- * Keystore key, and the Keystore key never leaves the device. Anything that
- * restores the file without the key (auto-backup, a device transfer) leaves a
- * keyset nothing can unwrap: every open fails with keymint's
- * `VERIFICATION_FAILED`, measured on-device on every launch, and the old
- * fallback then kept credentials in plain prefs forever. The file's contents
- * are unreadable either way, so it is deleted and recreated, and whatever the
- * plain fallback collected meanwhile is moved back in.
- *
- * A Keystore that can't be used at all, which a handful of OEM builds ship,
- * still degrades to the plain file rather than failing launch.
+ * There is deliberately no disk-backed plaintext fallback. If Android Keystore
+ * cannot open or create the encrypted store, callers receive no secure store
+ * and may choose process-local memory instead. Legacy plaintext files are
+ * imported only after an encrypted destination is available and verified.
  */
 internal object EncryptedPrefs {
 
     private const val TAG = "Muse"
 
     /** Tink's own entry inside the prefs file; its presence is what makes a failed open a stale keyset. */
-    private const val KEYSET_ENTRY = "__androidx_security_crypto_encrypted_prefs_key_keyset__"
+    internal const val KEYSET_ENTRY = "__androidx_security_crypto_encrypted_prefs_key_keyset__"
 
     /** One store per file per process; every failed open was a Keystore round trip. */
     private val opened = HashMap<String, SharedPreferences>()
     private val secureOpened = HashMap<String, SharedPreferences>()
 
+    /** Opens securely, or returns a process-only store; never a plaintext file. */
     @Synchronized
     fun open(context: Context, name: String, plainName: String): SharedPreferences =
-        opened.getOrPut(name) { resolve(context.applicationContext, name, plainName) }
+        opened.getOrPut(name) {
+            openSecure(context, name, plainName) ?: InMemorySharedPreferences()
+        }
 
     /**
-     * Encrypted-only store for secrets that must never have a plaintext
-     * fallback. Returns null when the Keystore/keyset cannot initialize or
-     * read; callers must fail closed rather than write a plaintext copy.
+     * Returns null when Keystore-backed storage cannot be opened. A legacy
+     * plaintext file is migrated only after the encrypted destination exists.
      */
     @Synchronized
     fun openSecure(
         context: Context,
         name: String,
         plainName: String? = null,
-    ): SharedPreferences? = secureOpened[name] ?: runCatching {
+    ): SharedPreferences? = openSecureInternal(context, name, plainName, ::create)
+
+    /** Injectable factory keeps Keystore failure and keyset-recovery paths testable. */
+    @Synchronized
+    internal fun openSecureForTest(
+        context: Context,
+        name: String,
+        plainName: String? = null,
+        factory: (Context, String) -> SharedPreferences,
+    ): SharedPreferences? = openSecureInternal(context, name, plainName, factory)
+
+    @Synchronized
+    internal fun resetForTests(name: String) {
+        opened.remove(name)
+        secureOpened.remove(name)
+    }
+
+    private fun openSecureInternal(
+        context: Context,
+        name: String,
+        plainName: String?,
+        factory: (Context, String) -> SharedPreferences,
+    ): SharedPreferences? {
+        secureOpened[name]?.let { return it }
         val appContext = context.applicationContext
         val encrypted = try {
-            create(appContext, name)
-        } catch (failure: Throwable) {
-            val staleKeyset = isUnverifiable(failure) &&
-                appContext.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
-            if (!staleKeyset) throw failure
-            Log.w(TAG, "$name's keyset cannot be opened on this device (${describe(failure)}); recreating securely")
-            appContext.deleteSharedPreferences(name)
-            create(appContext, name)
-        }
-        plainName?.let { moveIn(appContext, it, encrypted, name) }
-        encrypted
-    }.onFailure {
-        Log.w(TAG, "Secure preferences $name unavailable; credentials will remain in memory only: ${describe(it)}")
-    }.getOrNull()?.also { secureOpened[name] = it }
-
-    private fun resolve(context: Context, name: String, plainName: String): SharedPreferences {
-        val encrypted = try {
-            create(context, name)
-        } catch (e: Throwable) {
-            val staleKeyset = isUnverifiable(e) &&
-                context.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
-            if (!staleKeyset) {
-                Log.w(TAG, "EncryptedSharedPreferences unavailable for $name, falling back: ${describe(e)}")
-                return context.getSharedPreferences(plainName, Context.MODE_PRIVATE)
-            }
-            Log.w(TAG, "$name's keyset no longer matches this device's Keystore (${describe(e)}); recreating it")
-            context.deleteSharedPreferences(name)
             try {
-                create(context, name)
-            } catch (retry: Throwable) {
-                Log.w(TAG, "$name could not be recreated, falling back: ${describe(retry)}")
-                return context.getSharedPreferences(plainName, Context.MODE_PRIVATE)
+                factory(appContext, name)
+            } catch (failure: Exception) {
+                val staleKeyset = isUnverifiable(failure) &&
+                    appContext.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
+                if (!staleKeyset) throw failure
+                Log.w(TAG, "$name has an unverifiable keyset (\${describe(failure)}); recreating securely")
+                appContext.deleteSharedPreferences(name)
+                factory(appContext, name)
+            }
+        } catch (failure: Exception) {
+            Log.w(TAG, "Secure preferences $name unavailable; no disk fallback will be used (\${describe(failure)})")
+            return null
+        }
+
+        if (plainName != null) {
+            try {
+                moveIn(appContext, plainName, encrypted, name)
+            } catch (failure: Exception) {
+                // Keep the legacy source intact for a later verified retry. It
+                // is never returned to callers or used as an active fallback.
+                Log.w(TAG, "Could not complete legacy migration into $name (\${describe(failure)})")
             }
         }
-        moveIn(context, plainName, encrypted, name)
+        secureOpened[name] = encrypted
         return encrypted
     }
 
@@ -147,7 +154,7 @@ internal object EncryptedPrefs {
     }
 
     private fun describe(e: Throwable): String =
-        causes(e).joinToString(" <- ") { "${it.javaClass.name}: ${it.message}" }
+        causes(e).joinToString(" <- ") { it.javaClass.simpleName }
 
     private fun causes(e: Throwable): List<Throwable> =
         generateSequence(e) { it.cause?.takeIf { cause -> cause !== it } }.take(8).toList()
