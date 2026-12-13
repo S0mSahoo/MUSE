@@ -1,7 +1,8 @@
 package com.music.muse.data.canvas
 
 import com.music.muse.data.DebugLog as Log
-import com.music.muse.data.Http
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
@@ -9,7 +10,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.Request
 import java.util.Base64
 import java.util.Locale
 
@@ -43,7 +43,7 @@ object AppleMusicCanvas {
         Locale.getDefault().country.takeIf { it.length == 2 }?.lowercase(Locale.ROOT) ?: "us"
     }
 
-    fun search(title: String, artist: String, album: String?): CanvasArtwork? {
+    suspend fun search(title: String, artist: String, album: String?): CanvasArtwork? {
         val bearer = token() ?: return null
 
         // The catalog search is term-based, so fold everything we know into
@@ -115,7 +115,7 @@ object AppleMusicCanvas {
      * Simpler than the song path: albums carry `editorialVideo` inline on the
      * search result, so there is no second lookup to resolve an id first.
      */
-    fun searchAlbum(album: String, artist: String): CanvasArtwork? {
+    suspend fun searchAlbum(album: String, artist: String): CanvasArtwork? {
         val bearer = token() ?: return null
         val term = if (album.contains(artist, ignoreCase = true)) album else "$artist $album"
 
@@ -172,7 +172,7 @@ object AppleMusicCanvas {
      * its own video and included album releases. Only exact normalized artist
      * names are accepted because same-name artists are common.
      */
-    fun searchArtist(artist: String): CanvasArtwork? {
+    suspend fun searchArtist(artist: String): CanvasArtwork? {
         val wanted = artist.trim()
         if (wanted.isEmpty()) return null
         val wantedKey = wanted.normalizeForMatch()
@@ -318,7 +318,7 @@ object AppleMusicCanvas {
             .takeIf { it.isNotBlank() && it.all(Char::isDigit) }
     }
 
-    private fun fetchAlbum(
+    private suspend fun fetchAlbum(
         albumId: String,
         bearer: String,
         songTitle: String?,
@@ -354,7 +354,7 @@ object AppleMusicCanvas {
         )
     }
 
-    private fun fetchArtist(artistId: String, bearer: String, artistName: String): CanvasArtwork? {
+    private suspend fun fetchArtist(artistId: String, bearer: String, artistName: String): CanvasArtwork? {
         val url = "$AMP/$storefront/artists/$artistId".toHttpUrl().newBuilder()
             .addQueryParameter("include", "albums")
             .addQueryParameter("extend", "editorialVideo")
@@ -458,6 +458,7 @@ object AppleMusicCanvas {
 
     // ---- Token ---------------------------------------------------------
 
+    private val tokenMutex = Mutex()
     private var cachedToken: String? = null
     private var tokenExpiresAtMs = 0L
     private var retryTokenAfterMs = 0L
@@ -480,20 +481,19 @@ object AppleMusicCanvas {
      * track: if Apple has changed the page shape, hammering it on every skip
      * fixes nothing and makes every canvas lookup pay for the round trip.
      */
-    @Synchronized
-    private fun token(): String? {
+    private suspend fun token(): String? = tokenMutex.withLock {
         val now = System.currentTimeMillis()
-        cachedToken?.let { if (now < tokenExpiresAtMs - 60_000) return it }
-        if (now < retryTokenAfterMs) return null
+        cachedToken?.let { if (now < tokenExpiresAtMs - 60_000) return@withLock it }
+        if (now < retryTokenAfterMs) return@withLock null
 
-        val html = canvasGet(WEB_PLAYER, mapOf("User-Agent" to CANVAS_UA))
+        val html = canvasGetCancellable(WEB_PLAYER, mapOf("User-Agent" to CANVAS_UA))
         val scripts = html?.let {
             Regex("""/assets/index(?:-legacy)?[~-][A-Za-z0-9_-]+\.js""")
                 .findAll(it).map(MatchResult::value).distinct().toList()
         }.orEmpty()
 
         for (path in scripts) {
-            val script = canvasGet("https://music.apple.com$path", mapOf("User-Agent" to CANVAS_UA))
+            val script = canvasGetCancellable("https://music.apple.com$path", mapOf("User-Agent" to CANVAS_UA))
                 ?: continue
             val candidates = Regex("""ey[A-Za-z0-9_-]+\.ey[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+""")
                 .findAll(script)
@@ -512,12 +512,12 @@ object AppleMusicCanvas {
             cachedToken = jwt
             tokenExpiresAtMs = expiresAt
             Log.d(TAG, "web player token good until ${java.util.Date(expiresAt)}")
-            return jwt
+            return@withLock jwt
         }
 
         Log.w(TAG, "no usable web player token in ${scripts.size} bundle(s); backing off")
         retryTokenAfterMs = now + TOKEN_RETRY_MS
-        return null
+        null
     }
 
     private const val TOKEN_RETRY_MS = 30L * 60 * 1000
@@ -528,29 +528,20 @@ object AppleMusicCanvas {
      * the next lookup re-scrapes and picks a different one — the alternative
      * is being locked out until the app restarts.
      */
-    private fun get(url: String, bearer: String): String? {
-        val request = Request.Builder().url(url).apply {
-            authHeaders(bearer).forEach { (name, value) -> header(name, value) }
-        }.build()
-        return runCatching {
-            Http.client.newCall(request).execute().use { response ->
-                when {
-                    response.isSuccessful -> response.body?.string()
-                    response.code == 401 -> {
-                        Log.w(TAG, "token rejected by the catalog API; will re-scrape")
-                        synchronized(this) {
-                            rejected += bearer
-                            if (cachedToken == bearer) {
-                                cachedToken = null
-                                tokenExpiresAtMs = 0L
-                            }
-                        }
-                        null
-                    }
-                    else -> null
+    private suspend fun get(url: String, bearer: String): String? {
+        val (status, body) = canvasGetWithStatusCancellable(url, authHeaders(bearer))
+        if (status == 401) {
+            Log.w(TAG, "token rejected by the catalog API; will re-scrape")
+            tokenMutex.withLock {
+                rejected += bearer
+                if (cachedToken == bearer) {
+                    cachedToken = null
+                    tokenExpiresAtMs = 0L
                 }
             }
-        }.getOrNull()
+            return null
+        }
+        return body
     }
 
     /** The web player's token names itself in the header `kid` and payload `iss`. */
