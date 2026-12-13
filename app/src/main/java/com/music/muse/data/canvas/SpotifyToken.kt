@@ -305,7 +305,7 @@ object SpotifyToken {
             Log.w(TAG, "no client id yet (access token not minted); skipping client token")
             return@withLock null
         }
-        val session = session() ?: return null
+        val session = session() ?: return@withLock null
 
         val payload = buildJsonObject {
             putJsonObject("client_data") {
@@ -346,24 +346,24 @@ object SpotifyToken {
         }.getOrNull()
         if (body == null) {
             Log.w(TAG, "client-token request failed, http $lastCode")
-            return null
+            return@withLock null
         }
 
         val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull()
         if (root == null) {
             Log.w(TAG, "client-token response wasn't JSON")
-            return null
+            return@withLock null
         }
         val responseType = root["response_type"]?.jsonPrimitive?.contentOrNull
         if (responseType != "RESPONSE_GRANTED_TOKEN_RESPONSE") {
             Log.w(TAG, "client-token request rejected: $responseType")
-            return null
+            return@withLock null
         }
         val granted = root["granted_token"]?.jsonObject
         val token = granted?.get("token")?.jsonPrimitive?.contentOrNull
         if (token == null) {
             Log.w(TAG, "client-token response had no granted_token.token")
-            return null
+            return@withLock null
         }
         val ttlSeconds = granted["expires_after_seconds"]?.jsonPrimitive?.contentOrNull
             ?.toLongOrNull() ?: 3600L
