@@ -7,6 +7,7 @@ import com.music.muse.data.innertube.StreamResolver
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
@@ -108,32 +109,41 @@ object Downloader {
                 continue
             }
 
-            response.use {
-                validateRangeResponse(
-                    statusCode = it.code,
-                    contentRange = it.header("Content-Range"),
-                    requestedStart = position,
-                    requestedLength = length,
-                    expectedTotal = total,
-                )
-                if (it.code !in 200..299) error("Download failed (HTTP ${it.code})")
-                val body = it.body ?: error("Download failed: empty response")
-                val source = body.byteStream()
-                var readForChunk = 0L
-                while (readForChunk < length) {
-                    coroutineContext.ensureActive()
-                    val wanted = minOf(buffer.size.toLong(), length - readForChunk).toInt()
-                    val read = source.read(buffer, 0, wanted)
-                    if (read == -1) break
-                    sink.write(buffer, 0, read)
-                    readForChunk += read
-                    position += read
-                    onProgress(position, total)
+            try {
+                response.use {
+                    validateRangeResponse(
+                        statusCode = it.code,
+                        contentRange = it.header("Content-Range"),
+                        requestedStart = position,
+                        requestedLength = length,
+                        expectedTotal = total,
+                    )
+                    if (it.code !in 200..299) error("Download failed (HTTP ${it.code})")
+                    val body = it.body ?: error("Download failed: empty response")
+                    val source = body.byteStream()
+                    var readForChunk = 0L
+                    while (readForChunk < length) {
+                        coroutineContext.ensureActive()
+                        val wanted = minOf(buffer.size.toLong(), length - readForChunk).toInt()
+                        val read = source.read(buffer, 0, wanted)
+                        if (read == -1) break
+                        sink.write(buffer, 0, read)
+                        readForChunk += read
+                        position += read
+                        onProgress(position, total)
+                    }
+                    // A range that stops short is not fatal on its own — the next
+                    // pass simply asks for what is left — but one that yields
+                    // nothing at all would loop here forever.
+                    if (readForChunk == 0L) error("Download stalled at ${position}B")
                 }
-                // A range that stops short is not fatal on its own — the next
-                // pass simply asks for what is left — but one that yields
-                // nothing at all would loop here forever.
-                if (readForChunk == 0L) error("Download stalled at ${position}B")
+            } catch (e: java.io.IOException) {
+                // OkHttp cancels body reads by closing the socket. Some Android
+                // runtimes report that as IOException rather than cancellation.
+                if (!coroutineContext.isActive) {
+                    throw CancellationException("Range download body read cancelled").also { it.initCause(e) }
+                }
+                throw e
             }
         }
 
