@@ -189,7 +189,7 @@ object Downloader {
             .apply { headers.forEach { (name, value) -> header(name, value) } }
             .build()
 
-        Http.client.newCall(request).useResponse { response ->
+        Http.downloadClient.newCall(request).useResponse { response ->
             if (response.code !in 200..299) error("Download failed (HTTP ${response.code})")
             val body = response.body ?: error("Download failed: empty response")
             val total = response.header("Content-Length")?.toLongOrNull()?.takeIf { it > 0 }
@@ -283,7 +283,7 @@ object Downloader {
             // Awaited rather than executed: this runs inside the download
             // lookup's race, which has a deadline to keep, and a blocking call
             // would hold that race open past it on a server that stalled.
-            Http.client.newCall(request).useResponse { response ->
+            Http.downloadClient.newCall(request).useResponse { response ->
                 if (response.code !in 200..299) {
                     Log.w(TAG, "probe refused (HTTP ${response.code})")
                     return@useResponse null
@@ -348,7 +348,7 @@ object Downloader {
     /** Enough to see past an XML prolog to an `<MPD`, and far more than any magic number needs. */
     private const val PROBE_BYTES = 512
 
-    private suspend fun open(url: String, position: Long, length: Long) = Http.client
+    private suspend fun open(url: String, position: Long, length: Long) = Http.downloadClient
         .newCall(
             Request.Builder()
                 .url(url)
