@@ -98,6 +98,14 @@ object AudioRouting {
         _selectedId.value = null
     }
 
+    /**
+     * AudioDeviceCallback also reports capture devices. Adding/removing a
+     * microphone must not clear the listener's selected speaker/headphones or
+     * rebuild the playback sink: only sink changes affect this route.
+     */
+    internal fun shouldReconfigureForDevices(isSinkFlags: Collection<Boolean>): Boolean =
+        isSinkFlags.any { it }
+
     /** The device matching a chosen id, for handing to the player. */
     fun infoFor(manager: AudioManager, id: Int?): AudioDeviceInfo? {
         if (id == null) return null
