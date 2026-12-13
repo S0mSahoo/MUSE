@@ -1,5 +1,9 @@
 package com.music.muse.download
 
+import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okio.Buffer
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
@@ -94,6 +98,46 @@ class ManifestFileTest {
         val indexed = Mp4Sidx.ensure(bytes)
         assertNotSame(bytes, indexed)
         assertEquals(listOf("ftyp", "moov", "sidx", "moof", "mdat", "moof", "mdat"), Mp4Boxes.boxes(indexed).map { it.type })
+    }
+
+    @Test
+    fun `manifest writer fetches and assembles fragments sequentially`() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(
+                MockResponse().setBody(
+                    """
+                    #EXTM3U
+                    #EXT-X-MAP:URI="init.mp4"
+                    #EXTINF:4.0,
+                    seg-1.m4s
+                    #EXTINF:4.0,
+                    seg-2.m4s
+                    #EXT-X-ENDLIST
+                    """.trimIndent(),
+                ),
+            )
+            server.enqueue(MockResponse().setBody(Buffer().write(init("ec-3"))))
+            segments.forEach { server.enqueue(MockResponse().setBody(Buffer().write(it))) }
+
+            val progress = mutableListOf<Pair<Long, Long>>()
+            val output = ByteArrayOutputStream()
+            ManifestFile.write(
+                cacheDir = tmp.root,
+                url = server.url("master.m3u8").toString(),
+                headers = emptyMap(),
+                dash = false,
+                extension = "m4a",
+                sink = output,
+                onProgress = { written, total -> progress += written to total },
+            )
+
+            assertEquals(listOf(1L to 3L, 2L to 3L, 3L to 3L), progress)
+            assertEquals(4, server.requestCount)
+            assertEquals(
+                listOf("ftyp", "moov", "moof", "mdat", "moof", "mdat"),
+                Mp4Boxes.boxes(output.toByteArray()).map { it.type },
+            )
+        }
     }
 
     @Test
