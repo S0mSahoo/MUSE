@@ -141,7 +141,12 @@ class LoopMixSession private constructor(
                 return null
             }
             val renderer = LoopMixRenderer(sampleRate)
-            if (!renderer.isValid) return null
+            if (!renderer.isValid) {
+                renderer.close()
+                return null
+            }
+            var ownershipTransferred = false
+            try {
             val sr = sampleRate.toDouble()
             val beats = clock.beats
 
@@ -223,7 +228,12 @@ class LoopMixSession private constructor(
             renderer.prepare()
             // The incoming deck hands over to its own player at the same track position.
             renderer.setFadeOut(LoopMixRenderer.IN, clock.elementTrackTime)
-            return LoopMixSession(plan, clock, outId, inId, renderer, sampleRate).also { it.planIncomingStart() }
+            val session = LoopMixSession(plan, clock, outId, inId, renderer, sampleRate).also { it.planIncomingStart() }
+            ownershipTransferred = true
+            return session
+            } finally {
+                if (!ownershipTransferred) renderer.close()
+            }
         }
 
         /** Within this, a handover is heard as one sound; past it, the correction runs again. */
