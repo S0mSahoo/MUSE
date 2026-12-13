@@ -59,7 +59,10 @@ object DownloadStore {
     /** The subfolder of Music that everything lands in. */
     const val FOLDER = "Muse"
 
-    private val relativePath = "${Environment.DIRECTORY_MUSIC}/$FOLDER"
+    // MediaStore RELATIVE_PATH uses this canonical public directory name.
+    // Keep it literal: Android framework constants are null in local JVM stubs.
+    private const val MEDIASTORE_MUSIC_DIRECTORY = "Music"
+    private val relativePath = "$MEDIASTORE_MUSIC_DIRECTORY/$FOLDER"
 
     /**
      * Whether saving needs `WRITE_EXTERNAL_STORAGE` asked for at runtime.
@@ -288,8 +291,8 @@ internal fun nextAvailableName(name: String, taken: (String) -> Boolean): String
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
             arrayOf(MediaStore.MediaColumns._ID),
             "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND " +
-                "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?",
-            arrayOf(name, "%$FOLDER%"),
+                "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?)",
+            arrayOf(name, *mediaStoreRelativePathCandidates()),
             null,
         )?.use { cursor ->
             if (!cursor.moveToFirst()) return@use null
@@ -298,6 +301,81 @@ internal fun nextAvailableName(name: String, taken: (String) -> Boolean): String
                 .build()
         }
     }.onFailure { Log.w(TAG, "media store lookup failed for $name: ${it.message}") }.getOrNull()
+
+    /**
+     * Remove incomplete destinations left behind when Android kills the process
+     * rather than letting a download coroutine reach its abort path.
+     *
+     * Private and legacy transfers use a staging `.part` file. API 29+ exported
+     * transfers use MediaStore rows marked IS_PENDING. The journal is loaded only
+     * after this runs during application startup, so a recoverable download can
+     * create a fresh destination without inheriting partial bytes from its dead
+     * predecessor.
+     */
+    @Suppress("DEPRECATION")
+    fun reclaimIncompleteTransfers(context: Context): Int {
+        var reclaimed = 0
+        reclaimed += runCatching {
+            reclaimPartFiles(File(context.filesDir, "downloads"))
+        }.getOrDefault(0)
+        reclaimed += runCatching {
+            val music = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC)
+            reclaimPartFiles(File(music, FOLDER))
+        }.getOrDefault(0)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            reclaimed += reclaimPendingMediaStoreRows(context)
+        }
+        if (reclaimed > 0) {
+            Log.i(TAG, "reclaimed $reclaimed incomplete download destination(s)")
+        }
+        return reclaimed
+    }
+
+    /** Remove only app-owned staging files; completed downloads are untouched. */
+    internal fun reclaimPartFiles(directory: File): Int =
+        directory.listFiles()
+            ?.count { file ->
+                file.isFile && file.name.endsWith(".part") && runCatching { file.delete() }.getOrDefault(false)
+            }
+            ?: 0
+
+    /** Match MediaStore's documented folder spelling with or without its final slash. */
+    internal fun isMuseDownloadRelativePath(path: String?): Boolean =
+        path?.trimEnd('/') == relativePath.trimEnd('/')
+
+    /** MediaStore may return RELATIVE_PATH with its trailing slash normalized. */
+    internal fun mediaStoreRelativePathCandidates(): Array<String> =
+        arrayOf(relativePath.trimEnd('/'), "${relativePath.trimEnd('/')}/")
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun reclaimPendingMediaStoreRows(context: Context): Int = runCatching {
+        val resolver = context.contentResolver
+        val ids = ArrayList<Long>()
+        resolver.query(
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+            arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.RELATIVE_PATH),
+            "${MediaStore.MediaColumns.IS_PENDING} = 1 AND " +
+                "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?)",
+            mediaStoreRelativePathCandidates(),
+            null,
+        )?.use { cursor ->
+            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+            val pathColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.RELATIVE_PATH)
+            while (cursor.moveToNext()) {
+                if (isMuseDownloadRelativePath(cursor.getString(pathColumn))) {
+                    ids += cursor.getLong(idColumn)
+                }
+            }
+        }
+        ids.count { id ->
+            val uri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI.buildUpon()
+                .appendPath(id.toString())
+                .build()
+            runCatching { resolver.delete(uri, null, null) > 0 }.getOrDefault(false)
+        }
+    }.onFailure {
+        Log.w(TAG, "could not reclaim incomplete MediaStore downloads: ${it.message}")
+    }.getOrDefault(0)
 
     /**
      * Whether [uri] still names a file that is there.
