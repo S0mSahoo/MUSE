@@ -141,7 +141,7 @@ object CanvasRepository {
         fun CanvasArtwork?.ok() = this?.takeIf { it.matches(title, artist, album) }
         val apple = async(Dispatchers.IO) {
             if (playing?.source == CanvasSource.APPLE) playing
-            else runCatching { AppleMusicCanvas.search(title, artist, album) }.getOrNull().ok()
+            else canvasSourceOrNull { AppleMusicCanvas.search(title, artist, album) }.ok()
         }
         val spotify = async(Dispatchers.IO) {
             when {
@@ -228,7 +228,7 @@ object CanvasRepository {
         val normalized = name.normalizeForMatch().ifBlank { name.lowercase() }
         val key = "artist|$normalized"
         return resolve(key, withAlbum = false) {
-            AppleMusicCanvas.searchArtist(name)?.takeIf { it.matches(name, name, null) }
+            canvasSourceOrNull { AppleMusicCanvas.searchArtist(name) }?.takeIf { it.matches(name, name, null) }
         }
     }
 
