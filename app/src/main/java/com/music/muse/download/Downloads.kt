@@ -66,19 +66,6 @@ sealed interface DownloadState {
 }
 
 /**
- * What cancellation means for the durable queue journal.
- *
- * A user cancellation explicitly removes the id through [Downloads.cancel].
- * A service shutdown is different: Android may destroy the service while the
- * process is still alive, so [Downloads.onStopped] must be allowed to restore
- * the durable job and hand it to the recovery worker.
- */
-internal enum class DownloadCancellationPolicy(val discardPendingRecord: Boolean) {
-    DISCARD_PENDING_RECORD(true),
-    PRESERVE_FOR_RECOVERY(false),
-}
-
-/**
  * The download queue, and the record of what came out of it.
  *
  * Split deliberately into two pieces of state that look similar and behave
@@ -1144,13 +1131,16 @@ object Downloads {
             ids += running.keys
             pending.clear()
             running.clear()
+            // A worker can have saved its file and cleared its journal just
+            // before the service removes it from running. Do not turn that
+            // successful download into a false interruption in this window.
+            val stopped = stoppedDownloadRecovery(ids, pendingJobs, _saved.value.keys)
             // Restore the queue in the journal's order. pendingJobs is a
             // LinkedHashMap and survives both this call and process death, so
             // the restarted drain picks up where this one stopped rather than
             // in whatever order the old workers happened to be holding.
-            val durable = recoverableDownloads(ids, pendingJobs)
-            durable.forEach { job -> pending[job.videoId] = job.toSong() }
-            durable to (ids - durable.map { it.videoId }.toSet())
+            stopped.recoverable.forEach { job -> pending[job.videoId] = job.toSong() }
+            stopped.recoverable to stopped.abandoned
         }
         if (recoverable.isNotEmpty()) {
             recoverable.forEach { job ->
@@ -1187,11 +1177,7 @@ object Downloads {
      * shared between them but the two state flows, and both are written through
      * atomic updates for exactly that reason.
      */
-    internal suspend fun run(
-        context: Context,
-        song: Song,
-        cancellationPolicy: DownloadCancellationPolicy = DownloadCancellationPolicy.DISCARD_PENDING_RECORD,
-    ) = withContext(Dispatchers.IO) {
+    internal suspend fun run(context: Context, song: Song) = withContext(Dispatchers.IO) {
         val id = song.videoId
         // Set before the lookup, not after it. Resolving where a lossless track
         // comes from is the long part of a download, and leaving the row on
@@ -1209,10 +1195,7 @@ object Downloads {
             DownloadSession.retitle(id, plan.track)
             transfer(context, song, plan)
         } catch (e: CancellationException) {
-            // A foreground service can be destroyed while a durable download
-            // is active. Leave that journal record for onStopped() to requeue;
-            // explicit user cancellation already clears it in Downloads.cancel.
-            if (cancellationPolicy.discardPendingRecord) clear(id)
+            clear(id)
             throw e
         } catch (e: Exception) {
             Log.w(TAG, "download failed for $id: ${e.message}", e)

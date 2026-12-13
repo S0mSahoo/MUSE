@@ -19,12 +19,6 @@ class PendingDownloadTest {
     )
 
     @Test
-    fun serviceShutdownPreservesTheJournalButExplicitCancellationDiscardsIt() {
-        assertFalse(DownloadCancellationPolicy.PRESERVE_FOR_RECOVERY.discardPendingRecord)
-        assertTrue(DownloadCancellationPolicy.DISCARD_PENDING_RECORD.discardPendingRecord)
-    }
-
-    @Test
     fun codecPreservesOrderAndReconstructionFieldsAcrossRestart() {
         val jobs = listOf(
             PendingDownload.from(song("a"), "album", enqueuedAt = 1L),
@@ -57,6 +51,34 @@ class PendingDownloadTest {
             jobs = jobs,
         )
         assertEquals(listOf("a", "c"), recovered.map { it.videoId })
+    }
+
+    @Test
+    fun completedSavedTrackIsNotReportedAsAbandonedDuringShutdown() {
+        val jobs = linkedMapOf(
+            "queued" to PendingDownload.from(song("queued"), "album"),
+        )
+
+        val stopped = stoppedDownloadRecovery(
+            ids = linkedSetOf("completed", "queued", "ephemeral"),
+            jobs = jobs,
+            savedIds = setOf("completed"),
+        )
+
+        assertEquals(listOf("queued"), stopped.recoverable.map { it.videoId })
+        assertEquals(setOf("ephemeral"), stopped.abandoned)
+    }
+
+    @Test
+    fun allCompletedInFlightIdsAreExcludedFromInterruptionReports() {
+        val stopped = stoppedDownloadRecovery(
+            ids = linkedSetOf("saved-a", "saved-b"),
+            jobs = emptyMap(),
+            savedIds = setOf("saved-a", "saved-b"),
+        )
+
+        assertTrue(stopped.recoverable.isEmpty())
+        assertTrue(stopped.abandoned.isEmpty())
     }
 
     @Test
