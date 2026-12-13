@@ -134,9 +134,11 @@ object SpotifyCanvasQuery {
             if (!forceRefresh && checkedAt != 0L && age < (if (current != null) FOUND_TTL_MS else MISSED_TTL_MS)) {
                 return@withLock current ?: KNOWN_CANVAS_HASH
             }
-            checkedAt = now()
+            // Commit the cache timestamp only after lookup finishes. A
+            // cancelled request must not turn into a cached negative result.
             val found = lookUp()
             if (found != null) hash = found
+            checkedAt = now()
             hash ?: KNOWN_CANVAS_HASH
         }
 
