@@ -30,6 +30,11 @@ class CredentialBackupPolicyTest {
         "muse_party_queue_stash.xml",
     )
 
+    private val localSessionDirectories = listOf(
+        "listening-peers/",
+        "listening-synced/",
+    )
+
     private fun document(path: String) =
         DocumentBuilderFactory.newInstance().apply {
             setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
@@ -74,6 +79,29 @@ class CredentialBackupPolicyTest {
         localSessionStores.forEach { name ->
             assertTrue("$name must be excluded from cloud backup", name in cloud)
             assertTrue("$name must be excluded from device transfer", name in transfer)
+        }
+    }
+
+    private fun excludedFileDirectories(document: org.w3c.dom.Document, section: String): Set<String> {
+        val parent = document.getElementsByTagName(section).item(0) as Element
+        val nodes = parent.getElementsByTagName("exclude")
+        return (0 until nodes.length).mapNotNull { index ->
+            (nodes.item(index) as? Element)
+                ?.takeIf { it.getAttribute("domain") == "file" }
+                ?.getAttribute("path")
+        }.toSet()
+    }
+
+    @Test
+    fun listeningSyncDirectoriesAreExcludedFromEveryBackupRoute() {
+        val legacy = excludedFileDirectories(document("backup_rules.xml"), "full-backup-content")
+        val rules = document("data_extraction_rules.xml")
+        val cloud = excludedFileDirectories(rules, "cloud-backup")
+        val transfer = excludedFileDirectories(rules, "device-transfer")
+        localSessionDirectories.forEach { path ->
+            assertTrue("$path must be excluded from legacy full backup", path in legacy)
+            assertTrue("$path must be excluded from cloud backup", path in cloud)
+            assertTrue("$path must be excluded from device transfer", path in transfer)
         }
     }
 
