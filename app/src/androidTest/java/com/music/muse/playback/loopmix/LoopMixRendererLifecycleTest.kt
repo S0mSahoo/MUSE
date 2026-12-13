@@ -25,8 +25,8 @@ class LoopMixRendererLifecycleTest {
             sin(index * 0.03125).toFloat()
         }
         val renderer = LoopMixRenderer(sampleRate)
-        renderer.setDeck(LoopMixRenderer.OUT, deck(samples))
-        renderer.setDeck(LoopMixRenderer.IN, deck(samples))
+        renderer.setDeck(LoopMixRenderer.OUT, deck(samples, releaseAt = 1e18))
+        renderer.setDeck(LoopMixRenderer.IN, deck(samples, releaseAt = 48_000.0))
         renderer.prepare()
 
         val port = LoopMixPort()
@@ -62,7 +62,7 @@ class LoopMixRendererLifecycleTest {
 
         // Fade/release updates share the renderer with the audio thread; disarm
         // prevents new sink-side use, and close must wait for any leased JNI call.
-        renderer.setFadeOut(LoopMixRenderer.IN, 0.75)
+        renderer.setFadeOut(LoopMixRenderer.IN, 1.75)
         port.disarm()
         renderer.close()
         renderer.close() // close remains idempotent
@@ -76,13 +76,13 @@ class LoopMixRendererLifecycleTest {
         renderer.render(0L, output, 0, 4_096)
     }
 
-    private fun deck(samples: FloatArray) = LoopMixRenderer.DeckSetup(
+    private fun deck(samples: FloatArray, releaseAt: Double) = LoopMixRenderer.DeckSetup(
         left = samples,
         right = samples,
         regionStart = 0.0,
         loopStart = 0L,
         loopEnd = 48_000L,
-        releaseAt = 1e18,
+        releaseAt = releaseAt,
         knotFrames = doubleArrayOf(0.0, 48_000.0),
         knotPositions = doubleArrayOf(0.0, 48_000.0),
         runOn = true,
