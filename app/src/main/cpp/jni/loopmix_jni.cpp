@@ -102,6 +102,16 @@ Deck* DeckOf(Renderer* renderer, jint index) {
   return &renderer->deck(index);
 }
 
+// A retired renderer or an unsupported block must not leave old PCM in the
+// sink's reusable array. Clear only the validated output range and keep the
+// Java array pin around this bounded write, never around DSP work.
+void ClearOutput(JNIEnv* env, jfloatArray interleaved, jint offsetFrames, jint frames) {
+  auto* data = static_cast<jfloat*>(env->GetPrimitiveArrayCritical(interleaved, nullptr));
+  if (data == nullptr) return;
+  std::fill_n(data + size_t(offsetFrames) * 2, size_t(frames) * 2, 0.f);
+  env->ReleasePrimitiveArrayCritical(interleaved, data, 0);
+}
+
 }  // namespace
 
 extern "C" {
@@ -229,17 +239,29 @@ JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeRender(
     JNIEnv* env, jclass, jlong handle, jlong frame, jfloatArray interleaved, jint offsetFrames, jint frames) {
   if (interleaved == nullptr || frames <= 0 || offsetFrames < 0) return;
-  auto lease = Acquire(handle);
-  if (!lease) return;
-
   const jsize samples = env->GetArrayLength(interleaved);
   // Stereo interleaved: two floats per frame, and the whole destination range
   // must be inside the Java array before handing it to the native renderer.
   if (offsetFrames > samples / 2 || frames > samples / 2 - offsetFrames) return;
+
+  auto lease = Acquire(handle);
+  if (!lease) {
+    // A callback can already have captured an OutArm when the controller
+    // disarms and closes it. The retired handle must produce silence, not leave
+    // the previous callback's PCM in this reusable buffer.
+    ClearOutput(env, interleaved, offsetFrames, frames);
+    return;
+  }
+
   // Render without pinning the Java array: Signalsmith may do substantial DSP work.
   // The renderer's staging buffer is allocated by prepare(), before playback starts.
   const float* rendered = lease.get()->renderToBuffer(frame, frames);
-  if (rendered == nullptr) return;
+  if (rendered == nullptr) {
+    // Includes blocks larger than the prepared audio contract. They are
+    // rejected safely and silenced rather than replaying stale/uninitialised PCM.
+    ClearOutput(env, interleaved, offsetFrames, frames);
+    return;
+  }
 
   // Keep the critical section to the bounded stereo copy only. In particular, do not
   // hold a pinned Java array while running the native audio renderer.
