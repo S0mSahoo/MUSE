@@ -31,6 +31,7 @@ internal object EncryptedPrefs {
 
     /** One store per file per process; every failed open was a Keystore round trip. */
     private val opened = HashMap<String, SharedPreferences>()
+    private val secureOpened = HashMap<String, SharedPreferences>()
 
     @Synchronized
     fun open(context: Context, name: String, plainName: String): SharedPreferences =
@@ -41,8 +42,28 @@ internal object EncryptedPrefs {
      * fallback. Returns null when the Keystore/keyset cannot initialize or
      * read; callers must fail closed rather than write a plaintext copy.
      */
-    fun openSecure(context: Context, name: String): SharedPreferences? =
-        runCatching { create(context.applicationContext, name) }.getOrNull()
+    @Synchronized
+    fun openSecure(
+        context: Context,
+        name: String,
+        plainName: String? = null,
+    ): SharedPreferences? = secureOpened[name] ?: runCatching {
+        val appContext = context.applicationContext
+        val encrypted = try {
+            create(appContext, name)
+        } catch (failure: Throwable) {
+            val staleKeyset = isUnverifiable(failure) &&
+                appContext.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
+            if (!staleKeyset) throw failure
+            Log.w(TAG, "$name's keyset cannot be opened on this device (\${describe(failure)}); recreating securely")
+            appContext.deleteSharedPreferences(name)
+            create(appContext, name)
+        }
+        plainName?.let { moveIn(appContext, it, encrypted, name) }
+        encrypted
+    }.onFailure {
+        Log.w(TAG, "Secure preferences $name unavailable; credentials will remain in memory only: \${describe(it)}")
+    }.getOrNull()?.also { secureOpened[name] = it }
 
     private fun resolve(context: Context, name: String, plainName: String): SharedPreferences {
         val encrypted = try {
@@ -130,4 +151,63 @@ internal object EncryptedPrefs {
 
     private fun causes(e: Throwable): List<Throwable> =
         generateSequence(e) { it.cause?.takeIf { cause -> cause !== it } }.take(8).toList()
+}
+
+/**
+ * Process-local preferences used only when Android Keystore is unavailable.
+ * This deliberately has no disk backing: credentials and private source URLs
+ * are never persisted in plaintext as a fallback.
+ */
+internal class InMemorySharedPreferences : SharedPreferences {
+    private val lock = Any()
+    private val values = LinkedHashMap<String, Any>()
+    private val listeners = java.util.concurrent.CopyOnWriteArraySet<SharedPreferences.OnSharedPreferenceChangeListener>()
+
+    override fun getAll(): MutableMap<String, *> = synchronized(lock) {
+        values.mapValuesTo(LinkedHashMap()) { (_, value) -> if (value is Set<*>) value.toSet() else value }
+    }
+    override fun getString(key: String, defValue: String?): String? = synchronized(lock) { values[key] as? String ?: defValue }
+    @Suppress("UNCHECKED_CAST")
+    override fun getStringSet(key: String, defValues: MutableSet<String>?): MutableSet<String>? =
+        synchronized(lock) { (values[key] as? Set<String>)?.toMutableSet() ?: defValues?.toMutableSet() }
+    override fun getInt(key: String, defValue: Int): Int = synchronized(lock) { values[key] as? Int ?: defValue }
+    override fun getLong(key: String, defValue: Long): Long = synchronized(lock) { values[key] as? Long ?: defValue }
+    override fun getFloat(key: String, defValue: Float): Float = synchronized(lock) { values[key] as? Float ?: defValue }
+    override fun getBoolean(key: String, defValue: Boolean): Boolean = synchronized(lock) { values[key] as? Boolean ?: defValue }
+    override fun contains(key: String): Boolean = synchronized(lock) { values.containsKey(key) }
+    override fun edit(): SharedPreferences.Editor = MemoryEditor()
+    override fun registerOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) { listeners.add(listener) }
+    override fun unregisterOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) { listeners.remove(listener) }
+
+    private inner class MemoryEditor : SharedPreferences.Editor {
+        private val updates = LinkedHashMap<String, Any?>()
+        private val removed = Any()
+        private var clearRequested = false
+        override fun putString(key: String, value: String?): SharedPreferences.Editor = put(key, value)
+        override fun putStringSet(key: String, values: MutableSet<String>?): SharedPreferences.Editor = put(key, values?.toSet())
+        override fun putInt(key: String, value: Int): SharedPreferences.Editor = put(key, value)
+        override fun putLong(key: String, value: Long): SharedPreferences.Editor = put(key, value)
+        override fun putFloat(key: String, value: Float): SharedPreferences.Editor = put(key, value)
+        override fun putBoolean(key: String, value: Boolean): SharedPreferences.Editor = put(key, value)
+        private fun put(key: String, value: Any?): SharedPreferences.Editor { updates[key] = value ?: removed; return this }
+        override fun remove(key: String): SharedPreferences.Editor { updates[key] = removed; return this }
+        override fun clear(): SharedPreferences.Editor { clearRequested = true; return this }
+        override fun commit(): Boolean {
+            val changed = LinkedHashSet<String>()
+            synchronized(lock) {
+                if (clearRequested) { changed.addAll(values.keys); values.clear() }
+                updates.forEach { (key, value) ->
+                    if (value === removed) {
+                        if (values.remove(key) != null) changed.add(key)
+                    } else if (values[key] != value) {
+                        values[key] = if (value is Set<*>) value.toSet() else value!!
+                        changed.add(key)
+                    }
+                }
+            }
+            changed.forEach { key -> listeners.forEach { it.onSharedPreferenceChanged(this@InMemorySharedPreferences, key) } }
+            return true
+        }
+        override fun apply() { commit() }
+    }
 }
