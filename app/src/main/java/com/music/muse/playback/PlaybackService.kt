@@ -8077,6 +8077,9 @@ class PlaybackService : MediaLibraryService() {
             restoredCrossfade.start()
             switchSessionPlayer(oldActive, restoredCrossfade)
             runCatching { applyOutputRoute() }
+            if (items.isNotEmpty() && oldActive.playbackState == Player.STATE_IDLE && playWhenReady) {
+                oldActive.prepare()
+            }
             oldActive.playWhenReady = playWhenReady
             TrackLog.w(
                 "AUDIO_OUT",
