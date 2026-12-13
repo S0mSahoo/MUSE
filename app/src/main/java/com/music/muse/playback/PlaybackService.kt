@@ -364,6 +364,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(4000L) {
                 YtMusicRepository.recents().getOrNull()
             } ?: emptyList()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
@@ -391,6 +393,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(4000L) {
                 YtMusicRepository.quickPicks(excludeSongIds = recentsIds).getOrNull()
             } ?: emptyList()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
@@ -482,6 +486,8 @@ class PlaybackService : MediaLibraryService() {
                     }
                     ?: YtMusicRepository.browseSongs("FEmusic_liked_videos").getOrNull()?.takeIf { it.songs.isNotEmpty() }
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             null
         }
@@ -509,6 +515,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(HOME_NETWORK_TIMEOUT_MS) {
                 YtMusicRepository.home().getOrNull()
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             null
         } ?: return null
@@ -534,7 +542,9 @@ class PlaybackService : MediaLibraryService() {
                     )
                 }
         } ?: emptyList()
-    } catch (_: Exception) {
+    } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
         emptyList()
     }
 
@@ -599,7 +609,9 @@ class PlaybackService : MediaLibraryService() {
                 if (freshCount > 0) {
                     session.notifyChildrenChanged(browser, parentId, freshCount, params)
                 }
-            } catch (_: Exception) {
+            } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                 // The existing snapshot remains usable when revalidation fails.
             }
         }
@@ -7260,7 +7272,9 @@ class PlaybackService : MediaLibraryService() {
                     YtMusicRepository.resolveAudio(video)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
-                } catch (_: Exception) {
+                } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                     null
                 }
             }
@@ -9796,7 +9810,9 @@ class PlaybackService : MediaLibraryService() {
             scope.launch(Dispatchers.IO) {
                 try {
                     cachedHomeFeed()
-                } catch (_: Exception) {}
+                } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {}
             }
 
             return Futures.immediateFuture(LibraryResult.ofItem(rootItem, rootParams))
@@ -10112,7 +10128,9 @@ class PlaybackService : MediaLibraryService() {
                         shelf.items.mapNotNull { it.toMediaItemOrNull() }
                     }?.distinctBy { it.mediaId }
                 } ?: emptyList()
-            } catch (_: Exception) {
+            } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                 emptyList()
             }
 
@@ -10281,7 +10299,9 @@ class PlaybackService : MediaLibraryService() {
                                     YtMusicRepository.search(searchQuery, SearchFilter.SONGS).getOrNull()
                                         ?.mapNotNull { if (it is SearchResult.Track) it.song else null }
                                 } ?: emptyList()
-                            } catch (_: Exception) {
+                            } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                                 emptyList()
                             }
                         }
@@ -10297,7 +10317,9 @@ class PlaybackService : MediaLibraryService() {
                                 YtMusicRepository.browseSongs("VL$playlistId").getOrNull()?.songs
                                     ?: YtMusicRepository.browseSongs(playlistId).getOrNull()?.songs
                             } ?: emptyList()
-                        } catch (_: Exception) {
+                        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                             emptyList()
                         }
                         songs.forEach { songCache[it.videoId] = it }
@@ -10309,7 +10331,9 @@ class PlaybackService : MediaLibraryService() {
                             withTimeoutOrNull(3000L) {
                                 YtMusicRepository.browseSongs(browseId).getOrNull()?.songs
                             } ?: emptyList()
-                        } catch (_: Exception) {
+                        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                             emptyList()
                         }
                         songs.forEach { songCache[it.videoId] = it }
@@ -10344,7 +10368,9 @@ class PlaybackService : MediaLibraryService() {
                                         ?: YtMusicRepository.browseSongs(first.playlistId).getOrNull()?.songs
                                 } else null
                             } ?: emptyList()
-                        } catch (_: Exception) {
+                        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
                             emptyList()
                         }
                         songs.forEach { songCache[it.videoId] = it }
@@ -10455,6 +10481,8 @@ class PlaybackService : MediaLibraryService() {
             withTimeoutOrNull(3_500L) {
                 YtMusicRepository.search(safeQuery, SearchFilter.ALL).getOrNull()
             } ?: emptyList()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
