@@ -196,8 +196,8 @@ object WebDavClient {
                     412 -> PutResult.AlreadyExists
                     else -> throw WebDavException("Upload failed with ${response.code}")
                 }
-            }.onFailure { if (it is CancellationException) throw it }
-        }
+            }
+        }.onFailure { if (it is CancellationException) throw it }
     }
 
     /**
@@ -226,8 +226,7 @@ object WebDavClient {
                     throw WebDavException("Listing failed with ${response.code}")
                 }
                 val body = response.body?.string().orEmpty()
-                if (body.isBlank()) return@runCatching emptyList()
-                parseMultistatus(body, dirUrl)
+                if (body.isBlank()) emptyList() else parseMultistatus(body, dirUrl)
             }
         }.onFailure { if (it is CancellationException) throw it }
     }
