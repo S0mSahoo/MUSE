@@ -232,11 +232,11 @@
 - **Problem:** These providers still used synchronous GETs; cancellation of the owning lookup could leave requests running until the transport deadline. Apple token refresh and Community manifest refresh also needed coroutine-safe serialization.
 - **Evidence:** PR #91 converts provider methods and HTTP helpers to suspend/cancellable calls, replaces JVM monitor locking across network suspension with coroutine Mutexes, and preserves cancellation through CanvasRepository fallbacks.
 - **Impact:** Optional artwork work can outlive the caller and delay other provider lookups.
-- **Proposed solution:** Implemented in PR #91; validate the full Android suite before merging.
+- **Proposed solution:** Implemented in PR #91; retain the suspend/cancellation contract and coroutine-safe refresh serialization.
 - **Risk:** Provider API changes can affect matching/fallback order; keep existing provider matching tests.
-- **Dependencies:** PR #90 Canvas transport branch; PR #91 CI.
-- **Tests:** Existing `CanvasSourceCancellationTest`, Community/Tidal provider tests, and Android unit suite.
-- **Status:** In progress
+- **Dependencies:** PRs #90 and #91 merged; final device validation remains deferred.
+- **Tests:** Existing `CanvasSourceCancellationTest`, Community/Tidal provider tests, and Android unit suite; PR #91 CI passed.
+- **Status:** Fixed
 
 ### AUD-020 — WebDAV control-plane requests need their own dispatcher and whole-call deadline
 
@@ -248,7 +248,7 @@
 - **Impact:** Long WebDAV operations could compete with media requests or remain active indefinitely.
 - **Proposed solution:** Implemented in PR #93; retain shared connection pooling and the WebDAV-only authentication interceptor.
 - **Risk:** A five-minute deadline may be too short for unusually large uploads; validate against realistic WebDAV payloads and keep upload cancellation working.
-- **Dependencies:** PR #87 cancellation-aware WebDAV calls; PR #93 CI.
+- **Dependencies:** PRs #87 and #93 merged; final device validation remains deferred.
 - **Tests:** `AddonTransportAuthTest`; `WebDavTest`.
 - **Status:** Fixed
 
@@ -302,7 +302,7 @@
 | 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
-| 5 | Network/source integrations | In progress; AUD-020 and its CI remain open |
+| 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Not yet audited |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
@@ -311,4 +311,4 @@
 
 ## Update log
 
-- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91 and their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
+- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91 and their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed all Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
