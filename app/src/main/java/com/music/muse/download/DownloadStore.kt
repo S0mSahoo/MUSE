@@ -309,6 +309,7 @@ internal fun nextAvailableName(name: String, taken: (String) -> Boolean): String
      * create a fresh destination without inheriting partial bytes from its dead
      * predecessor.
      */
+    @Suppress("DEPRECATION")
     fun reclaimIncompleteTransfers(context: Context): Int {
         var reclaimed = 0
         reclaimed += runCatching {
