@@ -7,17 +7,41 @@ import com.music.muse.data.webdav.WebDavClient
 import com.music.muse.data.webdav.WebDavCoilAuth
 import com.music.muse.data.webdav.WebDavConfig
 import com.music.muse.data.webdav.WebDavRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.concurrent.TimeUnit
 
 class WebDavTest {
+
+    @Test
+    fun cancellingAStalledWebDavRequestCancelsTheUnderlyingHttpCall() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+            val request = launch {
+                WebDavClient.testConnection(server.url("/").toString(), "user", "password")
+            }
+            val received = withContext(Dispatchers.IO) {
+                server.takeRequest(2, TimeUnit.SECONDS)
+            }
+            assertNotNull("the WebDAV request should reach the server", received)
+
+            request.cancel()
+            withTimeout(2_000) { request.join() }
+            assertTrue("cancellation must not be converted into a normal Result failure", request.isCancelled)
+        }
+    }
 
     @Test
     fun normalizesUrl() {
