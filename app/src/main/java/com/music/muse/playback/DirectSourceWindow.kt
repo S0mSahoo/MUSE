@@ -27,6 +27,11 @@ internal class DirectSourceWindow {
         return true
     }
 
+    fun closeNext() {
+        val previous = mutableState.value
+        if (previous.next != null) mutableState.value = previous.copy(next = null)
+    }
+
     fun reset() {
         mutableState.value = State(emptySet(), null)
     }
