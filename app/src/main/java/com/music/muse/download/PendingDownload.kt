@@ -109,6 +109,7 @@ internal fun recoverableDownloads(
  * Such an id must not be reported as an interrupted download.
  */
 internal data class StoppedDownloadRecovery(
+    val completed: Set<String>,
     val recoverable: List<PendingDownload>,
     val abandoned: Set<String>,
 )
@@ -122,11 +123,12 @@ internal fun stoppedDownloadRecovery(
     // The saved registry is updated before a successful worker leaves the
     // running map. Exclude those ids before deciding which journal-less work
     // is genuinely abandoned.
-    val unfinished = inFlight.filterNot { it in savedIds }
+    val completed = inFlight.filterTo(LinkedHashSet()) { it in savedIds }
+    val unfinished = inFlight.filterNot { it in completed }
     val recoverable = recoverableDownloads(unfinished, jobs)
     val recoverableIds = recoverable.mapTo(HashSet()) { it.videoId }
     val abandoned = unfinished
         .filterNot { it in recoverableIds }
         .toCollection(LinkedHashSet())
-    return StoppedDownloadRecovery(recoverable, abandoned)
+    return StoppedDownloadRecovery(completed, recoverable, abandoned)
 }
