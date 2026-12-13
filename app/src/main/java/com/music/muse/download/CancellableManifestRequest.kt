@@ -37,7 +37,18 @@ internal suspend fun Call.awaitResponse(): Response {
         continuation.invokeOnCancellation { cancel() }
         enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
-                if (continuation.isActive) continuation.resumeWithException(e)
+                if (!continuation.isActive) return
+                // Cancelling the owning job closes the socket. OkHttp can call
+                // onFailure with that resulting SocketException before the
+                // cancellable continuation has observed parent cancellation;
+                // do not let that transport error replace cancellation.
+                if (continuation.context[Job]?.isActive == false) {
+                    continuation.cancel(
+                        CancellationException("HTTP request cancelled").also { it.initCause(e) },
+                    )
+                } else {
+                    continuation.resumeWithException(e)
+                }
             }
 
             override fun onResponse(call: Call, response: Response) {
