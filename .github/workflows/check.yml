@@ -46,6 +46,7 @@ jobs:
       - name: Tests
         run: ./gradlew testDevDebugUnitTest
 
+      # Compile-only: device execution remains a separate real-device validation.
       - name: Compile Android instrumented tests
         run: ./gradlew compileDevDebugAndroidTestKotlin
 
