@@ -6271,6 +6271,7 @@ class PlaybackService : MediaLibraryService() {
         // an unhandled exception in this service's scope.
         val fallback = scope.async(Dispatchers.IO + TrackLog.about(videoId)) {
             runCatching { StreamResolver.resolve(videoId) }
+                .onFailure { if (it is CancellationException) throw it }
         }
 
         // First past the post. A null because [lookup] won is a module miss; a
@@ -6308,7 +6309,9 @@ class PlaybackService : MediaLibraryService() {
         // few seconds in instead of a clean start, which is the trade this
         // whole path is built to make.
         if (quick != null && StreamContainer.isManifest(quick.url)) {
-            val url = runCatching { fallback.await().getOrThrow() }.getOrNull()
+            val url = runCatching { fallback.await().getOrThrow() }
+                .onFailure { if (it is CancellationException) throw it }
+                .getOrNull()
             if (url != null) {
                 TrackLog.d(
                     "Muse",
@@ -7226,7 +7229,13 @@ class PlaybackService : MediaLibraryService() {
         if (musicOnlyLookups[video.videoId]?.isActive == true) return
         musicOnlyLookups[video.videoId] = scope.launch {
             val audio = withTimeoutOrNull(MusicOnlyPlayback.ANSWER_TIMEOUT_MS) {
-                runCatching { YtMusicRepository.resolveAudio(video) }.getOrNull()
+                try {
+                    YtMusicRepository.resolveAudio(video)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    null
+                }
             }
             musicOnlyLookups.remove(video.videoId)
             if (audio == null || audio.videoId == video.videoId) {
