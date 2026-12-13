@@ -62,11 +62,13 @@ int64_t Deck::sampleAt(int64_t unwrapped) const {
   int64_t index = unwrapped;
   const int64_t length = loopEnd - loopStart;
   if (length > 0 && unwrapped >= loopEnd) {
-    if (unwrapped < int64_t(releaseAt)) {
+    if (double(unwrapped) < releaseAt) {
       index = loopStart + (unwrapped - loopStart) % length;
     } else {
-      // Let go: the song carries on from the loop's end.
-      index = loopEnd + (unwrapped - int64_t(releaseAt));
+      // Let go: the song carries on from the loop's end. releaseAt can be
+      // fractional; floor the elapsed sample offset rather than truncating
+      // releaseAt first, which would start the linear section one sample early.
+      index = loopEnd + int64_t(std::floor(double(unwrapped) - releaseAt));
     }
   }
   return (index >= 0 && index < int64_t(left.size())) ? index : -1;

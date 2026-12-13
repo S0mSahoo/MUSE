@@ -85,3 +85,18 @@ jobs:
 
       - name: Build server
         run: go build ./...
+
+  native-loopmix:
+    name: Native LoopMix
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile LoopMix sample mapping regression
+        run: |
+          c++ -std=c++17 -O2 -Wall -Wextra \
+            -I native -I native/third_party \
+            native/loopmix/loop_mix_renderer.cpp \
+            native/loopmix/tests/loop_mix_renderer_test.cpp \
+            -o /tmp/loop_mix_renderer_test
+          /tmp/loop_mix_renderer_test
