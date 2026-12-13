@@ -43,6 +43,20 @@ func NewHub() *Hub {
 }
 
 func (h *Hub) Attach(code, memberId string, conn *websocket.Conn) *SafeConn {
+	sc, prev := h.AttachDeferredClose(code, memberId, conn)
+	// Close the previous connection outside the hub lock so it doesn't stall
+	// other parties.
+	if prev != nil && prev != sc {
+		_ = prev.Close()
+	}
+	return sc
+}
+
+// AttachDeferredClose replaces a member's socket and returns the previous
+// connection without closing it. Callers that must coordinate membership and
+// socket registration can hold the party lock during this method, then close
+// the previous socket after releasing that lock.
+func (h *Hub) AttachDeferredClose(code, memberId string, conn *websocket.Conn) (*SafeConn, *SafeConn) {
 	sc := NewSafeConn(conn)
 	h.mu.Lock()
 	room, ok := h.sockets[code]
@@ -53,12 +67,7 @@ func (h *Hub) Attach(code, memberId string, conn *websocket.Conn) *SafeConn {
 	prev := room[memberId]
 	room[memberId] = sc
 	h.mu.Unlock()
-
-	// Close previous connection outside lock so it doesn't stall other parties
-	if prev != nil && prev != sc {
-		_ = prev.Close()
-	}
-	return sc
+	return sc, prev
 }
 
 func (h *Hub) Detach(code, memberId string, sc *SafeConn) {

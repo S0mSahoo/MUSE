@@ -231,6 +231,103 @@ func TestWebSocketFlow(t *testing.T) {
 	}
 }
 
+func TestWebSocketHandshakeRejectsMembershipRevokedDuringUpgrade(t *testing.T) {
+	ts := setupTestServer()
+	defer ts.Close()
+
+	createBody := map[string]string{
+		"userId": "u_race", "deviceId": "d_race", "displayName": "Race",
+	}
+	body, _ := json.Marshal(createBody)
+	created, err := http.Post(ts.URL+"/api/parties", "application/json", bytes.NewReader(body))
+	if err != nil {
+		t.Fatalf("create party: %v", err)
+	}
+	defer created.Body.Close()
+	var response map[string]interface{}
+	if err := json.NewDecoder(created.Body).Decode(&response); err != nil {
+		t.Fatalf("decode create response: %v", err)
+	}
+	code := response["code"].(string)
+	token := response["token"].(string)
+
+	// Pause the handshake after the handler's initial authentication but before
+	// Upgrade returns. This makes the leave-vs-upgrade race deterministic.
+	originalCheckOrigin := upgrader.CheckOrigin
+	originEntered := make(chan struct{})
+	releaseOrigin := make(chan struct{})
+	released := false
+	upgrader.CheckOrigin = func(*http.Request) bool {
+		close(originEntered)
+		<-releaseOrigin
+		return true
+	}
+	defer func() {
+		if !released {
+			close(releaseOrigin)
+		}
+		upgrader.CheckOrigin = originalCheckOrigin
+	}()
+
+	type dialResult struct {
+		conn *websocket.Conn
+		err  error
+	}
+	dialed := make(chan dialResult, 1)
+	go func() {
+		u, _ := url.Parse(ts.URL)
+		u.Scheme = "ws"
+		u.Path = fmt.Sprintf("/ws/parties/%s", code)
+		headers := http.Header{}
+		headers.Set("Authorization", "Bearer "+token)
+		conn, _, err := websocket.DefaultDialer.Dial(u.String(), headers)
+		dialed <- dialResult{conn: conn, err: err}
+	}()
+
+	select {
+	case <-originEntered:
+	case <-time.After(2 * time.Second):
+		t.Fatal("WebSocket handshake did not reach the controlled upgrade point")
+	}
+
+	leaveReq, _ := http.NewRequest(http.MethodPost, ts.URL+"/api/parties/"+code+"/leave", nil)
+	leaveReq.Header.Set("Authorization", "Bearer "+token)
+	leaveRes, err := http.DefaultClient.Do(leaveReq)
+	if err != nil {
+		t.Fatalf("leave party during handshake: %v", err)
+	}
+	leaveRes.Body.Close()
+	if leaveRes.StatusCode != http.StatusOK {
+		t.Fatalf("leave status %d, want %d", leaveRes.StatusCode, http.StatusOK)
+	}
+
+	close(releaseOrigin)
+	released = true
+	select {
+	case result := <-dialed:
+		if result.conn != nil {
+			defer result.conn.Close()
+			_ = result.conn.SetReadDeadline(time.Now().Add(time.Second))
+			if _, payload, readErr := result.conn.ReadMessage(); readErr == nil {
+				t.Fatalf("revoked member received a WebSocket frame after upgrade: %s", payload)
+			}
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("WebSocket dial did not finish after releasing the upgrade")
+	}
+
+	p := store.Find(code)
+	if p == nil {
+		t.Fatal("party unexpectedly disappeared")
+	}
+	p.Lock()
+	memberCount := len(p.Members)
+	p.Unlock()
+	if memberCount != 0 {
+		t.Fatalf("revoked member was retained in party: %d members remain", memberCount)
+	}
+}
+
 func TestCreateRateLimiter(t *testing.T) {
 	limiter := newIPRateLimiter(time.Minute, 2, 100)
 	if !limiter.Allow("203.0.113.10") || !limiter.Allow("203.0.113.10") {
