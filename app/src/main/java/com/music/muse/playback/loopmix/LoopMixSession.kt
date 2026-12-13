@@ -95,8 +95,11 @@ class LoopMixSession private constructor(
     }
 
     fun close() {
-        outPort.disarm()
-        inPort.disarm()
+        // A build can be cancelled after the renderer is created but before
+        // the session is attached to either sink. Those ports are not
+        // initialised yet, but the native renderer still has to be released.
+        if (::outPort.isInitialized) outPort.disarm()
+        if (::inPort.isInitialized) inPort.disarm()
         renderer.close()
     }
 
@@ -141,7 +144,12 @@ class LoopMixSession private constructor(
                 return null
             }
             val renderer = LoopMixRenderer(sampleRate)
-            if (!renderer.isValid) return null
+            if (!renderer.isValid) {
+                renderer.close()
+                return null
+            }
+            var ownershipTransferred = false
+            try {
             val sr = sampleRate.toDouble()
             val beats = clock.beats
 
@@ -223,7 +231,12 @@ class LoopMixSession private constructor(
             renderer.prepare()
             // The incoming deck hands over to its own player at the same track position.
             renderer.setFadeOut(LoopMixRenderer.IN, clock.elementTrackTime)
-            return LoopMixSession(plan, clock, outId, inId, renderer, sampleRate).also { it.planIncomingStart() }
+            val session = LoopMixSession(plan, clock, outId, inId, renderer, sampleRate).also { it.planIncomingStart() }
+            ownershipTransferred = true
+            return session
+            } finally {
+                if (!ownershipTransferred) renderer.close()
+            }
         }
 
         /** Within this, a handover is heard as one sound; past it, the correction runs again. */
