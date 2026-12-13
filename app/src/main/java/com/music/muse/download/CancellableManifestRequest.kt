@@ -3,6 +3,8 @@ package com.music.muse.download
 import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import okhttp3.Callback
@@ -42,5 +44,26 @@ internal suspend fun Call.awaitResponse(): Response {
                 if (continuation.isActive) continuation.resume(response) else response.close()
             }
         })
+    }
+}
+
+
+/**
+ * Consume and close a response while preserving coroutine cancellation.
+ *
+ * OkHttp cancels an in-flight body read by closing its socket. Depending on
+ * timing and platform, that read can surface as SocketException/IOException
+ * rather than CancellationException. Translate it only when the owning job is
+ * already cancelled; ordinary network IO failures remain ordinary IO failures.
+ */
+internal suspend fun <T> Call.useResponse(block: (Response) -> T): T {
+    val context = currentCoroutineContext()
+    return try {
+        awaitResponse().use(block)
+    } catch (e: IOException) {
+        if (!context.isActive) {
+            throw CancellationException("HTTP response read cancelled").also { it.initCause(e) }
+        }
+        throw e
     }
 }
