@@ -20,6 +20,18 @@ import org.junit.Test
 class AddonTransportAuthTest {
 
     @Test
+    fun downloadAndAddonTrafficHaveIndependentDispatchersButShareConnections() {
+        assertNotSame(Http.transportClient.dispatcher, Http.downloadClient.dispatcher)
+        assertSame(Http.transportClient.connectionPool, Http.downloadClient.connectionPool)
+        assertNotSame(Http.transportClient.dispatcher, AddonClient.client.dispatcher)
+        assertSame(Http.transportClient.connectionPool, AddonClient.client.connectionPool)
+        assertEquals(4, Http.downloadClient.dispatcher.maxRequests)
+        assertEquals(4, Http.downloadClient.dispatcher.maxRequestsPerHost)
+        assertEquals(16, AddonClient.client.dispatcher.maxRequests)
+        assertEquals(4, AddonClient.client.dispatcher.maxRequestsPerHost)
+    }
+
+    @Test
     fun canvasProviderTransportHasItsOwnBoundedDispatcher() {
         assertNotSame(Http.transportClient.dispatcher, Http.canvasClient.dispatcher)
         assertSame(Http.transportClient.connectionPool, Http.canvasClient.connectionPool)
