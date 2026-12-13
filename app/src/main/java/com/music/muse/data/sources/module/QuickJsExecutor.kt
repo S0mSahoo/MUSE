@@ -108,6 +108,29 @@ internal object QuickJsExecutor {
          * busy module is never a candidate.
          */
         val inUse = java.util.concurrent.atomic.AtomicInteger()
+
+        /** Serializes retirement against returning an interpreter to this pool. */
+        val lifecycleLock = Any()
+        /** Retired pools close checked-out engines when their current call releases them. */
+        var retired = false
+    }
+
+    /**
+     * Retire a pool without closing an interpreter that is executing a module call.
+     * Idle engines are drained and closed now; checked-out engines are closed by
+     * [callExport]'s finally block when the owning call returns.
+     */
+    private fun retire(pool: Pool) {
+        val idle = synchronized(pool.lifecycleLock) {
+            pool.retired = true
+            buildList {
+                while (true) {
+                    val engine = pool.free.tryReceive().getOrNull() ?: break
+                    add(engine)
+                }
+            }
+        }
+        idle.forEach { runCatching { it.close() } }
     }
 
     /** Whether [moduleId] still has a live pool, i.e. hasn't been evicted. */
@@ -182,10 +205,10 @@ internal object QuickJsExecutor {
                 return Result.success(Unit)
             }
             buildList {
-                // Only a pool nobody is inside may be closed. When every one
-                // is busy the cap is briefly exceeded instead of violated: the
-                // work in flight is what bounds it, and it drains. Evicting
-                // blindly is what closed an interpreter mid-call.
+                // Only a pool nobody is inside is selected. Retirement still
+                // drains idle engines under the pool lifecycle lock, so a call
+                // that checked an engine out just before this eviction cannot
+                // have its native interpreter closed underneath it.
                 if (pools.size >= MAX_MODULES) {
                     val victims = evictionVictims(
                         lruOrder = pools.keys.toList(),
@@ -194,12 +217,12 @@ internal object QuickJsExecutor {
                     )
                     victims.forEach { id ->
                         TrackLog.d(TAG, "  Evicting LRU module engine: $id")
-                        pools.remove(id)?.let { addAll(it.made) }
+                        pools.remove(id)?.let(::add)
                     }
                 }
             }
         }
-        evicted.forEach { runCatching { it.close() } }
+        evicted.forEach(::retire)
 
         TrackLog.d(TAG, "QuickJsExecutor.loadModule($moduleId) fetchBase=$fetchBase jsCodeLength=${jsCode.length}")
         return withContext(Dispatchers.Default) {
@@ -327,10 +350,16 @@ internal object QuickJsExecutor {
             } finally {
                 cancellation?.dispose()
                 pool.inUse.decrementAndGet()
-                // Back into circulation on every path, including a throw: an
-                // engine that is never returned is a slot the pool can never
-                // hand out again, and three of those would deadlock the module.
-                pool.free.trySend(qjs)
+                // Return only while the pool is live. Retirement and release
+                // share this lock so an engine cannot be enqueued just after
+                // the retirement drain and left alive forever in an orphaned pool.
+                synchronized(pool.lifecycleLock) {
+                    if (pool.retired) {
+                        runCatching { qjs.close() }
+                    } else {
+                        pool.free.trySend(qjs)
+                    }
+                }
             }
         }
     }
@@ -387,18 +416,18 @@ internal object QuickJsExecutor {
     // ── Unload ───────────────────────────────────────────────────────────
 
     fun unload(moduleId: String) {
-        val closing = synchronized(engineLock) { pools.remove(moduleId) }?.made.orEmpty()
-        closing.forEach { runCatching { it.close() } }
+        val pool = synchronized(engineLock) { pools.remove(moduleId) }
+        pool?.let(::retire)
         TrackLog.d(TAG, "QuickJsExecutor.unload($moduleId)")
     }
 
     fun unloadAll() {
         val all = synchronized(engineLock) {
-            val values = pools.values.flatMap { it.made }
+            val values = pools.values.toList()
             pools.clear()
             values
         }
-        all.forEach { runCatching { it.close() } }
+        all.forEach(::retire)
         TrackLog.d(TAG, "QuickJsExecutor.unloadAll()")
     }
 
