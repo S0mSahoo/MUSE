@@ -82,3 +82,31 @@ func TestDetachOnlyRemovesCurrentConnection(t *testing.T) {
 		t.Fatalf("expected no members after current detach, got %v", got)
 	}
 }
+
+func TestIsCurrentTracksSocketReplacement(t *testing.T) {
+	h := NewHub()
+	oldConn, _ := h.AttachDeferredClose("AAAAAA", "member", nil)
+	if !h.IsCurrent("AAAAAA", "member", oldConn) {
+		t.Fatal("newly attached socket should be current")
+	}
+
+	newConn, previous := h.AttachDeferredClose("AAAAAA", "member", nil)
+	if previous != oldConn {
+		t.Fatal("replacement did not return the previous connection")
+	}
+	if h.IsCurrent("AAAAAA", "member", oldConn) {
+		t.Fatal("replaced socket must no longer be current")
+	}
+	if !h.IsCurrent("AAAAAA", "member", newConn) {
+		t.Fatal("replacement socket should be current")
+	}
+	if h.IsCurrent("AAAAAA", "other-member", newConn) {
+		t.Fatal("socket must not be current for a different member")
+	}
+	if !h.Detach("AAAAAA", "member", newConn) {
+		t.Fatal("current socket should detach")
+	}
+	if h.IsCurrent("AAAAAA", "member", newConn) {
+		t.Fatal("detached socket must no longer be current")
+	}
+}
