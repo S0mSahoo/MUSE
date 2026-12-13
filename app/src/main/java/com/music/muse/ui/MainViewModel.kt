@@ -3679,6 +3679,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             ?: activeAfterRemoval.profiles.firstOrNull()?.profileId
             ?: return
         selectProfile(activeAfterRemoval.accountId, profileId)
+        // selectProfile snapshots the outgoing session before activating the
+        // replacement. The account being removed must not be re-cached there.
+        forgetListenerCache(accountId)
     }
 
     /**
