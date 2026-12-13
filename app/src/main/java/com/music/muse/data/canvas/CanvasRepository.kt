@@ -1,5 +1,6 @@
 package com.music.muse.data.canvas
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.async
 import com.music.muse.data.DebugLog as Log
@@ -269,10 +270,9 @@ object CanvasRepository {
         accept: (CanvasArtwork) -> Boolean,
     ): CanvasArtwork? {
         for (source in sources) {
-            val found = runCatching { source() }
-                .onFailure { Log.d(TAG, "source failed: ${it.message}") }
-                .getOrNull()
-                ?: continue
+            val found = canvasSourceOrNull(source) { failure ->
+                Log.d(TAG, "source failed: ${failure.message}")
+            } ?: continue
             if (!accept(found)) {
                 Log.d(TAG, "rejected '${found.title}' by '${found.artist}'")
                 continue
@@ -299,4 +299,17 @@ object CanvasRepository {
             """\b(?:official (?:video|audio|music video)|lyrical|full song|4k video)\b""",
         RegexOption.IGNORE_CASE,
     )
+}
+
+/** Provider failures are optional, but coroutine cancellation must stop the fallback chain. */
+internal suspend fun <T> canvasSourceOrNull(
+    source: suspend () -> T,
+    onFailure: (Exception) -> Unit = {},
+): T? = try {
+    source()
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (failure: Exception) {
+    onFailure(failure)
+    null
 }
