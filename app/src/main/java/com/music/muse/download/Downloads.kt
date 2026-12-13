@@ -166,6 +166,13 @@ object Downloads {
     private val lock = Any()
 
     /**
+     * Tracks whose files have been committed while their in-flight worker has
+     * not yet reached [onIdle]. Guarded by [lock]; unlike [saved], this cannot
+     * mistake a stale file record for a completion in the current drain.
+     */
+    private val completedInFlight = LinkedHashSet<String>()
+
+    /**
      * The tracks taken off the queue and not yet finished, to the job fetching
      * each — null in the gap between a worker claiming a track and its job
      * existing.
@@ -414,6 +421,7 @@ object Downloads {
     fun cancel(videoId: String) {
         val job = synchronized(lock) {
             pending.remove(videoId)
+            completedInFlight.remove(videoId)
             if (videoId !in running) return@synchronized null
             running.remove(videoId)
         }
@@ -827,6 +835,13 @@ object Downloads {
         downloadFormat: String? = null,
         artworkUri: String? = null,
     ) {
+        // This function is reached only after a destination has been committed
+        // (or an existing owned file has been adopted). Mark the active worker
+        // before publishing metadata so a concurrent service stop can see the
+        // completion even in the gap before the normal onIdle callback.
+        synchronized(lock) {
+            if (asked.videoId in running) completedInFlight += asked.videoId
+        }
         val ids = setOf(asked.videoId, fetched.videoId)
         // MediaStore supplies this for exported downloads, but app-private and
         // legacy file:// downloads never pass through that index. Keep the
@@ -1115,7 +1130,10 @@ object Downloads {
 
     /** [videoId] is finished, one way or another, and no longer holds a worker. */
     internal fun onIdle(videoId: String) {
-        synchronized(lock) { running.remove(videoId) }
+        synchronized(lock) {
+            running.remove(videoId)
+            completedInFlight.remove(videoId)
+        }
     }
 
     /** Whether anything is still queued or in flight — see [DownloadService]'s workers. */
@@ -1147,7 +1165,7 @@ object Downloads {
             // A worker can have committed its file and removed its journal
             // entry just before it leaves the running map. Do not report that
             // saved track as interrupted if service shutdown lands in between.
-            val stopped = stoppedDownloadRecovery(ids, pendingJobs, _saved.value.keys)
+            val stopped = stoppedDownloadRecovery(ids, pendingJobs, completedInFlight)
             // The file may have been recorded just before the worker clears
             // its journal entry. Remove that stale entry too, or recovery will
             // keep waking the service for a download that is already complete.
@@ -1156,6 +1174,9 @@ object Downloads {
                 if (pendingJobs.remove(id) != null) completedJournalChanged = true
             }
             if (completedJournalChanged) persistPendingLocked()
+            // All workers from this drain are now invalidated; no completion
+            // marker may leak into the next service instance.
+            completedInFlight.clear()
             // Restore the queue in the journal's order. pendingJobs is a
             // LinkedHashMap and survives both this call and process death, so
             // the restarted drain picks up where this one stopped rather than
