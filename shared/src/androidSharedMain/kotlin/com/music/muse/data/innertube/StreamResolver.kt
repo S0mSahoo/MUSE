@@ -1,17 +1,22 @@
 package com.music.muse.data.innertube
 
 import com.music.muse.data.MonotonicClock
+import com.music.muse.data.OkHttpCallScope
 import com.music.muse.data.TrackLog
 import com.music.muse.data.Http
+import com.music.muse.data.useCancellableResponse
 import com.music.muse.data.NerdStats
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.InternalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -155,42 +160,82 @@ object StreamResolver {
             // JavaScript. Naming the request and its size is what makes the
             // difference between measuring the step and guessing at it.
             val requestStart = MonotonicClock.nowMs()
-            val response = try {
-                extractorClient.newCall(builder.build()).execute()
-            } catch (e: Exception) {
-                // The one that matters most, and the one a log written only on
-                // the way out never sees: a request that times out or is torn
-                // down produces no line at all, so an extraction killed by a
-                // single hung call looks like an extraction that was slow for
-                // no reason. Named here, then rethrown unchanged.
-                TrackLog.w(
-                    TAG,
-                    "extractor fetch FAILED after ${MonotonicClock.nowMs() - requestStart}ms " +
-                        "${request.httpMethod()} ${request.url()}: ${e.javaClass.simpleName}: ${e.message}",
-                )
-                throw e
+            val scope = currentScope.get()
+            val call = extractorClient.newCall(builder.build())
+            scope?.register(call)
+            try {
+                val response = try {
+                    call.execute()
+                } catch (e: Exception) {
+                    // The one that matters most, and the one a log written only on
+                    // the way out never sees: a request that times out or is torn
+                    // down produces no line at all, so an extraction killed by a
+                    // single hung call looks like an extraction that was slow for
+                    // no reason. Named here, then rethrown unchanged.
+                    TrackLog.w(
+                        TAG,
+                        "extractor fetch FAILED after ${MonotonicClock.nowMs() - requestStart}ms " +
+                            "${request.httpMethod()} ${request.url()}: ${e.javaClass.simpleName}: ${e.message}",
+                    )
+                    throw e
+                }
+                val took = MonotonicClock.nowMs() - requestStart
+                if (took > SLOW_FETCH_MS) {
+                    TrackLog.w(TAG, "extractor fetch ${took}ms ${request.httpMethod()} ${request.url()}")
+                } else {
+                    TrackLog.d(TAG, "extractor fetch ${took}ms ${request.httpMethod()} ${request.url()}")
+                }
+                return response.use { received ->
+                    if (received.code == 429) {
+                        throw ReCaptchaException("reCaptcha Challenge requested", request.url())
+                    }
+                    Response(
+                        received.code,
+                        received.message,
+                        received.headers.toMultimap(),
+                        received.body?.string(),
+                        received.request.url.toString(),
+                    )
+                }
+            } finally {
+                scope?.release(call)
             }
-            val took = MonotonicClock.nowMs() - requestStart
-            if (took > SLOW_FETCH_MS) {
-                TrackLog.w(TAG, "extractor fetch ${took}ms ${request.httpMethod()} ${request.url()}")
-            } else {
-                TrackLog.d(TAG, "extractor fetch ${took}ms ${request.httpMethod()} ${request.url()}")
+        }
+
+        private val currentScope = ThreadLocal<OkHttpCallScope?>()
+
+        fun newScope(): OkHttpCallScope = OkHttpCallScope()
+
+        fun <T> withScope(scope: OkHttpCallScope, block: () -> T): T {
+            val previous = currentScope.get()
+            currentScope.set(scope)
+            return try {
+                block()
+            } finally {
+                currentScope.set(previous)
             }
-            if (response.code == 429) {
-                response.close()
-                throw ReCaptchaException("reCaptcha Challenge requested", request.url())
-            }
-            return Response(
-                response.code,
-                response.message,
-                response.headers.toMultimap(),
-                response.body?.string(),
-                response.request.url.toString(),
-            )
         }
     }
 
-    private val init by lazy { NewPipe.init(OkHttpDownloader()) }
+    private val extractorDownloader = OkHttpDownloader()
+
+    private val init by lazy { NewPipe.init(extractorDownloader) }
+
+    @OptIn(InternalCoroutinesApi::class)
+    private suspend fun <T> withExtractorCallScope(block: suspend (OkHttpCallScope) -> T): T {
+        val scope = extractorDownloader.newScope()
+        val cancellation = currentCoroutineContext()[Job]?.invokeOnCompletion(
+            onCancelling = true,
+            invokeImmediately = true,
+        ) { cause ->
+            if (cause is CancellationException) scope.cancel()
+        }
+        return try {
+            block(scope)
+        } finally {
+            cancellation?.dispose()
+        }
+    }
 
     /**
      * The extractor's own leash on [Http.client].
@@ -860,7 +905,7 @@ object StreamResolver {
      * [PlayerClient.forStreamUrl] — so this tests the request that matters
      * rather than a more favourable version of it.
      */
-    private fun probe(url: String): Probe {
+    private suspend fun probe(url: String): Probe {
         val length = url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
         val start = if (length != null && length > AUTH_BOUNDARY_BYTES + PROBE_READ_BYTES) AUTH_BOUNDARY_BYTES else 0L
         // A host with no range cap of its own reports Long.MAX_VALUE, which
@@ -878,7 +923,7 @@ object StreamResolver {
         val sentHeaders = mediaHeadersFor(url)
         sentHeaders.forEach { (name, value) -> builder.header(name, value) }
         return try {
-            prober.newCall(builder.build()).execute().use { response ->
+            prober.newCall(builder.build()).useCancellableResponse { response ->
                 val contentType = response.header("Content-Type")
                 val verdict = when {
                     response.code in REFUSAL_CODES -> Probe.REFUSED
@@ -903,6 +948,8 @@ object StreamResolver {
                 }
                 verdict
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             TrackLog.w(TAG, "probe failed: ${e.message}")
             Probe.UNREACHABLE
@@ -1065,16 +1112,20 @@ object StreamResolver {
      */
     private suspend fun liveHlsStream(videoId: String): Stream? = try {
         extractionGate.withLock {
-            withContext(Dispatchers.IO) {
-                val extractor = ServiceList.YouTube.getStreamExtractor(
-                    "https://www.youtube.com/watch?v=$videoId",
-                )
-                extractor.fetchPage()
-                val live = extractor.streamType == StreamType.LIVE_STREAM ||
-                    extractor.streamType == StreamType.AUDIO_LIVE_STREAM
-                extractor.hlsUrl.takeIf { live && it.isNotBlank() }?.let {
-                    TrackLog.d(TAG, "live stream $videoId served from its HLS playlist")
-                    Stream(url = it, kbps = 0, mimeType = "application/x-mpegURL")
+            withExtractorCallScope { scope ->
+                withContext(Dispatchers.IO) {
+                    extractorDownloader.withScope(scope) {
+                        val extractor = ServiceList.YouTube.getStreamExtractor(
+                            "https://www.youtube.com/watch?v=$videoId",
+                        )
+                        extractor.fetchPage()
+                        val live = extractor.streamType == StreamType.LIVE_STREAM ||
+                            extractor.streamType == StreamType.AUDIO_LIVE_STREAM
+                        extractor.hlsUrl.takeIf { live && it.isNotBlank() }?.let {
+                            TrackLog.d(TAG, "live stream $videoId served from its HLS playlist")
+                            Stream(url = it, kbps = 0, mimeType = "application/x-mpegURL")
+                        }
+                    }
                 }
             }
         }
@@ -1155,33 +1206,37 @@ object StreamResolver {
         videoId: String,
         select: (List<Pair<Int, AudioStream>>) -> AudioStream?,
     ): Stream = extractionGate.withLock {
-        withContext(Dispatchers.IO) {
-            val waited = MonotonicClock.nowMs()
-            val extractor = ServiceList.YouTube.getStreamExtractor(
-                "https://www.youtube.com/watch?v=$videoId",
-            )
-            extractor.fetchPage()
-            val candidates = extractor.audioStreams
-                // Progressive only — DASH/HLS entries carry a manifest, not a URL.
-                .filter {
-                    !it.content.isNullOrBlank() &&
-                        it.deliveryMethod == DeliveryMethod.PROGRESSIVE_HTTP
+        withExtractorCallScope { scope ->
+            withContext(Dispatchers.IO) {
+                extractorDownloader.withScope(scope) {
+                    val waited = MonotonicClock.nowMs()
+                    val extractor = ServiceList.YouTube.getStreamExtractor(
+                        "https://www.youtube.com/watch?v=$videoId",
+                    )
+                    extractor.fetchPage()
+                    val candidates = extractor.audioStreams
+                        // Progressive only — DASH/HLS entries carry a manifest, not a URL.
+                        .filter {
+                            !it.content.isNullOrBlank() &&
+                                it.deliveryMethod == DeliveryMethod.PROGRESSIVE_HTTP
+                        }
+                    val stream = select(candidates.map { it.averageBitrate to it })
+                        ?: error("Track unavailable: no audio streams")
+                    TrackLog.d(
+                        TAG,
+                        "NewPipe picked ${stream.format?.name} @ ${stream.averageBitrate}kbps " +
+                            "(extraction held the gate ${MonotonicClock.nowMs() - waited}ms)",
+                    )
+                    // stream.content is already playable, not raw: YoutubeStreamExtractor
+                    // resolves the signature cipher and the `n` parameter itself while
+                    // building audioStreams, so it is handed on as-is.
+                    Stream(
+                        url = stream.content,
+                        kbps = stream.averageBitrate,
+                        mimeType = stream.mime,
+                    )
                 }
-            val stream = select(candidates.map { it.averageBitrate to it })
-                ?: error("Track unavailable: no audio streams")
-            TrackLog.d(
-                TAG,
-                "NewPipe picked ${stream.format?.name} @ ${stream.averageBitrate}kbps " +
-                    "(extraction held the gate ${MonotonicClock.nowMs() - waited}ms)",
-            )
-            // stream.content is already playable, not raw: YoutubeStreamExtractor
-            // resolves the signature cipher and the `n` parameter itself while
-            // building audioStreams, so it is handed on as-is.
-            Stream(
-                url = stream.content,
-                kbps = stream.averageBitrate,
-                mimeType = stream.mime,
-            )
+            }
         }
     }
 
