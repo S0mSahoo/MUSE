@@ -3691,8 +3691,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             _accountSwitching.value = true
             val from = _activeAccountId.value
-            authStore.beginTransition(from, targetAccountId)
             try {
+                // The recovery journal must be durable before any shared
+                // account state is detached. Commit on IO to avoid blocking UI.
+                val journaled = withContext(Dispatchers.IO) {
+                    authStore.beginTransition(from, targetAccountId)
+                }
+                if (!journaled) {
+                    android.util.Log.e(
+                        "Muse",
+                        "could not persist account transition to $targetAccountId; switch aborted",
+                    )
+                    return@launch
+                }
                 // Detach the account being left. Party membership is released
                 // first so a switch cannot carry A's party into B's session.
                 if (from != null) {
