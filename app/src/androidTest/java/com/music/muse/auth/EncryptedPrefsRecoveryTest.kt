@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -20,8 +21,13 @@ class EncryptedPrefsRecoveryTest {
     private val context: Context =
         InstrumentationRegistry.getInstrumentation().targetContext
 
+    @Before
+    fun setUp() = clearTestStores()
+
     @After
-    fun cleanUp() {
+    fun cleanUp() = clearTestStores()
+
+    private fun clearTestStores() {
         listOf(AUTH_STORE, AUTH_LEGACY, SECURE_STORE, LEGACY_STORE).forEach { name ->
             EncryptedPrefs.resetForTests(name)
             context.deleteSharedPreferences(name)
