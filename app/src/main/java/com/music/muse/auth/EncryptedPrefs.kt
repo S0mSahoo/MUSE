@@ -25,6 +25,9 @@ internal object EncryptedPrefs {
     private val opened = HashMap<String, SharedPreferences>()
     private val secureOpened = HashMap<String, SharedPreferences>()
 
+    @Volatile
+    internal var factoryForTests: ((Context, String) -> SharedPreferences)? = null
+
     /** Opens securely, or returns a process-only store; never a plaintext file. */
     @Synchronized
     fun open(context: Context, name: String, plainName: String): SharedPreferences =
@@ -43,19 +46,11 @@ internal object EncryptedPrefs {
         plainName: String? = null,
     ): SharedPreferences? = openSecureInternal(context, name, plainName, ::create)
 
-    /** Injectable factory keeps Keystore failure and keyset-recovery paths testable. */
-    @Synchronized
-    internal fun openSecureForTest(
-        context: Context,
-        name: String,
-        plainName: String? = null,
-        factory: (Context, String) -> SharedPreferences,
-    ): SharedPreferences? = openSecureInternal(context, name, plainName, factory)
-
     @Synchronized
     internal fun resetForTests(name: String) {
         opened.remove(name)
         secureOpened.remove(name)
+        factoryForTests = null
     }
 
     private fun openSecureInternal(
@@ -95,14 +90,16 @@ internal object EncryptedPrefs {
         return encrypted
     }
 
-    private fun create(context: Context, name: String): SharedPreferences =
-        EncryptedSharedPreferences.create(
+    private fun create(context: Context, name: String): SharedPreferences {
+        factoryForTests?.let { return it(context, name) }
+        return EncryptedSharedPreferences.create(
             context,
             name,
             MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
         )
+    }
 
     /**
      * Moves what an earlier fallback wrote into the encrypted store, then
