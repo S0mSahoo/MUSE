@@ -56,11 +56,11 @@ internal object ManifestFile {
         sink: OutputStream,
         onProgress: (Long, Long) -> Unit,
     ): Unit = withContext(Dispatchers.IO) {
-        fun fetch(target: String): ByteArray {
+        suspend fun fetch(target: String): ByteArray {
             val request = Request.Builder().url(target).apply {
                 headers.forEach { (name, value) -> header(name, value) }
             }.build()
-            return Http.client.newCall(request).execute().use { response ->
+            return Http.client.newCall(request).awaitResponse().use { response ->
                 if (!response.isSuccessful) error("Segment failed (HTTP ${response.code})")
                 response.body?.bytes() ?: error("Empty segment")
             }
@@ -78,15 +78,127 @@ internal object ManifestFile {
 
         val init = fetch(resolve(initRef))
         onProgress(1, total)
-        // Lazy, so a hi-res track is never more than one segment in memory.
-        val scope = coroutineContext
-        val media = mediaRefs.asSequence().mapIndexed { i, ref ->
-            scope.ensureActive()
-            fetch(resolve(ref)).also { onProgress(i + 2L, total) }
-        }
-
-        assemble(cacheDir, extension, init, media, sink)
+        // Fetch and assemble one segment at a time. The suspend fetch keeps
+        // cancellation connected through the body read without buffering a
+        // whole lossless track in memory.
+        assembleFetched(
+            cacheDir = cacheDir,
+            extension = extension,
+            init = init,
+            mediaRefs = mediaRefs,
+            resolve = ::resolve,
+            fetch = ::fetch,
+            total = total,
+            onProgress = onProgress,
+            sink = sink,
+        )
         sink.flush()
+    }
+
+    /**
+     * Suspendable counterpart to [assemble], fetching each remote fragment only
+     * when the output writer is ready for it. This keeps memory bounded to one
+     * segment while allowing coroutine cancellation to interrupt both headers
+     * and response-body reads.
+     */
+    private suspend fun assembleFetched(
+        cacheDir: File,
+        extension: String,
+        init: ByteArray,
+        mediaRefs: List<String>,
+        resolve: (String) -> String,
+        fetch: suspend (String) -> ByteArray,
+        total: Long,
+        onProgress: (Long, Long) -> Unit,
+        sink: OutputStream,
+    ) {
+        when (extension) {
+            "m4a" -> {
+                sink.write(init)
+                mediaRefs.forEachIndexed { index, ref ->
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    val segment = fetch(resolve(ref))
+                    onProgress(index + 2L, total)
+                    boxes(segment).filter { it.type != "styp" && it.type != "sidx" }.forEach {
+                        sink.write(segment, it.offset, it.size)
+                    }
+                }
+            }
+            "flac" -> writeFlacFetched(
+                cacheDir, init, mediaRefs, resolve, fetch, total, onProgress, sink,
+            )
+            else -> error("Can't save a .$extension from a manifest")
+        }
+    }
+
+    /**
+     * Fetch CMAF fragments into the temporary frame file one at a time. The
+     * STREAMINFO sample count is only known after the last fragment, so the
+     * audio frames are spooled before the final FLAC header is written.
+     */
+    private suspend fun writeFlacFetched(
+        cacheDir: File,
+        init: ByteArray,
+        mediaRefs: List<String>,
+        resolve: (String) -> String,
+        fetch: suspend (String) -> ByteArray,
+        total: Long,
+        onProgress: (Long, Long) -> Unit,
+        sink: OutputStream,
+    ) {
+        val trak = find(init, "moov", "trak") ?: error("Not an MP4 initialisation segment")
+        val trackId = readU32(init, (child(init, trak, "tkhd") ?: error("No track header")).let {
+            it.content + if (init[it.content].toInt() == 1) 20 else 12
+        })
+        val mdhd = find(init, "moov", "trak", "mdia", "mdhd") ?: error("No media header")
+        val timescale = readU32(init, mdhd.content + if (init[mdhd.content].toInt() == 1) 20 else 12)
+        val stsd = find(init, "moov", "trak", "mdia", "minf", "stbl", "stsd") ?: error("No sample description")
+        val entry = boxes(init, stsd.content + 8, stsd.end).firstOrNull()
+        if (entry?.type != "fLaC") error("Stream is ${entry?.type ?: "unknown"}, not FLAC")
+        val dfla = boxes(init, entry.content + 28, entry.end).firstOrNull { it.type == "dfLa" }
+            ?: error("FLAC stream has no dfLa")
+        val blocks = metadataBlocks(init.copyOfRange(dfla.content + 4, dfla.end))
+        val trex = find(init, "moov", "mvex", "trex")
+        val trexDuration = trex?.let { readU32(init, it.content + 12) } ?: 0L
+        val trexSize = trex?.let { readU32(init, it.content + 16) } ?: 0L
+
+        val frames = File.createTempFile("manifest-", ".flac", cacheDir)
+        try {
+            var ticks = 0L
+            frames.outputStream().buffered().use { out ->
+                mediaRefs.forEachIndexed { index, ref ->
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    val segment = fetch(resolve(ref))
+                    onProgress(index + 2L, total)
+                    boxes(segment).filter { it.type == "moof" }.forEach { moof ->
+                        val samples = Mp4Boxes.samples(segment, moof, trackId, trexDuration, trexSize)
+                            ?: error("Unreadable FLAC fragment")
+                        samples.forEach {
+                            out.write(segment, it.offset, it.size)
+                            ticks += it.duration
+                        }
+                    }
+                }
+            }
+            if (ticks <= 0) error("Manifest held no audio")
+
+            val info = blocks.first().second
+            val rate = ((info[10].toLong() and 0xFF) shl 12) or ((info[11].toLong() and 0xFF) shl 4) or
+                ((info[12].toLong() and 0xFF) shr 4)
+            val totalSamples = if (timescale > 0 && rate > 0) ticks * rate / timescale else ticks
+            info[13] = ((info[13].toInt() and 0xF0) or ((totalSamples shr 32).toInt() and 0x0F)).toByte()
+            for (i in 0 until 4) info[14 + i] = (totalSamples shr (8 * (3 - i))).toByte()
+
+            sink.write("fLaC".toByteArray(Charsets.ISO_8859_1))
+            blocks.forEachIndexed { i, (type, body) ->
+                val last = if (i == blocks.lastIndex) 0x80 else 0
+                sink.write(byteArrayOf((last or type).toByte(), (body.size shr 16).toByte(), (body.size shr 8).toByte(), body.size.toByte()))
+                sink.write(body)
+            }
+            frames.inputStream().use { it.copyTo(sink) }
+        } finally {
+            frames.delete()
+        }
     }
 
     /** Everything after the fetching: [init] and [media] in, one [extension] file out. */
