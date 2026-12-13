@@ -10,6 +10,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.audio.AudioSink
 import com.music.muse.playback.AudioOutputStatus
+import com.music.muse.playback.loopmix.LoopMixPort
 import com.music.muse.playback.EqualizerProcessor
 import com.music.muse.playback.SpatialAudioProcessor
 import com.music.muse.playback.TransitionFilterProcessor
@@ -1325,4 +1326,87 @@ class PrecisionAudioSinkTest {
         assertEquals(PcmEncoding.PCM_16BIT, sink.targetOutputEncoding)
         assertEquals(C.ENCODING_PCM_16BIT, fakeDelegate.configuredConfig?.format?.pcmEncoding)
     }
+
+    @Test
+    fun `incoming loop handover fades from silence over exactly 25 milliseconds`() {
+        val delegate = FakeAudioSink()
+        val chain = idleDspChain()
+        val sink = createSink(delegate, dspChain = chain)
+        sink.configure(AudioSink.AudioSinkConfig.Builder(rawFormat(C.ENCODING_PCM_FLOAT)).build())
+        chain.transition.loop.armIncoming(LoopMixPort.InArm(handoverUs = 1_000L))
+
+        val frames = 1_500
+        val input = ByteBuffer.allocateDirect(frames * 2 * Float.SIZE_BYTES).order(ByteOrder.nativeOrder())
+        repeat(frames * 2) { input.putFloat(0.5f) }
+        input.flip()
+
+        assertTrue(sink.handleBuffer(input, 0L, 1))
+
+        val output = delegate.lastHandledBuffer!!.duplicate().order(ByteOrder.nativeOrder())
+        output.rewind()
+        fun left(frame: Int): Float {
+            output.position(frame * 2 * Float.SIZE_BYTES)
+            return output.getFloat()
+        }
+
+        // Handover is 48 frames after the block starts at 48 kHz.
+        assertEquals(0f, left(0), 0.0001f)
+        assertEquals(0f, left(48), 0.0001f)
+        assertEquals(0.25f, left(648), 0.002f)
+        assertEquals(0.5f, left(1_248), 0.0001f)
+        assertEquals(0.5f, left(frames - 1), 0.0001f)
+    }
+
+    @Test
+    fun `incoming loop alignment drops requested frames without moving delegate timeline`() {
+        val delegate = FakeAudioSink()
+        val chain = idleDspChain()
+        val sink = createSink(delegate, dspChain = chain)
+        sink.configure(AudioSink.AudioSinkConfig.Builder(rawFormat(C.ENCODING_PCM_FLOAT)).build())
+        val port = chain.transition.loop
+        port.armIncoming(LoopMixPort.InArm(handoverUs = 1_000_000L))
+        port.requestShift(2L)
+
+        val input = ByteBuffer.allocateDirect(6 * 2 * Float.SIZE_BYTES).order(ByteOrder.nativeOrder())
+        for (frame in 0 until 6) {
+            input.putFloat((frame + 1) / 10f)
+            input.putFloat((frame + 1) / 10f)
+        }
+        input.flip()
+
+        assertTrue(sink.handleBuffer(input, 0L, 1))
+        assertFalse(input.hasRemaining())
+        assertEquals(0L, delegate.lastPresentationTimeUs)
+        assertEquals(1, delegate.handleBufferCallCount)
+
+        // The player remains silent until the handover; verify the sink
+        // consumed the two dropped frames plus four decoded frames on its
+        // track clock, without advancing the delegate's presentation clock.
+        assertEquals(
+            Util.sampleCountToDurationUs(2L, 48_000) + Util.sampleCountToDurationUs(4L, 48_000),
+            port.processedUs,
+        )
+    }
+
+    @Test
+    fun `flush interrupts an incoming loop only after its audio has started`() {
+        val delegate = FakeAudioSink()
+        val chain = idleDspChain()
+        val sink = createSink(delegate, dspChain = chain)
+        sink.configure(AudioSink.AudioSinkConfig.Builder(rawFormat(C.ENCODING_PCM_FLOAT)).build())
+        val port = chain.transition.loop
+        port.armIncoming(LoopMixPort.InArm(handoverUs = 1_000_000L))
+
+        sink.flush()
+        assertFalse(port.interrupted)
+
+        val input = ByteBuffer.allocateDirect(2 * 2 * Float.SIZE_BYTES).order(ByteOrder.nativeOrder())
+        repeat(4) { input.putFloat(0.25f) }
+        input.flip()
+        assertTrue(sink.handleBuffer(input, 0L, 1))
+
+        sink.flush()
+        assertTrue(port.interrupted)
+    }
+
 }
