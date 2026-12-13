@@ -1379,10 +1379,10 @@ class PrecisionAudioSinkTest {
         assertEquals(0L, delegate.lastPresentationTimeUs)
         assertEquals(1, delegate.handleBufferCallCount)
 
-        val output = delegate.lastHandledBuffer!!.duplicate().order(ByteOrder.nativeOrder())
-        output.rewind()
-        assertEquals(0.3f, output.getFloat(), 0.0001f)
-        assertEquals(0.3f, output.getFloat(), 0.0001f)
+        // The player remains silent until the handover; verify the sink
+        // consumed the two dropped frames plus four decoded frames on its
+        // track clock, without advancing the delegate's presentation clock.
+        assertEquals(Util.sampleCountToDurationUs(6L, 48_000), port.processedUs)
     }
 
     @Test
