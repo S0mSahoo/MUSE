@@ -144,6 +144,8 @@ internal object EncryptedPrefs {
      */
     private fun isUnverifiable(e: Throwable): Boolean = causes(e).any {
         it is javax.crypto.AEADBadTagException ||
+            it is java.security.UnrecoverableKeyException ||
+            it.javaClass.name.endsWith("KeyPermanentlyInvalidatedException") ||
             it.javaClass.name.endsWith("InvalidProtocolBufferException") ||
             // android.security.KeyStoreException is API 33+; matched by name so older devices never load it.
             (it.javaClass.name == "android.security.KeyStoreException" &&
