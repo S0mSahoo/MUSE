@@ -35,7 +35,7 @@ internal object OfflineHls {
             fun request(target: String) = Request.Builder().url(target).apply {
                 headers.forEach { (name, value) -> header(name, value) }
             }.build()
-            val playlist = Http.client.newCall(request(url)).execute().use { response ->
+            val playlist = Http.client.newCall(request(url)).awaitResponse().use { response ->
                 if (!response.isSuccessful) error("HLS playlist failed (HTTP ${response.code})")
                 response.body?.string() ?: error("Empty HLS playlist")
             }
@@ -56,7 +56,7 @@ internal object OfflineHls {
                 coroutineContext.ensureActive()
                 val target = base.resolve(remote)?.toString() ?: error("Invalid HLS fragment")
                 val local = "segment-${index.toString().padStart(5, '0')}.m4s"
-                Http.client.newCall(request(target)).execute().use { response ->
+                Http.client.newCall(request(target)).awaitResponse().use { response ->
                     if (!response.isSuccessful) error("HLS fragment failed (HTTP ${response.code})")
                     response.body?.byteStream()?.use { input -> File(root, local).outputStream().use(input::copyTo) }
                         ?: error("Empty HLS fragment")
