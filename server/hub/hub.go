@@ -9,25 +9,64 @@ import (
 
 // SafeConn wraps *websocket.Conn with a mutex to prevent concurrent write panic.
 type SafeConn struct {
-	mu   sync.Mutex
-	conn *websocket.Conn
+	mu        sync.Mutex
+	conn      *websocket.Conn
+	ready     chan struct{}
+	readyOnce sync.Once
 }
 
+func newSafeConn(conn *websocket.Conn, waitForHandshake bool) *SafeConn {
+	sc := &SafeConn{conn: conn, ready: make(chan struct{})}
+	if !waitForHandshake {
+		sc.releaseHandshake()
+	}
+	return sc
+}
+
+// NewSafeConn creates a connection that is immediately eligible for hub writes.
 func NewSafeConn(conn *websocket.Conn) *SafeConn {
-	return &SafeConn{conn: conn}
+	return newSafeConn(conn, false)
 }
 
-func (s *SafeConn) WriteJSON(v interface{}) error {
+// NewHandshakeSafeConn creates a connection that holds hub writes until its
+// first welcome frame has been written. A newly attached member must always
+// learn its identity and initial snapshot before state, queue, or member updates.
+func NewHandshakeSafeConn(conn *websocket.Conn) *SafeConn {
+	return newSafeConn(conn, true)
+}
+
+func (s *SafeConn) releaseHandshake() {
+	s.readyOnce.Do(func() { close(s.ready) })
+}
+
+func (s *SafeConn) writeJSON(v interface{}) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	_ = s.conn.SetWriteDeadline(time.Now().Add(5 * time.Second))
 	return s.conn.WriteJSON(v)
 }
 
+// WriteHandshakeJSON sends the first welcome frame, then releases writes queued
+// by concurrent hub broadcasts. Those frames will be delivered after welcome.
+func (s *SafeConn) WriteHandshakeJSON(v interface{}) error {
+	defer s.releaseHandshake()
+	return s.writeJSON(v)
+}
+
+func (s *SafeConn) WriteJSON(v interface{}) error {
+	<-s.ready
+	return s.writeJSON(v)
+}
+
 func (s *SafeConn) Close() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.conn.Close()
+	err := s.conn.Close()
+	// Only release queued writers after the socket is closed. Otherwise a
+	// connection removed before welcome could briefly emit state without ever
+	// sending its handshake frame.
+	s.releaseHandshake()
+	return err
 }
 
 // Hub coordinates active WebSocket connections across rooms.
@@ -57,7 +96,16 @@ func (h *Hub) Attach(code, memberId string, conn *websocket.Conn) *SafeConn {
 // socket registration can hold the party lock during this method, then close
 // the previous socket after releasing that lock.
 func (h *Hub) AttachDeferredClose(code, memberId string, conn *websocket.Conn) (*SafeConn, *SafeConn) {
-	sc := NewSafeConn(conn)
+	return h.attachDeferredClose(code, memberId, NewSafeConn(conn))
+}
+
+// AttachHandshakeDeferredClose is the WebSocket-handshake variant: concurrent
+// broadcasts wait on the new SafeConn until WriteHandshakeJSON has sent welcome.
+func (h *Hub) AttachHandshakeDeferredClose(code, memberId string, conn *websocket.Conn) (*SafeConn, *SafeConn) {
+	return h.attachDeferredClose(code, memberId, NewHandshakeSafeConn(conn))
+}
+
+func (h *Hub) attachDeferredClose(code, memberId string, sc *SafeConn) (*SafeConn, *SafeConn) {
 	h.mu.Lock()
 	room, ok := h.sockets[code]
 	if !ok {

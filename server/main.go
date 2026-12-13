@@ -1001,16 +1001,12 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p.MarkConnected(currentMember, true)
-	sc, previous := hubInst.AttachDeferredClose(p.Code, member.MemberId, conn)
+	sc, previous := hubInst.AttachHandshakeDeferredClose(p.Code, member.MemberId, conn)
 	p.Unlock()
 
-	// Closing a replaced socket may wait for an in-flight write, so do it only
-	// after releasing the party lock.
-	if previous != nil && previous != sc {
-		_ = previous.Close()
-	}
-
-	// Send welcome frame
+	// Snapshot after registration, but keep writes to this socket gated until
+	// its welcome is written. A heartbeat or control broadcast racing the
+	// snapshot is queued by SafeConn and delivered after the welcome.
 	p.Lock()
 	welcome := map[string]interface{}{
 		"type":     protocol.FrameWelcome,
@@ -1021,7 +1017,13 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 	membersF := membersFrame(p)
 	p.Unlock()
 
-	_ = sc.WriteJSON(welcome)
+	_ = sc.WriteHandshakeJSON(welcome)
+
+	// Closing a replaced socket may wait for an in-flight write, so do it only
+	// after releasing the party lock and after the new member's welcome is sent.
+	if previous != nil && previous != sc {
+		_ = previous.Close()
+	}
 	hubInst.Broadcast(p.Code, membersF, "")
 
 	// Read loop
