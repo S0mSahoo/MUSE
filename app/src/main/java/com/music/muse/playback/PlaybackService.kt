@@ -4450,9 +4450,7 @@ class PlaybackService : MediaLibraryService() {
         // unplayable track. [retryingMediaId] is the one case that must not
         // reset; everything else still does.
         val becameCurrent = mediaItem?.mediaId
-        if (becameCurrent == null || becameCurrent != retryingMediaId) {
-            recoveries.clear()
-        }
+        recoveryState.onTrackBecameCurrent(becameCurrent, retryingMediaId)
         retryingMediaId = null
 
         // Where the wait starts, for the log in onIsPlayingChanged — unless
@@ -4605,7 +4603,7 @@ class PlaybackService : MediaLibraryService() {
      * that fails the same way every time stops rather than loops. Reset when
      * the queue genuinely moves on, not when a track merely re-prepares.
      */
-    private val recoveries = mutableMapOf<String, Int>()
+    private val recoveryState = PlaybackRecoveryState()
 
     /**
      * The track [recoverFrom] is about to seek-and-prepare, so that the
@@ -4722,8 +4720,11 @@ class PlaybackService : MediaLibraryService() {
         val mediaId = item.mediaId
         val uri = item.localConfiguration?.uri
         val position = player.currentPosition.coerceAtLeast(0L)
-        val attempts = recoveries.getOrDefault(mediaId, 0) + 1
-        recoveries[mediaId] = attempts
+        val ticket = recoveryState.begin(mediaId) ?: run {
+            TrackLog.d("Muse", "ignoring duplicate playback failure while $mediaId is recovering", about = mediaId)
+            return
+        }
+        val attempts = ticket.attempt
         TrackLog.w(
             "Muse",
             "playback failed for $mediaId at ${position}ms (${error.errorCodeName}), attempt $attempts",
@@ -4749,6 +4750,7 @@ class PlaybackService : MediaLibraryService() {
         if (error.errorCode == PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND &&
             restreamMissingLocalFile(player, item, uri, position)
         ) {
+            recoveryState.finish(ticket)
             return
         }
         // A manifest read as audio is not a broken stream, and everything below
@@ -4757,7 +4759,7 @@ class PlaybackService : MediaLibraryService() {
         // an attempt spent on the same stream, it is the same stream opened
         // correctly for the first time.
         if (error.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED &&
-            replayAsManifest(player, item, uri, position)
+            replayAsManifest(player, item, uri, position, ticket)
         ) {
             return
         }
@@ -4766,7 +4768,7 @@ class PlaybackService : MediaLibraryService() {
         // again. Rebuild it as an explicit YouTube request instead. This also
         // clears a DASH/HLS MIME left on an upgraded item, which otherwise makes
         // Media3 parse YouTube's WebM bytes as a manifest forever.
-        if (fallbackFailedAlternativeToYouTube(item, uri, position, error)) return
+        if (fallbackFailedAlternativeToYouTube(item, uri, position, error, ticket)) return
         // Giving up on the *retry*, not on everything below it.
         //
         // A track that has exhausted its attempts is not finished with.
@@ -4914,6 +4916,7 @@ class PlaybackService : MediaLibraryService() {
         uri: Uri?,
         position: Long,
         error: PlaybackException,
+        ticket: PlaybackRecoveryState.Ticket,
     ): Boolean {
         val playbackUri = uri ?: return false
         // A track the listener picked from an addon is that addon's or nothing:
@@ -4929,6 +4932,7 @@ class PlaybackService : MediaLibraryService() {
             position = position,
             keepComplete = isNetworkFault(error),
             why = "failed on a higher-quality source",
+            ticket = ticket,
         )
     }
 
@@ -4947,6 +4951,7 @@ class PlaybackService : MediaLibraryService() {
         position: Long,
         keepComplete: Boolean,
         why: String,
+        ticket: PlaybackRecoveryState.Ticket? = null,
     ): Boolean {
         val videoId = playbackUri.getQueryParameter("v")
         val fallback = item.toYouTubeFallbackMediaItem() ?: return false
@@ -4959,7 +4964,6 @@ class PlaybackService : MediaLibraryService() {
             StreamChoice.forget(it)
         }
         NerdStats.clearDeclared(mediaId)
-        recoveries.remove(mediaId)
         TrackLog.w(
             "Muse",
             "$mediaId $why; falling back to YouTube audio",
@@ -5036,7 +5040,6 @@ class PlaybackService : MediaLibraryService() {
         // refilling its own attempt budget, and this is a different source
         // entirely. Letting the transition clear the count is the right answer
         // here — a stream that has never been tried deserves the full budget.
-        recoveries.remove(mediaId)
         player.replaceMediaItem(player.currentMediaItemIndex, restreamed)
         player.seekTo(player.currentMediaItemIndex, position)
         player.prepare()
@@ -5085,6 +5088,7 @@ class PlaybackService : MediaLibraryService() {
         item: MediaItem,
         uri: Uri?,
         position: Long,
+        ticket: PlaybackRecoveryState.Ticket,
     ): Boolean {
         val mediaId = item.mediaId
         // Already declared, and still unreadable: this is a real failure and
@@ -5104,7 +5108,6 @@ class PlaybackService : MediaLibraryService() {
         // [restreamMissingLocalFile]: that flag stops a retry against the same
         // stream refilling its own budget, and this is the first attempt this
         // stream has had that could possibly work.
-        recoveries.remove(mediaId)
         val declared = item.buildUpon()
             // MIME selects DashMediaSource/HlsMediaSource; the marker makes
             // Media3 actually rebuild rather than update ProgressiveMediaSource.
