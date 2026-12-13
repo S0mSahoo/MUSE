@@ -40,7 +40,7 @@ class EncryptedPrefsRecoveryTest {
             throw GeneralSecurityException("simulated Keystore unavailable")
         }
 
-        val store = AuthStore(context)
+        val store = AuthStore(context, AUTH_STORE, AUTH_LEGACY)
         assertFalse("storage must report that credentials are not durable", store.isSecureStorageAvailable)
         assertTrue("memory-only secrets remain usable in this process", store.setSettingSecret("lastfm", "session-secret"))
         assertEquals("session-secret", store.settingSecret("lastfm"))
@@ -127,8 +127,8 @@ class EncryptedPrefsRecoveryTest {
     }
 
     companion object {
-        private const val AUTH_STORE = "muse_auth"
-        private const val AUTH_LEGACY = "muse_auth_plain"
+        private const val AUTH_STORE = "muse_phase3_test_auth_secure"
+        private const val AUTH_LEGACY = "muse_phase3_test_auth_legacy"
         private const val SECURE_STORE = "muse_phase3_test_secure"
         private const val LEGACY_STORE = "muse_phase3_test_legacy"
     }
