@@ -122,9 +122,9 @@ internal fun stoppedDownloadRecovery(
     completedIds: Set<String>,
 ): StoppedDownloadRecovery {
     val inFlight = LinkedHashSet(ids)
-    // The saved registry is updated before a successful worker leaves the
-    // running map. Exclude those ids before deciding which journal-less work
-    // is genuinely abandoned.
+    // These live completion markers exclude only work completed in this
+    // drain; stale historical saved-file records cannot be mistaken for a
+    // successful job in the current service run.
     val completed = inFlight.filterTo(LinkedHashSet()) { it in completedIds }
     val unfinished = inFlight.filterNot { it in completed }
     val recoverable = recoverableDownloads(unfinished, jobs)
