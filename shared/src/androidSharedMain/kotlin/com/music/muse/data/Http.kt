@@ -152,6 +152,20 @@ object Http {
     val transportClient: OkHttpClient = baseClient
 
     /**
+     * Large offline transfers must not occupy the playback transport's
+     * dispatcher queue. Keep the same DNS and connection pool (important for
+     * googlevideo URLs minted by Innertube), but give downloads their own,
+     * deliberately narrow concurrency budget. This client has no ambient
+     * WebDAV credential interceptor.
+     */
+    val downloadClient: OkHttpClient = transportClient.newBuilder()
+        .dispatcher(Dispatcher().apply {
+            maxRequests = 4
+            maxRequestsPerHost = 4
+        })
+        .build()
+
+    /**
      * Optional motion-artwork providers and their token lookups have a
      * dedicated queue and whole-call deadline. They share DNS and the
      * connection pool with the app transport, but cannot occupy playback's
