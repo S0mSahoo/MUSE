@@ -107,6 +107,25 @@ class EncryptedPrefsRecoveryTest {
     }
 
     @Test
+    fun compatibilityOpenApiUsesMemoryInsteadOfLegacyPlaintext() {
+        context.getSharedPreferences(LEGACY_STORE, Context.MODE_PRIVATE)
+            .edit()
+            .putString("existing", "legacy-secret")
+            .commit()
+        EncryptedPrefs.factoryForTests = { _, _ ->
+            throw GeneralSecurityException("simulated Keystore unavailable")
+        }
+
+        val prefs = EncryptedPrefs.open(context, SECURE_STORE, LEGACY_STORE)
+        assertNull("legacy plaintext must not be exposed through the compatibility API", prefs.getString("existing", null))
+        assertTrue(prefs.edit().putString("new", "process-only-secret").commit())
+        assertFalse(
+            "new credentials must not be written into the legacy file",
+            context.getSharedPreferences(LEGACY_STORE, Context.MODE_PRIVATE).contains("new"),
+        )
+    }
+
+    @Test
     fun keystoreFailureDoesNotReturnOrReadLegacyPlaintextStore() {
         context.getSharedPreferences(LEGACY_STORE, Context.MODE_PRIVATE)
             .edit()
