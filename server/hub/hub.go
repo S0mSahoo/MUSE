@@ -92,10 +92,25 @@ func (h *Hub) DropParty(code string) {
 	delete(h.sockets, code)
 	h.mu.Unlock()
 
-	if room != nil {
-		for _, sc := range room {
-			_ = sc.Close()
-		}
+	closeConnections(room)
+}
+
+// CloseAll atomically removes every registered socket, then closes connections
+// without holding the hub lock. This is used during graceful process shutdown.
+func (h *Hub) CloseAll() {
+	h.mu.Lock()
+	rooms := h.sockets
+	h.sockets = make(map[string]map[string]*SafeConn)
+	h.mu.Unlock()
+
+	for _, room := range rooms {
+		closeConnections(room)
+	}
+}
+
+func closeConnections(room map[string]*SafeConn) {
+	for _, sc := range room {
+		_ = sc.Close()
 	}
 }
 
