@@ -166,6 +166,19 @@ object Http {
         .build()
 
     /**
+     * Module index and script downloads have their own queue and whole-call
+     * deadline. They share the transport's DNS and connection pool but cannot
+     * occupy playback's dispatcher slots or inherit WebDAV credentials.
+     */
+    val moduleClient: OkHttpClient = transportClient.newBuilder()
+        .dispatcher(Dispatcher().apply {
+            maxRequests = 8
+            maxRequestsPerHost = 4
+        })
+        .callTimeout(45, TimeUnit.SECONDS)
+        .build()
+
+    /**
      * Optional motion-artwork providers and their token lookups have a
      * dedicated queue and whole-call deadline. They share DNS and the
      * connection pool with the app transport, but cannot occupy playback's
