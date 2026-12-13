@@ -378,19 +378,17 @@ class BoundedContextPersistenceTest {
     }
 
     @Test
-    fun `a new save arriving during encoding is drained by the scheduled writer`() {
+    fun `an immediate save supersedes an older queued snapshot`() {
         val executor = QueuedExecutor()
         BoundedContextPersistence.initForTesting(prefs, executor)
-        val first = persistenceState("first", 1_000L)
-        val second = persistenceState("second", 2_000L)
+        val older = persistenceState("older", 1_000L)
+        val immediate = persistenceState("immediate", 2_000L)
 
-        BoundedContextPersistence.save(first)
-        executor.runNextAndPauseAfterFirstTaskStart {
-            BoundedContextPersistence.save(second)
-        }
+        BoundedContextPersistence.save(older)
+        BoundedContextPersistence.saveImmediately(immediate)
         executor.runAll()
 
-        assertEquals(second, BoundedContextPersistence.load())
+        assertEquals(immediate, BoundedContextPersistence.load())
         assertEquals(0, executor.queuedCount())
     }
 
@@ -473,15 +471,6 @@ class BoundedContextPersistenceTest {
         }
 
         fun queuedCount(): Int = tasks.size
-
-        fun runNextAndPauseAfterFirstTaskStart(onFirstStart: () -> Unit) {
-            val first = tasks.removeFirst()
-            val controlled = Runnable {
-                onFirstStart()
-                first.run()
-            }
-            controlled.run()
-        }
 
         fun runNext() {
             tasks.removeFirst().run()
