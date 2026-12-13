@@ -109,6 +109,13 @@ object Downloader {
             }
 
             response.use {
+                validateRangeResponse(
+                    statusCode = it.code,
+                    contentRange = it.header("Content-Range"),
+                    requestedStart = position,
+                    requestedLength = length,
+                    expectedTotal = total,
+                )
                 if (it.code !in 200..299) error("Download failed (HTTP ${it.code})")
                 val body = it.body ?: error("Download failed: empty response")
                 val source = body.byteStream()
@@ -359,10 +366,12 @@ object Downloader {
 
         return try {
             open(url, 0, 1).use { response ->
-                response.header("Content-Range")
-                    ?.substringAfter('/', "")
-                    ?.toLongOrNull()
-                    ?.takeIf { it > 0 }
+                validateRangeResponse(
+                    statusCode = response.code,
+                    contentRange = response.header("Content-Range"),
+                    requestedStart = 0,
+                    requestedLength = 1,
+                )
             }
         } catch (e: CancellationException) {
             throw e
@@ -370,6 +379,42 @@ object Downloader {
             Log.w(TAG, "could not measure the track: ${e.message}")
             null
         }
+    }
+
+    /**
+     * Reject a server that ignored or malformed a byte-range request. Accepting
+     * HTTP 200 here would write the beginning of the file at the current offset,
+     * silently producing a same-length but corrupted offline track.
+     *
+     * Returns the complete representation length from Content-Range.
+     */
+    internal fun validateRangeResponse(
+        statusCode: Int,
+        contentRange: String?,
+        requestedStart: Long,
+        requestedLength: Long,
+        expectedTotal: Long? = null,
+    ): Long {
+        if (statusCode != 206) {
+            error("Range download expected HTTP 206, received HTTP $statusCode")
+        }
+        val match = Regex("""bytes (\\d+)-(\\d+)/(\\d+)""", RegexOption.IGNORE_CASE)
+            .matchEntire(contentRange.orEmpty())
+            ?: error("Range download returned an invalid Content-Range")
+        val start = match.groupValues[1].toLongOrNull()
+            ?: error("Range download returned an invalid start offset")
+        val end = match.groupValues[2].toLongOrNull()
+            ?: error("Range download returned an invalid end offset")
+        val total = match.groupValues[3].toLongOrNull()
+            ?: error("Range download returned an invalid total length")
+        val expectedEnd = requestedStart + requestedLength - 1
+        if (start != requestedStart || end != expectedEnd || total <= end) {
+            error("Range download returned bytes $start-$end/$total for requested bytes $requestedStart-$expectedEnd")
+        }
+        if (expectedTotal != null && total != expectedTotal) {
+            error("The stream length changed during download ($total instead of $expectedTotal)")
+        }
+        return total
     }
 
     private val REFUSAL_CODES = setOf(403, 404, 410)
