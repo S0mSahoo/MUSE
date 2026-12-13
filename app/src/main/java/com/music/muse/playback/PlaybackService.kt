@@ -8092,7 +8092,7 @@ class PlaybackService : MediaLibraryService() {
         retireThenStart(oldActive, oldSpare, requireNotNull(newActive), playWhenReady)
         TrackLog.i(
             "AUDIO_OUT",
-            "live output switch: \x24{if (enableFloat) "PCM_FLOAT" else "PCM_16BIT"}",
+            "live output switch: ${if (enableFloat) "PCM_FLOAT" else "PCM_16BIT"}",
             about = newActive?.currentMediaItem?.mediaId,
         )
     }
