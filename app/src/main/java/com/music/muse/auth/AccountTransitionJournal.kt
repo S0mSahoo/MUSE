@@ -8,7 +8,8 @@
  */
 package com.music.muse.auth
 
-import org.json.JSONObject
+import java.nio.charset.StandardCharsets
+import java.util.Base64
 
 /**
  * Persisted journal for an in-flight account transition. The complete
@@ -18,6 +19,10 @@ import org.json.JSONObject
  * [AuthStore] writes the begin record with a synchronous commit before any
  * account state is detached. The callback is kept injectable so restart and
  * failed-write behavior can be exercised without Android preferences.
+ *
+ * Format: version | encoded source (or ~ for null) | encoded target | timestamp.
+ * URL-safe Base64 keeps the record unambiguous without relying on Android's
+ * org.json stubs, so this state machine remains testable in local JVM tests.
  */
 internal class AccountTransitionJournal(
     private val readRecord: () -> String?,
@@ -38,22 +43,30 @@ internal class AccountTransitionJournal(
     fun clear(): Boolean = writeRecord(null)
 
     companion object {
-        internal fun encode(transition: AccountTransition): String = JSONObject().apply {
-            put("version", 1)
-            put("from", transition.from ?: JSONObject.NULL)
-            put("to", transition.to)
-            put("startedAt", transition.startedAt)
-        }.toString()
+        private const val VERSION = "1"
+        private const val NULL_SOURCE = "~"
+
+        private fun encodePart(value: String): String =
+            Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(value.toByteArray(StandardCharsets.UTF_8))
+
+        private fun decodePart(value: String): String =
+            String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8)
+
+        internal fun encode(transition: AccountTransition): String = listOf(
+            VERSION,
+            transition.from?.let(::encodePart) ?: NULL_SOURCE,
+            encodePart(transition.to),
+            transition.startedAt.toString(),
+        ).joinToString("|")
 
         internal fun decode(record: String): AccountTransition? = runCatching {
-            val json = JSONObject(record)
-            val rawFrom = json.opt("from")
-            val from = if (rawFrom == null || rawFrom === JSONObject.NULL) null else rawFrom.toString()
-            AccountTransition(
-                from = from,
-                to = json.optString("to", ""),
-                startedAt = json.optLong("startedAt", 0L),
-            )
+            val fields = record.split('|')
+            require(fields.size == 4 && fields[0] == VERSION)
+            val from = fields[1].takeUnless { it == NULL_SOURCE }?.let(::decodePart)
+            val to = decodePart(fields[2])
+            val startedAt = fields[3].toLong()
+            AccountTransition(from, to, startedAt)
         }.getOrNull()?.takeIf { it.to.isNotBlank() }
     }
 }
