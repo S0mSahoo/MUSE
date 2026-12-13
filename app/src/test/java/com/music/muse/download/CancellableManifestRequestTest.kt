@@ -31,7 +31,8 @@ class CancellableManifestRequestTest {
                     call.awaitResponse().use { }
                 }
             }
-            server.takeRequest(2, TimeUnit.SECONDS)
+            val received = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
+            assertTrue("the stalled request should reach the server", received != null)
             request.cancelAndJoin()
 
             assertTrue("the OkHttp call should be cancelled with its coroutine", call.isCanceled())
@@ -52,7 +53,8 @@ class CancellableManifestRequestTest {
                     call.awaitResponse().use { }
                 }
             }
-            server.takeRequest(2, TimeUnit.SECONDS)
+            val received = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
+            assertTrue("the stalled request should reach the server", received != null)
             request.cancel()
             withTimeout(2_000) { request.join() }
             assertTrue(call.isCanceled())
