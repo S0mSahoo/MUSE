@@ -19,7 +19,7 @@ Party state is in memory. Keep one instance; do not scale horizontally without R
 ## Local checks
 
 ```bash
-go run .
+PORT=8080 go run .
 go test -v ./...
 curl http://127.0.0.1:8080/healthz
 ```
