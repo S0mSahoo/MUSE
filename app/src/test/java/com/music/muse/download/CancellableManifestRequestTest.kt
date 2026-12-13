@@ -14,6 +14,7 @@ import okhttp3.mockwebserver.SocketPolicy
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.concurrent.TimeUnit
+import java.io.ByteArrayOutputStream
 
 class CancellableManifestRequestTest {
 
@@ -60,4 +61,22 @@ class CancellableManifestRequestTest {
             assertTrue(call.isCanceled())
         }
     }
+    @Test
+    fun cancellingADirectDownloadStopsAStalledRequestPromptly() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+            val request = launch {
+                Downloader.fetchDirect(
+                    server.url("audio.flac").toString(),
+                    emptyMap(),
+                    ByteArrayOutputStream(),
+                ) { _, _ -> }
+            }
+            val received = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
+            assertTrue("the direct download should reach the server", received != null)
+            request.cancel()
+            withTimeout(2_000) { request.join() }
+        }
+    }
+
 }
