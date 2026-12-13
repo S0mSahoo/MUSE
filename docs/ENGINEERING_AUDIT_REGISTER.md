@@ -196,6 +196,20 @@
 - **Tests:** `ModuleManagerCancellationTest`; `AddonTransportAuthTest`.
 - **Status:** Fixed
 
+### AUD-019 — Module/source lookups need single-flight sharing and bounded result caching
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/sources/module/SharedCalls.kt`, `get()` / `prune()`; `shared/src/androidSharedMain/kotlin/com/music/muse/data/innertube/StreamResolver.kt`, `coalescedResolve()`.
+- **Problem:** Concurrent callers and repeated queue/source passes can ask for the same module search, stream URL, or video resolution more than once.
+- **Evidence:** `SharedCalls` shares in-flight Deferred work, retains successful/empty results for the configured TTL, removes failures, and bounds/prunes its map; StreamResolver coalesces in-flight resolution by video ID.
+- **Impact:** Duplicate requests waste bandwidth, increase provider load, and can delay source selection.
+- **Proposed solution:** Implemented with per-key single-flight work, bounded TTL caches, failure eviction, and resolver coalescing.
+- **Risk:** TTLs that are too long can serve stale source data; running work must not be evicted or detached.
+- **Dependencies:** Resolver scope lifetime, module cache invalidation, and source-specific TTL policy.
+- **Tests:** `SharedCallsTest`; StreamResolver coalescing/reliability tests.
+- **Status:** Fixed
+
 ### AUD-014 — Canvas provider traffic shared playback capacity and cached misses indefinitely
 
 - **Priority:** P2
@@ -283,4 +297,4 @@
 
 ## Update log
 
-- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#89 and their regression-test evidence. Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
+- **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#89 and their regression-test evidence, including single-flight/cache behavior. Recorded Phase 1 as explicitly deferred. Added open Phase 5 work for PRs #90 and #91, the known Phase 7 Render blueprint issue, and Phase 9 CI/device-validation gaps.
