@@ -12,10 +12,24 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AddonTransportAuthTest {
+
+    @Test
+    fun downloadAndAddonTrafficHaveIndependentDispatchersButShareConnections() {
+        assertNotSame(Http.transportClient.dispatcher, Http.downloadClient.dispatcher)
+        assertSame(Http.transportClient.connectionPool, Http.downloadClient.connectionPool)
+        assertNotSame(Http.transportClient.dispatcher, AddonClient.client.dispatcher)
+        assertSame(Http.transportClient.connectionPool, AddonClient.client.connectionPool)
+        assertEquals(4, Http.downloadClient.dispatcher.maxRequests)
+        assertEquals(4, Http.downloadClient.dispatcher.maxRequestsPerHost)
+        assertEquals(16, AddonClient.client.dispatcher.maxRequests)
+        assertEquals(4, AddonClient.client.dispatcher.maxRequestsPerHost)
+    }
 
     @Test
     fun addonRequestsDoNotInheritWebDavCredentials() {
