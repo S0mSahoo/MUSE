@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.util.Log
 import com.music.muse.auth.EncryptedPrefs
+import com.music.muse.auth.InMemorySharedPreferences
 import com.music.muse.data.TrackLog
 import com.music.muse.data.settings.AppSettings
 import com.music.muse.data.settings.permits
@@ -140,8 +141,10 @@ object SourceRegistry {
     private var instances: Map<String, MusicSource> = emptyMap()
 
     fun init(context: Context) {
-        // Same repair and degradation as AuthStore; see EncryptedPrefs.
-        prefs = EncryptedPrefs.open(context, "muse_sources", "muse_sources_plain")
+        // Addon base URLs can contain bearer credentials in their path. Never
+        // persist them in plaintext; use process memory if Keystore is unavailable.
+        prefs = EncryptedPrefs.openSecure(context, "muse_sources", "muse_sources_plain")
+            ?: InMemorySharedPreferences()
 
         val stored = prefs.getString(KEY_SOURCES, null)?.let(::decodeStored) ?: emptyList()
         val jioOptInMigrationDone = prefs.getBoolean(KEY_JIOSAAVN_OPT_IN_V1, false)
