@@ -18,6 +18,15 @@ import org.junit.Test
 class AddonTransportAuthTest {
 
     @Test
+    fun canvasProviderTransportHasItsOwnBoundedDispatcher() {
+        assertNotSame(Http.transportClient.dispatcher, Http.canvasClient.dispatcher)
+        assertSame(Http.transportClient.connectionPool, Http.canvasClient.connectionPool)
+        assertEquals(8, Http.canvasClient.dispatcher.maxRequests)
+        assertEquals(4, Http.canvasClient.dispatcher.maxRequestsPerHost)
+        assertEquals(20_000, Http.canvasClient.callTimeoutMillis)
+    }
+
+    @Test
     fun addonRequestsDoNotInheritWebDavCredentials() {
         val server = MockWebServer().apply { start() }
         WebDavAuth.update(server.url("/").host, "Basic dXNlcjpwYXNz")
@@ -29,6 +38,16 @@ class AddonTransportAuthTest {
                 .use { assertEquals(200, it.code) }
             assertNull(
                 "an addon endpoint must not receive the saved WebDAV Authorization header",
+                server.takeRequest().getHeader("Authorization"),
+            )
+
+            server.enqueue(MockResponse().setBody("{}"))
+            Http.canvasClient
+                .newCall(Request.Builder().url(server.url("/canvas")).build())
+                .execute()
+                .use { assertEquals(200, it.code) }
+            assertNull(
+                "a canvas provider must not receive the saved WebDAV Authorization header",
                 server.takeRequest().getHeader("Authorization"),
             )
 
