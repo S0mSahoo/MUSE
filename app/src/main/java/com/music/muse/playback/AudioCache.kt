@@ -34,6 +34,7 @@ import com.music.muse.data.sources.TrackMatcher
 import com.music.muse.download.Downloads
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.sync.Mutex
@@ -2459,7 +2460,12 @@ object AudioCache {
             withContext(Dispatchers.IO) {
                 // CacheWriter blocks in a read loop and checks this flag between
                 // reads; cancelling the coroutine alone would leave it running.
-                val handle = coroutineContext.job.invokeOnCompletion { writer.cancel() }
+                val handle = coroutineContext.job.invokeOnCompletion(
+                    onCancelling = true,
+                    invokeImmediately = true,
+                ) { cause ->
+                    if (cause != null) writer.cancel()
+                }
                 try {
                     writer.cache()
                 } finally {
