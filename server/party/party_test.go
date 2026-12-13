@@ -2,6 +2,7 @@ package party
 
 import (
 	"fmt"
+	"math"
 	"testing"
 
 	"github.com/S0mSahoo/MUSE/server/codes"
@@ -484,5 +485,40 @@ func TestQueueIndexPrefersTheCopyAtTheNeedle(t *testing.T) {
 	ps.SetTrack(nil, b, 0, true, &wrong, nil)
 	if ps.QueueIndex != 3 {
 		t.Fatalf("expected b at 3 despite a stale index, got %d", ps.QueueIndex)
+	}
+}
+
+func TestTrackFromWireRejectsInvalidOrOverflowingDuration(t *testing.T) {
+	invalid := []float64{
+		-1,
+		0,
+		0.5,
+		math.NaN(),
+		math.Inf(1),
+		math.Inf(-1),
+		math.Ldexp(1, 63),
+		math.MaxFloat64,
+	}
+	for _, duration := range invalid {
+		track := TrackFromWire(map[string]interface{}{
+			"videoId":    "track",
+			"durationMs": duration,
+		})
+		if track == nil {
+			t.Fatalf("TrackFromWire returned nil for duration %v", duration)
+		}
+		if track.DurationMs != nil {
+			t.Errorf("duration %v should be ignored, got %d", duration, *track.DurationMs)
+		}
+	}
+}
+
+func TestTrackFromWirePreservesValidDuration(t *testing.T) {
+	track := TrackFromWire(map[string]interface{}{
+		"videoId":    "track",
+		"durationMs": float64(123456),
+	})
+	if track == nil || track.DurationMs == nil || *track.DurationMs != 123456 {
+		t.Fatalf("valid duration was not preserved: %#v", track)
 	}
 }
