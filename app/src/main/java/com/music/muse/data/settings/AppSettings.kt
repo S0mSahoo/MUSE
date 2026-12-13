@@ -1007,9 +1007,10 @@ object AppSettings {
         val stale = SECRETS.filter { prefs.contains(it) }
         if (stale.isEmpty()) return
 
-        // Keep the legacy value until the encrypted destination has committed
-        // and read it back. When Keystore is unavailable, AuthStore is memory
-        // only and the next launch must still be able to retry migration.
+        // Keep the legacy value until AuthStore has committed and read it back.
+        // If Keystore is unavailable, AuthStore is process-local memory: the
+        // current session can continue, while this backed-up plaintext copy is
+        // still removed. It will require sign-in again after process restart.
         val migrated = stale.filter { key ->
             val value = prefs.getString(key, null)
             value.isNullOrEmpty() ||
