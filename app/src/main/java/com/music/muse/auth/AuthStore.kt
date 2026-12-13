@@ -11,8 +11,8 @@ import com.music.muse.data.DebugLog as Log
  * the Discord integration — that account's own bearer token. Neither is a
  * password: the Google one is typed into accounts.google.com inside a WebView,
  * and the Discord one is read out of a completed login session. But both grant
- * full access to their account, so they don't go in the plain prefs the
- * scrobbler tokens use.
+ * full access to their account. They share this encrypted store with the
+ * scrobbler, WebDAV and SMB credentials rather than the backed-up settings.
  *
  * A restored file whose keyset this device can't unwrap is recreated. If the
  * Keystore cannot be used, this store is process-local only: credentials are
