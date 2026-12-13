@@ -7450,6 +7450,7 @@ class PlaybackService : MediaLibraryService() {
         preferredPrefetchRequest = null
         AudioCache.cancel()
         AudioCache.cancelDirect()
+        DirectSourceGate.closeNext()
     }
 
     /**
