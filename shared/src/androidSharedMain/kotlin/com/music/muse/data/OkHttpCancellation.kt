@@ -7,11 +7,33 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
+import java.util.concurrent.ConcurrentHashMap
 import okhttp3.Callback
 import okhttp3.Response
 import java.io.IOException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+
+/**
+ * Tracks the synchronous OkHttp calls owned by one operation. This is useful
+ * for libraries such as NewPipe whose Downloader API is blocking rather than
+ * suspendable: the coroutine can still cancel exactly the calls it started.
+ */
+class OkHttpCallScope {
+    private val calls = ConcurrentHashMap.newKeySet<Call>()
+
+    fun register(call: Call) {
+        calls.add(call)
+    }
+
+    fun release(call: Call) {
+        calls.remove(call)
+    }
+
+    fun cancel() {
+        calls.toList().forEach(Call::cancel)
+    }
+}
 
 /**
  * Consume an OkHttp response as part of the calling coroutine.
