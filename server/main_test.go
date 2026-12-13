@@ -654,20 +654,16 @@ func TestWebSocketTokenAsSubprotocol(t *testing.T) {
 // heartbeat loop does not remain alive until its next scheduled tick.
 func TestRunHeartbeatLoopStopsPromptlyOnCancellation(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
-	started := make(chan struct{})
+	ready := make(chan struct{})
 	done := make(chan struct{})
 
 	go func() {
 		defer close(done)
-		runHeartbeatLoop(ctx, time.Hour, func() {
-			select {
-			case <-started:
-			default:
-				close(started)
-			}
-		})
+		close(ready)
+		runHeartbeatLoop(ctx, time.Hour, func() {})
 	}()
 
+	<-ready
 	cancel()
 	select {
 	case <-done:
