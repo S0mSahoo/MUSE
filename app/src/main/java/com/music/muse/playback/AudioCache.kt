@@ -1515,7 +1515,7 @@ object AudioCache {
                         delay(QUEUE_RESOLVE_STAGGER_MS)
                     }
                 }
-            }
+            }.also { if (it == null) pendingQueue = emptyList() }
         }
     }
 
