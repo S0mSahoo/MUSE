@@ -14,6 +14,7 @@ func TestHandshakeSafeConnWritesWelcomeBeforeQueuedBroadcasts(t *testing.T) {
 	upgrader := websocket.Upgrader{CheckOrigin: func(*http.Request) bool { return true }}
 	connections := make(chan *SafeConn, 1)
 	finishServer := make(chan struct{})
+	defer close(finishServer)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		conn, err := upgrader.Upgrade(w, r, nil)
 		if err != nil {
@@ -104,5 +105,4 @@ func TestHandshakeSafeConnWritesWelcomeBeforeQueuedBroadcasts(t *testing.T) {
 		t.Fatal("queued broadcast did not finish after welcome")
 	}
 
-	close(finishServer)
 }
