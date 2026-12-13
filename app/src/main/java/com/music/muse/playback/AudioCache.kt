@@ -36,6 +36,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -289,7 +291,18 @@ object AudioCache {
 
     /** Drops everything on disk. The listener asked; no grace period. */
     fun clear(onComplete: () -> Unit = {}) {
-        cancel()
+        // Raise the fence synchronously, before the asynchronous deletion pass
+        // is queued. Queue prefetch, direct-source prefetch and Automix analysis
+        // all register through this coordinator, so no new cache writer can
+        // start while the clear is pending.
+        val writers = workCoordinator.beginClear()
+        pendingQueue = emptyList()
+        job?.cancel()
+        job = null
+        directJob?.cancel()
+        directJob = null
+        writers.forEach(Job::cancel)
+
         // The bookkeeping describes bytes that are about to stop existing: a
         // one-round-per-track claim over an entry that just got deleted starts
         // nothing on the next switch until the wait's settle pass evicts it,
@@ -301,9 +314,20 @@ object AudioCache {
         analysisHeadsInFlight.clear()
         analysisHeadWant.clear()
         renditionKeys.clear()
+
         scope.launch {
-            cache.keys.toList().forEach { runCatching { cache.removeResource(it) } }
-            _contentsChanged.value++
+            clearMutex.withLock {
+                try {
+                    // CacheWriter cancellation is cooperative. Join every
+                    // writer before removing spans, otherwise a direct or
+                    // analysis fetch can publish bytes after the deletion pass.
+                    workCoordinator.cancelAndJoin(writers)
+                    cache.keys.toList().forEach { runCatching { cache.removeResource(it) } }
+                    _contentsChanged.value++
+                } finally {
+                    workCoordinator.endClear()
+                }
+            }
             withContext(Dispatchers.Main) { onComplete() }
         }
     }
@@ -1356,6 +1380,8 @@ object AudioCache {
         return factory to Uri.parse(AutomixAnalysisSource.opusUri(videoId))
     }
 
+    private val workCoordinator = AudioCacheWorkCoordinator()
+    private val clearMutex = Mutex()
     private var job: Job? = null
     private var pendingQueue: List<String> = emptyList()
 
@@ -1432,7 +1458,7 @@ object AudioCache {
             // never going to use. The URL half below is still worth having: a
             // reverted track resolves through YouTube, which is what it warms.
             val pinnedToYouTube = OriginalVersion.isPinned(next)
-            scope.launch {
+            workCoordinator.launch(scope) {
                 // With substitution on, the *bytes* half above used to be
                 // switched off outright, and the paragraph explaining why is
                 // still correct as far as it goes: read-ahead resolving to
@@ -1520,7 +1546,7 @@ object AudioCache {
             directJob = null
             return
         }
-        directJob = scope.launch(TrackLog.about(id)) {
+        directJob = workCoordinator.launch(scope, TrackLog.about(id)) {
             if (StreamChoice.of(id) == null) {
                 val addon = runCatching { DirectSourceGate.lookup(id, upcoming.target) }
                     .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
@@ -1899,7 +1925,7 @@ object AudioCache {
         // lookup per tick rather than queueing coroutines four times a second on
         // top of a fetch that is still running.
         if (!analysisHeadsInFlight.add(videoId)) return
-        scope.launch {
+        val analysisJob = workCoordinator.launch(scope) {
             try {
                 val total = runCatching { StreamResolver.contentLength(videoId) }
                     .onFailure {
@@ -1965,6 +1991,10 @@ object AudioCache {
             } finally {
                 analysisHeadsInFlight.remove(videoId)
             }
+        }
+        if (analysisJob == null) {
+            analysisHeads.remove(videoId)
+            analysisHeadsInFlight.remove(videoId)
         }
     }
 
