@@ -331,7 +331,7 @@ object Downloader {
     /** Enough to see past an XML prolog to an `<MPD`, and far more than any magic number needs. */
     private const val PROBE_BYTES = 512
 
-    private fun open(url: String, position: Long, length: Long) = Http.client
+    private suspend fun open(url: String, position: Long, length: Long) = Http.client
         .newCall(
             Request.Builder()
                 .url(url)
@@ -357,14 +357,19 @@ object Downloader {
             ?.takeIf { it > 0 }
             ?.let { return it }
 
-        return runCatching {
+        return try {
             open(url, 0, 1).use { response ->
                 response.header("Content-Range")
                     ?.substringAfter('/', "")
                     ?.toLongOrNull()
                     ?.takeIf { it > 0 }
             }
-        }.onFailure { Log.w(TAG, "could not measure the track: ${it.message}") }.getOrNull()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "could not measure the track: ${e.message}")
+            null
+        }
     }
 
     private val REFUSAL_CODES = setOf(403, 404, 410)
