@@ -1,9 +1,17 @@
 package com.music.muse.data.canvas
 
+import com.music.muse.data.DebugLog as Log
 import com.music.muse.data.Http
 import com.music.muse.download.awaitResponse
 import kotlinx.coroutines.CancellationException
 import okhttp3.Request
+
+private const val TAG = "CanvasHttp"
+
+private fun logLatency(request: Request, startedAtNanos: Long) {
+    val elapsedMs = (System.nanoTime() - startedAtNanos) / 1_000_000
+    Log.d(TAG, "GET ${request.url.host} completed in ${elapsedMs}ms")
+}
 
 /**
  * A plain GET returning the body, or null for anything that isn't a 2xx or
@@ -17,11 +25,16 @@ internal fun canvasGet(url: String, headers: Map<String, String> = emptyMap()): 
     val request = Request.Builder().url(url).apply {
         headers.forEach { (name, value) -> header(name, value) }
     }.build()
-    return runCatching {
-        Http.canvasClient.newCall(request).execute().use { response ->
-            if (response.isSuccessful) response.body?.string() else null
-        }
-    }.getOrNull()
+    val startedAt = System.nanoTime()
+    return try {
+        runCatching {
+            Http.canvasClient.newCall(request).execute().use { response ->
+                if (response.isSuccessful) response.body?.string() else null
+            }
+        }.getOrNull()
+    } finally {
+        logLatency(request, startedAt)
+    }
 }
 
 /**
@@ -33,11 +46,16 @@ internal fun canvasGetWithStatus(url: String, headers: Map<String, String> = emp
     val request = Request.Builder().url(url).apply {
         headers.forEach { (name, value) -> header(name, value) }
     }.build()
-    return runCatching {
-        Http.canvasClient.newCall(request).execute().use { response ->
-            response.code to if (response.isSuccessful) response.body?.string() else null
-        }
-    }.getOrDefault(-1 to null)
+    val startedAt = System.nanoTime()
+    return try {
+        runCatching {
+            Http.canvasClient.newCall(request).execute().use { response ->
+                response.code to if (response.isSuccessful) response.body?.string() else null
+            }
+        }.getOrDefault(-1 to null)
+    } finally {
+        logLatency(request, startedAt)
+    }
 }
 
 /** The browser UA these catalog endpoints expect; they 403 an unknown one. */
@@ -54,13 +72,18 @@ internal suspend fun canvasGetCancellable(
     val request = Request.Builder().url(url).apply {
         headers.forEach { (name, value) -> header(name, value) }
     }.build()
-    return runCatching {
-        Http.canvasClient.newCall(request).awaitResponse().use { response ->
-            if (response.isSuccessful) response.body?.string() else null
-        }
-    }.onFailure {
-        if (it is CancellationException) throw it
-    }.getOrNull()
+    val startedAt = System.nanoTime()
+    return try {
+        runCatching {
+            Http.canvasClient.newCall(request).awaitResponse().use { response ->
+                if (response.isSuccessful) response.body?.string() else null
+            }
+        }.onFailure {
+            if (it is CancellationException) throw it
+        }.getOrNull()
+    } finally {
+        logLatency(request, startedAt)
+    }
 }
 
 /** Suspendable status/body variant used by Spotify's search endpoints. */
@@ -71,11 +94,16 @@ internal suspend fun canvasGetWithStatusCancellable(
     val request = Request.Builder().url(url).apply {
         headers.forEach { (name, value) -> header(name, value) }
     }.build()
-    return runCatching {
-        Http.canvasClient.newCall(request).awaitResponse().use { response ->
-            response.code to if (response.isSuccessful) response.body?.string() else null
-        }
-    }.onFailure {
-        if (it is CancellationException) throw it
-    }.getOrDefault(-1 to null)
+    val startedAt = System.nanoTime()
+    return try {
+        runCatching {
+            Http.canvasClient.newCall(request).awaitResponse().use { response ->
+                response.code to if (response.isSuccessful) response.body?.string() else null
+            }
+        }.onFailure {
+            if (it is CancellationException) throw it
+        }.getOrDefault(-1 to null)
+    } finally {
+        logLatency(request, startedAt)
+    }
 }
