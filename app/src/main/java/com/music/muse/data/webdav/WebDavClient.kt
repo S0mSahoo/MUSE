@@ -25,7 +25,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Minimal WebDAV client: PROPFIND directory listings over the shared
- * [Http.client], with HTTP Basic auth.
+ * [Http.webDavClient], with HTTP Basic auth.
  *
  * Depth 1 is used per directory with manual recursion rather than
  * `Depth: infinity`, which many servers (notably Nextcloud) reject. XML is
@@ -58,7 +58,7 @@ object WebDavClient {
                 require(WebDavConfig.isConfigured(target)) { "Enter a http(s) server URL" }
                 WebDavConfig.cleartextRefusal(target, cleartextAllowed = com.music.muse.data.sources.cleartextPermitted(target))?.let { error(it) }
                 val request = propfindRequest(target, depth = "0", username, password)
-                Http.client.newCall(request).useResponse { response ->
+                Http.webDavClient.newCall(request).useResponse { response ->
                     if (response.code !in 200..299 && response.code != 207) {
                         throw WebDavException("Server answered ${response.code}")
                     }
@@ -146,7 +146,7 @@ object WebDavClient {
             runCatching {
                 val builder = Request.Builder().url(fileUrl).head()
                 WebDavConfig.basicAuthHeader(username, password)?.let { builder.header("Authorization", it) }
-                Http.client.newCall(builder.build()).useResponse { response ->
+                Http.webDavClient.newCall(builder.build()).useResponse { response ->
                     when (response.code) {
                         200 -> true
                         404 -> false
@@ -190,7 +190,7 @@ object WebDavClient {
             val builder = Request.Builder().url(fileUrl).put(body)
             if (!overwrite) builder.header("If-None-Match", "*")
             WebDavConfig.basicAuthHeader(username, password)?.let { builder.header("Authorization", it) }
-            Http.client.newCall(builder.build()).useResponse { response ->
+            Http.webDavClient.newCall(builder.build()).useResponse { response ->
                 when (response.code) {
                     in 200..299 -> PutResult.Uploaded
                     412 -> PutResult.AlreadyExists
@@ -210,7 +210,7 @@ object WebDavClient {
             runCatching {
                 val builder = Request.Builder().url(dirUrl).method("MKCOL", null)
                 WebDavConfig.basicAuthHeader(username, password)?.let { builder.header("Authorization", it) }
-                Http.client.newCall(builder.build()).useResponse { response ->
+                Http.webDavClient.newCall(builder.build()).useResponse { response ->
                     if (response.code !in 200..299 && response.code != 405) {
                         throw WebDavException("Could not create folder (${response.code})")
                     }
@@ -221,7 +221,7 @@ object WebDavClient {
     private suspend fun propfind(dirUrl: String, username: String, password: String): Result<List<Entry>> {
         return runCatching {
             val request = propfindRequest(dirUrl, depth = "1", username, password)
-            Http.client.newCall(request).useResponse { response ->
+            Http.webDavClient.newCall(request).useResponse { response ->
                 if (response.code != 207 && response.code !in 200..299) {
                     throw WebDavException("Listing failed with ${response.code}")
                 }
