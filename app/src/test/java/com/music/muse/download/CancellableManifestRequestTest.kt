@@ -58,9 +58,15 @@ class CancellableManifestRequestTest {
             }
             val received = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
             assertTrue("the stalled request should reach the server", received != null)
+            var completionFailure: Throwable? = null
+            request.invokeOnCompletion { completionFailure = it }
             request.cancel()
             withTimeout(2_000) { request.join() }
             assertTrue(call.isCanceled())
+            assertTrue(
+                "socket closure from cancelling the request must complete as cancellation, got $completionFailure",
+                completionFailure is kotlinx.coroutines.CancellationException,
+            )
         }
     }
     @Test
