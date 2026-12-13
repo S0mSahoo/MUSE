@@ -1382,7 +1382,10 @@ class PrecisionAudioSinkTest {
         // The player remains silent until the handover; verify the sink
         // consumed the two dropped frames plus four decoded frames on its
         // track clock, without advancing the delegate's presentation clock.
-        assertEquals(Util.sampleCountToDurationUs(6L, 48_000), port.processedUs)
+        assertEquals(
+            Util.sampleCountToDurationUs(2L, 48_000) + Util.sampleCountToDurationUs(4L, 48_000),
+            port.processedUs,
+        )
     }
 
     @Test
