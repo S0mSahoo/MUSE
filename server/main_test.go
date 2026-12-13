@@ -551,6 +551,42 @@ func TestRequestOrigin(t *testing.T) {
 		t.Errorf("Expected https://example.com, got %s", got)
 	}
 
+	// A single valid HTTP value may be asserted by a trusted proxy.
+	r.Header.Set("X-Forwarded-Proto", "http")
+	if got := requestOrigin(r); got != "http://example.com" {
+		t.Errorf("Expected trusted HTTP origin, got %s", got)
+	}
+
+	// Never interpolate arbitrary or chained header values as a URI scheme.
+	for _, invalid := range []string{
+		"javascript", "ftp", "https://attacker.example", "https, http", "https;param",
+	} {
+		t.Run("invalid forwarded proto "+invalid, func(t *testing.T) {
+			r.Header.Set("X-Forwarded-Proto", invalid)
+			if got := requestOrigin(r); got != "https://example.com" {
+				t.Errorf("Expected secure HTTPS fallback for %q, got %s", invalid, got)
+			}
+		})
+	}
+
+	// Missing or duplicated proxy metadata is also treated as untrusted.
+	r.Header.Del("X-Forwarded-Proto")
+	if got := requestOrigin(r); got != "https://example.com" {
+		t.Errorf("Expected HTTPS fallback without forwarded proto, got %s", got)
+	}
+	r.Header.Add("X-Forwarded-Proto", "https")
+	r.Header.Add("X-Forwarded-Proto", "http")
+	if got := requestOrigin(r); got != "https://example.com" {
+		t.Errorf("Expected HTTPS fallback for duplicate forwarded proto headers, got %s", got)
+	}
+
+	// A directly terminated TLS request still has a secure fallback.
+	directTLS := httptest.NewRequest("GET", "https://example.com/invite/ABC123", nil)
+	directTLS.Header.Set("X-Forwarded-Proto", "javascript")
+	if got := requestOrigin(directTLS); got != "https://example.com" {
+		t.Errorf("Expected direct TLS scheme to win over invalid header, got %s", got)
+	}
+
 	// An explicit public origin wins over request headers.
 	config.PublicOrigin = "https://party.example.com"
 	t.Cleanup(func() { config.PublicOrigin = "" })
