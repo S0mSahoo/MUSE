@@ -59,10 +59,14 @@ func (s *SafeConn) WriteJSON(v interface{}) error {
 }
 
 func (s *SafeConn) Close() error {
-	s.releaseHandshake()
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.conn.Close()
+	err := s.conn.Close()
+	// Only release queued writers after the socket is closed. Otherwise a
+	// connection removed before welcome could briefly emit state without ever
+	// sending its handshake frame.
+	s.releaseHandshake()
+	return err
 }
 
 // Hub coordinates active WebSocket connections across rooms.
