@@ -1001,7 +1001,7 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p.MarkConnected(currentMember, true)
-	sc, previous := hubInst.AttachDeferredClose(p.Code, member.MemberId, conn)
+	sc, previous := hubInst.AttachHandshakeDeferredClose(p.Code, member.MemberId, conn)
 	p.Unlock()
 
 	// Closing a replaced socket may wait for an in-flight write, so do it only
@@ -1021,7 +1021,7 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 	membersF := membersFrame(p)
 	p.Unlock()
 
-	_ = sc.WriteJSON(welcome)
+	_ = sc.WriteHandshakeJSON(welcome)
 	hubInst.Broadcast(p.Code, membersF, "")
 
 	// Read loop
