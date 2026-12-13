@@ -1031,6 +1031,10 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 		return
 	}
 
+	var directFrames []map[string]interface{}
+	var broadcasts []map[string]interface{}
+	var kickTarget string
+
 	p.Lock()
 	// A leave or kick revokes the member immediately, even if its old socket
 	// has not observed the bye frame or close yet.
@@ -1039,11 +1043,14 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 		_ = sc.Close()
 		return
 	}
-	defer p.Unlock()
 	if !p.SpendFrameBudget(member) {
-		_ = sc.WriteJSON(map[string]interface{}{
+		directFrames = append(directFrames, map[string]interface{}{
 			"type": protocol.FrameError, "error": "rate_limited", "message": "Too many messages at once.",
 		})
+		p.Unlock()
+		for _, outgoing := range directFrames {
+			_ = sc.WriteJSON(outgoing)
+		}
 		return
 	}
 
@@ -1051,17 +1058,17 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 
 	switch kind {
 	case protocol.FramePing:
-		_ = sc.WriteJSON(map[string]interface{}{
+		directFrames = append(directFrames, map[string]interface{}{
 			"type":     protocol.FramePong,
 			"clientMs": frame["clientMs"],
 			"serverMs": clock.NowMs(),
 		})
 
 	case protocol.FrameSync:
-		_ = sc.WriteJSON(stateFrame(p))
+		directFrames = append(directFrames, stateFrame(p))
 
 	case protocol.FrameSyncQueue:
-		_ = sc.WriteJSON(queueFrame(p))
+		directFrames = append(directFrames, queueFrame(p))
 
 	case protocol.FrameReport:
 		// Playhead position report from client for monitoring
@@ -1074,12 +1081,12 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 
 	case protocol.FrameControl:
 		if !p.SpendControlBudget(member) {
-			_ = sc.WriteJSON(map[string]interface{}{
+			directFrames = append(directFrames, map[string]interface{}{
 				"type":    protocol.FrameError,
 				"error":   "rate_limited",
 				"message": "Too many controls at once.",
 			})
-			return
+			break
 		}
 
 		queueBefore := p.Playback.QueueSeq
@@ -1087,24 +1094,46 @@ func handleSocketFrame(p *party.Party, member *party.Member, sc *hub.SafeConn, f
 		success, errCode, errMsg := applyControl(p, member, action, frame)
 		if success {
 			p.Touch()
-			// If queue changed, broadcast queue first
+			// Build immutable wire snapshots while party state is protected. All
+			// socket writes happen after unlocking so slow clients cannot stall
+			// membership changes or other state transitions in this party.
 			if p.Playback.QueueSeq != queueBefore {
-				hubInst.Broadcast(p.Code, queueFrame(p), "")
+				broadcasts = append(broadcasts, queueFrame(p))
 			}
-			hubInst.Broadcast(p.Code, stateFrame(p), "")
+			broadcasts = append(broadcasts, stateFrame(p))
 			if action == protocol.ActionKick ||
 				action == protocol.ActionSetMaxMembers ||
 				action == protocol.ActionSetHostOnlyControl {
-				hubInst.Broadcast(p.Code, membersFrame(p), "")
+				broadcasts = append(broadcasts, membersFrame(p))
 			}
-			hubInst.Broadcast(p.Code, activityFrame(member, action, frame), "")
+			broadcasts = append(broadcasts, activityFrame(member, action, frame))
+			if action == protocol.ActionKick {
+				kickTarget, _ = frame["memberId"].(string)
+			}
 		} else if errCode != "" {
-			_ = sc.WriteJSON(map[string]interface{}{
+			directFrames = append(directFrames, map[string]interface{}{
 				"type":    protocol.FrameError,
 				"error":   errCode,
 				"message": errMsg,
 			})
 		}
+	}
+	p.Unlock()
+
+	for _, outgoing := range directFrames {
+		_ = sc.WriteJSON(outgoing)
+	}
+	if kickTarget != "" {
+		// Notify and close a removed member only after releasing the party lock.
+		hubInst.Send(p.Code, kickTarget, map[string]interface{}{
+			"type":    protocol.FrameBye,
+			"reason":  "kicked",
+			"message": "The host removed you from this party.",
+		})
+		hubInst.CloseMember(p.Code, kickTarget)
+	}
+	for _, outgoing := range broadcasts {
+		hubInst.Broadcast(p.Code, outgoing, "")
 	}
 }
 
@@ -1287,12 +1316,6 @@ func applyControl(p *party.Party, member *party.Member, action string, frame map
 		if !member.IsHost { return false, "host_only", "Only the host can remove listeners." }
 		if targetID == "" || targetID == member.MemberId { return false, "invalid_member", "Choose another listener to remove." }
 		if p.Remove(targetID) == nil { return false, "not_found", "That listener is no longer in this party." }
-		hubInst.Send(p.Code, targetID, map[string]interface{}{
-			"type":    protocol.FrameBye,
-			"reason":  "kicked",
-			"message": "The host removed you from this party.",
-		})
-		hubInst.CloseMember(p.Code, targetID)
 		return true, "", ""
 
 	default:
