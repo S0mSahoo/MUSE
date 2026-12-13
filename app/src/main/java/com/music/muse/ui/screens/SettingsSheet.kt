@@ -822,7 +822,11 @@ fun SettingsScreen(
                         icon = SfIcons.AutoAwesome,
                         title = automixTitle,
                         subtitle = stringResource(
-                            if (smartFade) R.string.automix_enabled_subtitle else R.string.automix_disabled_subtitle,
+                            when {
+                                bitPerfectReady -> R.string.automix_usb_dac_unavailable_subtitle
+                                smartFade -> R.string.automix_enabled_subtitle
+                                else -> R.string.automix_disabled_subtitle
+                            },
                         ),
                         trailing = {
                             IosSwitch(

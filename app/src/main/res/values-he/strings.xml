@@ -1605,4 +1605,5 @@
     <string name="haptic_feedback_subtitle">רטט בעת ניווט ואינטראקציה ב-MUSE.</string>
     <string name="canvas_gradient_blur">טשטוש הדרגתי של Canvas</string>
     <string name="canvas_gradient_blur_subtitle">מרכך את החלק התחתון של Canvas החי ומשלב אותו ברקע הנגן (Android 12 ומעלה)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">לא זמין בזמן פלט bit-perfect בלעדי דרך USB DAC. יש לכבות את פלט bit-perfect כדי להשתמש ב-AutoMix.</string>
 </resources>

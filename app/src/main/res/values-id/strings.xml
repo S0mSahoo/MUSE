@@ -1566,4 +1566,5 @@
     <string name="haptic_feedback_subtitle">Bergetar saat navigasi dan berinteraksi di MUSE.</string>
     <string name="canvas_gradient_blur">Buram gradien Canvas</string>
     <string name="canvas_gradient_blur_subtitle">Melembutkan bagian bawah Canvas langsung agar menyatu dengan latar belakang pemutar (Android 12 atau lebih baru)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Tidak tersedia saat keluaran bit-perfect USB DAC eksklusif aktif. Nonaktifkan keluaran bit-perfect untuk menggunakan AutoMix.</string>
 </resources>

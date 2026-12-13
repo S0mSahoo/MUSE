@@ -1595,4 +1595,5 @@
     <string name="haptic_feedback_subtitle">MUSE में नेविगेशन और इंटरैक्शन के दौरान कंपन करें।</string>
     <string name="canvas_gradient_blur">Canvas ग्रेडिएंट ब्लर</string>
     <string name="canvas_gradient_blur_subtitle">लाइव Canvas के निचले हिस्से को मुलायम करके प्लेयर के बैकग्राउंड में मिलाता है (Android 12 या नया)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">एक्सक्लूसिव USB DAC बिट-परफेक्ट आउटपुट के दौरान उपलब्ध नहीं है। AutoMix इस्तेमाल करने के लिए बिट-परफेक्ट आउटपुट बंद करें।</string>
 </resources>

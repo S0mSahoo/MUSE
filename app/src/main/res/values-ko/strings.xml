@@ -1441,4 +1441,5 @@
     <string name="haptic_feedback_subtitle">MUSE에서 탐색하거나 상호작용할 때 진동합니다.</string>
     <string name="canvas_gradient_blur">Canvas 그라데이션 흐림</string>
     <string name="canvas_gradient_blur_subtitle">실시간 Canvas의 아래쪽을 부드럽게 흐려 플레이어 배경과 자연스럽게 어우러지게 합니다(Android 12 이상)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">독점 USB DAC 비트 퍼펙트 출력 중에는 사용할 수 없습니다. AutoMix를 사용하려면 비트 퍼펙트 출력을 끄세요.</string>
 </resources>

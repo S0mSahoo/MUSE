@@ -1566,4 +1566,5 @@
     <string name="haptic_feedback_subtitle">在 MUSE 中导航和交互时振动。</string>
     <string name="canvas_gradient_blur">Canvas 渐变模糊</string>
     <string name="canvas_gradient_blur_subtitle">柔化动态 Canvas 的下半部分，使其融入播放器背景（Android 12 或更高版本）</string>
+    <string name="automix_usb_dac_unavailable_subtitle">独占 USB DAC 位完美输出期间不可用。关闭位完美输出即可使用 AutoMix。</string>
 </resources>

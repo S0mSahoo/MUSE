@@ -1567,4 +1567,5 @@
     <string name="haptic_feedback_subtitle">MUSEでのナビゲーションや操作時に振動します。</string>
     <string name="canvas_gradient_blur">Canvas グラデーションぼかし</string>
     <string name="canvas_gradient_blur_subtitle">ライブ Canvas の下部をぼかし、プレーヤーの背景になじませます（Android 12 以降）</string>
+    <string name="automix_usb_dac_unavailable_subtitle">USB DACの排他ビットパーフェクト出力中は利用できません。AutoMixを使うにはビットパーフェクト出力をオフにしてください。</string>
 </resources>

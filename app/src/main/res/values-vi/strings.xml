@@ -1506,4 +1506,5 @@
     <string name="haptic_feedback_subtitle">Rung khi điều hướng và tương tác trong MUSE.</string>
     <string name="canvas_gradient_blur">Làm mờ chuyển sắc Canvas</string>
     <string name="canvas_gradient_blur_subtitle">Làm mềm phần dưới của Canvas trực tiếp để hòa vào nền trình phát (Android 12 trở lên)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Không khả dụng khi đầu ra bit-perfect USB DAC độc quyền đang hoạt động. Tắt đầu ra bit-perfect để dùng AutoMix.</string>
 </resources>

@@ -1595,4 +1595,5 @@
     <string name="haptic_feedback_subtitle">Bei Navigation und Interaktionen in MUSE vibrieren.</string>
     <string name="canvas_gradient_blur">Canvas-Verlaufsunschärfe</string>
     <string name="canvas_gradient_blur_subtitle">Weicht den unteren Bereich des Live-Canvas auf und lässt ihn in den Player-Hintergrund übergehen (Android 12 oder höher)</string>
+    <string name="automix_usb_dac_unavailable_subtitle">Während der exklusiven USB-DAC-Bit-Perfect-Ausgabe nicht verfügbar. Deaktiviere die Bit-Perfect-Ausgabe, um AutoMix zu verwenden.</string>
 </resources>
