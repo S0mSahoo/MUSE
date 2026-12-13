@@ -1,6 +1,8 @@
 package com.music.muse.data.canvas
 
 import com.music.muse.data.Http
+import com.music.muse.download.awaitResponse
+import kotlinx.coroutines.CancellationException
 import okhttp3.Request
 
 /**
@@ -42,3 +44,38 @@ internal fun canvasGetWithStatus(url: String, headers: Map<String, String> = emp
 internal const val CANVAS_UA =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
         "Chrome/122.0.0.0 Safari/537.36"
+
+
+/** Suspendable Canvas GET for provider paths that must stop when their caller is cancelled. */
+internal suspend fun canvasGetCancellable(
+    url: String,
+    headers: Map<String, String> = emptyMap(),
+): String? {
+    val request = Request.Builder().url(url).apply {
+        headers.forEach { (name, value) -> header(name, value) }
+    }.build()
+    return runCatching {
+        Http.canvasClient.newCall(request).awaitResponse().use { response ->
+            if (response.isSuccessful) response.body?.string() else null
+        }
+    }.onFailure {
+        if (it is CancellationException) throw it
+    }.getOrNull()
+}
+
+/** Suspendable status/body variant used by Spotify's search endpoints. */
+internal suspend fun canvasGetWithStatusCancellable(
+    url: String,
+    headers: Map<String, String> = emptyMap(),
+): Pair<Int, String?> {
+    val request = Request.Builder().url(url).apply {
+        headers.forEach { (name, value) -> header(name, value) }
+    }.build()
+    return runCatching {
+        Http.canvasClient.newCall(request).awaitResponse().use { response ->
+            response.code to if (response.isSuccessful) response.body?.string() else null
+        }
+    }.onFailure {
+        if (it is CancellationException) throw it
+    }.getOrDefault(-1 to null)
+}
