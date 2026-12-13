@@ -105,8 +105,12 @@ internal class BluetoothProfileProxyGate<T : Any> {
     @Synchronized
     fun disconnected(requestGeneration: Long): Boolean {
         if (!started || requestGeneration != generation) return false
+        // Android keeps the ServiceListener registered after an unexpected
+        // disconnection and may call onServiceConnected again with this same
+        // listener when the profile service returns. Keep this generation
+        // eligible for that reconnection callback instead of making it stale.
         proxy = null
-        requestPending = false
+        requestPending = true
         return true
     }
 
