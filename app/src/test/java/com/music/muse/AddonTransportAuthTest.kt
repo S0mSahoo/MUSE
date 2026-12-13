@@ -46,6 +46,16 @@ class AddonTransportAuthTest {
     }
 
     @Test
+    fun webDavControlPlaneHasAnIsolatedBoundedDispatcher() {
+        assertNotSame(Http.client.dispatcher, Http.webDavClient.dispatcher)
+        assertSame(Http.client.connectionPool, Http.webDavClient.connectionPool)
+        assertEquals(8, Http.webDavClient.dispatcher.maxRequests)
+        assertEquals(4, Http.webDavClient.dispatcher.maxRequestsPerHost)
+        assertEquals(60_000, Http.webDavClient.writeTimeoutMillis)
+        assertEquals(300_000, Http.webDavClient.callTimeoutMillis)
+    }
+
+    @Test
     fun addonRequestsDoNotInheritWebDavCredentials() {
         val server = MockWebServer().apply { start() }
         WebDavAuth.update(server.url("/").host, "Basic dXNlcjpwYXNz")
@@ -71,7 +81,7 @@ class AddonTransportAuthTest {
             )
 
             server.enqueue(MockResponse().setBody("{}"))
-            Http.client
+            Http.webDavClient
                 .newCall(Request.Builder().url(server.url("/webdav")).build())
                 .execute()
                 .use { assertEquals(200, it.code) }
