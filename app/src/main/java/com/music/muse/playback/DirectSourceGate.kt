@@ -126,6 +126,10 @@ object DirectSourceGate {
      * its state otherwise survives service destruction; a later service must
      * not inherit the old player's current/next admission window.
      */
+    fun closeNext() {
+        window.closeNext()
+    }
+
     fun reset() {
         window.reset()
         readyCheck = null
