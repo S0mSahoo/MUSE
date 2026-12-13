@@ -20,8 +20,14 @@ import android.content.SharedPreferences
  */
 class AuthStore(context: Context) {
 
-    private val prefs: SharedPreferences =
-        EncryptedPrefs.open(context, "muse_auth", "muse_auth_plain")
+    private val securePrefs =
+        EncryptedPrefs.openSecure(context, "muse_auth", "muse_auth_plain")
+
+    /** False means credentials are held in process memory only and won't survive restart. */
+    val isSecureStorageAvailable: Boolean
+        get() = securePrefs != null
+
+    private val prefs: SharedPreferences = securePrefs ?: InMemorySharedPreferences()
 
     private val transitionJournal = AccountTransitionJournal(
         fromKey = KEY_PENDING_TRANSITION_FROM,
@@ -126,13 +132,17 @@ class AuthStore(context: Context) {
      */
     fun settingSecret(key: String): String? = prefs.getString(SETTING_PREFIX + key, null)
 
-    fun setSettingSecret(key: String, value: String?) {
-        prefs.edit().apply {
-            if (value.isNullOrEmpty()) remove(SETTING_PREFIX + key) else putString(SETTING_PREFIX + key, value)
-        }.apply()
+    fun setSettingSecret(key: String, value: String?): Boolean {
+        if (!isSecureStorageAvailable) return false
+        val storageKey = SETTING_PREFIX + key
+        val committed = prefs.edit().apply {
+            if (value.isNullOrEmpty()) remove(storageKey) else putString(storageKey, value)
+        }.commit()
+        return committed && (value.isNullOrEmpty() || prefs.getString(storageKey, null) == value)
     }
 
-    fun hasSettingSecret(key: String): Boolean = prefs.contains(SETTING_PREFIX + key)
+    fun hasSettingSecret(key: String): Boolean =
+        isSecureStorageAvailable && prefs.contains(SETTING_PREFIX + key)
 
     /**
      * The WebDAV server password. Encrypted like every other credential here:
