@@ -3,6 +3,7 @@ package com.music.muse
 import com.music.muse.auth.GoogleAccountSession
 import com.music.muse.auth.YouTubeProfile
 import com.music.muse.auth.adjacentProfile
+import com.music.muse.auth.accountRemovalSelection
 import com.music.muse.auth.flattenedProfiles
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -26,6 +27,41 @@ class AccountSessionsTest {
         assertEquals("b" to "b-personal", adjacentProfile(listOf(a, b), "b", "b-brand", false))
         assertNull(adjacentProfile(listOf(a, b), "a", "a-personal", false))
         assertNull(adjacentProfile(listOf(a, b), "b", "b-brand", true))
+    }
+
+    @Test fun `removing an inactive account preserves the active session and profile`() {
+        val accounts = listOf(a, b)
+        val selection = accountRemovalSelection(accounts, activeAccountId = "b", removedAccountId = "a")
+
+        assertEquals(listOf(b), selection.remainingAccounts)
+        assertEquals(b, selection.activeSession)
+        assertEquals("b-brand", selection.activeSession?.activeProfileId ?: b.profiles.last().profileId)
+        org.junit.Assert.assertFalse(selection.activeAccountRemoved)
+    }
+
+    @Test fun `removing the active account selects the first remaining session`() {
+        val selection = accountRemovalSelection(listOf(a, b), activeAccountId = "b", removedAccountId = "b")
+
+        assertEquals(listOf(a), selection.remainingAccounts)
+        assertEquals(a, selection.activeSession)
+        org.junit.Assert.assertTrue(selection.activeAccountRemoved)
+    }
+
+    @Test fun `missing or stale selection falls back to first remaining account`() {
+        val missing = accountRemovalSelection(listOf(a, b), activeAccountId = null, removedAccountId = "b")
+        val stale = accountRemovalSelection(listOf(a, b), activeAccountId = "missing", removedAccountId = "a")
+
+        assertEquals(a, missing.activeSession)
+        assertEquals(a, stale.activeSession)
+        org.junit.Assert.assertTrue(stale.activeAccountRemoved)
+    }
+
+    @Test fun `removing unknown account leaves selection unchanged`() {
+        val selection = accountRemovalSelection(listOf(a, b), activeAccountId = "b", removedAccountId = "unknown")
+
+        assertEquals(listOf(a, b), selection.remainingAccounts)
+        assertEquals(b, selection.activeSession)
+        org.junit.Assert.assertFalse(selection.activeAccountRemoved)
     }
 
     @Test fun `one profile has no adjacent profile`() {
