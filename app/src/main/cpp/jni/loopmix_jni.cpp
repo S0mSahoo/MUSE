@@ -214,7 +214,7 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetEnvelope(
 }
 
 JNIEXPORT void JNICALL
-Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativePrepare(JNIEnv*, jclass, jlong handle) {
+Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativePrepare(JNIEnv* env, jclass, jlong handle) {
   auto lease = Acquire(handle);
   if (lease) GuardControlCall(env, [&] { lease.get()->prepare(); });
 }
