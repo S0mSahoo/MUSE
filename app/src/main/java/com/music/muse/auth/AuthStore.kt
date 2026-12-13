@@ -2,6 +2,7 @@ package com.music.muse.auth
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.music.muse.data.DebugLog as Log
 
 /**
  * Encrypted-at-rest storage for credentials.
@@ -10,24 +11,54 @@ import android.content.SharedPreferences
  * the Discord integration — that account's own bearer token. Neither is a
  * password: the Google one is typed into accounts.google.com inside a WebView,
  * and the Discord one is read out of a completed login session. But both grant
- * full access to their account, so they don't go in the plain prefs the
- * scrobbler tokens use.
+ * full access to their account. They share this encrypted store with the
+ * scrobbler, WebDAV and SMB credentials rather than the backed-up settings.
  *
- * A restored file whose keyset this device can't unwrap is recreated, and a
- * Keystore that can't be used at all degrades to plain prefs rather than
- * crashing on launch; see [EncryptedPrefs]. Kept out of backups for the first
- * reason, in backup_rules.xml and data_extraction_rules.xml.
+ * A restored file whose keyset this device can't unwrap is recreated. If the
+ * Keystore cannot be used, this store is process-local only: credentials are
+ * never written to a plaintext preference file. Credential stores are excluded
+ * from cloud backup and device transfer; see the two backup rule files.
  */
-class AuthStore(context: Context) {
+class AuthStore internal constructor(
+    context: Context,
+    storeName: String,
+    legacyName: String,
+) {
 
-    private val securePrefs =
-        EncryptedPrefs.openSecure(context, "muse_auth", "muse_auth_plain")
+    constructor(context: Context) : this(context, "muse_auth", "muse_auth_plain")
+
+    private val securePrefs = EncryptedPrefs.openSecure(context, storeName, legacyName)
 
     /** False means credentials are held in process memory only and won't survive restart. */
     val isSecureStorageAvailable: Boolean
         get() = securePrefs != null
 
     private val prefs: SharedPreferences = securePrefs ?: InMemorySharedPreferences()
+
+    /**
+     * Writes a credential and verifies its readback. Legacy migration requests
+     * a synchronous commit before deleting its old copy; routine session
+     * updates retain apply() so startup and UI actions do not block on disk.
+     * When Keystore is unavailable, [prefs] is process-local memory.
+     */
+    private fun writeCredential(
+        key: String,
+        value: String?,
+        synchronous: Boolean = false,
+    ): Boolean = try {
+        val editor = prefs.edit()
+        if (value.isNullOrEmpty()) editor.remove(key) else editor.putString(key, value)
+        val committed = if (synchronous) editor.commit() else {
+            editor.apply()
+            true
+        }
+        if (!committed) false
+        else if (value.isNullOrEmpty()) !prefs.contains(key)
+        else prefs.getString(key, null) == value
+    } catch (failure: Exception) {
+        Log.w("Muse", "Could not persist AuthStore credential $key (${failure.javaClass.simpleName})")
+        false
+    }
 
     private val transitionJournal = AccountTransitionJournal(
         readRecord = {
@@ -72,7 +103,7 @@ class AuthStore(context: Context) {
 
     var cookie: String?
         get() = prefs.getString(KEY_COOKIE, null)
-        set(value) = prefs.edit().putString(KEY_COOKIE, value).apply()
+        set(value) { writeCredential(KEY_COOKIE, value) }
 
     /**
      * The durable account registry. Credentials remain in this encrypted store;
@@ -112,7 +143,7 @@ class AuthStore(context: Context) {
             ?: sessions.firstOrNull()
 
     fun replaceSessions(value: List<GoogleAccountSession>) {
-        prefs.edit().putString(KEY_SESSIONS, value.toJson()).apply()
+        writeCredential(KEY_SESSIONS, value.toJson())
     }
 
     fun upsertSession(session: GoogleAccountSession, activate: Boolean = true) {
@@ -156,7 +187,7 @@ class AuthStore(context: Context) {
     /** The Discord account's bearer token. See DiscordRPC for why a user token. */
     var discordToken: String?
         get() = prefs.getString(KEY_DISCORD_TOKEN, null)
-        set(value) = prefs.edit().putString(KEY_DISCORD_TOKEN, value).apply()
+        set(value) { writeCredential(KEY_DISCORD_TOKEN, value) }
 
     /**
      * A credential that belongs to a setting: a scrobbler session key, the
@@ -167,17 +198,11 @@ class AuthStore(context: Context) {
      */
     fun settingSecret(key: String): String? = prefs.getString(SETTING_PREFIX + key, null)
 
-    fun setSettingSecret(key: String, value: String?): Boolean {
-        if (!isSecureStorageAvailable) return false
-        val storageKey = SETTING_PREFIX + key
-        val committed = prefs.edit().apply {
-            if (value.isNullOrEmpty()) remove(storageKey) else putString(storageKey, value)
-        }.commit()
-        return committed && (value.isNullOrEmpty() || prefs.getString(storageKey, null) == value)
-    }
+    fun setSettingSecret(key: String, value: String?): Boolean =
+        writeCredential(SETTING_PREFIX + key, value, synchronous = true)
 
     fun hasSettingSecret(key: String): Boolean =
-        isSecureStorageAvailable && prefs.contains(SETTING_PREFIX + key)
+        prefs.contains(SETTING_PREFIX + key)
 
     /**
      * The WebDAV server password. Encrypted like every other credential here:
@@ -186,7 +211,7 @@ class AuthStore(context: Context) {
      */
     var webdavPassword: String?
         get() = prefs.getString(KEY_WEBDAV_PASSWORD, null)
-        set(value) = prefs.edit().putString(KEY_WEBDAV_PASSWORD, value).apply()
+        set(value) { writeCredential(KEY_WEBDAV_PASSWORD, value) }
 
     /**
      * The SMB share password. Encrypted like every other credential here:
@@ -195,7 +220,7 @@ class AuthStore(context: Context) {
      */
     var smbPassword: String?
         get() = prefs.getString(KEY_SMB_PASSWORD, null)
-        set(value) = prefs.edit().putString(KEY_SMB_PASSWORD, value).apply()
+        set(value) { writeCredential(KEY_SMB_PASSWORD, value) }
 
     /**
      * The channel the listener chose to act as, if they chose one.
