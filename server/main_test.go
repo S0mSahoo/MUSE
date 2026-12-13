@@ -746,11 +746,18 @@ func TestWebSocketReconnectKeepsReplacementConnected(t *testing.T) {
 	defer newSocket.Close()
 	readWelcome(newSocket)
 
-	// The replacement closes the old socket. Wait for the old handler's defer
-	// to finish before checking the member state.
+	// The new connection can enqueue a members frame before the replaced
+	// socket is closed. Drain any queued frames and wait for the close event.
 	_ = oldSocket.SetReadDeadline(time.Now().Add(2 * time.Second))
-	if _, _, err := oldSocket.ReadMessage(); err == nil {
-		t.Fatal("expected replaced socket to close")
+	for {
+		_, _, readErr := oldSocket.ReadMessage()
+		if readErr == nil {
+			continue
+		}
+		if timeout, ok := readErr.(interface{ Timeout() bool }); ok && timeout.Timeout() {
+			t.Fatalf("replaced socket was not closed before the deadline: %v", readErr)
+		}
+		break
 	}
 
 	p.Lock()
