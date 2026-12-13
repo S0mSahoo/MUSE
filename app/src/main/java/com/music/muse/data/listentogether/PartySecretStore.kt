@@ -16,6 +16,21 @@ import java.util.UUID
  * secure write never falls back to a plaintext key and never removes the old
  * preference before the encrypted copy is verified.
  */
+/**
+ * Persists a legacy secret before deleting its old copy. The writer must
+ * commit and verify the encrypted value; a failed migration leaves legacy
+ * storage untouched so the next launch can retry.
+ */
+internal fun migrateLegacySecret(
+    value: String,
+    writeSecureVerified: (String) -> Boolean,
+    removeLegacy: () -> Unit,
+): Boolean {
+    if (!writeSecureVerified(value)) return false
+    removeLegacy()
+    return true
+}
+
 internal class PartySecretStore(
     private val readSecure: () -> String?,
     private val writeSecureVerified: (String) -> Boolean,
@@ -26,8 +41,7 @@ internal class PartySecretStore(
     fun secretOrNull(): String? {
         readSecure()?.takeIf { it.isNotBlank() }?.let { return it }
         val candidate = readLegacy()?.takeIf { it.isNotBlank() } ?: generate()
-        if (!writeSecureVerified(candidate)) return null
-        removeLegacy()
+        if (!migrateLegacySecret(candidate, writeSecureVerified, removeLegacy)) return null
         return candidate
     }
 }
