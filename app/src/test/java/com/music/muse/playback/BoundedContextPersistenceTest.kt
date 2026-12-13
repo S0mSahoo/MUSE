@@ -462,12 +462,24 @@ class BoundedContextPersistenceTest {
 
     private fun persistenceState(entryId: String, positionMs: Long): BoundedContextPersistence.State {
         val source = QueueSource("Persisted", PlaybackSourceType.BROWSE, "persisted")
-        val canonical = listOf(song("persisted-track"))
+        val canonicalSong = song("track-0").copy(
+            queueTier = QueueTier.CONTEXT,
+            playbackSource = source.title,
+            playbackSourceType = source.type,
+            playbackSourceId = source.id,
+        )
+        val canonical = listOf(canonicalSong)
         return state(
             canonical = canonical,
             source = source,
             window = QueueWindow(1).startAt(0).snapshot(),
-            entries = listOf(entry(entryId, QueueTier.CONTEXT, 0, 0L)),
+            entries = listOf(
+                BoundedContextPersistence.Entry(
+                    canonicalSong.copy(queueEntryId = entryId),
+                    canonicalIndex = 0,
+                    cycleId = 0L,
+                ),
+            ),
             currentIndex = 0,
             positionMs = positionMs,
             sourceSnapshot = context(canonical, source),
