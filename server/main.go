@@ -873,8 +873,14 @@ func requestOrigin(r *http.Request) string {
 		proto = "https"
 	}
 	if config.TrustProxy {
-		if forwardedProto := r.Header.Get("X-Forwarded-Proto"); forwardedProto != "" {
-			proto = strings.TrimSpace(strings.Split(forwardedProto, ",")[0])
+		if forwardedProto, ok := trustedForwardedProto(r.Header.Values("X-Forwarded-Proto")); ok {
+			proto = forwardedProto
+		} else if r.TLS == nil {
+			// Render terminates TLS at its edge and redirects inbound HTTP to
+			// HTTPS before forwarding to this service. If proxy metadata is
+			// absent or malformed, prefer a secure invite URL over trusting an
+			// arbitrary value as a URI scheme.
+			proto = "https"
 		}
 	}
 	host := r.Host
@@ -882,6 +888,22 @@ func requestOrigin(r *http.Request) string {
 		host = "localhost"
 	}
 	return fmt.Sprintf("%s://%s", proto, host)
+}
+
+// trustedForwardedProto accepts only a single, explicit HTTP scheme from the
+// configured reverse proxy. X-Forwarded-Proto is request metadata, not a URI
+// scheme to interpolate without validation.
+func trustedForwardedProto(values []string) (string, bool) {
+	if len(values) != 1 {
+		return "", false
+	}
+	proto := strings.ToLower(strings.TrimSpace(values[0]))
+	switch proto {
+	case "http", "https":
+		return proto, true
+	default:
+		return "", false
+	}
 }
 
 func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
