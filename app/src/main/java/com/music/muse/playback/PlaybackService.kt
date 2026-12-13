@@ -7272,9 +7272,7 @@ class PlaybackService : MediaLibraryService() {
                     YtMusicRepository.resolveAudio(video)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
-                } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
+                } catch (_: Exception) {
                     null
                 }
             }
