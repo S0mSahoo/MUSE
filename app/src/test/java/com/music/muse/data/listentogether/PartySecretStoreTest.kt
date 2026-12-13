@@ -75,4 +75,28 @@ class PartySecretStoreTest {
         assertNull(store.secretOrNull())
         assertFalse(removed)
     }
+
+    @Test
+    fun legacySecretIsRemovedOnlyAfterVerifiedWrite() {
+        var removed = false
+        val migrated = migrateLegacySecret(
+            value = "legacy-token",
+            writeSecureVerified = { it == "legacy-token" },
+            removeLegacy = { removed = true },
+        )
+        assertTrue(migrated)
+        assertTrue(removed)
+    }
+
+    @Test
+    fun failedLegacySecretWriteKeepsOriginalCopy() {
+        var removed = false
+        val migrated = migrateLegacySecret(
+            value = "legacy-token",
+            writeSecureVerified = { false },
+            removeLegacy = { removed = true },
+        )
+        assertFalse(migrated)
+        assertFalse(removed)
+    }
 }
