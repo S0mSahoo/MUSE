@@ -8,6 +8,7 @@ import com.music.muse.data.DebugLog as Log
 import com.music.muse.data.Http
 import com.music.muse.data.model.Song
 import com.music.muse.data.model.artworkAt
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.ByteArrayOutputStream
@@ -81,7 +82,7 @@ object MediaTagger {
     internal class Artwork(val bytes: ByteArray, val mime: String)
 
     /** Fetch artwork before publication so batch downloads can overlap it with audio. */
-    internal fun artworkFor(context: Context, track: Song): Artwork? {
+    internal suspend fun artworkFor(context: Context, track: Song): Artwork? {
         val thumbnailUrl = track.thumbnailUrl
         if (thumbnailUrl.isNullOrBlank()) {
             // Said out loud rather than returned as a quiet null. An album's own
@@ -159,7 +160,7 @@ object MediaTagger {
     }
 
     /** Fetch and persist a collection cover before its remote URL goes stale. */
-    internal fun cacheArtwork(context: Context, sourceUrl: String?): String? {
+    internal suspend fun cacheArtwork(context: Context, sourceUrl: String?): String? {
         if (sourceUrl.isNullOrBlank()) return null
         artworkFile(context, sourceUrl).takeIf { it.isFile }?.let { return Uri.fromFile(it).toString() }
         val artwork = fetchCover(sourceUrl.artworkAt(1200) ?: sourceUrl, "collection") ?: return null
@@ -441,24 +442,29 @@ object MediaTagger {
         }
     }
 
-    private fun fetchCover(track: Song): Artwork? {
+    private suspend fun fetchCover(track: Song): Artwork? {
         val url = track.artworkAt(1200) ?: return null
         return fetchCover(url, track.videoId)
     }
 
-    private fun fetchCover(url: String, logId: String): Artwork? {
-        return runCatching {
+    private suspend fun fetchCover(url: String, logId: String): Artwork? {
+        return try {
             val request = okhttp3.Request.Builder().url(url).build()
-            Http.client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return@runCatching null
-                val raw = response.body?.bytes() ?: return@runCatching null
-                val bitmap = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: return@runCatching null
+            Http.client.newCall(request).useResponse { response ->
+                if (!response.isSuccessful) return@useResponse null
+                val raw = response.body?.bytes() ?: return@useResponse null
+                val bitmap = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: return@useResponse null
                 val scaled = downscale(bitmap, COVER_MAX_SIDE)
                 val out = ByteArrayOutputStream()
                 scaled.compress(Bitmap.CompressFormat.JPEG, 92, out)
                 Artwork(out.toByteArray(), "image/jpeg")
             }
-        }.onFailure { Log.d(TAG, "no cover saved for $logId: ${it.message}") }.getOrNull()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.d(TAG, "no cover saved for $logId: ${e.message}")
+            null
+        }
     }
 
     private fun downscale(bitmap: Bitmap, maxSide: Int): Bitmap {

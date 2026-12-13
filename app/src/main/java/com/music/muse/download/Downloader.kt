@@ -179,7 +179,7 @@ object Downloader {
             .apply { headers.forEach { (name, value) -> header(name, value) } }
             .build()
 
-        Http.client.newCall(request).awaitResponse().use { response ->
+        Http.client.newCall(request).useResponse { response ->
             if (response.code !in 200..299) error("Download failed (HTTP ${response.code})")
             val body = response.body ?: error("Download failed: empty response")
             val total = response.header("Content-Length")?.toLongOrNull()?.takeIf { it > 0 }
@@ -273,10 +273,10 @@ object Downloader {
             // Awaited rather than executed: this runs inside the download
             // lookup's race, which has a deadline to keep, and a blocking call
             // would hold that race open past it on a server that stalled.
-            Http.client.newCall(request).awaitResponse().use { response ->
+            Http.client.newCall(request).useResponse { response ->
                 if (response.code !in 200..299) {
                     Log.w(TAG, "probe refused (HTTP ${response.code})")
-                    return@use null
+                    return@useResponse null
                 }
                 // A 206 states the whole length after the slash; a 200 is a
                 // server that ignored the range and is sending all of it.
@@ -285,7 +285,7 @@ object Downloader {
                 } else {
                     response.header("Content-Length")?.toLongOrNull()
                 }?.takeIf { it > 0 }
-                val source = response.body?.source() ?: return@use null
+                val source = response.body?.source() ?: return@useResponse null
                 source.request(PROBE_BYTES.toLong())
                 val head = source.buffer.readByteArray(minOf(source.buffer.size, PROBE_BYTES.toLong()))
                 sniff(head, response.header("Content-Type").orEmpty(), statedCodec, total)
