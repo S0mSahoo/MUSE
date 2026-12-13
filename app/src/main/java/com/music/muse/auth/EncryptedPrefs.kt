@@ -36,8 +36,10 @@ internal object EncryptedPrefs {
         }
 
     /**
-     * Returns null when Keystore-backed storage cannot be opened. A legacy
-     * plaintext file is migrated only after the encrypted destination exists.
+     * Returns null when Keystore-backed storage cannot be opened. Legacy
+     * plaintext data is imported only after the encrypted write commits and
+     * reads back; a failed migration leaves the source untouched for retry and
+     * never exposes that source as an active preferences store.
      */
     @Synchronized
     fun openSecure(
