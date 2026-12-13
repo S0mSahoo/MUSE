@@ -55,7 +55,7 @@ class AccountSessionsTest {
         val stale = accountRemovalSelection(listOf(a, b), activeAccountId = "missing", removedAccountId = "a")
 
         assertEquals(a, missing.activeSession)
-        assertEquals(a, stale.activeSession)
+        assertEquals(b, stale.activeSession)
         org.junit.Assert.assertTrue(stale.activeAccountRemoved)
     }
 
