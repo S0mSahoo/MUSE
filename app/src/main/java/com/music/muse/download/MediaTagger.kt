@@ -450,7 +450,7 @@ object MediaTagger {
     private suspend fun fetchCover(url: String, logId: String): Artwork? {
         return try {
             val request = okhttp3.Request.Builder().url(url).build()
-            Http.client.newCall(request).awaitResponse().use { response ->
+            Http.client.newCall(request).useResponse { response ->
                 if (!response.isSuccessful) return null
                 val raw = response.body?.bytes() ?: return null
                 val bitmap = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: return null
