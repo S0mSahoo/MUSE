@@ -5,6 +5,7 @@ import (
 	"crypto/subtle"
 	"encoding/hex"
 	"fmt"
+	"math"
 	"sort"
 	"sync"
 
@@ -69,9 +70,11 @@ func TrackFromWire(raw map[string]interface{}) *Track {
 	}
 
 	var durPtr *int64
-	if d, ok := raw["durationMs"].(float64); ok && d > 0 {
-		dur := int64(d)
-		durPtr = &dur
+	if d, ok := raw["durationMs"].(float64); ok &&
+		d > 0 && !math.IsNaN(d) && !math.IsInf(d, 0) && d < math.Ldexp(1, 63) {
+		if dur := int64(d); dur > 0 {
+			durPtr = &dur
+		}
 	}
 
 	fromAutoplay, _ := raw["fromAutoplay"].(bool)
