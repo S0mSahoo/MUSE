@@ -61,3 +61,24 @@ func TestCloseAllClosesConnectionsAcrossRooms(t *testing.T) {
 		}
 	}
 }
+
+func TestDetachOnlyRemovesCurrentConnection(t *testing.T) {
+	h := NewHub()
+	oldConn, _ := h.AttachDeferredClose("AAAAAA", "member", nil)
+	newConn, previous := h.AttachDeferredClose("AAAAAA", "member", nil)
+	if previous != oldConn {
+		t.Fatal("replacement did not return the previous connection")
+	}
+	if h.Detach("AAAAAA", "member", oldConn) {
+		t.Fatal("a replaced connection must not detach the current socket")
+	}
+	if got := h.MembersOnline("AAAAAA"); len(got) != 1 || got[0] != "member" {
+		t.Fatalf("replacement disappeared after old detach: %v", got)
+	}
+	if !h.Detach("AAAAAA", "member", newConn) {
+		t.Fatal("current connection should detach successfully")
+	}
+	if got := h.MembersOnline("AAAAAA"); len(got) != 0 {
+		t.Fatalf("expected no members after current detach, got %v", got)
+	}
+}
