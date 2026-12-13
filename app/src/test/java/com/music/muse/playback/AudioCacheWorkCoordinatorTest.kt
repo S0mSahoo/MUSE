@@ -5,6 +5,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -39,6 +40,35 @@ class AudioCacheWorkCoordinatorTest {
 
         assertTrue("writer cleanup must finish before cache deletion begins", stopped.isCompleted)
         assertTrue("writer must be complete before clear proceeds", writer!!.isCompleted)
+        coordinator.endClear()
+        scope.cancel()
+    }
+
+    @Test
+    fun clearCancelsAndJoinsCallerOwnedWarmRangeWork() = runBlocking {
+        val coordinator = AudioCacheWorkCoordinator()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        val started = CompletableDeferred<Unit>()
+        val stopped = CompletableDeferred<Unit>()
+
+        val warmRange = scope.launch {
+            coordinator.runTracked {
+                started.complete(Unit)
+                try {
+                    awaitCancellation()
+                } finally {
+                    stopped.complete(Unit)
+                }
+            }
+        }
+        withTimeout(2_000) { started.await() }
+
+        val writers = coordinator.beginClear()
+        assertTrue(writers.contains(warmRange))
+        coordinator.cancelAndJoin(writers)
+
+        assertTrue("caller-owned warm range must finish before deletion", stopped.isCompleted)
+        assertTrue(warmRange.isCompleted)
         coordinator.endClear()
         scope.cancel()
     }
