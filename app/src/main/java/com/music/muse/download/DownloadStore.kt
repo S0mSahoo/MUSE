@@ -110,6 +110,16 @@ object DownloadStore {
         }
     }
 
+    /**
+     * A MediaStore item is not a completed download until its pending row was
+     * actually made visible. A zero-row update means the row disappeared (or
+     * the provider refused to publish it); returning its URI would record a
+     * successful download that users cannot see or open.
+     */
+    internal fun requirePublishedRow(updatedRows: Int) {
+        if (updatedRows <= 0) error("Android could not publish the downloaded file")
+    }
+
     /** Distinct from a network failure: a full device must say so. */
     internal fun requireFreeSpace(availableBytes: Long, minimumBytes: Long) {
         if (availableBytes < minimumBytes) {
@@ -373,12 +383,13 @@ internal fun nextAvailableName(name: String, taken: (String) -> Boolean): String
                 )
                 return Uri.fromFile(target)
             }
-            context.contentResolver.update(
+            val publishedRows = context.contentResolver.update(
                 uri,
                 ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) },
                 null,
                 null,
             )
+            requirePublishedRow(publishedRows)
             return uri
         }
 
