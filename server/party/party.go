@@ -522,6 +522,7 @@ func (m *Member) ToWire() map[string]interface{} {
 // Party holds members and playback state for a single room code.
 type Party struct {
 	mu         sync.Mutex
+	outboundMu sync.Mutex
 	Code       string
 	Members    map[string]*Member
 	Playback   *PlaybackState
@@ -561,6 +562,12 @@ func NewPartyWithMaxMembers(code string, maxMembers int) *Party {
 
 func (p *Party) Lock()   { p.mu.Lock() }
 func (p *Party) Unlock() { p.mu.Unlock() }
+
+// LockOutbound serializes WebSocket responses for a party. Call it before
+// Lock when a handler needs to preserve state-event ordering while performing
+// socket writes after releasing the party state mutex.
+func (p *Party) LockOutbound()   { p.outboundMu.Lock() }
+func (p *Party) UnlockOutbound() { p.outboundMu.Unlock() }
 
 func (p *Party) Touch() {
 	p.TouchedAtMs = clock.NowMs()
