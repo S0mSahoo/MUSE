@@ -2430,6 +2430,7 @@ object AudioCache {
     }
 
     /** The actual network pull behind [fetch], unconditional and unchecked. */
+    @OptIn(InternalCoroutinesApi::class)
     private suspend fun pull(cacheKey: String, uri: Uri, position: Long, length: Long, pinKey: Boolean) {
         val upstream = upstreamFactory ?: return
 
