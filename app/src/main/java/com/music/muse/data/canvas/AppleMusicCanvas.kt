@@ -517,7 +517,7 @@ object AppleMusicCanvas {
 
         Log.w(TAG, "no usable web player token in ${scripts.size} bundle(s); backing off")
         retryTokenAfterMs = now + TOKEN_RETRY_MS
-        return null
+        null
     }
 
     private const val TOKEN_RETRY_MS = 30L * 60 * 1000
