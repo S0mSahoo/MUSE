@@ -59,7 +59,10 @@ object DownloadStore {
     /** The subfolder of Music that everything lands in. */
     const val FOLDER = "Muse"
 
-    private val relativePath = "${Environment.DIRECTORY_MUSIC}/$FOLDER"
+    // MediaStore RELATIVE_PATH uses this canonical public directory name.
+    // Keep it literal: Android framework constants are null in local JVM stubs.
+    private const val MEDIASTORE_MUSIC_DIRECTORY = "Music"
+    private val relativePath = "$MEDIASTORE_MUSIC_DIRECTORY/$FOLDER"
 
     /**
      * Whether saving needs `WRITE_EXTERNAL_STORAGE` asked for at runtime.
