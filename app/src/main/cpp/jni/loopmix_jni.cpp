@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <atomic>
 #include <condition_variable>
+#include <exception>
 #include <cstddef>
 #include <memory>
 #include <mutex>
@@ -73,6 +74,27 @@ RendererLease Acquire(jlong handle) {
   if (entry->closing || entry->renderer == nullptr) return {};
   ++entry->activeCalls;
   return RendererLease(entry);
+}
+
+void ThrowJavaException(JNIEnv* env, const char* className, const char* message) {
+  if (env == nullptr || env->ExceptionCheck()) return;
+  jclass exceptionClass = env->FindClass(className);
+  if (exceptionClass == nullptr) return;  // FindClass has left its own exception pending.
+  env->ThrowNew(exceptionClass, message);
+  env->DeleteLocalRef(exceptionClass);
+}
+
+template <typename Call>
+void GuardControlCall(JNIEnv* env, Call&& call) {
+  try {
+    call();
+  } catch (const std::bad_alloc&) {
+    ThrowJavaException(env, "java/lang/OutOfMemoryError", "LoopMix native allocation failed");
+  } catch (const std::exception& failure) {
+    ThrowJavaException(env, "java/lang/IllegalStateException", failure.what());
+  } catch (...) {
+    ThrowJavaException(env, "java/lang/RuntimeException", "Unknown LoopMix native failure");
+  }
 }
 
 Deck* DeckOf(Renderer* renderer, jint index) {
@@ -140,25 +162,34 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetDeck(
   auto lease = Acquire(handle);
   Deck* deck = DeckOf(lease.get(), index);
   if (deck == nullptr || left == nullptr || right == nullptr) return;
-  const jsize frames = std::min(env->GetArrayLength(left), env->GetArrayLength(right));
-  deck->left.resize(frames);
-  deck->right.resize(frames);
-  env->GetFloatArrayRegion(left, 0, frames, deck->left.data());
-  env->GetFloatArrayRegion(right, 0, frames, deck->right.data());
-  deck->regionStart = regionStart;
-  deck->loopStart = loopStart;
-  deck->loopEnd = loopEnd;
-  deck->releaseAt = releaseAt;
-  if (knotFrames == nullptr || knotPositions == nullptr) return;
-  const jsize knots = std::min(env->GetArrayLength(knotFrames), env->GetArrayLength(knotPositions));
-  deck->knotTimes.resize(knots);
-  deck->knotPositions.resize(knots);
-  env->GetDoubleArrayRegion(knotFrames, 0, knots, deck->knotTimes.data());
-  env->GetDoubleArrayRegion(knotPositions, 0, knots, deck->knotPositions.data());
-  deck->runOn = runOn;
-  deck->stopAt = stopAt;
-  deck->preroll = preroll;
-  deck->level = level;
+  if (knotFrames == nullptr || knotPositions == nullptr) {
+    ThrowJavaException(env, "java/lang/IllegalArgumentException", "LoopMix knot arrays must not be null");
+    return;
+  }
+  GuardControlCall(env, [&] {
+    const jsize frames = std::min(env->GetArrayLength(left), env->GetArrayLength(right));
+    deck->left.resize(frames);
+    deck->right.resize(frames);
+    env->GetFloatArrayRegion(left, 0, frames, deck->left.data());
+    if (env->ExceptionCheck()) return;
+    env->GetFloatArrayRegion(right, 0, frames, deck->right.data());
+    if (env->ExceptionCheck()) return;
+    deck->regionStart = regionStart;
+    deck->loopStart = loopStart;
+    deck->loopEnd = loopEnd;
+    deck->releaseAt = releaseAt;
+    const jsize knots = std::min(env->GetArrayLength(knotFrames), env->GetArrayLength(knotPositions));
+    deck->knotTimes.resize(knots);
+    deck->knotPositions.resize(knots);
+    env->GetDoubleArrayRegion(knotFrames, 0, knots, deck->knotTimes.data());
+    if (env->ExceptionCheck()) return;
+    env->GetDoubleArrayRegion(knotPositions, 0, knots, deck->knotPositions.data());
+    if (env->ExceptionCheck()) return;
+    deck->runOn = runOn;
+    deck->stopAt = stopAt;
+    deck->preroll = preroll;
+    deck->level = level;
+  });
 }
 
 JNIEXPORT void JNICALL
@@ -170,18 +201,22 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetEnvelope(
   if (deck == nullptr) return;
   Envelope* envelope = kind == 0 ? &deck->gain : kind == 1 ? &deck->lowDb : kind == 2 ? &deck->highPassHz : nullptr;
   if (envelope == nullptr || times == nullptr || values == nullptr) return;
-  const jsize points = std::min(env->GetArrayLength(times), env->GetArrayLength(values));
-  envelope->times.resize(points);
-  envelope->values.resize(points);
-  env->GetDoubleArrayRegion(times, 0, points, envelope->times.data());
-  env->GetFloatArrayRegion(values, 0, points, envelope->values.data());
-  envelope->exponential = exponential;
+  GuardControlCall(env, [&] {
+    const jsize points = std::min(env->GetArrayLength(times), env->GetArrayLength(values));
+    envelope->times.resize(points);
+    envelope->values.resize(points);
+    env->GetDoubleArrayRegion(times, 0, points, envelope->times.data());
+    if (env->ExceptionCheck()) return;
+    env->GetFloatArrayRegion(values, 0, points, envelope->values.data());
+    if (env->ExceptionCheck()) return;
+    envelope->exponential = exponential;
+  });
 }
 
 JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativePrepare(JNIEnv*, jclass, jlong handle) {
   auto lease = Acquire(handle);
-  if (lease) lease.get()->prepare();
+  if (lease) GuardControlCall(env, [&] { lease.get()->prepare(); });
 }
 
 JNIEXPORT jlong JNICALL
