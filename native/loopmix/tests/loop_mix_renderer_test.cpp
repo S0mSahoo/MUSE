@@ -76,11 +76,12 @@ int main() {
   gTrackedAllocations.store(0, std::memory_order_relaxed);
   gTrackAllocations.store(true, std::memory_order_release);
   renderer.render(0, output.data(), 512);
+  const float* staged = renderer.renderToBuffer(512, 512);
   gTrackAllocations.store(false, std::memory_order_release);
   assert(gTrackedAllocations.load(std::memory_order_relaxed) == 0);
 
   // JNI staging is prepared ahead of playback and rejects oversized blocks.
-  assert(renderer.renderToBuffer(512, 512) != nullptr);
+  assert(staged != nullptr);
   assert(renderer.renderToBuffer(0, muse::loopmix::Renderer::kMaxRenderFrames + 1) == nullptr);
 
   // The direct-render oversized fallback is bounded and produces silence.
