@@ -8,7 +8,7 @@ import okhttp3.Request
  * that throws. Canvas is decoration: no provider failure is allowed to reach
  * the caller, and none of these hosts are ours to depend on.
  *
- * Shares [Http.client] with the rest of the app so these lookups reuse its
+ * Shares [Http.canvasClient] with the rest of the app so these lookups reuse its
  * connection pool rather than standing up a second HTTP stack.
  */
 internal fun canvasGet(url: String, headers: Map<String, String> = emptyMap()): String? {
@@ -16,7 +16,7 @@ internal fun canvasGet(url: String, headers: Map<String, String> = emptyMap()): 
         headers.forEach { (name, value) -> header(name, value) }
     }.build()
     return runCatching {
-        Http.client.newCall(request).execute().use { response ->
+        Http.canvasClient.newCall(request).execute().use { response ->
             if (response.isSuccessful) response.body?.string() else null
         }
     }.getOrNull()
@@ -32,7 +32,7 @@ internal fun canvasGetWithStatus(url: String, headers: Map<String, String> = emp
         headers.forEach { (name, value) -> header(name, value) }
     }.build()
     return runCatching {
-        Http.client.newCall(request).execute().use { response ->
+        Http.canvasClient.newCall(request).execute().use { response ->
             response.code to if (response.isSuccessful) response.body?.string() else null
         }
     }.getOrDefault(-1 to null)
