@@ -62,6 +62,7 @@ class PendingDownloadTest {
     @Test
     fun completedSavedTrackIsNotReportedAsAbandonedDuringShutdown() {
         val jobs = linkedMapOf(
+            "completed" to PendingDownload.from(song("completed"), null),
             "queued" to PendingDownload.from(song("queued"), "album"),
         )
         val stopped = stoppedDownloadRecovery(
@@ -70,6 +71,7 @@ class PendingDownloadTest {
             savedIds = setOf("completed"),
         )
 
+        assertEquals(setOf("completed"), stopped.completed)
         assertEquals(listOf("queued"), stopped.recoverable.map { it.videoId })
         assertEquals(setOf("ephemeral"), stopped.abandoned)
     }
@@ -82,6 +84,7 @@ class PendingDownloadTest {
             savedIds = setOf("saved-a", "saved-b"),
         )
 
+        assertEquals(setOf("saved-a", "saved-b"), stopped.completed)
         assertTrue(stopped.recoverable.isEmpty())
         assertTrue(stopped.abandoned.isEmpty())
     }
