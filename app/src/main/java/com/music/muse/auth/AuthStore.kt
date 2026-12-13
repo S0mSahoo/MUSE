@@ -19,10 +19,15 @@ import com.music.muse.data.DebugLog as Log
  * never written to a plaintext preference file. Credential stores are excluded
  * from cloud backup and device transfer; see the two backup rule files.
  */
-class AuthStore(context: Context) {
+class AuthStore internal constructor(
+    context: Context,
+    storeName: String,
+    legacyName: String,
+) {
 
-    private val securePrefs =
-        EncryptedPrefs.openSecure(context, "muse_auth", "muse_auth_plain")
+    constructor(context: Context) : this(context, "muse_auth", "muse_auth_plain")
+
+    private val securePrefs = EncryptedPrefs.openSecure(context, storeName, legacyName)
 
     /** False means credentials are held in process memory only and won't survive restart. */
     val isSecureStorageAvailable: Boolean
