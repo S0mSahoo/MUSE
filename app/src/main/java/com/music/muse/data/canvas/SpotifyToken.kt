@@ -10,7 +10,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.music.muse.data.DebugLog as Log
 import com.music.muse.data.Http
+import com.music.muse.download.awaitResponse
 import com.music.muse.data.settings.AppSettings
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -60,6 +62,7 @@ object SpotifyToken {
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val harvestMutex = Mutex()
+    private val clientTokenMutex = Mutex()
 
     @Volatile private var appContext: Context? = null
 
@@ -293,17 +296,16 @@ object SpotifyToken {
      * endpoint does with that. Requires [accessToken] to have already
      * succeeded once, since the client id it needs comes off that response.
      */
-    @Synchronized
-    fun clientToken(): String? {
+    suspend fun clientToken(): String? = clientTokenMutex.withLock {
         val now = System.currentTimeMillis()
-        cachedClientToken?.let { if (now < clientTokenExpiresAtMs - 30_000) return it }
+        cachedClientToken?.let { if (now < clientTokenExpiresAtMs - 30_000) return@withLock it }
 
         val clientId = cachedClientId
         if (clientId == null) {
             Log.w(TAG, "no client id yet (access token not minted); skipping client token")
-            return null
+            return@withLock null
         }
-        val session = session() ?: return null
+        val session = session() ?: return@withLock null
 
         val payload = buildJsonObject {
             putJsonObject("client_data") {
@@ -334,31 +336,34 @@ object SpotifyToken {
 
         var lastCode = -1
         val body = runCatching {
-            Http.client.newCall(request).execute().use { response ->
+            Http.canvasClient.newCall(request).awaitResponse().use { response ->
                 lastCode = response.code
                 if (response.isSuccessful) response.body?.string() else null
             }
-        }.onFailure { Log.w(TAG, "client-token request threw: ${it.message}") }.getOrNull()
+        }.onFailure {
+            if (it is CancellationException) throw it
+            Log.w(TAG, "client-token request threw: ${it.message}")
+        }.getOrNull()
         if (body == null) {
             Log.w(TAG, "client-token request failed, http $lastCode")
-            return null
+            return@withLock null
         }
 
         val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull()
         if (root == null) {
             Log.w(TAG, "client-token response wasn't JSON")
-            return null
+            return@withLock null
         }
         val responseType = root["response_type"]?.jsonPrimitive?.contentOrNull
         if (responseType != "RESPONSE_GRANTED_TOKEN_RESPONSE") {
             Log.w(TAG, "client-token request rejected: $responseType")
-            return null
+            return@withLock null
         }
         val granted = root["granted_token"]?.jsonObject
         val token = granted?.get("token")?.jsonPrimitive?.contentOrNull
         if (token == null) {
             Log.w(TAG, "client-token response had no granted_token.token")
-            return null
+            return@withLock null
         }
         val ttlSeconds = granted["expires_after_seconds"]?.jsonPrimitive?.contentOrNull
             ?.toLongOrNull() ?: 3600L
@@ -366,7 +371,7 @@ object SpotifyToken {
         cachedClientToken = token
         clientTokenExpiresAtMs = now + ttlSeconds * 1000
         Log.d(TAG, "minted client token, good for ${ttlSeconds}s")
-        return token
+        token
     }
 
     /**
@@ -376,7 +381,7 @@ object SpotifyToken {
      * out to every visitor. Fetched once and held for the process: neither
      * changes inside a session.
      */
-    private fun session(): SessionInfo? {
+    private suspend fun session(): SessionInfo? {
         cachedSession?.let { return it }
 
         val request = Request.Builder()
@@ -384,13 +389,15 @@ object SpotifyToken {
             .header("User-Agent", CANVAS_UA)
             .build()
         val (html, deviceId) = runCatching {
-            Http.client.newCall(request).execute().use { response ->
+            Http.canvasClient.newCall(request).awaitResponse().use { response ->
                 val body = response.body?.string()
                 val spT = response.headers("Set-Cookie").firstNotNullOfOrNull { header ->
                     Regex("""sp_t=([^;]+)""").find(header)?.groupValues?.get(1)
                 }
                 body to spT
             }
+        }.onFailure {
+            if (it is CancellationException) throw it
         }.getOrNull() ?: (null to null)
         if (html == null) {
             Log.w(TAG, "couldn't load the web player page for session info")

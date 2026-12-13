@@ -9,6 +9,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * How Spotify's web player asks for a track's Canvas today: the `canvas` GraphQL query on
@@ -118,27 +120,29 @@ object SpotifyCanvasQuery {
      * no longer declare it where expected, and doesn't retry a failed lookup on every track.
      */
     class QueryHashes(
-        private val fetch: (String) -> String?,
+        private val fetch: suspend (String) -> String?,
         private val now: () -> Long = System::currentTimeMillis,
         private val maxScripts: Int = 8,
     ) {
+        private val mutex = Mutex()
         @Volatile private var hash: String? = null
         @Volatile private var checkedAt = 0L
 
-        @Synchronized
-        fun canvasHash(forceRefresh: Boolean = false): String {
+        suspend fun canvasHash(forceRefresh: Boolean = false): String = mutex.withLock {
             val current = hash
             val age = now() - checkedAt
             if (!forceRefresh && checkedAt != 0L && age < (if (current != null) FOUND_TTL_MS else MISSED_TTL_MS)) {
-                return current ?: KNOWN_CANVAS_HASH
+                return@withLock current ?: KNOWN_CANVAS_HASH
             }
-            checkedAt = now()
+            // Commit the cache timestamp only after lookup finishes. A
+            // cancelled request must not turn into a cached negative result.
             val found = lookUp()
             if (found != null) hash = found
-            return hash ?: KNOWN_CANVAS_HASH
+            checkedAt = now()
+            hash ?: KNOWN_CANVAS_HASH
         }
 
-        private fun lookUp(): String? {
+        private suspend fun lookUp(): String? {
             val html = fetch("https://open.spotify.com/") ?: return null
             for (script in webPlayerScripts(html).take(maxScripts)) {
                 val body = fetch(script) ?: continue
