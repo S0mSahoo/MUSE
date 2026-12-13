@@ -2,6 +2,8 @@ package com.music.muse.data.canvas
 
 import com.music.muse.data.DebugLog as Log
 import kotlinx.serialization.json.Json
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -34,10 +36,11 @@ object CommunityCanvas {
         val url: String,
     )
 
+    private val manifestMutex = Mutex()
     @Volatile private var entries: List<Entry> = emptyList()
     @Volatile private var fetchedAtMs = 0L
 
-    fun search(title: String, artist: String, album: String?): CanvasArtwork? {
+    suspend fun search(title: String, artist: String, album: String?): CanvasArtwork? {
         val index = manifest().ifEmpty { return null }
 
         val hit = index.firstOrNull { entry ->
@@ -58,7 +61,7 @@ object CommunityCanvas {
      * keyed by song, so this takes the first track of the album someone has
      * covered — every clip on a release is usually the same loop anyway.
      */
-    fun searchAlbum(album: String, artist: String): CanvasArtwork? {
+    suspend fun searchAlbum(album: String, artist: String): CanvasArtwork? {
         val index = manifest().ifEmpty { return null }
 
         if (album.isBlank() || artist.isBlank()) return null
@@ -128,17 +131,16 @@ object CommunityCanvas {
         """(?i)\s*(?:\((?:official video|official audio|lyrical video|lyrics|audio)\)|\[(?:official video|official audio|lyrical video|lyrics|audio)\]|[-–—]\s*(?:official video|official audio|lyrical video|lyrics|audio))\s*$""",
     )
 
-    @Synchronized
-    private fun manifest(): List<Entry> {
+    private suspend fun manifest(): List<Entry> = manifestMutex.withLock {
         val now = System.currentTimeMillis()
-        if (entries.isNotEmpty() && now - fetchedAtMs < TTL_MS) return entries
+        if (entries.isNotEmpty() && now - fetchedAtMs < TTL_MS) return@withLock entries
 
-        val body = canvasGet(MANIFEST, mapOf("User-Agent" to CANVAS_UA))
+        val body = canvasGetCancellable(MANIFEST, mapOf("User-Agent" to CANVAS_UA))
         if (body == null) {
             // Serve whatever we already have rather than losing canvas
             // entirely for the next half hour because one fetch failed.
             fetchedAtMs = now
-            return entries
+            return@withLock entries
         }
 
         val parsed = runCatching {
@@ -159,6 +161,6 @@ object CommunityCanvas {
             entries = parsed
         }
         fetchedAtMs = now
-        return entries
+        entries
     }
 }
