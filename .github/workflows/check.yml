@@ -49,6 +49,12 @@ jobs:
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug
 
+      # No release key is supplied in this workflow. The app's release variant
+      # deliberately supports an unsigned output on a fresh checkout, letting
+      # PR CI exercise R8, resource shrinking, and release-only packaging.
+      - name: Build unsigned production APK
+        run: ./gradlew assembleProdRelease
+
       - name: Upload the dev APK
         uses: actions/upload-artifact@v4
         with:
