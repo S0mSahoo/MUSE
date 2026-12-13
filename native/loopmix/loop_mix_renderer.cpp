@@ -141,6 +141,7 @@ void Renderer::prepare() {
   outRight_.resize(preparedMaxFrames_);
   mixLeft_.resize(preparedMaxFrames_);
   mixRight_.resize(preparedMaxFrames_);
+  jniOutput_.resize(size_t(preparedMaxFrames_) * 2);
 }
 
 int64_t Renderer::firstFrame() const {
@@ -168,6 +169,15 @@ void Renderer::render(int64_t frame, float* interleaved, int frames) {
     interleaved[2 * i] = mixLeft_[i];
     interleaved[2 * i + 1] = mixRight_[i];
   }
+}
+
+const float* Renderer::renderToBuffer(int64_t frame, int frames) {
+  if (frames <= 0 || preparedMaxFrames_ <= 0 || frames > preparedMaxFrames_ ||
+      jniOutput_.size() < size_t(frames) * 2) {
+    return nullptr;
+  }
+  render(frame, jniOutput_.data(), frames);
+  return jniOutput_.data();
 }
 
 void Renderer::renderDeck(Deck& deck, int64_t frame, int frames) {

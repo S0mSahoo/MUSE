@@ -129,6 +129,11 @@ class Renderer {
    */
   void render(int64_t frame, float* interleaved, int frames);
 
+  /** Render into storage allocated by prepare(), avoiding a Java-array pin during DSP.
+   * The returned buffer is valid until the next renderToBuffer() call. Playback-thread only.
+   */
+  const float* renderToBuffer(int64_t frame, int frames);
+
  private:
   void renderDeck(Deck& deck, int64_t frame, int frames);
 
@@ -137,6 +142,8 @@ class Renderer {
   Deck decks_[2];
   std::vector<float> inLeft_, inRight_, outLeft_, outRight_;
   std::vector<float> mixLeft_, mixRight_;
+  // JNI output staging: allocated in prepare(), so the audio callback never allocates.
+  std::vector<float> jniOutput_;
 };
 
 }  // namespace muse::loopmix
