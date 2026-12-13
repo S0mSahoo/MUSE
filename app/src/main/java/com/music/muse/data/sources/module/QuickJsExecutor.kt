@@ -122,8 +122,16 @@ internal object QuickJsExecutor {
      */
     private val syncHttpClient by lazy {
         OkHttpClient.Builder()
-            .connectTimeout(20, TimeUnit.SECONDS)
-            .readTimeout(20, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
+            // Read timeouts are per socket read. A remote module can otherwise
+            // keep a response alive indefinitely by trickling bytes just inside
+            // that window, tying up one of the module's bounded QuickJS engines.
+            // Keep the whole fetch (including redirects and body consumption)
+            // within one deadline; this client is deliberately separate from
+            // the long-lived audio-stream transport.
+            .callTimeout(MODULE_FETCH_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .followRedirects(false)
             .followSslRedirects(false)
             .build()
@@ -608,6 +616,8 @@ internal object QuickJsExecutor {
             for (key in obj.keys()) put(key, obj.optString(key, ""))
         }
     }.getOrDefault(emptyMap())
+
+    private const val MODULE_FETCH_TIMEOUT_SECONDS = 45L
 
     private const val MODULE_USER_AGENT =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
