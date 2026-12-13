@@ -3,6 +3,7 @@ package com.music.muse.data.sources.module
 import android.util.Log
 import com.music.muse.data.TrackLog
 import com.music.muse.data.sources.readBounded
+import com.music.muse.download.awaitResponse
 import com.dokar.quickjs.QuickJs
 import com.dokar.quickjs.binding.AsyncFunctionBinding
 import com.dokar.quickjs.binding.FunctionBinding
@@ -602,7 +603,7 @@ internal object QuickJsExecutor {
         }
     }
 
-    private fun fetchUrlSync(
+    private suspend fun fetchUrlSync(
         url: String,
         method: String,
         headersJson: String,
@@ -631,7 +632,7 @@ internal object QuickJsExecutor {
                 else -> builder.get()
             }
 
-            clientFor(fetchBase).newCall(builder.build()).execute().use { response ->
+            clientFor(fetchBase).newCall(builder.build()).awaitResponse().use { response ->
                 if (response.code in 300..399) {
                     val next = response.header("Location")
                         ?.let { response.request.url.resolve(it)?.toString() }
