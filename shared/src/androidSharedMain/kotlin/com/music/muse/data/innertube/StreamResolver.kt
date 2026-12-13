@@ -185,17 +185,18 @@ object StreamResolver {
                 } else {
                     TrackLog.d(TAG, "extractor fetch ${took}ms ${request.httpMethod()} ${request.url()}")
                 }
-                if (response.code == 429) {
-                    response.close()
-                    throw ReCaptchaException("reCaptcha Challenge requested", request.url())
+                return response.use { received ->
+                    if (received.code == 429) {
+                        throw ReCaptchaException("reCaptcha Challenge requested", request.url())
+                    }
+                    Response(
+                        received.code,
+                        received.message,
+                        received.headers.toMultimap(),
+                        received.body?.string(),
+                        received.request.url.toString(),
+                    )
                 }
-                return Response(
-                    response.code,
-                    response.message,
-                    response.headers.toMultimap(),
-                    response.body?.string(),
-                    response.request.url.toString(),
-                )
             } finally {
                 scope?.release(call)
             }
