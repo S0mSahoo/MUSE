@@ -35,7 +35,7 @@ object TidalCanvas {
         Locale.getDefault().country.takeIf { it.length == 2 }?.uppercase(Locale.ROOT) ?: "US"
     }
 
-    fun search(title: String, artist: String, album: String?): CanvasArtwork? {
+    suspend fun search(title: String, artist: String, album: String?): CanvasArtwork? {
         val query = if (album.isNullOrBlank()) "$artist $title" else "$album $artist $title"
         val url = SEARCH.toHttpUrl().newBuilder()
             .addQueryParameter("query", query)
@@ -45,7 +45,7 @@ object TidalCanvas {
             .build()
             .toString()
 
-        val body = canvasGet(url, mapOf("X-Tidal-Token" to EMBED_TOKEN, "User-Agent" to CANVAS_UA))
+        val body = canvasGetCancellable(url, mapOf("X-Tidal-Token" to EMBED_TOKEN, "User-Agent" to CANVAS_UA))
             ?: return null
         val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
 
@@ -94,7 +94,7 @@ object TidalCanvas {
      * the album in Tidal's model, so this asks for it directly instead of
      * finding a song that happens to sit on the right record.
      */
-    fun searchAlbum(album: String, artist: String): CanvasArtwork? {
+    suspend fun searchAlbum(album: String, artist: String): CanvasArtwork? {
         val url = SEARCH.toHttpUrl().newBuilder()
             .addQueryParameter("query", "$album $artist")
             .addQueryParameter("limit", "10")
