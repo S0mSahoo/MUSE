@@ -691,38 +691,46 @@ object ListenTogether {
      * fresh membership instead of leaving a credential readable on disk.
      */
     private fun readStoredToken(): String? {
-        val legacy = prefs.getString(KEY_TOKEN, null)
+        val legacy = prefs.getString(KEY_TOKEN, null)?.takeIf { it.isNotBlank() }
         val secure = EncryptedPrefs.openSecure(appContext, SECRET_PREFS)
         if (legacy != null) {
-            // Keep the legacy copy until the encrypted write is durable and
-            // can be read back. Removing it first loses the party session if
-            // Keystore is unavailable or the asynchronous write never lands.
-            if (secure != null) {
-                val persisted = migrateLegacySecret(
-                    value = legacy,
-                    writeSecureVerified = { value ->
-                        secure.edit().putString(KEY_TOKEN, value).commit() &&
-                            secure.getString(KEY_TOKEN, null) == value
-                    },
-                    removeLegacy = { prefs.edit().remove(KEY_TOKEN).commit() },
-                )
-                if (!persisted) {
-                    Log.w(TAG, "could not verify migration of the party token; keeping the legacy copy")
-                }
+            // A legacy bearer token is never accepted as a runtime fallback.
+            // Keep it only when a secure migration can be retried; it is not
+            // returned to callers unless the encrypted write verifies.
+            if (secure == null) {
+                Log.w(TAG, "party token unavailable because secure storage could not be opened")
+                return null
             }
-            // The token can still be used in memory for this process. If
-            // migration failed, the old value remains available for a retry.
-            return legacy
+            val persisted = migrateLegacySecret(
+                value = legacy,
+                writeSecureVerified = { value ->
+                    secure.edit().putString(KEY_TOKEN, value).commit() &&
+                        secure.getString(KEY_TOKEN, null) == value
+                },
+                removeLegacy = { prefs.edit().remove(KEY_TOKEN).commit() },
+            )
+            if (!persisted) {
+                Log.w(TAG, "could not verify migration of the party token; refusing the legacy token")
+                return null
+            }
+        } else if (prefs.contains(KEY_TOKEN)) {
+            // Remove an empty legacy entry rather than treating it as a token.
+            prefs.edit().remove(KEY_TOKEN).apply()
         }
         return secure?.getString(KEY_TOKEN, null)
     }
 
     private fun writeStoredToken(value: String?) {
         val secure = EncryptedPrefs.openSecure(appContext, SECRET_PREFS) ?: return
+        val editor = secure.edit()
         if (value == null) {
-            secure.edit().remove(KEY_TOKEN).apply()
-        } else if (!secure.edit().putString(KEY_TOKEN, value).commit()) {
-            Log.w(TAG, "could not store the party token")
+            if (!editor.remove(KEY_TOKEN).commit()) {
+                Log.w(TAG, "could not clear the stored party token")
+            }
+        } else if (!editor.putString(KEY_TOKEN, value).commit() ||
+            secure.getString(KEY_TOKEN, null) != value
+        ) {
+            Log.w(TAG, "could not verify storage of the party token")
         }
     }
 
