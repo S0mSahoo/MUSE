@@ -77,9 +77,19 @@ class AccountTransitionJournalTest {
     }
 
     @Test
+    fun valuesContainingSeparatorsAndUnicodeRoundTrip() {
+        val store = Store()
+        assertTrue(store.journal { 99L }.begin("account|源", "target|🎵"))
+        val pending = store.journal().pending()!!
+        assertEquals("account|源", pending.from)
+        assertEquals("target|🎵", pending.to)
+        assertEquals(99L, pending.startedAt)
+    }
+
+    @Test
     fun malformedRecordDoesNotCreateARecoverableTransition() {
         val store = Store()
-        store.record = """{"from":"a","to":"","startedAt":42}"""
+        store.record = "1|YQ||42"
 
         assertNull(store.journal().pending())
         assertFalse(store.journal().hasPending())
