@@ -29,6 +29,7 @@ internal object ModuleSandboxPolicy {
     const val MAX_RESPONSE_BYTES = 8L * 1024 * 1024
     const val MAX_MODULE_BYTES = 2L * 1024 * 1024
     const val MAX_REDIRECTS = 3
+    const val NETWORK_CALL_TIMEOUT_SECONDS = 45L
     const val MEMORY_LIMIT_BYTES = 64L * 1024 * 1024
     const val EVALUATION_TIMEOUT_MS = 60_000L
 

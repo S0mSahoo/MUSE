@@ -14,6 +14,13 @@ import java.net.UnknownHostException
 class ModuleSandboxPolicyTest {
 
     @Test
+    fun `module network calls have a bounded overall deadline`() {
+        // Read timeouts are per read; a server that trickles bytes can otherwise
+        // hold a module fetch (and its QuickJS engine) indefinitely.
+        assertTrue(ModuleSandboxPolicy.NETWORK_CALL_TIMEOUT_SECONDS in 1L..60L)
+    }
+
+    @Test
     fun `public HTTPS module may reach public HTTPS endpoints`() {
         assertTrue(ModuleSandboxPolicy.allowsDestination("https://api.example.com/x", "https://modules.example"))
         assertFalse(ModuleSandboxPolicy.allowsDestination("http://api.example.com/x", "https://modules.example"))
