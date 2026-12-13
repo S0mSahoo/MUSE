@@ -1,5 +1,6 @@
 package com.music.muse.download
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
@@ -11,6 +12,7 @@ import okhttp3.Request
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.SocketPolicy
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.concurrent.TimeUnit
@@ -61,6 +63,39 @@ class CancellableManifestRequestTest {
             assertTrue(call.isCanceled())
         }
     }
+    @Test
+    fun cancellingDuringResponseBodyReadCancelsTheUnderlyingCall() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(
+                MockResponse()
+                    .setBody("ab")
+                    .throttleBody(1, 30, TimeUnit.SECONDS),
+            )
+            val call = OkHttpClient.Builder()
+                .readTimeout(30, TimeUnit.SECONDS)
+                .build()
+                .newCall(Request.Builder().url(server.url("slow-body.m4s")).build())
+            val firstByteRead = CompletableDeferred<Unit>()
+            val request = launch {
+                withContext(Dispatchers.IO) {
+                    call.awaitResponse().use { response ->
+                        val source = requireNotNull(response.body).byteStream()
+                        assertEquals('a'.code, source.read())
+                        firstByteRead.complete(Unit)
+                        source.read()
+                    }
+                }
+            }
+            val received = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
+            assertTrue("the body request should reach the server", received != null)
+            withTimeout(2_000) { firstByteRead.await() }
+            request.cancel()
+            withTimeout(2_000) { request.join() }
+
+            assertTrue("cancelling the body read should cancel OkHttp", call.isCanceled())
+        }
+    }
+
     @Test
     fun cancellingADirectDownloadStopsAStalledRequestPromptly() = runBlocking {
         MockWebServer().use { server ->
