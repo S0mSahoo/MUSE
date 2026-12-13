@@ -129,6 +129,8 @@ object DirectSourceGate {
     fun reset() {
         window.reset()
         readyCheck = null
+        lookups.values.forEach { it.work.cancel() }
+        lookups.clear()
     }
 
     /** How much of the next track has to be on disk before it counts as ready to blend into. */
