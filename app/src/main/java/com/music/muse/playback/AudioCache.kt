@@ -1939,6 +1939,7 @@ object AudioCache {
             try {
                 val total = runCatching { StreamResolver.contentLength(videoId) }
                     .onFailure {
+                        if (it is kotlinx.coroutines.CancellationException) throw it
                         TrackLog.w(TAG, "contentLength failed for $videoId: ${it.message}", videoId)
                     }
                     .getOrNull() ?: 0L
