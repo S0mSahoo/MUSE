@@ -1703,7 +1703,12 @@ object AudioCache {
 
     suspend fun warmRange(uri: Uri, position: Long, length: Long) {
         val key = keyFactory.buildCacheKey(DataSpec(uri))
-        fetch(key, uri, position, length)
+        // Upgrade auditions own this coroutine, not one of AudioCache's
+        // prefetch jobs. Register it so a cache clear can cancel and join the
+        // warm-up before removing spans.
+        workCoordinator.runTracked {
+            fetch(key, uri, position, length)
+        }
     }
 
     /**
