@@ -4,8 +4,10 @@ import android.util.Log
 import com.music.muse.data.TrackLog
 import com.music.muse.data.sources.readBounded
 import com.music.muse.data.Http
+import com.music.muse.download.awaitResponse
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
@@ -138,7 +140,7 @@ class ModuleManager {
                 TrackLog.d(TAG, "▶ fetchIndex(${redactModuleUrl(sourceUrl)})")
                 runCatching {
                     val request = Request.Builder().url(sourceUrl).build()
-                    Http.transportClient.newCall(request).execute().use { resp ->
+                    Http.moduleClient.newCall(request).awaitResponse().use { resp ->
                         if (!resp.isSuccessful) {
                             throw Exception("HTTP ${resp.code} from ${redactModuleUrl(sourceUrl)}")
                         }
@@ -151,6 +153,7 @@ class ModuleManager {
                 }.onSuccess {
                     indexCache[sourceUrl] = CachedIndex(it, System.currentTimeMillis())
                 }.onFailure {
+                    if (it is CancellationException) throw it
                     TrackLog.e(TAG, "  ✗ fetchIndex FAILED for ${redactModuleUrl(sourceUrl)}: ${it.message}", it)
                 }
             }
@@ -225,7 +228,7 @@ class ModuleManager {
                 throw Exception("Module ${module.id} must be served over HTTPS (or a local index)")
             }
             val request = Request.Builder().url(downloadUrl).build()
-            val jsCode = Http.transportClient.newCall(request).execute().use { resp ->
+            val jsCode = Http.moduleClient.newCall(request).awaitResponse().use { resp ->
                 // The client follows redirects, so check where the code really
                 // came from: an https URL redirecting to http would otherwise
                 // load module code over plaintext.
@@ -248,6 +251,7 @@ class ModuleManager {
             TrackLog.d(TAG, "  ✓ Loaded module ${module.id}: ${jsCode.length} chars, baseUrl=${redactModuleUrl(baseUrl)}")
             loaded
         }.onFailure {
+            if (it is CancellationException) throw it
             TrackLog.e(TAG, "  ✗ loadModule FAILED for ${module.id}: ${it.message}", it)
         }
     }
