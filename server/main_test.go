@@ -40,6 +40,28 @@ func setupTestServer() *httptest.Server {
 	return httptest.NewServer(corsMiddleware(mux))
 }
 
+func TestQueueFrameIsSnapshot(t *testing.T) {
+	p := party.NewParty("ABC123")
+	p.Playback.Queue = []*party.Track{{VideoId: "before", Title: "Before"}}
+	frame := queueFrame(p)
+
+	p.Playback.Queue[0].VideoId = "after"
+	p.Playback.Queue[0].Title = "After"
+	p.Playback.Queue = append(p.Playback.Queue, &party.Track{VideoId: "second"})
+
+	queue, ok := frame["queue"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("queue frame missing queue payload")
+	}
+	items, ok := queue["items"].([]*party.Track)
+	if !ok || len(items) != 1 {
+		t.Fatalf("expected one snapshotted queue item, got %#v", queue["items"])
+	}
+	if items[0].VideoId != "before" || items[0].Title != "Before" {
+		t.Fatalf("queue frame changed after party mutation: %#v", items[0])
+	}
+}
+
 func TestRESTEndpoints(t *testing.T) {
 	ts := setupTestServer()
 	defer ts.Close()
