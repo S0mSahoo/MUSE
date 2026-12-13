@@ -532,7 +532,7 @@ object AppleMusicCanvas {
         val (status, body) = canvasGetWithStatusCancellable(url, authHeaders(bearer))
         if (status == 401) {
             Log.w(TAG, "token rejected by the catalog API; will re-scrape")
-            synchronized(this) {
+            tokenMutex.withLock {
                 rejected += bearer
                 if (cachedToken == bearer) {
                     cachedToken = null
