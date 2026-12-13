@@ -46,6 +46,9 @@ jobs:
       - name: Tests
         run: ./gradlew testDevDebugUnitTest
 
+      - name: Compile Android instrumented tests
+        run: ./gradlew compileDevDebugAndroidTestKotlin
+
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug
 
