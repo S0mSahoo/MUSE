@@ -1,11 +1,20 @@
-// JNI bridge for the Automix loop mix renderer (native/loopmix/). Every call
-// but render() is made while the mix is being set up; render() runs on the
-// player's playback thread, inside its audio sink.
+// JNI bridge for the Automix loop mix renderer (native/loopmix/).
 //
+// Handles are registry IDs rather than raw pointers. A short registry/entry
+// lock protects acquisition and destruction; no lock is held while rendering.
+// Destruction removes the ID first, then waits on the control thread for
+// already-acquired calls to leave before deleting the renderer.
 #include <jni.h>
 
 #include <algorithm>
+#include <atomic>
+#include <condition_variable>
+#include <cstddef>
+#include <memory>
+#include <mutex>
 #include <new>
+#include <unordered_map>
+#include <utility>
 
 #include "loopmix/loop_mix_renderer.h"
 
@@ -15,11 +24,60 @@ using muse::loopmix::Renderer;
 
 namespace {
 
-Renderer* From(jlong handle) { return reinterpret_cast<Renderer*>(handle); }
+struct RendererEntry {
+  explicit RendererEntry(Renderer* value) : renderer(value) {}
 
-Deck* DeckOf(jlong handle, jint index) {
-  if (handle == 0 || index < 0 || index > 1) return nullptr;
-  return &From(handle)->deck(index);
+  Renderer* renderer;
+  std::mutex mutex;
+  std::condition_variable idle;
+  std::size_t activeCalls = 0;
+  bool closing = false;
+};
+
+std::mutex gHandlesMutex;
+std::unordered_map<jlong, std::shared_ptr<RendererEntry>> gHandles;
+std::atomic<jlong> gNextHandle{1};
+
+// A lease pins the entry and counts an in-flight JNI call. Its lifetime must
+// cover every access to Renderer, including the complete native render call.
+class RendererLease {
+ public:
+  RendererLease() = default;
+  explicit RendererLease(std::shared_ptr<RendererEntry> entry) : entry_(std::move(entry)) {}
+  RendererLease(const RendererLease&) = delete;
+  RendererLease& operator=(const RendererLease&) = delete;
+  RendererLease(RendererLease&& other) noexcept = default;
+  RendererLease& operator=(RendererLease&&) = delete;
+
+  ~RendererLease() {
+    if (!entry_) return;
+    std::lock_guard<std::mutex> lock(entry_->mutex);
+    if (--entry_->activeCalls == 0 && entry_->closing) entry_->idle.notify_all();
+  }
+
+  Renderer* get() const { return entry_ ? entry_->renderer : nullptr; }
+  explicit operator bool() const { return get() != nullptr; }
+
+ private:
+  std::shared_ptr<RendererEntry> entry_;
+};
+
+RendererLease Acquire(jlong handle) {
+  if (handle == 0) return {};
+  std::lock_guard<std::mutex> registryLock(gHandlesMutex);
+  const auto found = gHandles.find(handle);
+  if (found == gHandles.end()) return {};
+
+  const auto& entry = found->second;
+  std::lock_guard<std::mutex> entryLock(entry->mutex);
+  if (entry->closing || entry->renderer == nullptr) return {};
+  ++entry->activeCalls;
+  return RendererLease(entry);
+}
+
+Deck* DeckOf(Renderer* renderer, jint index) {
+  if (renderer == nullptr || index < 0 || index > 1) return nullptr;
+  return &renderer->deck(index);
 }
 
 }  // namespace
@@ -28,12 +86,49 @@ extern "C" {
 
 JNIEXPORT jlong JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeCreate(JNIEnv*, jclass, jint sampleRate) {
-  return reinterpret_cast<jlong>(new (std::nothrow) Renderer(sampleRate));
+  std::unique_ptr<Renderer> renderer;
+  try {
+    renderer.reset(new Renderer(sampleRate));
+    auto entry = std::make_shared<RendererEntry>(renderer.get());
+
+    std::lock_guard<std::mutex> lock(gHandlesMutex);
+    jlong handle;
+    do {
+      handle = gNextHandle.fetch_add(1, std::memory_order_relaxed);
+    } while (handle == 0 || gHandles.find(handle) != gHandles.end());
+
+    gHandles.emplace(handle, std::move(entry));
+    renderer.release();
+    return handle;
+  } catch (...) {
+    return 0;
+  }
 }
 
 JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeDestroy(JNIEnv*, jclass, jlong handle) {
-  delete From(handle);
+  if (handle == 0) return;
+
+  std::shared_ptr<RendererEntry> entry;
+  {
+    std::lock_guard<std::mutex> registryLock(gHandlesMutex);
+    const auto found = gHandles.find(handle);
+    if (found == gHandles.end()) return;
+    entry = found->second;
+    {
+      std::lock_guard<std::mutex> entryLock(entry->mutex);
+      entry->closing = true;
+    }
+    gHandles.erase(found);
+  }
+
+  // This wait is on the caller/control thread, never on the audio callback.
+  std::unique_lock<std::mutex> lock(entry->mutex);
+  entry->idle.wait(lock, [&entry] { return entry->activeCalls == 0; });
+  Renderer* renderer = entry->renderer;
+  entry->renderer = nullptr;
+  lock.unlock();
+  delete renderer;
 }
 
 JNIEXPORT void JNICALL
@@ -42,7 +137,8 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetDeck(
     jdouble regionStart, jlong loopStart, jlong loopEnd, jdouble releaseAt,
     jdoubleArray knotFrames, jdoubleArray knotPositions, jboolean runOn, jdouble stopAt,
     jdouble preroll, jfloat level) {
-  Deck* deck = DeckOf(handle, index);
+  auto lease = Acquire(handle);
+  Deck* deck = DeckOf(lease.get(), index);
   if (deck == nullptr || left == nullptr || right == nullptr) return;
   const jsize frames = std::min(env->GetArrayLength(left), env->GetArrayLength(right));
   deck->left.resize(frames);
@@ -69,7 +165,8 @@ JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetEnvelope(
     JNIEnv* env, jclass, jlong handle, jint index, jint kind, jdoubleArray times, jfloatArray values,
     jboolean exponential) {
-  Deck* deck = DeckOf(handle, index);
+  auto lease = Acquire(handle);
+  Deck* deck = DeckOf(lease.get(), index);
   if (deck == nullptr) return;
   Envelope* envelope = kind == 0 ? &deck->gain : kind == 1 ? &deck->lowDb : kind == 2 ? &deck->highPassHz : nullptr;
   if (envelope == nullptr || times == nullptr || values == nullptr) return;
@@ -83,18 +180,23 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetEnvelope(
 
 JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativePrepare(JNIEnv*, jclass, jlong handle) {
-  if (handle != 0) From(handle)->prepare();
+  auto lease = Acquire(handle);
+  if (lease) lease.get()->prepare();
 }
 
 JNIEXPORT jlong JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeFirstFrame(JNIEnv*, jclass, jlong handle) {
-  return handle != 0 ? From(handle)->firstFrame() : 0;
+  auto lease = Acquire(handle);
+  return lease ? lease.get()->firstFrame() : 0;
 }
 
 JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeRender(
     JNIEnv* env, jclass, jlong handle, jlong frame, jfloatArray interleaved, jint offsetFrames, jint frames) {
-  if (handle == 0 || interleaved == nullptr || frames <= 0 || offsetFrames < 0) return;
+  if (interleaved == nullptr || frames <= 0 || offsetFrames < 0) return;
+  auto lease = Acquire(handle);
+  if (!lease) return;
+
   const jsize samples = env->GetArrayLength(interleaved);
   // Stereo interleaved: two floats per frame, and the whole destination range
   // must be inside the Java array before handing it to the native renderer.
@@ -102,22 +204,24 @@ Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeRender(
   // Critical access: no copy of the block, and render() itself never calls back into Java.
   auto* data = static_cast<jfloat*>(env->GetPrimitiveArrayCritical(interleaved, nullptr));
   if (data == nullptr) return;
-  From(handle)->render(frame, data + 2 * offsetFrames, frames);
+  lease.get()->render(frame, data + 2 * offsetFrames, frames);
   env->ReleasePrimitiveArrayCritical(interleaved, data, 0);
 }
 
 JNIEXPORT void JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeSetFadeOut(JNIEnv*, jclass, jlong handle, jint index,
                                                                         jdouble trackSeconds) {
-  Deck* deck = DeckOf(handle, index);
+  auto lease = Acquire(handle);
+  Deck* deck = DeckOf(lease.get(), index);
   if (deck == nullptr) return;
   deck->fadeOutAt.store(trackSeconds < 0 ? -1.0
-                                         : deck->releasedPositionOf(trackSeconds, From(handle)->sampleRate()));
+                                         : deck->releasedPositionOf(trackSeconds, lease.get()->sampleRate()));
 }
 
 JNIEXPORT jdouble JNICALL
 Java_com_music_muse_playback_loopmix_LoopMixRenderer_nativeHeard(JNIEnv*, jclass, jlong handle, jint index) {
-  Deck* deck = DeckOf(handle, index);
+  auto lease = Acquire(handle);
+  Deck* deck = DeckOf(lease.get(), index);
   return deck != nullptr ? deck->heard.load() : 0.0;
 }
 
