@@ -18,6 +18,7 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.timeout
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
 import io.ktor.client.plugins.websocket.WebSockets
+import io.ktor.client.plugins.websocket.WebSocketException
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -108,6 +109,29 @@ val ServerConnectionState.health: ListenTogether.Health
         is ServerConnectionState.CustomFallback -> ListenTogether.Health.ONLINE
         ServerConnectionState.Offline -> ListenTogether.Health.OFFLINE
     }
+
+/**
+ * Ktor 3.5.2 surfaces a failed WebSocket handshake as WebSocketException and
+ * includes the HTTP response status in its stable handshake message. The
+ * server rejects missing/expired membership before upgrading, so those
+ * responses never arrive as in-band party error frames.
+ */
+internal fun partyHandshakeHttpStatus(error: Throwable): Int? {
+    var current: Throwable? = error
+    while (current != null) {
+        if (current is WebSocketException) {
+            val match = Regex(
+                """Handshake exception, expected status code 101 but was (\d{3})""",
+            ).find(current.message.orEmpty())
+            match?.groupValues?.getOrNull(1)?.toIntOrNull()?.let { return it }
+        }
+        current = current.cause
+    }
+    return null
+}
+
+internal fun shouldAbandonPartyAfterHandshakeFailure(error: Throwable): Boolean =
+    partyHandshakeHttpStatus(error) in setOf(401, 404)
 
 /**
  * Listen together: one party, shared by up to five signed-in devices.
@@ -1280,6 +1304,16 @@ object ListenTogether {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
+                if (shouldAbandonPartyAfterHandshakeFailure(failure)) {
+                    val status = partyHandshakeHttpStatus(failure)
+                    Log.w(TAG, "party handshake rejected membership (HTTP $status); leaving stale party")
+                    // The server emits 401/404 before the WebSocket upgrade,
+                    // therefore onFrame() cannot receive its bad_token or
+                    // no_such_party error. Stop the retry loop and clear the
+                    // membership just as the in-band terminal errors do.
+                    scope.launch { leaveParty() }
+                    return
+                }
                 Log.w(TAG, "party socket dropped: ${redact(failure.message)}")
             } finally {
                 session = null
