@@ -186,4 +186,20 @@ object Http {
     val client: OkHttpClient = baseClient.newBuilder()
         .addInterceptor(webDavInterceptor)
         .build()
+
+
+    /**
+     * WebDAV control-plane requests have their own queue and a long whole-call
+     * deadline for directory listings and uploads. Keep the same authenticated
+     * interceptor, DNS and connection pool, but never make ExoPlayer's media
+     * client inherit this control-plane deadline or dispatcher budget.
+     */
+    val webDavClient: OkHttpClient = client.newBuilder()
+        .dispatcher(Dispatcher().apply {
+            maxRequests = 8
+            maxRequestsPerHost = 4
+        })
+        .writeTimeout(60, TimeUnit.SECONDS)
+        .callTimeout(5, TimeUnit.MINUTES)
+        .build()
 }
