@@ -670,8 +670,24 @@ object ListenTogether {
         val legacy = prefs.getString(KEY_TOKEN, null)
         val secure = EncryptedPrefs.openSecure(appContext, SECRET_PREFS)
         if (legacy != null) {
-            prefs.edit().remove(KEY_TOKEN).apply()
-            secure?.edit()?.putString(KEY_TOKEN, legacy)?.apply()
+            // Keep the legacy copy until the encrypted write is durable and
+            // can be read back. Removing it first loses the party session if
+            // Keystore is unavailable or the asynchronous write never lands.
+            if (secure != null) {
+                val persisted = migrateLegacySecret(
+                    value = legacy,
+                    writeSecureVerified = { value ->
+                        secure.edit().putString(KEY_TOKEN, value).commit() &&
+                            secure.getString(KEY_TOKEN, null) == value
+                    },
+                    removeLegacy = { prefs.edit().remove(KEY_TOKEN).commit() },
+                )
+                if (!persisted) {
+                    Log.w(TAG, "could not verify migration of the party token; keeping the legacy copy")
+                }
+            }
+            // The token can still be used in memory for this process. If
+            // migration failed, the old value remains available for a retry.
             return legacy
         }
         return secure?.getString(KEY_TOKEN, null)
