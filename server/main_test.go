@@ -694,3 +694,77 @@ func TestRunHeartbeatLoopStopsPromptlyOnCancellation(t *testing.T) {
 		t.Fatal("heartbeat loop did not stop after context cancellation")
 	}
 }
+
+func TestWebSocketReconnectKeepsReplacementConnected(t *testing.T) {
+	ts := setupTestServer()
+	defer ts.Close()
+
+	body, _ := json.Marshal(map[string]string{
+		"userId": "reconnect-user", "deviceId": "reconnect-device", "displayName": "Reconnect",
+	})
+	created, err := http.Post(ts.URL+"/api/parties", "application/json", bytes.NewReader(body))
+	if err != nil {
+		t.Fatalf("create party: %v", err)
+	}
+	defer created.Body.Close()
+	var response map[string]interface{}
+	if err := json.NewDecoder(created.Body).Decode(&response); err != nil {
+		t.Fatalf("decode create response: %v", err)
+	}
+	code := response["code"].(string)
+	token := response["token"].(string)
+	p, err := store.Get(code)
+	if err != nil {
+		t.Fatalf("get party: %v", err)
+	}
+
+	dial := func() *websocket.Conn {
+		u, _ := url.Parse(ts.URL)
+		u.Scheme = "ws"
+		u.Path = "/ws/parties/" + code
+		headers := http.Header{}
+		headers.Set("Authorization", "Bearer "+token)
+		conn, _, err := websocket.DefaultDialer.Dial(u.String(), headers)
+		if err != nil {
+			t.Fatalf("dial websocket: %v", err)
+		}
+		return conn
+	}
+	readWelcome := func(conn *websocket.Conn) {
+		t.Helper()
+		_ = conn.SetReadDeadline(time.Now().Add(2 * time.Second))
+		var frame map[string]interface{}
+		if err := conn.ReadJSON(&frame); err != nil || frame["type"] != protocol.FrameWelcome {
+			t.Fatalf("expected welcome frame, got %#v (%v)", frame, err)
+		}
+	}
+
+	oldSocket := dial()
+	defer oldSocket.Close()
+	readWelcome(oldSocket)
+	newSocket := dial()
+	defer newSocket.Close()
+	readWelcome(newSocket)
+
+	// The replacement closes the old socket. Wait for the old handler's defer
+	// to finish before checking the member state.
+	_ = oldSocket.SetReadDeadline(time.Now().Add(2 * time.Second))
+	if _, _, err := oldSocket.ReadMessage(); err == nil {
+		t.Fatal("expected replaced socket to close")
+	}
+
+	p.Lock()
+	member := p.Authenticate(token)
+	_ = member
+	connected := false
+	for _, m := range p.Members {
+		if m.Token == token {
+			connected = m.Connected
+			break
+		}
+	}
+	p.Unlock()
+	if !connected {
+		t.Fatal("old socket cleanup marked the replacement connection offline")
+	}
+}
