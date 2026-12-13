@@ -1484,7 +1484,10 @@ object AudioCache {
                 val youTubeFilled = heldByYouTube(cacheKeyOf(Uri.parse("muse://watch?v=$next")))
                 val warmed = if (substitutable && target != null && !pinnedToYouTube && !youTubeFilled) {
                     runCatching { SourceResolver.prefetchSubstitute(target) }
-                        .onFailure { TrackLog.d(TAG, "warm-up substitute failed for $next: ${it.message}", about = next) }
+                        .onFailure {
+                            if (it is kotlinx.coroutines.CancellationException) throw it
+                            TrackLog.d(TAG, "warm-up substitute failed for $next: ${it.message}", about = next)
+                        }
                         .getOrNull()
                         ?.also { StreamChoice.remember(next, it, substituted = true) }
                 } else {
@@ -1510,7 +1513,10 @@ object AudioCache {
                         // that is never read.
                         if (id == next && warmed != null) continue
                         runCatching { StreamResolver.resolve(id) }
-                            .onFailure { TrackLog.d(TAG, "queue warm-up skipped $id: ${it.message}", about = id) }
+                            .onFailure {
+                                if (it is kotlinx.coroutines.CancellationException) throw it
+                                TrackLog.d(TAG, "queue warm-up skipped $id: ${it.message}", about = id)
+                            }
                         delay(QUEUE_RESOLVE_STAGGER_MS)
                     }
                 }
@@ -1639,8 +1645,9 @@ object AudioCache {
 
     /** @return true once every range of [videoId] is on disk. */
     private suspend fun cacheWholeOnce(videoId: String): Boolean {
-        val total = runCatching { StreamResolver.contentLength(videoId) }.getOrNull()
-            ?: return false
+        val total = runCatching { StreamResolver.contentLength(videoId) }
+            .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+            .getOrNull() ?: return false
 
         var position = 0L
         while (position < total) {
@@ -1933,6 +1940,7 @@ object AudioCache {
             try {
                 val total = runCatching { StreamResolver.contentLength(videoId) }
                     .onFailure {
+                        if (it is kotlinx.coroutines.CancellationException) throw it
                         TrackLog.w(TAG, "contentLength failed for $videoId: ${it.message}", videoId)
                     }
                     .getOrNull() ?: 0L
@@ -2459,6 +2467,10 @@ object AudioCache {
                 }
             }
         }.onFailure {
+            // Cancellation is the control signal used by queue changes, pause
+            // and cache clear. Do not turn it into a successful prefetch result:
+            // callers must stop scheduling the remainder of the stale batch.
+            if (it is kotlinx.coroutines.CancellationException) throw it
             // Expected on a skip, and never worth failing playback over — see
             // [readAheadCacheFactory] for why this is now also the ordinary
             // shape of losing the race to the player.
