@@ -534,6 +534,104 @@
 - **Tests:** Android unit tests, instrumented-test compilation, all app/library variants, development APK, native/server checks, and final build-configuration review.
 - **Status:** Pending
 
+### AUD-038 — GitHub Actions Java setup action is deprecated
+
+- **Priority:** P2
+- **Category:** Phase 8 — Build / CI tooling
+- **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, JDK 17 setup steps.
+- **Problem:** Both workflows used `actions/setup-java@v4`, and the Android workflow log emitted an explicit deprecation warning directing users to v5.
+- **Evidence:** Android job 151410206104 in Check run 49217175585 reported: `setup-java v4 is deprecated and will no longer receive updates`.
+- **Impact:** Continued use leaves CI dependent on an action release that no longer receives updates and adds avoidable workflow warnings.
+- **Proposed solution:** Upgrade both workflow references to `actions/setup-java@v5`; verify the complete Android, native, and server checks. Track any remaining Node.js `punycode` deprecation separately as an upstream action/runtime dependency if v5 still emits it.
+- **Risk:** Action runtime/toolchain behavior can change; validate JDK 17 setup and Gradle cache behavior on CI.
+- **Dependencies:** None.
+- **Tests:** Full Check workflow; inspect setup logs for remaining action/runtime deprecations.
+- **Status:** Fixed (PR #104 merged; Android, Native LoopMix, and Listen Together Server checks passed).
+
+### AUD-039 — Kotlin compiler warning baseline is not controlled
+
+- **Priority:** P1
+- **Category:** Phase 8 — Build quality / Kotlin source health
+- **Exact file / location:** Android Kotlin compilation across `shared`, `sharedUi`, `app`, unit tests, and instrumented tests.
+- **Problem:** The Android CI log contains a large warning backlog that was not represented in the original Phase 8 R8-only remediation.
+- **Evidence:** A deduplicated review of Android job 151410206104 (Check run 49217175585) identified 193 distinct compiler diagnostics by source path, line, and message: 76 deprecated API/override diagnostics; 44 unnecessary safe calls; 23 opt-in or ineffective opt-in diagnostics; 18 constant-condition/Elvis diagnostics; 11 unnecessary non-null assertions; 5 Java nullability mismatches; 3 redundant conversion/cast diagnostics; and 13 other diagnostics. Repeated messages from multiple build variants were deduplicated. After PR #105, Android job 151427154956 reported 83 distinct compiler diagnostics (110 fewer, approximately 57% lower); unnecessary safe calls fell from 44 to 7. This measurement predates the subsequent PR #109 and #110 merges, so a fresh main-branch baseline is still required.
+- **Impact:** Warnings obscure newly introduced defects, leave stale or unsafe assumptions harder to spot, and make toolchain/API migrations more difficult to review.
+- **Proposed solution:** Remediate diagnostics by category in small changes. Prefer removing provably redundant null handling and adding required opt-ins; use current platform/Compose/Media3 APIs where semantics are clear. Do not blanket-suppress warnings or change playback/audio behavior solely to reduce the count. Retain an evidence-based baseline and introduce a warning gate only after the existing backlog is addressed.
+- **Risk:** Automated cleanup can change nullability assumptions or test behavior; playback, network, and download paths require regression tests. Deprecated audio APIs require explicit behavior review.
+- **Dependencies:** Current compiler output and focused regression tests.
+- **Tests:** Android unit tests, instrumented-test compilation, development APK assembly, minified dev benchmark, and source-level diff review.
+- **Status:** In progress (PR #105 merged and CI-verified; the measured compiler warning count fell from 193 to 83, with unnecessary safe calls reduced from 44 to 7. PRs #109 and #110 merged after that measurement; re-baseline main after their integration and continue the remaining cleanup).
+
+### AUD-040 — Manifest merger reports an unmatched READ_PHONE_STATE removal directive
+
+- **Priority:** P3
+- **Category:** Phase 8 — Android manifest / permission hygiene
+- **Exact file / location:** `app/src/main/AndroidManifest.xml`, `uses-permission android.permission.READ_PHONE_STATE` with `tools:node="remove"`; surfaced by dev/debug manifest merge.
+- **Problem:** The merger warns that the removal directive has no matching declaration in the current dev/debug dependency manifests.
+- **Evidence:** Android job 151410206104 reports the unmatched directive for both `app/src/debug/AndroidManifest.xml` and `app/src/dev/AndroidManifest.xml`. The directive in the main manifest is an intentional defensive rule to prevent a dependency from introducing a permission the app does not request or use.
+- **Impact:** The rule creates a repeated manifest warning, but removing it would also remove the explicit guard against a future dependency declaration.
+- **Proposed solution:** Keep the least-privilege guard for now and document the warning as intentional; investigate a merger-supported targeted selector or other non-behavioral way to retain the guard without an unmatched-rule warning. Do not add the permission to the merged manifest.
+- **Risk:** Removing the directive without an equivalent guard could allow an unintended permission to enter through a future dependency update.
+- **Dependencies:** Manifest merger behavior and dependency manifest inventory.
+- **Tests:** Inspect merged manifests for dev/debug and confirm READ_PHONE_STATE is absent.
+- **Status:** Accepted warning; the defensive permission-removal guard is intentionally retained and the unmatched merger warning remains visible. No safe targeted selector has been verified yet.
+
+### AUD-041 — Deprecated Android and Media3 APIs remain in playback and platform integrations
+
+- **Priority:** P1
+- **Category:** Phase 8 — Platform API compatibility
+- **Exact file / location:** `PlaybackService.kt`, `PrecisionAudioSink.kt`, `BluetoothAudioTracker.kt`, `AudioDecoder.kt`, `LyricsShareVideo.kt`, `AppUpdateChecker.kt`, and related Media3 integrations.
+- **Problem:** The warning baseline includes deprecated playback/session commands, folder metadata, audio parameter and buffer configuration APIs, Bluetooth APIs, codec APIs, decoder constants, media-export constructors, and APK installer intent constants.
+- **Evidence:** The Android job log reports deprecated `setEnableAudioTrackPlaybackParams`, legacy device-volume command constants, the old `AcceptedResultBuilder(MediaSession)` constructor, `MediaMetadata.setFolderType` and `FOLDER_TYPE_*`, `AudioSinkConfig.preferredBufferSizeOverride`, Bluetooth adapter/codec APIs, `INFO_OUTPUT_BUFFERS_CHANGED`, deprecated media-export constructors, and `Intent.ACTION_INSTALL_PACKAGE`.
+- **Impact:** Deprecated integration points can become harder to maintain and may eventually be removed; audio-path changes can also alter latency, routing, or bit-perfect output if migrated carelessly.
+- **Proposed solution:** Migrate behavior-preserving APIs first: use the current audio playback-parameter setter, flagged device-volume commands, the session/controller-aware accepted-result builder, browsable/media-type metadata, and context-provided Bluetooth services. Treat buffer sizing, codec reflection, decoder handling, installer flow, and media-export API changes as separate reviewed changes with compatibility tests.
+- **Risk:** High for custom audio sink buffer sizing and session/Android Auto behavior; no buffer or bit-perfect changes should be made without regression evidence.
+- **Dependencies:** Media3 version and Android API compatibility review.
+- **Tests:** Existing playback/session/Android Auto tests, LoopMix/native regression, instrumented-test compilation, and final physical-device checks after implementation phases complete.
+- **Status:** In progress: PRs #105, #107, #109, and #110 are merged with all required checks passing. PR #111 (legacy volume/resumption compatibility override annotations) and PR #112 (11 redundant non-null assertions) are awaiting CI. PrecisionAudioSink buffer sizing, APK installer flow, Bluetooth codec reflection/Bundle fallback, and legacy volume-command compatibility remain pending or intentionally retained.
+
+### AUD-042 — Git checkout emits the legacy initial-branch hint
+
+- **Priority:** P3
+- **Category:** Phase 8 — Build / CI tooling
+- **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, immediately before each `actions/checkout@v4` step.
+- **Problem:** Git initializes a fresh worktree using its default `master` initial branch name and emits a hint that this default will change to `main` in Git 3.0.
+- **Evidence:** Android job 151417452021 (PR #104) showed the hint during repository initialization even after `actions/setup-java@v5` removed the setup-java v4 deprecation and Node.js `punycode` warning.
+- **Impact:** The hint is not a build failure, but it adds repetitive noise to workflow logs and makes actionable warnings harder to spot.
+- **Proposed solution:** Set `git config --global init.defaultBranch main` before every checkout in both workflows.
+- **Risk:** This affects only the name Git uses for a newly initialized local repository before the requested ref is checked out; it does not change the repository's remote branch or checked-out commit.
+- **Dependencies:** None.
+- **Tests:** Full Check workflow and signed release workflow; inspect checkout logs for absence of the Git initial-branch hint.
+- **Status:** Fixed (PR #108 merged; Android, Native LoopMix, and Listen Together Server checks passed; Android and server logs show no Git initial-branch hint or Node.js 20 / punycode / url.parse deprecation warnings).
+
+### AUD-043 — Workflow actions still target the deprecated Node.js 20 runtime
+
+- **Priority:** P2
+- **Category:** Phase 8 — Build / CI tooling
+- **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, GitHub Action references.
+- **Problem:** After upgrading `actions/setup-java` to v5, the Android job still emitted a runner warning because checkout, artifact upload, and Gradle setup actions were on releases targeting Node.js 20.
+- **Evidence:** Android job 151417452021 (PR #104) emitted a Node.js 20 deprecation annotation naming `actions/checkout@v4`, `actions/upload-artifact@v4`, and `gradle/actions/setup-gradle@v4`. Follow-up job 151428031804 (PR #108, before its latest action upgrades) also named `actions/setup-go@v5` and emitted Node.js `punycode` and `url.parse()` deprecations from action dependencies.
+- **Impact:** The runner is forcing older action runtimes onto Node.js 24, and these action versions are approaching the end of their supported runtime window.
+- **Proposed solution:** Upgrade checkout to v7, setup-go to v7, upload-artifact to v6, and setup-gradle to v6; retain setup-java v5, already migrated in PR #104. Verify all workflows and inspect logs for any remaining Node deprecations.
+- **Risk:** Major action versions can change credential handling, artifact behavior, and Gradle cache setup. Validate the complete workflows and artifact outputs.
+- **Dependencies:** GitHub-hosted runner support for Node.js 24 (available on current hosted runners).
+- **Tests:** Android, Native LoopMix, Listen Together Server, signed release workflow, and artifact upload/download verification.
+- **Status:** Fixed (PR #108 merged; Android, Native LoopMix, and Listen Together Server checks passed; Android and server logs show no Git initial-branch hint or Node.js 20 / punycode / url.parse deprecation warnings).
+
+### AUD-044 — R8 reports that the AGP class-file provider does not support asynchronous parsing
+
+- **Priority:** P3
+- **Category:** Phase 8 — Shrinker / toolchain diagnostics
+- **Exact file / location:** R8 minified dev benchmark step, emitted by R8 9.1.31 when invoked through AGP 8.13.2.
+- **Problem:** R8 emits `Class file resource provider does not support async parsing` for AGP's `OrderedClassFileResourceProvider`.
+- **Evidence:** Android job 151417452021 (PR #104) emitted this warning twice during `minifyDevBenchmarkWithR8`; the task and full Android job completed successfully.
+- **Impact:** This is a toolchain capability warning, not an app-code warning or a failed shrinker run. It may mean R8 cannot use asynchronous parsing with this AGP-provided resource provider.
+- **Proposed solution:** Keep the R8 version override and successful minified-dev benchmark verification. Track the diagnostic against the AGP/R8 integration and revisit when the AGP 9/KMP migration (AUD-037) is evaluated. Do not add speculative R8 flags or suppress the message without evidence.
+- **Risk:** Changing shrinker options or AGP versions prematurely could affect release output and build compatibility.
+- **Dependencies:** AGP/R8 compatibility and the future KMP migration.
+- **Tests:** Continue running the minified dev benchmark and compare warning output after supported AGP/R8 updates.
+- **Status:** Accepted toolchain warning; no safe app-level remediation identified.
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -545,12 +643,14 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | R8/Kotlin 2.4 compatibility fix merged and CI-verified (PR #102; AUD-036 Fixed); AGP/API 37 KMP migration remains pending (AUD-037) |
+| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-044); AGP/API 37 KMP migration remains pending (AUD-037) |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
 ## Update log
 
+- **2026-12-14:** Merged PR #104 (merge commit `e6a3a90b7b2e30f9552fb19866500e4b8193c796`) upgrading `actions/setup-java` to v5 in both workflows. Android, Native LoopMix, and Listen Together Server checks passed; the Android log no longer emitted the setup-java v4 deprecation or Node.js `punycode` warning. AUD-038 marked Fixed.
+- **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, WebView, decoder, and Bluetooth cleanup; PR #107 migrated playback/session metadata APIs and was merged with all checks passing (`b81181094ee1b091544eac6825c03ebe6699dfb7`); PR #108 configures Git's default initial branch to remove the checkout hint; PR #109 migrates AudioProcessor flush callbacks to stream metadata; PR #110 migrates video-export sequence and bitmap-loader builders; PR #111 propagates deprecation annotations to legacy session/player compatibility overrides; PR #112 removes compiler-proven redundant non-null assertions. These are still subject to CI verification.
 - **2026-12-14:** Phase 8 targeted shrinker fix merged in PR #102 (merge commit `21609ca46e5a2b7b849a8b8443b510eaea8fa2d5`). R8 override is now the published 9.1.31 artifact and the minified development benchmark task passed alongside Android, Native LoopMix, Listen Together Server, and GitGuardian checks. AUD-036 marked Fixed. The separate AGP/API 37 and Kotlin Multiplatform migration remains pending as AUD-037; no production signing or live deployment configuration was changed.
 - **2026-12-14:** Phase 7 audit closeout merged in PR #101 (merge commit `889c9f64b7e6e763982200459298a7a6d1e58df1`), recording AUD-016 and AUD-032–AUD-035 as Fixed following PR #100's successful automated checks. Live Render configuration/rollout and final device verification remain operational follow-ups.
 
