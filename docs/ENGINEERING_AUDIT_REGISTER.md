@@ -309,6 +309,21 @@
 - **Tests:** Docker build and container `/healthz` smoke test in CI; Alpine lifecycle checked against the official release table.
 - **Status:** In progress
 
+
+### AUD-035 — Render blueprint did not expose the browser Origin allowlist
+
+- **Priority:** P2
+- **Category:** Phase 7 — Listen Together server
+- **Exact file / location:** Repository-root `render.yaml`, `JAM_ALLOWED_ORIGINS` environment variable.
+- **Problem:** The server rejects browser WebSocket and presence requests unless their exact Origin is allowlisted, but the Render blueprint did not expose that operator-specific setting.
+- **Evidence:** `config.IsAllowedOrigin` defaults to an empty allowlist; `server/README.md` documents the requirement, while the root Render blueprint omitted the variable.
+- **Impact:** A browser player deployed against the Render service would be rejected until the allowlist was configured manually.
+- **Proposed solution:** Expose `JAM_ALLOWED_ORIGINS` as an unsynced, operator-managed Render environment variable and document that exact browser origins must be supplied; native clients require no Origin entry.
+- **Risk:** The correct browser origin is deployment-specific and must not be guessed or replaced with a wildcard.
+- **Dependencies:** Actual browser-player public origin, if one is deployed.
+- **Tests:** Render blueprint review and existing exact-origin server tests; operator must set the real origin before enabling browser clients.
+- **Status:** In progress
+
 ### AUD-017 — CI does not yet include a dedicated Android lint/static-analysis gate
 
 - **Priority:** P2
@@ -508,7 +523,7 @@
 
 ## Update log
 
-- **2026-12-14:** Phase 7 implementation prepared: removed the stale BitChord deployment blueprint and privileged VM installer, corrected the browser WebSocket subprotocol docs, upgraded the runtime container to supported Alpine 3.24 with a non-root user, and added a Docker build/health smoke check. AUD-016 and AUD-032–AUD-034 are implemented in PR review; automated CI and final device verification are pending.
+- **2026-12-14:** Phase 7 implementation prepared: removed the stale BitChord deployment blueprint and privileged VM installer, corrected the browser WebSocket subprotocol docs, upgraded the runtime container to supported Alpine 3.24 with a non-root user, and added a Docker build/health smoke check. AUD-016 and AUD-032–AUD-035 are implemented in PR review; automated CI and final device verification are pending.
 - **2026-12-14:** Added distinct LazyColumn content types for Search's top-track, playable-track, and browse result variants; recorded AUD-031. CI and device verification remain pending.
 - **2026-12-14:** Extended the shared reduced-motion gate to Home Top Picks, mood artwork, and sign-in banner motion, in addition to playing indicators; recorded AUD-030. CI and device verification remain pending.
 - **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.
