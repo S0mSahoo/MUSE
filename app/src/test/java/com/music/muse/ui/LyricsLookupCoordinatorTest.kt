@@ -186,6 +186,89 @@ class LyricsLookupCoordinatorTest {
         assertEquals("current track lyrics", coordinator.lyrics.value?.single()?.text)
         assertEquals(LyricsSource.LRCLIB, coordinator.lyricsSource.value)
     }
+
+    @Test
+    fun `synced embedded lyrics finish without a provider request`() = runTest {
+        val embedded = listOf(LyricLine(1_000L, "timed words in the file"))
+        val source = FakeLyricsLookupDataSource().apply { this.embedded = embedded }
+        val coordinator = LyricsLookupCoordinator(backgroundScope, preferences(), source)
+
+        coordinator.loadLyrics(
+            "track", "Title", "Artist",
+            durationMs = 180_000L,
+            localUri = "file:///downloaded-track",
+        )
+        runCurrent()
+
+        assertEquals(embedded, coordinator.lyrics.value)
+        assertNull(coordinator.lyricsSource.value)
+        assertTrue(coordinator.lyricsChecked.value)
+        assertEquals(0, source.lookupCount)
+    }
+
+    @Test
+    fun `timed provider lyrics replace plain embedded fallback text`() = runTest {
+        val source = FakeLyricsLookupDataSource().apply {
+            embedded = listOf(LyricLine(0L, "untimed words from the file"))
+            lookupBlock = { _, prefs, started, result, _ ->
+                val provider = prefs.order.first()
+                started(provider)
+                val timed = LyricsRepository.Result(
+                    provider,
+                    listOf(LyricLine(1_000L, "timed provider words")),
+                )
+                result(provider, timed)
+                timed
+            }
+        }
+        val coordinator = LyricsLookupCoordinator(backgroundScope, preferences(), source)
+
+        coordinator.loadLyrics(
+            "track", "Title", "Artist",
+            durationMs = 180_000L,
+            localUri = "file:///downloaded-track",
+        )
+        runCurrent()
+
+        assertEquals("timed provider words", coordinator.lyrics.value?.single()?.text)
+        assertEquals(LyricsSource.LRCLIB, coordinator.lyricsSource.value)
+        assertTrue(coordinator.lyricsChecked.value)
+    }
+
+    @Test
+    fun `a selected provider cancelled by the priority race is requested directly`() = runTest {
+        lateinit var coordinator: LyricsLookupCoordinator
+        var requests = 0
+        val source = FakeLyricsLookupDataSource().apply {
+            lookupBlock = { _, prefs, started, result, cancelled ->
+                requests++
+                val provider = prefs.order.first()
+                started(provider)
+                if (requests == 1) {
+                    coordinator.selectLyricsProvider(provider)
+                    cancelled(provider)
+                    null
+                } else {
+                    val retry = LyricsRepository.Result(
+                        provider,
+                        listOf(LyricLine(1_500L, "manually retried provider")),
+                    )
+                    result(provider, retry)
+                    retry
+                }
+            }
+        }
+        coordinator = LyricsLookupCoordinator(backgroundScope, preferences(), source)
+
+        coordinator.loadLyrics("track", "Title", "Artist", durationMs = 180_000L)
+        runCurrent()
+
+        assertEquals(2, requests)
+        assertEquals("manually retried provider", coordinator.lyrics.value?.single()?.text)
+        assertEquals(LyricsSource.LRCLIB, coordinator.lyricsSource.value)
+        assertEquals(LyricsProviderState.FOUND, coordinator.lyricsProviderStates.value[LyricsSource.LRCLIB])
+    }
+
 }
 
 private class FakePreferencesProvider(
