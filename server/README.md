@@ -11,6 +11,8 @@ Deploy the Render blueprint at the repository root (`render.yaml`). It builds th
 
 The Render service explicitly sets `JAM_TRUST_PROXY=true` because Render terminates TLS and forwards the client address. The application default remains `false`: only enable it when the service is reachable exclusively through a trusted reverse proxy that overwrites forwarded headers. Do not expose the Go listener directly while trusting caller-supplied proxy headers.
 
+If a browser player is deployed, set `JAM_ALLOWED_ORIGINS` in the Render dashboard to its exact HTTPS origin (comma-separated when there are multiple). The blueprint exposes this as an operator-managed value rather than guessing a domain. Native Android clients do not need it.
+
 Party state is in memory. Keep `numInstances: 1`; do not scale horizontally without Redis/shared state.
 
 ## Local checks
