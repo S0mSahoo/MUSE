@@ -25,3 +25,6 @@ services:
         value: "900000"
       - key: JAM_TRUST_PROXY
         value: "true"
+      # Set exact browser-player origins in the Render dashboard; native clients need none.
+      - key: JAM_ALLOWED_ORIGINS
+        sync: false
