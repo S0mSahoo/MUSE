@@ -420,6 +420,20 @@
 - **Tests:** Android unit suite and development APK build; manually verify playing bars in Home, Search, and Library with both preference states.
 - **Status:** In progress
 
+### AUD-030 — Home artwork loops ignored the Reduce Animation preference
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/MainActivity.kt`, `artworkMotion` gate; `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/HomeScreen.kt`, Top Picks, mood artwork, and sign-in banner motion.
+- **Problem:** Home's decorative Top Picks/mood mesh loops were gated by foreground/player visibility, but not by Reduce Animation.
+- **Evidence:** `artworkMotion` was computed as `appForeground && !showNowPlaying`; the setting was collected later for player docking and did not participate in this gate.
+- **Impact:** Decorative mesh animation could continue on Home even when the user had requested reduced motion.
+- **Proposed solution:** Move the existing reduced-motion state collection before the shared motion gate and include it in `artworkMotion`, pausing Home artwork and row animation consistently.
+- **Risk:** Only decorative Home motion is paused; artwork, colors, cards, navigation, and playback remain intact.
+- **Dependencies:** Existing `AppSettings.reduceAnimation` flow and `LocalArtworkMotion`.
+- **Tests:** Android unit suite and development APK build; manually verify Top Picks, mood tiles, sign-in banner, and playing indicators with both preference states.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -429,7 +443,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, and playing-indicator improvements being implemented; broader pass remains |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, playing-indicator, and Home artwork improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -437,6 +451,7 @@
 
 ## Update log
 
+- **2026-12-14:** Extended the shared reduced-motion gate to Home Top Picks, mood artwork, and sign-in banner motion, in addition to playing indicators; recorded AUD-030. CI and device verification remain pending.
 - **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.
 - **2026-12-14:** Hardened Explore shelf keys against duplicate display titles by using catalogue identity and a uniqueness fallback; recorded AUD-028. CI and device verification remain pending.
 - **2026-12-14:** Extended reduced-motion review to the lossless/output-caption shimmer and lyrics loading skeleton. Both now use static presentation when Reduce Animation is enabled; recorded AUD-027. CI and device verification remain pending.
