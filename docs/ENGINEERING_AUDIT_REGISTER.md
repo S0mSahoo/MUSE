@@ -610,9 +610,9 @@
 - **Category:** Phase 8 — Build / CI tooling
 - **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, GitHub Action references.
 - **Problem:** After upgrading `actions/setup-java` to v5, the Android job still emitted a runner warning because checkout, artifact upload, and Gradle setup actions were on releases targeting Node.js 20.
-- **Evidence:** Android job 151417452021 (PR #104) emitted a Node.js 20 deprecation annotation naming `actions/checkout@v4`, `actions/upload-artifact@v4`, and `gradle/actions/setup-gradle@v4`. The same log also showed a Node.js `url.parse()` deprecation from an action dependency.
+- **Evidence:** Android job 151417452021 (PR #104) emitted a Node.js 20 deprecation annotation naming `actions/checkout@v4`, `actions/upload-artifact@v4`, and `gradle/actions/setup-gradle@v4`. Follow-up job 151428031804 (PR #108, before its latest action upgrades) also named `actions/setup-go@v5` and emitted Node.js `punycode` and `url.parse()` deprecations from action dependencies.
 - **Impact:** The runner is forcing older action runtimes onto Node.js 24, and these action versions are approaching the end of their supported runtime window.
-- **Proposed solution:** Upgrade checkout to v6, upload-artifact to v6, and setup-gradle to v6; retain setup-java v5, already migrated in PR #104. Verify all workflows and inspect logs for any remaining Node deprecations.
+- **Proposed solution:** Upgrade checkout to v7, setup-go to v7, upload-artifact to v6, and setup-gradle to v6; retain setup-java v5, already migrated in PR #104. Verify all workflows and inspect logs for any remaining Node deprecations.
 - **Risk:** Major action versions can change credential handling, artifact behavior, and Gradle cache setup. Validate the complete workflows and artifact outputs.
 - **Dependencies:** GitHub-hosted runner support for Node.js 24 (available on current hosted runners).
 - **Tests:** Android, Native LoopMix, Listen Together Server, signed release workflow, and artifact upload/download verification.
