@@ -560,7 +560,7 @@
 - **Risk:** Automated cleanup can change nullability assumptions or test behavior; playback, network, and download paths require regression tests. Deprecated audio APIs require explicit behavior review.
 - **Dependencies:** Current compiler output and focused regression tests.
 - **Tests:** Android unit tests, instrumented-test compilation, development APK assembly, minified dev benchmark, and source-level diff review.
-- **Status:** In progress (initial low-risk remediation in PR #105; remaining diagnostics still open).
+- **Status:** In progress (initial low-risk remediation merged in PR #105 and CI-verified; remaining diagnostics still open for follow-up).
 
 ### AUD-040 — Manifest merger reports an unmatched READ_PHONE_STATE removal directive
 
