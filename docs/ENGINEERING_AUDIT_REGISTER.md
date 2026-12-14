@@ -574,7 +574,7 @@
 - **Risk:** Removing the directive without an equivalent guard could allow an unintended permission to enter through a future dependency update.
 - **Dependencies:** Manifest merger behavior and dependency manifest inventory.
 - **Tests:** Inspect merged manifests for dev/debug and confirm READ_PHONE_STATE is absent.
-- **Status:** Fixed/retained intentionally (PR #108 merged; the defensive permission-removal guard remains, but the warning is still expected until a safe targeted merger rule is found).
+- **Status:** Accepted warning; the defensive permission-removal guard is intentionally retained and the unmatched merger warning remains visible. No safe targeted selector has been verified yet.
 
 ### AUD-041 — Deprecated Android and Media3 APIs remain in playback and platform integrations
 
@@ -588,7 +588,7 @@
 - **Risk:** High for custom audio sink buffer sizing and session/Android Auto behavior; no buffer or bit-perfect changes should be made without regression evidence.
 - **Dependencies:** Media3 version and Android API compatibility review.
 - **Tests:** Existing playback/session/Android Auto tests, LoopMix/native regression, instrumented-test compilation, and final physical-device checks after implementation phases complete.
-- **Status:** In progress: PR #107 merged the playback/session metadata and audio-output playback-parameter migrations; PR #105 covers WebView, decoder, Compose clipboard, Bluetooth adapter, and Kotlin/test warning cleanup (CI pending); PR #109 covers AudioProcessor stream-metadata flush callbacks (CI pending); PR #110 covers Transformer sequence and bitmap-loader builders (CI pending); PR #111 annotates legacy volume/resumption compatibility overrides (CI pending); PR #112 removes the 11 redundant non-null assertions remaining in the measured PR #105 warning set (CI pending). Buffer sizing and remaining platform APIs are still pending.
+- **Status:** In progress: PRs #105, #107, #109, and #110 are merged with all required checks passing. PR #111 (legacy volume/resumption compatibility override annotations) and PR #112 (11 redundant non-null assertions) are awaiting CI. PrecisionAudioSink buffer sizing, APK installer flow, Bluetooth codec reflection/Bundle fallback, and legacy volume-command compatibility remain pending or intentionally retained.
 
 ### AUD-042 — Git checkout emits the legacy initial-branch hint
 
