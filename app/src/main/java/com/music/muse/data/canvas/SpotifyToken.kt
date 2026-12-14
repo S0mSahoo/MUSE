@@ -338,7 +338,7 @@ object SpotifyToken {
         val body = runCatching {
             Http.canvasClient.newCall(request).awaitResponse().use { response ->
                 lastCode = response.code
-                if (response.isSuccessful) response.body?.string() else null
+                if (response.isSuccessful) response.body.string() else null
             }
         }.onFailure {
             if (it is CancellationException) throw it
@@ -390,7 +390,7 @@ object SpotifyToken {
             .build()
         val (html, deviceId) = runCatching {
             Http.canvasClient.newCall(request).awaitResponse().use { response ->
-                val body = response.body?.string()
+                val body = response.body.string()
                 val spT = response.headers("Set-Cookie").firstNotNullOfOrNull { header ->
                     Regex("""sp_t=([^;]+)""").find(header)?.groupValues?.get(1)
                 }
