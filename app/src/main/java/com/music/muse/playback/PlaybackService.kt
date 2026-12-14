@@ -9186,6 +9186,7 @@ class PlaybackService : MediaLibraryService() {
             }
         }
 
+        @Deprecated("Deprecated by Media3; retained for legacy controller compatibility.")
         @Suppress("DEPRECATION")
         override fun setDeviceVolume(volume: Int) {
             when {
@@ -9203,6 +9204,7 @@ class PlaybackService : MediaLibraryService() {
             }
         }
 
+        @Deprecated("Deprecated by Media3; retained for legacy controller compatibility.")
         @Suppress("DEPRECATION")
         override fun increaseDeviceVolume() {
             when {
@@ -9220,6 +9222,7 @@ class PlaybackService : MediaLibraryService() {
             }
         }
 
+        @Deprecated("Deprecated by Media3; retained for legacy controller compatibility.")
         @Suppress("DEPRECATION")
         override fun decreaseDeviceVolume() {
             when {
@@ -9233,6 +9236,7 @@ class PlaybackService : MediaLibraryService() {
             if (!cast.active && !dac) super.setDeviceMuted(muted, flags)
         }
 
+        @Deprecated("Deprecated by Media3; retained for legacy controller compatibility.")
         @Suppress("DEPRECATION")
         override fun setDeviceMuted(muted: Boolean) {
             if (!cast.active && !dac) super.setDeviceMuted(muted)
@@ -10075,6 +10079,7 @@ class PlaybackService : MediaLibraryService() {
             LibraryResult.ofItem(item, null)
         }
 
+        @Deprecated("Deprecated by Media3; retained for legacy controller compatibility.")
         override fun onPlaybackResumption(
             mediaSession: MediaSession,
             controller: MediaSession.ControllerInfo,
