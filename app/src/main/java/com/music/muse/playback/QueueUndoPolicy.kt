@@ -5,7 +5,7 @@ import com.music.muse.data.model.QueueEntryIdentity
 import com.music.muse.data.model.QueueTier
 
 /**
- * Pure identity and ordering rules for the queue screen's short-lived undo.
+ * Deterministic identity and ordering rules for the queue screen's short-lived undo.
  *
  * The service owns the player timeline, route fingerprint and undo lifecycle.
  * This policy owns only the deterministic mapping from UI row identities to
