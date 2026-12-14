@@ -212,7 +212,7 @@ internal object BitPerfectOutput {
             directReleasedAtMs = 0L
             return false
         }
-        val usbOutput = androidUsbDevice(context.getSystemService(AudioManager::class.java)) != null
+        val usbOutput = usbAudioOutput(context.getSystemService(AudioManager::class.java)) != null
         if (usbOutput) directReleasedAtMs = 0L
         return !usbOutput
     }
@@ -380,6 +380,13 @@ internal object BitPerfectOutput {
         if (_status.value.active) _status.value = Status()
         recomputeReady()
     }
+
+    /** USB output enumeration is available before API 34 and is also used by USB Direct hand-back. */
+    private fun usbAudioOutput(audio: AudioManager?): android.media.AudioDeviceInfo? =
+        audio?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)?.firstOrNull {
+            it.type == android.media.AudioDeviceInfo.TYPE_USB_DEVICE ||
+                it.type == android.media.AudioDeviceInfo.TYPE_USB_HEADSET
+        }
 
     /** API 34's bit-perfect USB mixer is unavailable on older Android releases. */
     private fun androidUsbDevice(audio: AudioManager?): android.media.AudioDeviceInfo? =
