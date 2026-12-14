@@ -716,6 +716,21 @@
 - **Tests:** Compose/UI unit tests where practical, Android instrumented coverage, screenshot/interaction regression where available, and measured frame timing on representative devices.
 - **Status:** Needs review; targeted LazyList/reduced-motion fixes are merged, but broad UI responsibility decomposition and measured performance work remain outstanding.
 
+### AUD-051 — First Android lint execution exposes inherited findings that need a controlled cleanup baseline
+
+- **Priority:** P2
+- **Category:** Phase 9 — Testing / CI quality gate
+- **Exact file / location:** `app:lintDevDebug` output and `app/lint-baseline.xml`.
+- **Problem:** Enabling Android lint for the first time on the existing codebase produced 279 errors, 763 warnings, and 12 hints. The error set includes 128 Media3 unstable-API opt-in findings, 82 Compose `LocalContext.current` resource lookups, 29 missing locale plural quantities, 16 implied plural-quantity findings, 13 StateFlow reads during composition, 10 Android API-level findings, and one malformed Spanish format string.
+- **Evidence:** PR #116 Check run 49260514266, Android lint report generated with AGP 9.3.2. This scan runs against source that predates the Phase 9 CI-only change.
+- **Impact:** Turning on the lint task without a controlled baseline blocks CI on inherited debt and obscures newly introduced regressions.
+- **Proposed solution:** Fix concrete API-level and malformed-format findings rather than suppressing them. Baseline only the 268 remaining inherited errors, preserving issue IDs, messages, and source paths; do not baseline `NewApi` or `StringFormatInvalid`. Keep warnings visible and require new lint errors to fail CI. Tackle the baseline progressively; never refresh it wholesale to silence new findings.
+- **Risk:** A stale baseline can retain fixed findings or make maintenance less visible; review baseline drift and remove entries as each issue is fixed.
+- **Dependencies:** AGP 9.3.2 lint runtime and the checked-in baseline.
+- **Tests:** Verify `:app:lintDevDebug` passes with only the reviewed inherited entries filtered, and prove a newly introduced lint error still fails the task.
+- **Status:** In progress; baseline and targeted fixes are committed to PR #116, pending a full CI rerun and review of any remaining API-level findings.
+
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -728,10 +743,12 @@
 | 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged (AUD-021–AUD-031); broad UI state/component decomposition and measured performance remain outstanding (AUD-050, AUD-018) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and warning cleanup merged in PR #115; measured APK-size review remains pending (AUD-037 and AUD-046 Fixed; AUD-039/AUD-041 residual diagnostics and AUD-047 pending) |
-| 9 | Testing / CI | Android unit tests, API 35 emulator instrumented tests, all three native C++ regression suites, Android lint, and Go race/build checks run in PR CI; final physical-device/audio/performance matrix remains pending (AUD-018) |
+| 9 | Testing / CI | Android unit tests, API 35 emulator instrumented tests, all three native C++ regression suites, lint gate with a reviewed baseline for inherited findings (AUD-051), and Go race/build checks are being validated in PR CI; final physical-device/audio/performance matrix remains pending (AUD-018) |
 | 10 | Cleanup / documentation | Not yet comprehensively audited; initial asset footprint and branch inventory identified for review (AUD-047) |
 
 ## Update log
+
+- **2026-12-14:** PR #116's AGP 9.3.2 rerun removed the previous lint runtime crash and completed analysis, but exposed 279 inherited lint errors, 763 warnings and 12 hints. The 10 `NewApi` findings and one malformed Spanish percent-format string are deliberately excluded from the baseline and are being fixed; the remaining 268 inherited errors are recorded by issue/message/path in `app/lint-baseline.xml`. Warnings remain visible, and the baseline must not be regenerated wholesale. The same run passed Android unit tests, all three native C++ regressions, and Listen Together Server; lint failure skipped emulator, APK and R8 steps.
 
 - **2026-12-14:** PR #116's first Check run (`49259250166`) passed Android unit tests, all three native C++ regressions, Listen Together Server (vet/race/build/container health), and GitGuardian. The new lint gate exposed an AGP 9.3.1/JDK 17 lint runtime crash in `JavaDocParser` while analysing `FfmpegAudioDecoder.java` (`NoSuchMethodError`), not a source lint diagnostic. Android's AGP 9.3 release notes identify a JDK 17 lint/`JavaDocParser` crash fixed in AGP 9.3.2 (Issue #522845800). Updated the centralized AGP pin to 9.3.2 in PR #116; rerun the full Check workflow before treating AUD-017/AUD-045 as fixed or merging. Emulator, APK, and R8 stages were skipped after lint failed.
 
