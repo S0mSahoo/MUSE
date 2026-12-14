@@ -577,49 +577,8 @@ class CrossfadeController(
     private val beatScratch = DoubleArray(2)
 
     /** Where each side of the blend really is between the player's own reports — see [PositionClock]. */
-    private val outClock = PositionClock()
-    private val inClock = PositionClock()
-
-    /**
-     * A player's position between the moments it actually reports one.
-     *
-     * Media3 1.11 schedules its playback loop dynamically: while the output
-     * buffer is full it sleeps, and [ExoPlayer.getCurrentPosition] only moves
-     * when it wakes — measured here at about every 280ms, a step at a time.
-     * Everything a blend times off a position was reading those steps: the
-     * faders and filters moved in lurches, the scrubber's beat anchor jumped by
-     * up to a beat, and the phase lock compared two players whose last reports
-     * were a quarter of a second apart in age, on a 320ms beat — noise it then
-     * dutifully "corrected".
-     *
-     * So each new report is taken as having landed halfway through the tick it
-     * was seen in, and moved on from there at the player's own speed until the
-     * next one. One subtraction and one multiply per read, and no need to turn
-     * the scheduling — and the battery it saves — off.
-     */
-    private class PositionClock {
-        private var player: ExoPlayer? = null
-        private var reported = 0L
-        private var seenAt = 0L
-
-        fun reset() {
-            player = null
-        }
-
-        /** [p]'s position now, in ms. */
-        fun read(p: ExoPlayer): Double {
-            val now = System.nanoTime()
-            val position = p.currentPosition
-            if (p !== player || position != reported) {
-                seenAt = if (p === player) now - HALF_TICK_NANOS else now
-                player = p
-                reported = position
-            }
-            if (!p.isPlaying) return position.toDouble()
-            val since = (now - seenAt).coerceIn(0L, MAX_EXTRAPOLATION_NANOS)
-            return position + since / 1e6 * p.playbackParameters.speed
-        }
-    }
+    private val outClock = CrossfadePositionClock(HALF_TICK_NANOS, MAX_EXTRAPOLATION_NANOS)
+    private val inClock = CrossfadePositionClock(HALF_TICK_NANOS, MAX_EXTRAPOLATION_NANOS)
 
     /** [player]'s position through whichever clock follows its side of the blend. */
     private fun positionMs(player: ExoPlayer): Double =
