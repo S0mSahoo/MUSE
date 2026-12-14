@@ -365,7 +365,7 @@ class BluetoothAudioTracker(private val context: Context) {
             }
             try {
                 @SuppressLint("MissingPermission")
-                device?.name ?: (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) device.alias else null) ?: _telemetry.value.deviceName ?: "Bluetooth Device"
+                device?.name ?: (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) device?.alias else null) ?: _telemetry.value.deviceName ?: "Bluetooth Device"
             } catch (_: Throwable) {
                 _telemetry.value.deviceName ?: "Bluetooth Device"
             }
