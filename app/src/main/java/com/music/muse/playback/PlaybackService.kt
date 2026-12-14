@@ -11073,20 +11073,6 @@ private fun withoutUnreliablePlatformDecoders(selector: MediaCodecSelector) =
 private val ffmpegDecodesAlac by lazy { FfmpegLibrary.supportsFormat(MimeTypes.AUDIO_ALAC) }
 private val ffmpegDecodesAc4 by lazy { FfmpegLibrary.supportsFormat(MimeTypes.AUDIO_AC4) }
 
-/**
- * Every lyric setting the service's lyrics depend on, emitting once per real
- * change. The order and the syllable preference pick a different answer from
- * the same providers, so each of them is a reload as much as the switch is.
- */
-internal fun lyricsSettingChanges(
-    synced: Flow<Boolean>,
-    sources: Flow<Set<LyricsSource>>,
-    order: Flow<List<LyricsSource>>,
-    prioritizeSyllableSync: Flow<Boolean>,
-): Flow<List<Any>> = combine(synced, sources, order, prioritizeSyllableSync) { s, src, o, p ->
-    listOf(s, src, o, p)
-}.distinctUntilChanged()
-
 /** The session wrapper when present, because it routes pause to the active speaker. */
 internal fun sleepPauseTarget(sessionPlayer: Player?, localPlayer: Player?): Player? = sessionPlayer ?: localPlayer
 
