@@ -75,13 +75,17 @@ class QueueUndoPolicyTest {
 
     @Test
     fun contextRowsAreRejectedWithoutWindowOrOccurrenceMetadata() {
-        val noWindow = listOf(entry("next", "next", QueueTier.CONTEXT, canonicalIndex = 1, cycleId = 0L))
+        val current = entry("current", "current", QueueTier.CONTEXT, canonicalIndex = 0, cycleId = 0L)
+        val noWindow = listOf(
+            current,
+            entry("next", "next", QueueTier.CONTEXT, canonicalIndex = 1, cycleId = 0L),
+        )
         assertTrue(
             QueueUndoPolicy.resolveEntries(
                 noWindow, 0, listOf(QueueEntryIdentity("next", "next", 0)), null,
             ).isEmpty(),
         )
-        val noMetadata = listOf(entry("next", "next", QueueTier.CONTEXT))
+        val noMetadata = listOf(current, entry("next", "next", QueueTier.CONTEXT))
         val window = QueueWindow.startAt(canonicalSize = 3, canonicalIndex = 0)
         assertTrue(
             QueueUndoPolicy.resolveEntries(
