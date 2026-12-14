@@ -37,22 +37,22 @@ class StandbyQueueTransferBenchmark {
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 out = ExoPlayer.Builder(context).build()
                 into = ExoPlayer.Builder(context).build()
-                out!!.setMediaItems(items)
+                out.setMediaItems(items)
                 // Warm-up.
-                into!!.clearMediaItems()
-                StandbyQueueTransfer.prepare(out!!, into!!, 0, 0L)
+                into.clearMediaItems()
+                StandbyQueueTransfer.prepare(out, into, 0, 0L)
                 for (i in 0 until iterations) {
-                    into!!.clearMediaItems()
+                    into.clearMediaItems()
                     val t0 = System.nanoTime()
-                    val reused = StandbyQueueTransfer.prepare(out!!, into!!, 0, 0L)
+                    val reused = StandbyQueueTransfer.prepare(out, into, 0, 0L)
                     copyNs[i] = System.nanoTime() - t0
                     assertFalse("first transfer must copy", reused)
 
                     val t1 = System.nanoTime()
-                    val reusedAgain = StandbyQueueTransfer.prepare(out!!, into!!, 0, 0L)
+                    val reusedAgain = StandbyQueueTransfer.prepare(out, into, 0, 0L)
                     reuseNs[i] = System.nanoTime() - t1
                     assertTrue("identical queue must reuse", reusedAgain)
-                    assertEquals(size, into!!.mediaItemCount)
+                    assertEquals(size, into.mediaItemCount)
                 }
             }
             val copySorted = copyNs.sortedArray()
