@@ -5,6 +5,28 @@ import com.music.muse.data.model.QueueEntryIdentity
 import com.music.muse.data.model.QueueTier
 
 /**
+ * The queue facts needed to resolve one UI identity. Kept independent of Media3
+ * so the deterministic policy can be tested without Android Bundle metadata.
+ */
+internal data class QueueUndoEntry(
+    val mediaId: String,
+    val queueEntryId: String?,
+    val queueTier: QueueTier,
+    val canonicalIndex: Int?,
+    val contextCycleId: Long?,
+) {
+    companion object {
+        fun from(item: MediaItem) = QueueUndoEntry(
+            mediaId = item.mediaId,
+            queueEntryId = item.queueEntryId,
+            queueTier = item.queueTier,
+            canonicalIndex = item.canonicalIndex,
+            contextCycleId = item.contextCycleId,
+        )
+    }
+}
+
+/**
  * Deterministic identity and ordering rules for the queue screen's short-lived undo.
  *
  * The service owns the player timeline, route fingerprint and undo lifecycle.
@@ -14,23 +36,38 @@ import com.music.muse.data.model.QueueTier
 internal object QueueUndoPolicy {
 
     /**
-     * Resolve requested UI identities against one immutable queue snapshot.
-     *
-     * Duplicate media IDs are disambiguated by entry ID and occurrence. A
-     * bounded-context occurrence is accepted only when its canonical
-     * occurrence can be excluded from the supplied snapshot of the window.
-     * [window] is expected to be a restored copy because exclude() is a
-     * deliberate state mutation.
+     * Media3 adapter used by PlaybackService. The policy itself operates on
+     * immutable queue facts so its validation is reliable in local JVM tests.
      */
     fun resolveEntryIndices(
         items: List<MediaItem>,
         currentIndex: Int,
         identities: List<QueueEntryIdentity>,
         window: QueueWindow?,
+    ): List<Int> = resolveEntries(
+        entries = items.map(QueueUndoEntry::from),
+        currentIndex = currentIndex,
+        identities = identities,
+        window = window,
+    )
+
+    /**
+     * Resolve requested UI identities against one immutable queue snapshot.
+     *
+     * Duplicate media IDs are disambiguated by entry ID and occurrence. A
+     * bounded-context occurrence is accepted only when its canonical
+     * occurrence can be excluded from the supplied snapshot of the window.
+     * [window] is expected to be a restored copy because exclude() mutates it.
+     */
+    fun resolveEntries(
+        entries: List<QueueUndoEntry>,
+        currentIndex: Int,
+        identities: List<QueueEntryIdentity>,
+        window: QueueWindow?,
     ): List<Int> {
         val candidates = HashMap<Pair<String, String?>, MutableList<Int>>()
-        items.forEachIndexed { index, item ->
-            candidates.getOrPut(item.mediaId to item.queueEntryId) { mutableListOf() } += index
+        entries.forEachIndexed { index, entry ->
+            candidates.getOrPut(entry.mediaId to entry.queueEntryId) { mutableListOf() } += index
         }
 
         val requested = HashSet<QueueEntryIdentity>()
@@ -39,10 +76,10 @@ internal object QueueUndoPolicy {
             if (!requested.add(identity)) return@forEach
             val index = candidates[identity.mediaId to identity.queueEntryId]
                 ?.getOrNull(identity.occurrence) ?: return@forEach
-            val item = items[index]
-            if (index > currentIndex && item.queueTier == QueueTier.CONTEXT) {
-                val canonicalIndex = item.canonicalIndex
-                val cycleId = item.contextCycleId
+            val entry = entries[index]
+            if (index > currentIndex && entry.queueTier == QueueTier.CONTEXT) {
+                val canonicalIndex = entry.canonicalIndex
+                val cycleId = entry.contextCycleId
                 if (window == null || canonicalIndex == null || cycleId == null ||
                     !window.exclude(QueueWindowEntry(canonicalIndex, cycleId))
                 ) return@forEach
