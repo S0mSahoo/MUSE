@@ -7,6 +7,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.music.muse.BuildConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +17,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
+import okhttp3.Call
 import okhttp3.Request
 import java.io.File
 import java.security.MessageDigest
@@ -75,16 +77,20 @@ object AppUpdateChecker {
     @Volatile
     private var downloadCancelled = false
 
+    /** The active call lets an explicit user cancel interrupt connection/header waits too. */
+    @Volatile
+    private var activeDownloadCall: Call? = null
+
     suspend fun check() = withContext(Dispatchers.IO) {
         if (LATEST_RELEASE_URL.isBlank()) return@withContext
-        runCatching {
+        try {
             val request = Request.Builder().url(LATEST_RELEASE_URL).build()
-            val body = Http.client.newCall(request).execute().use { response ->
+            val body = Http.client.newCall(request).useCancellableResponse { response ->
                 if (!response.isSuccessful) null else response.body.string()
-            } ?: return@runCatching
-            val release = json.parseToJsonElement(body) as? JsonObject ?: return@runCatching
-            val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
-            val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
+            } ?: return@withContext
+            val release = json.parseToJsonElement(body) as? JsonObject ?: return@withContext
+            val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return@withContext
+            val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: return@withContext
             val asset = selectUpdateApk(release, Build.SUPPORTED_ABIS.toList(), BuildConfig.UPDATE_APK_PREFIX)
             val notes = release["body"]?.jsonPrimitive?.contentOrNull
             val latest = tag.removePrefix("v")
@@ -98,6 +104,10 @@ object AppUpdateChecker {
                     notes = notes,
                 )
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // A failed background release check remains a no-op; cancellation is never swallowed.
         }
     }
 
@@ -158,43 +168,62 @@ object AppUpdateChecker {
         val url = info.apkUrl ?: return@withContext
         downloadCancelled = false
         _download.value = DownloadState.Downloading(0f)
+        var target: File? = null
 
-        runCatching {
+        try {
             val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
             // Drop anything left over from an earlier attempt.
             dir.listFiles()?.forEach { it.delete() }
-            val target = File(dir, "muse-${info.version}.apk")
+            val outputFile = File(dir, "muse-${info.version}.apk")
+            target = outputFile
 
             val request = Request.Builder().url(url).build()
             val digest = MessageDigest.getInstance("SHA-256")
             var readTotal = 0L
-            Http.client.newCall(request).execute().use { response ->
-                check(response.isSuccessful) { "Download failed: HTTP ${response.code}" }
-                val body = response.body
-                val total = body.contentLength().takeIf { it > 0 }
+            val call = Http.client.newCall(request)
+            activeDownloadCall = call
+            // Close the small race where the user cancels as the call is installed.
+            if (downloadCancelled) call.cancel()
 
-                body.byteStream().use { input ->
-                    target.outputStream().use { output ->
-                        val buffer = ByteArray(64 * 1024)
-                        while (true) {
-                            if (downloadCancelled) {
-                                target.delete()
-                                _download.value = DownloadState.Idle
-                                return@withContext
-                            }
-                            val read = input.read(buffer)
-                            if (read == -1) break
-                            output.write(buffer, 0, read)
-                            digest.update(buffer, 0, read)
-                            readTotal += read
-                            total?.let {
-                                _download.value =
-                                    DownloadState.Downloading((readTotal.toFloat() / it).coerceIn(0f, 1f))
+            val completed = try {
+                call.useCancellableResponse { response ->
+                    check(response.isSuccessful) { "Download failed: HTTP ${response.code}" }
+                    val body = response.body
+                    val total = body.contentLength().takeIf { it > 0 }
+
+                    var cancelledByUser = false
+                    body.byteStream().use { input ->
+                        outputFile.outputStream().use { output ->
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                if (downloadCancelled) {
+                                    cancelledByUser = true
+                                    break
+                                }
+                                val read = input.read(buffer)
+                                if (read == -1) break
+                                output.write(buffer, 0, read)
+                                digest.update(buffer, 0, read)
+                                readTotal += read
+                                total?.let {
+                                    _download.value =
+                                        DownloadState.Downloading((readTotal.toFloat() / it).coerceIn(0f, 1f))
+                                }
                             }
                         }
                     }
+                    !cancelledByUser
                 }
+            } finally {
+                if (activeDownloadCall === call) activeDownloadCall = null
             }
+
+            if (!completed || downloadCancelled) {
+                outputFile.delete()
+                _download.value = DownloadState.Idle
+                return@withContext
+            }
+
             val actual = digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
             val expectedSize = info.apkSize
             val failure = when {
@@ -203,14 +232,20 @@ object AppUpdateChecker {
                     "Downloaded APK failed its SHA-256 check"
                 else -> null
             }
-            if (failure != null) {
-                // Never leave a file that failed verification where a later
-                // install could pick it up.
-                target.delete()
-                error(failure)
+            if (failure != null) error(failure)
+
+            if (downloadCancelled) {
+                outputFile.delete()
+                _download.value = DownloadState.Idle
+            } else {
+                _download.value = DownloadState.Ready(outputFile)
             }
-            _download.value = DownloadState.Ready(target)
-        }.onFailure { error ->
+        } catch (cancelled: CancellationException) {
+            target?.delete()
+            _download.value = DownloadState.Idle
+            throw cancelled
+        } catch (error: Exception) {
+            target?.delete()
             _download.value = if (downloadCancelled) {
                 DownloadState.Idle
             } else {
@@ -222,6 +257,7 @@ object AppUpdateChecker {
     /** Stops an in-flight download; the next read loop sees this and bails. */
     fun cancelDownload() {
         downloadCancelled = true
+        activeDownloadCall?.cancel()
     }
 
     /** Back to square one after a failure, so the dialog offers Download again. */
