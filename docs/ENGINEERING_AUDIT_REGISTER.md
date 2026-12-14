@@ -574,7 +574,7 @@
 - **Risk:** Removing the directive without an equivalent guard could allow an unintended permission to enter through a future dependency update.
 - **Dependencies:** Manifest merger behavior and dependency manifest inventory.
 - **Tests:** Inspect merged manifests for dev/debug and confirm READ_PHONE_STATE is absent.
-- **Status:** Accepted warning pending a safe, warning-free merger configuration.
+- **Status:** Fixed/retained intentionally (PR #108 merged; the defensive permission-removal guard remains, but the warning is still expected until a safe targeted merger rule is found).
 
 ### AUD-041 — Deprecated Android and Media3 APIs remain in playback and platform integrations
 
@@ -602,7 +602,7 @@
 - **Risk:** This affects only the name Git uses for a newly initialized local repository before the requested ref is checked out; it does not change the repository's remote branch or checked-out commit.
 - **Dependencies:** None.
 - **Tests:** Full Check workflow and signed release workflow; inspect checkout logs for absence of the Git initial-branch hint.
-- **Status:** In progress (PR #108).
+- **Status:** Fixed (PR #108 merged; Android, Native LoopMix, and Listen Together Server checks passed; Android and server logs show no Git initial-branch hint or Node.js 20 / punycode / url.parse deprecation warnings).
 
 ### AUD-043 — Workflow actions still target the deprecated Node.js 20 runtime
 
@@ -616,7 +616,7 @@
 - **Risk:** Major action versions can change credential handling, artifact behavior, and Gradle cache setup. Validate the complete workflows and artifact outputs.
 - **Dependencies:** GitHub-hosted runner support for Node.js 24 (available on current hosted runners).
 - **Tests:** Android, Native LoopMix, Listen Together Server, signed release workflow, and artifact upload/download verification.
-- **Status:** In progress (PR #108).
+- **Status:** Fixed (PR #108 merged; Android, Native LoopMix, and Listen Together Server checks passed; Android and server logs show no Git initial-branch hint or Node.js 20 / punycode / url.parse deprecation warnings).
 
 ### AUD-044 — R8 reports that the AGP class-file provider does not support asynchronous parsing
 
