@@ -350,6 +350,34 @@
 - **Tests:** Android unit suite and development APK build; verify rapid track changes cancel stale fluid artwork requests.
 - **Status:** In progress
 
+### AUD-025 — Home shelf LazyRows lacked stable identity
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/HomeScreen.kt`, `RecentShelf()` and `Shelf()`.
+- **Problem:** Recent-track columns and regular home shelf cards were submitted to LazyRows without stable item keys or content types.
+- **Evidence:** `items(shelf.items.chunked(RECENT_TRACKS_PER_COLUMN))` and `items(shelf.items)` relied on positional identity.
+- **Impact:** Home feed refreshes can shift item identity and cause unnecessary composition reuse or loss of per-item state; video and still cards also share an unspecified content type.
+- **Proposed solution:** Key recent columns by their first stable catalogue item and key shelf cards by browse/video identity with title/subtitle fallback; distinguish recent columns, video cards, and still cards by content type.
+- **Risk:** Fallback identity depends on provider title/subtitle when catalogue IDs are missing; duplicate fallback values should be monitored in provider data.
+- **Dependencies:** Existing `ShelfItem` and `HomeShelf` identity/layout fields.
+- **Tests:** Android unit suite and development APK build; manually refresh Home shelves and verify horizontal scroll continuity.
+- **Status:** In progress
+
+### AUD-026 — Account profile selector rows relied on positional identity
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/components/AccountProfileSelector.kt`, account headings and profile rows.
+- **Problem:** Profile rows were emitted using only a count-based LazyColumn item builder without keys; account section headings were also unkeyed.
+- **Evidence:** `items(account.profiles.size)` and anonymous `item` entries were used inside the account loop.
+- **Impact:** If account/profile lists change while the selector remains composed, positional identity can associate row state with another account or profile.
+- **Proposed solution:** Key account headings by account ID and profile rows by account ID plus profile ID; declare a profile-row content type.
+- **Risk:** Profile IDs must be unique within an account; the composite key scopes them to the owning account.
+- **Dependencies:** Existing `accountId` and `profileId` fields.
+- **Tests:** Android unit suite and development APK build; manually add/remove/switch accounts while the selector is open.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -359,7 +387,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, and artist-detail findings being implemented; broader pass remains |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, and account-selector improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -367,5 +395,6 @@
 
 ## Update log
 
+- **2026-12-14:** Extended Phase 6 LazyList review to Home shelves and the account-profile selector. Added stable identity and content types to those collections; recorded AUD-025–AUD-026. CI and device verification remain pending.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
