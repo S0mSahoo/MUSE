@@ -2577,26 +2577,6 @@ internal val TEXT_INSET = ROW_INSET + ICON_SIZE + ICON_GAP
  * every group has had its turn, which is why this is made fresh on each pass
  * rather than remembered.
  */
-private class SettingsSearch(
-    query: String,
-    /** Drawing one category's page rather than the main one: its top bar names it. */
-    val inPage: Boolean = false,
-) {
-    // Trimmed, because a trailing space is a typo rather than a search for
-    // something ending in one — and on a phone keyboard it is one keystroke
-    // away from every word typed.
-    private val needle = query.trim()
-
-    var anyMatch = false
-        private set
-
-    fun matches(vararg keywords: String?): Boolean {
-        val hit = needle.isEmpty() ||
-            keywords.any { it?.contains(needle, ignoreCase = true) == true }
-        if (hit) anyMatch = true
-        return hit
-    }
-}
 
 /** Collects the rows of one group that survived the search. */
 private class SettingsGroupScope(
