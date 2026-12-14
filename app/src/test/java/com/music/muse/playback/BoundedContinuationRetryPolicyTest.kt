@@ -48,6 +48,16 @@ class BoundedContinuationRetryPolicyTest {
     }
 
     @Test
+    fun `success after an exhausted budget starts a new retry sequence`() {
+        val policy = BoundedContinuationRetryPolicy()
+
+        repeat(4) { policy.onFailure() }
+        policy.onSuccess()
+
+        assertEquals(2_000L, policy.onFailure())
+    }
+
+    @Test
     fun `empty retry schedule makes the first failure terminal`() {
         assertNull(BoundedContinuationRetryPolicy(emptyList()).onFailure())
     }
