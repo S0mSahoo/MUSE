@@ -597,10 +597,12 @@ private fun MuseApp(
     // The DAC's own volume while direct USB output owns it; the full player
     // has its own bar for that, so the HUD stays out of its way.
     androidx.compose.runtime.SideEffect { VolumeHud.suppressed = showNowPlaying }
-    // The Top Picks and mood artwork loop forever; nobody sees it with the
-    // app in the background or Now Playing pulled up over the page.
+    // One preference gate for decorative motion across the covered page:
+    // neither the artwork loops nor row indicators should animate when the
+    // user has asked for reduced motion.
+    val reducePlayerMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val appForeground = com.music.muse.ui.rememberIsForeground()
-    val artworkMotion = appForeground && !showNowPlaying
+    val artworkMotion = appForeground && !showNowPlaying && !reducePlayerMotion
     // Top Picks turns over each hour; coming back to the app after a
     // turn-over is an open too.
     LaunchedEffect(appForeground) {
@@ -635,7 +637,6 @@ private fun MuseApp(
     // player and no artwork flying between the two. Everything below that
     // takes part in the docking asks for [activeDock] / this, never for the
     // dock or the motion directly.
-    val reducePlayerMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val activeDock = playerDock.takeIf { !reducePlayerMotion }
     playerSheetMotion.flingVelocity = with(LocalDensity.current) { PLAYER_PULL_FLING_VELOCITY.toPx() }
     // How the app takes the player down, whatever for: a back press, or a page
