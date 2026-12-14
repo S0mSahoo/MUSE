@@ -2535,7 +2535,7 @@ class PlaybackService : MediaLibraryService() {
                 val canCrossfade = standbyPlayer != null &&
                     (activePlayer.isPlaying || activePlayer.playbackState == Player.STATE_READY)
 
-                if (!canCrossfade || standbyPlayer == null) {
+                if (!canCrossfade) {
                     val pos = alignedPosition(activePlayer.currentPosition)
                     val wasPlaying = activePlayer.playWhenReady
                     activePlayer.replaceMediaItem(currentIndex, targetMediaItem)
@@ -7506,7 +7506,7 @@ class PlaybackService : MediaLibraryService() {
                     if (playingRemotely) {
                         player?.currentMediaItem?.toSong()?.let {
                             val length = speakers.durationMs.takeIf { d -> d != C.TIME_UNSET && d > 0 }
-                                ?: (player?.duration ?: 0L)
+                                ?: (player.duration)
                             ListeningRecorder.onSample(it, length)
                         }
                     } else if (remoteSampling) {
@@ -8097,7 +8097,7 @@ class PlaybackService : MediaLibraryService() {
         TrackLog.i(
             "AUDIO_OUT",
             "live output switch: ${if (enableFloat) "PCM_FLOAT" else "PCM_16BIT"}",
-            about = newActive?.currentMediaItem?.mediaId,
+            about = newActive.currentMediaItem?.mediaId,
         )
     }
 
@@ -9054,6 +9054,8 @@ class PlaybackService : MediaLibraryService() {
                 .setMaxVolume(100)
                 .build()
 
+            // Retain the legacy commands alongside their flags-aware variants for older controllers.
+            @Suppress("DEPRECATION")
             val DEVICE_VOLUME_COMMANDS = intArrayOf(
                 Player.COMMAND_GET_DEVICE_VOLUME,
                 Player.COMMAND_SET_DEVICE_VOLUME,

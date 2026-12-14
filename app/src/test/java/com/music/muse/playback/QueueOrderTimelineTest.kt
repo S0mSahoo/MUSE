@@ -27,6 +27,7 @@ class QueueOrderTimelineTest {
                 0L, C.TIME_UNSET, windowIndex, windowIndex, 0L,
             )
 
+        @Suppress("DEPRECATION")
         override fun getPeriod(periodIndex: Int, period: Period, setIds: Boolean): Period =
             period.set(periodIndex, periodIndex, periodIndex, C.TIME_UNSET, 0L)
 

@@ -30,6 +30,8 @@ import kotlinx.serialization.json.jsonPrimitive
 /**
  * Modified by Zion Huang
  */
+private val KIZZY_RPC_JSON = Json { ignoreUnknownKeys = true }
+
 open class KizzyRPC(
     private val token: String,
     os: String = "Android",
@@ -175,8 +177,7 @@ open class KizzyRPC(
             }.bodyAsText()
             // kotlinx rather than org.json: this module is shared with the
             // desktop, which has no Android JSON on its classpath.
-            val json = Json { ignoreUnknownKeys = true }
-                .parseToJsonElement(response).jsonObject
+            val json = KIZZY_RPC_JSON.parseToJsonElement(response).jsonObject
             fun field(name: String): String? =
                 json[name]?.jsonPrimitive?.contentOrNull?.takeIf { it != "null" }
             val id = field("id") ?: error("Discord returned no user id")

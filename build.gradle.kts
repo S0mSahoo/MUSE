@@ -1,21 +1,4 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
-buildscript {
-    repositories {
-        google()
-    }
-    dependencies {
-        /*
-         * Keep the D8/R8 toolchain compatible with Kotlin 2.4 metadata. AGP
-         * 8.13.2 bundles R8 8.13.19 (Kotlin 2.3 support); Kotlin 2.4 requires
-         * R8 9.1.29 or newer. The override also retains the fix for the older
-         * debug-dex register-allocation failure documented below.
-         *
-         * Android's compatibility table:
-         * https://developer.android.com/build/kotlin-support
-         */
-        classpath("com.android.tools:r8:9.1.31")
-    }
-}
 /*
  * The Android app version, kept in one place. No "v" in the name — the in-app
  * updater reads it as a number; the "v" is the release tag's alone.
@@ -41,11 +24,10 @@ extra["museVersionName"] = "1.11.0"
 extra["museBetaSuffix"] = ""
 
 plugins {
-    id("com.android.application") version "8.13.2" apply false
-    id("com.android.library") version "8.13.2" apply false
-    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
-    id("org.jetbrains.kotlin.multiplatform") version "2.4.20" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20" apply false
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.20" apply false
-    id("org.jetbrains.compose") version "1.10.3" apply false
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.kotlin.multiplatform.library) apply false
+    alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.compose.multiplatform) apply false
 }
