@@ -1,13 +1,16 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("org.jetbrains.kotlin.multiplatform")
-    id("com.android.library")
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.music.muse.shared"
+        compileSdk = 37
+        minSdk = 26
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
@@ -49,13 +52,3 @@ kotlin {
     }
 }
 
-android {
-    namespace = "com.music.muse.shared"
-    compileSdk = 37
-    // Without a minSdk the library's manifest has no <uses-sdk>, which the
-    // manifest merger reads as targetSdk < 4 and answers by granting every app
-    // that depends on it READ_PHONE_STATE — a permission nothing here uses.
-    defaultConfig {
-        minSdk = 26
-    }
-}
