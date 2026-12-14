@@ -604,6 +604,34 @@
 - **Tests:** Full Check workflow and signed release workflow; inspect checkout logs for absence of the Git initial-branch hint.
 - **Status:** In progress (PR #108).
 
+### AUD-043 — Workflow actions still target the deprecated Node.js 20 runtime
+
+- **Priority:** P2
+- **Category:** Phase 8 — Build / CI tooling
+- **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, GitHub Action references.
+- **Problem:** After upgrading `actions/setup-java` to v5, the Android job still emitted a runner warning because checkout, artifact upload, and Gradle setup actions were on releases targeting Node.js 20.
+- **Evidence:** Android job 151417452021 (PR #104) emitted a Node.js 20 deprecation annotation naming `actions/checkout@v4`, `actions/upload-artifact@v4`, and `gradle/actions/setup-gradle@v4`. The same log also showed a Node.js `url.parse()` deprecation from an action dependency.
+- **Impact:** The runner is forcing older action runtimes onto Node.js 24, and these action versions are approaching the end of their supported runtime window.
+- **Proposed solution:** Upgrade checkout to v6, upload-artifact to v6, and setup-gradle to v6; retain setup-java v5, already migrated in PR #104. Verify all workflows and inspect logs for any remaining Node deprecations.
+- **Risk:** Major action versions can change credential handling, artifact behavior, and Gradle cache setup. Validate the complete workflows and artifact outputs.
+- **Dependencies:** GitHub-hosted runner support for Node.js 24 (available on current hosted runners).
+- **Tests:** Android, Native LoopMix, Listen Together Server, signed release workflow, and artifact upload/download verification.
+- **Status:** In progress (PR #108).
+
+### AUD-044 — R8 reports that the AGP class-file provider does not support asynchronous parsing
+
+- **Priority:** P3
+- **Category:** Phase 8 — Shrinker / toolchain diagnostics
+- **Exact file / location:** R8 minified dev benchmark step, emitted by R8 9.1.31 when invoked through AGP 8.13.2.
+- **Problem:** R8 emits `Class file resource provider does not support async parsing` for AGP's `OrderedClassFileResourceProvider`.
+- **Evidence:** Android job 151417452021 (PR #104) emitted this warning twice during `minifyDevBenchmarkWithR8`; the task and full Android job completed successfully.
+- **Impact:** This is a toolchain capability warning, not an app-code warning or a failed shrinker run. It may mean R8 cannot use asynchronous parsing with this AGP-provided resource provider.
+- **Proposed solution:** Keep the R8 version override and successful minified-dev benchmark verification. Track the diagnostic against the AGP/R8 integration and revisit when the AGP 9/KMP migration (AUD-037) is evaluated. Do not add speculative R8 flags or suppress the message without evidence.
+- **Risk:** Changing shrinker options or AGP versions prematurely could affect release output and build compatibility.
+- **Dependencies:** AGP/R8 compatibility and the future KMP migration.
+- **Tests:** Continue running the minified dev benchmark and compare warning output after supported AGP/R8 updates.
+- **Status:** Accepted toolchain warning; no safe app-level remediation identified.
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -615,7 +643,7 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-042); AGP/API 37 KMP migration remains pending (AUD-037) |
+| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-044); AGP/API 37 KMP migration remains pending (AUD-037) |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
