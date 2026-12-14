@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +31,7 @@ import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -85,10 +87,18 @@ internal fun BeatSyncFluidArtworkLayer(
 ) {
     val renderer = remember { runCatching { FluidArtworkRenderer() }.getOrNull() }
     if (renderer == null) return
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val appear = remember { Animatable(0f) }
     LaunchedEffect(artwork) {
-        appear.snapTo(0f)
-        appear.animateTo(1f, tween(800))
+        if (reduceAnimation) {
+            appear.snapTo(1f)
+        } else {
+            appear.snapTo(0f)
+            appear.animateTo(1f, tween(800))
+        }
+    }
+    LaunchedEffect(reduceAnimation) {
+        if (reduceAnimation) appear.snapTo(1f)
     }
     DisposableEffect(Unit) {
         FluidRhythmFeed.setEnabled(true)
@@ -103,7 +113,15 @@ internal fun BeatSyncFluidArtworkLayer(
 
     // The frame clock is intentionally 30 Hz. The rhythm envelope comes from
     // passive post-DSP telemetry, never from Automix's beat grid.
-    LaunchedEffect(isPlaying) {
+    LaunchedEffect(isPlaying, reduceAnimation) {
+        if (reduceAnimation) {
+            // Keep the fluid artwork as a static treatment without a permanent
+            // 30 Hz state/draw loop when the user asks to reduce animation.
+            rhythm = 0f
+            animationClock = 0.0
+            frameToken++
+            return@LaunchedEffect
+        }
         var lastNanos = System.nanoTime()
         while (isPlaying || FluidRhythmEngine.currentRhythmValue > 0.005f) {
             delay(33L)
@@ -158,7 +176,7 @@ internal fun BeatSyncFluidArtworkLayer(
                     height = size.height,
                     bitmap = artwork,
                     previousBitmap = previousArtwork,
-                    morph = artworkMorph().coerceIn(0f, 1f),
+                    morph = (if (reduceAnimation) 1f else artworkMorph()).coerceIn(0f, 1f),
                     rhythm = rhythm.coerceIn(0f, 1f),
                     seconds = animationClock,
                     seed = seed,
@@ -312,6 +330,15 @@ internal fun rememberFluidArtworkTextures(imageUrl: String?): FluidArtworkTextur
     var current by remember { mutableStateOf<Bitmap?>(null) }
     var previous by remember { mutableStateOf<Bitmap?>(null) }
     val morph = remember { Animatable(1f) }
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceAnimationState by rememberUpdatedState(reduceAnimation)
+
+    LaunchedEffect(reduceAnimation) {
+        if (reduceAnimation) {
+            previous = null
+            morph.snapTo(1f)
+        }
+    }
 
     LaunchedEffect(imageUrl) {
         if (imageUrl.isNullOrBlank()) {
@@ -344,7 +371,7 @@ internal fun rememberFluidArtworkTextures(imageUrl: String?): FluidArtworkTextur
 
         val outgoing = current?.takeUnless { it.isRecycled }
         current = bitmap
-        if (outgoing != null && outgoing !== bitmap) {
+        if (outgoing != null && outgoing !== bitmap && !reduceAnimationState) {
             previous = outgoing
             morph.snapTo(0f)
             morph.animateTo(1f, tween(1_400))
