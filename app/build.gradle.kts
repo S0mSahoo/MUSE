@@ -44,6 +44,13 @@ val betaSuffix = rootProject.extra["museBetaSuffix"] as String
 
 android {
     namespace = "com.music.muse"
+
+    // AGP 9 disables these features by default; this app uses all three.
+    buildFeatures {
+        buildConfig = true
+        resValues = true
+        compose = true
+    }
     // InnerTubeX's AAR requires compiling against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
