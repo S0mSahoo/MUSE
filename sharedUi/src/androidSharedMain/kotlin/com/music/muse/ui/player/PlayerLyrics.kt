@@ -2097,7 +2097,22 @@ internal fun LyricsPanel(
         ),
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
-        itemsIndexed(lines) { index, line ->
+        itemsIndexed(
+            items = lines,
+            // Lyrics are stable for a track, but a provider can replace or refine
+            // the line list while this panel remains composed. Include the line's
+            // timing and content so remembered row state is not carried to a
+            // different lyric at the same position; the index disambiguates
+            // repeated lines with identical text and timestamps.
+            key = { index, line -> "${line.timeMs}:${line.text.hashCode()}:$index" },
+            contentType = { _, line ->
+                when {
+                    !isSynced && isGeniusSectionHeader(line.text) -> "section-header"
+                    !isSynced && line.isGap -> "gap"
+                    else -> "lyric"
+                }
+            },
+        ) { index, line ->
             if (!isSynced && isGeniusSectionHeader(line.text)) {
                 val sectionTitle = line.text.removePrefix("[").removeSuffix("]").trim()
                 Column(
