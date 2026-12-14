@@ -2776,7 +2776,6 @@ private fun MuseApp(
             onQueueBulkAction = performQueueBulkAction,
             onQueueRemoveEntries = { entries ->
                 controller?.removeQueueEntriesWithUndo(entries)
-                Unit
             },
             onQueueAddAllToPlaylist = { songs ->
                 scope.launch { performQueueBulkAction(songs, QueueBulkAction.PLAYLIST) }
