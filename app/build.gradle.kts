@@ -264,35 +264,35 @@ dependencies {
     // foundation depends on ui, not the reverse — and this exact pairing was
     // already in effect (foundation was reaching 1.10.0 transitively through
     // the liquid-glass library before that dependency was removed).
-    implementation(libs.findLibrary("androidx-compose-foundation-foundation").get())
+    implementation(libs.androidx.compose.foundation.foundation)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
-    implementation(libs.findLibrary("androidx-activity-activity-compose").get())
-    implementation(libs.findLibrary("androidx-navigation-navigation-compose").get())
-    implementation(libs.findLibrary("androidx-lifecycle-lifecycle-runtime-ktx").get())
-    implementation(libs.findLibrary("androidx-lifecycle-lifecycle-viewmodel-compose").get())
+    implementation(libs.androidx.activity.activity.compose)
+    implementation(libs.androidx.navigation.navigation.compose)
+    implementation(libs.androidx.lifecycle.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.lifecycle.viewmodel.compose)
     // ProcessLifecycleOwner: whether the app is on screen, for the open-app count.
-    implementation(libs.findLibrary("androidx-lifecycle-lifecycle-process").get())
+    implementation(libs.androidx.lifecycle.lifecycle.process)
     // The scheduled check behind "Keep playlists updated"; see PlaylistSync.
-    implementation(libs.findLibrary("androidx-work-work-runtime-ktx").get())
-    implementation(libs.findLibrary("androidx-core-core-ktx").get())
-    implementation(libs.findLibrary("androidx-appcompat-appcompat").get())
+    implementation(libs.androidx.work.work.runtime.ktx)
+    implementation(libs.androidx.core.core.ktx)
+    implementation(libs.androidx.appcompat.appcompat)
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     // ---- Media playback: Media3 / ExoPlayer ----
-    implementation(libs.findLibrary("androidx-media3-media3-exoplayer").get())
-    implementation(libs.findLibrary("androidx-media3-media3-session").get())
-    implementation(libs.findLibrary("androidx-media3-media3-common").get())
-    implementation(libs.findLibrary("androidx-media3-media3-datasource-okhttp").get())
+    implementation(libs.androidx.media3.media3.exoplayer)
+    implementation(libs.androidx.media3.media3.session)
+    implementation(libs.androidx.media3.media3.common)
+    implementation(libs.androidx.media3.media3.datasource.okhttp)
     // The lyrics share's video: a canvas clip, blurred, with the card laid over it.
-    implementation(libs.findLibrary("androidx-media3-media3-transformer").get())
-    implementation(libs.findLibrary("androidx-media3-media3-effect").get())
+    implementation(libs.androidx.media3.media3.transformer)
+    implementation(libs.androidx.media3.media3.effect)
     // Audio is progressive, but Apple serves its motion artwork as HLS — this
     // is what lets the animated sleeve play it. See CanvasArtworkPlayer.
-    implementation(libs.findLibrary("androidx-media3-media3-exoplayer-hls").get())
+    implementation(libs.androidx.media3.media3.exoplayer.hls)
     // Source modules hand back manifests rather than files, and which kind is
     // the backend's choice, not ours: the Tidal one served `.m3u8` until
     // September 2026 and `.mpd` after it, for the same track and the same
@@ -300,7 +300,7 @@ dependencies {
     // DefaultMediaSourceFactory cannot build a source for it, falls back to
     // progressive, and the extractors try to sniff XML as audio
     // (ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED). See withResolvedStreamType.
-    implementation(libs.findLibrary("androidx-media3-media3-exoplayer-dash").get())
+    implementation(libs.androidx.media3.media3.exoplayer.dash)
     // FFmpeg audio decoding for what the phone has no decoder of its own for:
     // ALAC on every phone, and AC-4, E-AC-3 / AC-3 (Dolby Atmos music),
     // TrueHD and DTS on phones without Dolby or DTS licensed in. Added as the
@@ -310,26 +310,26 @@ dependencies {
     // libffmpegJNI.so under src/main/jniLibs is built from librempeg (the only
     // FFmpeg line with an AC-4 decoder) by native/ffmpeg/build.sh. It needs
     // media3-decoder, which media3-exoplayer already brings.
-    implementation(libs.findLibrary("org-jetbrains-kotlinx-kotlinx-coroutines-guava").get())
+    implementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.guava)
 
     // ---- Images: Coil 3 + Palette (dominant colors for the mesh gradient) ----
-    implementation(libs.findLibrary("io-coil-kt-coil3-coil-compose").get())
-    implementation(libs.findLibrary("io-coil-kt-coil3-coil-network-okhttp").get())
+    implementation(libs.io.coil.kt.coil3.coil.compose)
+    implementation(libs.io.coil.kt.coil3.coil.network.okhttp)
     // Title logos are PNG, but artist signatures are usually SVG — without
     // this Coil can't decode them (see ArtistSignatureRepository).
-    implementation(libs.findLibrary("io-coil-kt-coil3-coil-svg").get())
+    implementation(libs.io.coil.kt.coil3.coil.svg)
     // SF Symbols as Compose vectors, for the iOS-style settings and menus (as Convx uses).
     // Without its own dependencies: it asks for Compose 1.12, which needs a newer Android
     // Gradle plugin than this build, and the plain ImageVectors used here need nothing
     // the app's own Compose doesn't already have.
-    implementation(libs.findLibrary("com-github-cosmictaserdev-creator-jetpack-sf-symbols-sfsymbols-android").get()) {
+    implementation(libs.com.github.cosmictaserdev.creator.jetpack.sf.symbols.sfsymbols.android) {
         isTransitive = false
     }
-    implementation(libs.findLibrary("androidx-palette-palette-ktx").get())
+    implementation(libs.androidx.palette.palette.ktx)
 
     // ---- Frosted glass / progressive blur (Telegram-style bars) ----
-    implementation(libs.findLibrary("dev-chrisbanes-haze-haze").get())
-    implementation(libs.findLibrary("dev-chrisbanes-haze-haze-materials").get())
+    implementation(libs.dev.chrisbanes.haze.haze)
+    implementation(libs.dev.chrisbanes.haze.haze.materials)
 
     // ---- QR encoding, for the party invite ----
     // `core` only: the `android-core`/`zxing-android-embedded` artifacts bring
@@ -338,28 +338,28 @@ dependencies {
     // characters. This produces the bit matrix; the drawing is ours, in
     // [com.music.muse.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
-    implementation(libs.findLibrary("com-google-zxing-core").get())
+    implementation(libs.com.google.zxing.core)
 
     // ---- Markdown rendering (release notes in the update dialog) ----
     // Pure Compose, not an AndroidView wrapper — needed so the text composes
     // correctly under the dialog's Haze blur.
-    implementation(libs.findLibrary("com-halilibo-compose-richtext-richtext-ui-material3").get())
-    implementation(libs.findLibrary("com-halilibo-compose-richtext-richtext-commonmark").get())
+    implementation(libs.com.halilibo.compose.richtext.richtext.ui.material3)
+    implementation(libs.com.halilibo.compose.richtext.richtext.commonmark)
 
     // ---- Innertube (YouTube Music) client: Ktor + kotlinx.serialization ----
     // Ktor and serialization are held at InnerTubeX's versions (below) so the
     // upgrade it forces is explicit rather than resolved behind our backs.
-    implementation(libs.findLibrary("io-ktor-ktor-client-core").get())
-    implementation(libs.findLibrary("io-ktor-ktor-client-okhttp").get())
-    implementation(libs.findLibrary("io-ktor-ktor-client-content-negotiation").get())
-    implementation(libs.findLibrary("io-ktor-ktor-serialization-kotlinx-json").get())
-    implementation(libs.findLibrary("org-jetbrains-kotlinx-kotlinx-serialization-json").get())
+    implementation(libs.io.ktor.ktor.client.core)
+    implementation(libs.io.ktor.ktor.client.okhttp)
+    implementation(libs.io.ktor.ktor.client.content.negotiation)
+    implementation(libs.io.ktor.ktor.serialization.kotlinx.json)
+    implementation(libs.org.jetbrains.kotlinx.kotlinx.serialization.json)
 
     // ---- Discord Rich Presence: the gateway is a WebSocket, so Ktor needs the plugin ----
-    implementation(libs.findLibrary("io-ktor-ktor-client-websockets").get())
+    implementation(libs.io.ktor.ktor.client.websockets)
 
     // ---- YouTube stream extraction: live-benchmarked client catalog + cipher tiers ----
-    implementation(libs.findLibrary("com-github-metrolistgroup-innertubex-innertubex-android").get())
+    implementation(libs.com.github.metrolistgroup.innertubex.innertubex.android)
 
     // ---- Stream resolution: NewPipe solves YouTube's signature + `n` throttling ----
     // Pinned to v0.26.3, not the newer v0.26.4: v0.26.4's player-JS parser fails with
@@ -375,22 +375,22 @@ dependencies {
     // re-derive this list with
     //   ./gradlew :app:dependencies --configuration prodReleaseRuntimeClasspath
     implementation(files(newPipeExtractorStripped))
-    implementation(libs.findLibrary("com-github-teamnewpipe-nanojson").get())
-    implementation(libs.findLibrary("org-jsoup-jsoup").get())
-    implementation(libs.findLibrary("com-google-code-findbugs-jsr305").get())
-    implementation(libs.findLibrary("com-google-protobuf-protobuf-javalite").get())
-    implementation(libs.findLibrary("org-mozilla-rhino").get())
-    implementation(libs.findLibrary("org-mozilla-rhino-engine").get())
+    implementation(libs.com.github.teamnewpipe.nanojson)
+    implementation(libs.org.jsoup.jsoup)
+    implementation(libs.com.google.code.findbugs.jsr305)
+    implementation(libs.com.google.protobuf.protobuf.javalite)
+    implementation(libs.org.mozilla.rhino)
+    implementation(libs.org.mozilla.rhino.engine)
 
     // ---- Auth/session storage ----
-    implementation(libs.findLibrary("androidx-security-security-crypto").get())
+    implementation(libs.androidx.security.security.crypto)
 
     // ---- JS module execution: QuickJS VM for style source plugins ----
     // Held at InnerTubeX's version; the same VM runs QuickJsExecutor's module sources.
-    implementation(libs.findLibrary("io-github-dokar3-quickjs-kt-android").get())
+    implementation(libs.io.github.dokar3.quickjs.kt.android)
 
     // ---- SMB file shares: pure-Java SMB2/3 client (listing + streaming) ----
-    implementation(libs.findLibrary("com-hierynomus-smbj").get())
+    implementation(libs.com.hierynomus.smbj)
 
     // ---- Automix: on-device beat/downbeat model (Beat This!, MIT-licensed) ----
     // onnxruntime-android 1.28.0 with libonnxruntime.so rebuilt from the same
@@ -405,23 +405,23 @@ dependencies {
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
     // ours are `muse://` addresses that only the service's resolver can
     // turn into a real stream — see [com.music.muse.playback.cast.CastPlayback].
-    implementation(libs.findLibrary("com-google-android-gms-play-services-cast-framework").get())
-    implementation(libs.findLibrary("androidx-mediarouter-mediarouter").get())
+    implementation(libs.com.google.android.gms.play.services.cast.framework)
+    implementation(libs.androidx.mediarouter.mediarouter)
 
     // ---- Google Drive backup: the device's own Google sign-in ----
     // See com.music.muse.data.backup.DriveAuth. Only the authorization
     // client: Drive itself is three REST calls over OkHttp, which is far
     // lighter than the google-api-services-drive client and its HTTP stack.
-    implementation(libs.findLibrary("com-google-android-gms-play-services-auth").get())
-    testImplementation(libs.findLibrary("junit-junit").get())
+    implementation(libs.com.google.android.gms.play.services.auth)
+    testImplementation(libs.junit.junit)
     // A real HTTP server for the addon tests. The addon protocol is entirely
     // "what does this app send, and what does it do with what comes back", and
     // a hand-rolled fake of the client would be a test of the fake. Pinned to
     // the OkHttp version already on the runtime classpath.
-    testImplementation(libs.findLibrary("com-squareup-okhttp3-mockwebserver").get())
-    testImplementation(libs.findLibrary("org-jetbrains-kotlinx-kotlinx-coroutines-test").get())
-    androidTestImplementation(libs.findLibrary("androidx-test-ext-junit").get())
-    androidTestImplementation(libs.findLibrary("androidx-test-espresso-espresso-core").get())
+    testImplementation(libs.com.squareup.okhttp3.mockwebserver)
+    testImplementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.test)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.espresso.espresso.core)
 }
 
 /*
