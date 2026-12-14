@@ -13,6 +13,7 @@ import android.annotation.SuppressLint
 import android.bluetooth.BluetoothA2dp
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -144,6 +145,7 @@ class BluetoothAudioTracker(private val context: Context) {
     val telemetry: StateFlow<BluetoothTelemetry> = _telemetry.asStateFlow()
 
     private val profileProxy = BluetoothProfileProxyGate<BluetoothA2dp>()
+    private val bluetoothAdapter by lazy { context.getSystemService(BluetoothManager::class.java)?.adapter }
     private var isReceiverRegistered: Boolean = false
 
     private fun hasBluetoothConnectPermission(): Boolean {
@@ -181,7 +183,7 @@ class BluetoothAudioTracker(private val context: Context) {
     private fun requestProfileProxy() {
         val requestGeneration = profileProxy.beginRequest() ?: return
         val requested = try {
-            BluetoothAdapter.getDefaultAdapter()?.getProfileProxy(
+            bluetoothAdapter?.getProfileProxy(
                 context,
                 profileListenerFor(requestGeneration),
                 BluetoothProfile.A2DP,
@@ -195,7 +197,7 @@ class BluetoothAudioTracker(private val context: Context) {
 
     private fun closeProfileProxy(proxy: BluetoothProfile) {
         try {
-            BluetoothAdapter.getDefaultAdapter()?.closeProfileProxy(BluetoothProfile.A2DP, proxy)
+            bluetoothAdapter?.closeProfileProxy(BluetoothProfile.A2DP, proxy)
         } catch (e: Throwable) {
             Log.w(TAG, "Failed to close A2DP profile proxy", e)
         }
