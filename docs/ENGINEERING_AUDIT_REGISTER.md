@@ -588,7 +588,7 @@
 - **Risk:** High for custom audio sink buffer sizing and session/Android Auto behavior; no buffer or bit-perfect changes should be made without regression evidence.
 - **Dependencies:** Media3 version and Android API compatibility review.
 - **Tests:** Existing playback/session/Android Auto tests, LoopMix/native regression, instrumented-test compilation, and final physical-device checks after implementation phases complete.
-- **Status:** In progress for low-risk Bluetooth adapter migration in PR #105; remaining API migrations pending.
+- **Status:** In progress: PR #105 covers the WebView and decoder APIs; PR #107 covers playback/session metadata and parameter APIs; PR #109 covers AudioProcessor stream-metadata flush callbacks. Buffer sizing and remaining platform APIs are still pending.
 
 ### AUD-042 — Git checkout emits the legacy initial-branch hint
 
@@ -622,7 +622,7 @@
 ## Update log
 
 - **2026-12-14:** Merged PR #104 (merge commit `e6a3a90b7b2e30f9552fb19866500e4b8193c796`) upgrading `actions/setup-java` to v5 in both workflows. Android, Native LoopMix, and Listen Together Server checks passed; the Android log no longer emitted the setup-java v4 deprecation or Node.js `punycode` warning. AUD-038 marked Fixed.
-- **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, and Bluetooth cleanup; PR #108 configures Git's default initial branch to remove the checkout hint. These are still subject to CI verification.
+- **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, WebView, decoder, and Bluetooth cleanup; PR #107 migrates playback/session metadata APIs; PR #108 configures Git's default initial branch to remove the checkout hint; PR #109 migrates AudioProcessor flush callbacks to stream metadata. These are still subject to CI verification.
 - **2026-12-14:** Phase 8 targeted shrinker fix merged in PR #102 (merge commit `21609ca46e5a2b7b849a8b8443b510eaea8fa2d5`). R8 override is now the published 9.1.31 artifact and the minified development benchmark task passed alongside Android, Native LoopMix, Listen Together Server, and GitGuardian checks. AUD-036 marked Fixed. The separate AGP/API 37 and Kotlin Multiplatform migration remains pending as AUD-037; no production signing or live deployment configuration was changed.
 - **2026-12-14:** Phase 7 audit closeout merged in PR #101 (merge commit `889c9f64b7e6e763982200459298a7a6d1e58df1`), recording AUD-016 and AUD-032–AUD-035 as Fixed following PR #100's successful automated checks. Live Render configuration/rollout and final device verification remain operational follow-ups.
 
