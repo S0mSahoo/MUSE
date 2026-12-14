@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    - name: Configure Git's default initial branch
+      run: git config --global init.defaultBranch main
+
     - name: Checkout Repository
       uses: actions/checkout@v4
 
