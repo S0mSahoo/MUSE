@@ -100,8 +100,9 @@ internal fun BeatSyncFluidArtworkLayer(
     LaunchedEffect(reduceAnimation) {
         if (reduceAnimation) appear.snapTo(1f)
     }
-    DisposableEffect(Unit) {
-        FluidRhythmFeed.setEnabled(true)
+    DisposableEffect(reduceAnimation) {
+        FluidRhythmFeed.setEnabled(!reduceAnimation)
+        if (reduceAnimation) FluidRhythmEngine.reset()
         onDispose {
             FluidRhythmFeed.setEnabled(false)
             FluidRhythmEngine.reset()
