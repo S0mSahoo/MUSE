@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import com.music.muse.ui.components.ShelfRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -325,11 +326,11 @@ private fun RecentShelf(
                 contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                items(
+                itemsIndexed(
                     items = shelf.items.chunked(RECENT_TRACKS_PER_COLUMN),
-                    key = { column -> column.first().browseId ?: column.first().videoId ?: "${column.first().title}:${column.first().subtitle}" },
-                    contentType = { "recent-track-column" },
-                ) { column ->
+                    key = { index, column -> column.first().browseId ?: column.first().videoId ?: "${column.first().title}:${column.first().subtitle}:$index" },
+                    contentType = { _, _ -> "recent-track-column" },
+                ) { _, column ->
                     Column(Modifier.width(columnWidth)) {
                         column.forEach { item ->
                             RecentTrackRow(
@@ -748,11 +749,11 @@ internal fun Shelf(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             leadingCard?.let { card -> item(key = "leading") { card() } }
-            items(
+            itemsIndexed(
                 items = shelf.items,
-                key = { item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}" },
-                contentType = { if (shelf.layout == ShelfLayout.VIDEO) "video-shelf-card" else "shelf-card" },
-            ) { item ->
+                key = { index, item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}:$index" },
+                contentType = { _, _ -> if (shelf.layout == ShelfLayout.VIDEO) "video-shelf-card" else "shelf-card" },
+            ) { _, item ->
                 if (shelf.layout == ShelfLayout.VIDEO) {
                     VideoShelfCard(
                         item = item,
