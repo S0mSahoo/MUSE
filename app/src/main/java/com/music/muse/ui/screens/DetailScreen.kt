@@ -1456,7 +1456,7 @@ private fun ArtistHeader(
                         is AsyncImagePainter.State.Success -> logoShown = true
                         is AsyncImagePainter.State.Error -> {
                             val cause = state.result.throwable
-                                ?.let { "${it.javaClass.simpleName}: ${it.message}" }
+                                .let { "${it.javaClass.simpleName}: ${it.message}" }
                             Log.d("ArtistHeader", "image load failed: $imageUrl attempt $attempt cause=$cause")
                             failed = true
                         }
