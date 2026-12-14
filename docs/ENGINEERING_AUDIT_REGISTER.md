@@ -406,6 +406,20 @@
 - **Tests:** Android unit suite and development APK build; verify Explore refresh and navigation with multiple shelf categories.
 - **Status:** In progress
 
+### AUD-029 — Search playing bars continued animating in Reduce Animation mode
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/MainActivity.kt`, `barsMotion` composition-local provider; `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/components/Common.kt`, `SearchPlayingBars()`.
+- **Problem:** The search/library playing-indicator bars were paused when their page was hidden, but not when Reduce Animation was enabled.
+- **Evidence:** `barsMotion` depended on artwork visibility and navigation transition state only; `SearchPlayingBars` runs a frame loop while that composition local is true.
+- **Impact:** A decorative 40 Hz draw loop could continue despite the user's reduced-motion preference.
+- **Proposed solution:** Include the existing `reducePlayerMotion` preference in the central `barsMotion` gate so all row indicators become static consistently.
+- **Risk:** The playing indicator becomes static only under the existing preference; playback state and row content remain unchanged.
+- **Dependencies:** Existing `AppSettings.reduceAnimation` state and `LocalPlayingBarsMotion`.
+- **Tests:** Android unit suite and development APK build; manually verify playing bars in Home, Search, and Library with both preference states.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -415,7 +429,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, and reduced-motion shimmer improvements being implemented; broader pass remains |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, and playing-indicator improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -423,6 +437,7 @@
 
 ## Update log
 
+- **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.
 - **2026-12-14:** Hardened Explore shelf keys against duplicate display titles by using catalogue identity and a uniqueness fallback; recorded AUD-028. CI and device verification remain pending.
 - **2026-12-14:** Extended reduced-motion review to the lossless/output-caption shimmer and lyrics loading skeleton. Both now use static presentation when Reduce Animation is enabled; recorded AUD-027. CI and device verification remain pending.
 - **2026-12-14:** Extended Phase 6 LazyList review to Home shelves and the account-profile selector. Added stable identity and content types to those collections; recorded AUD-025–AUD-026. CI and device verification remain pending.
