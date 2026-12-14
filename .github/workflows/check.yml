@@ -52,6 +52,9 @@ jobs:
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug
 
+      - name: Verify the minified dev benchmark with R8
+        run: ./gradlew :app:minifyDevBenchmarkWithR8
+
       - name: Upload the dev APK
         uses: actions/upload-artifact@v4
         with:
