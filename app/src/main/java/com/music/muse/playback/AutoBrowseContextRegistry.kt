@@ -1,7 +1,6 @@
 package com.music.muse.playback
 
 import com.music.muse.data.YtMusicRepository
-import com.music.muse.data.model.PlaybackSourceType
 import com.music.muse.data.model.Song
 import java.util.LinkedHashMap
 import java.util.UUID
@@ -83,14 +82,3 @@ internal class AutoBrowseContextRegistry(
     }
 }
 
-/** Test fixture helper deliberately mirrors the account/source type the service stores. */
-internal fun autoBrowseContext(
-    songs: List<Song>,
-    continuation: String? = null,
-    cookie: String? = null,
-    sourceId: String = "browse-folder",
-): AutoBrowseContext = AutoBrowseContext(
-    page = YtMusicRepository.SongPage(songs, continuation),
-    cookie = cookie,
-    source = QueueSource("Browse", PlaybackSourceType.BROWSE, sourceId),
-)
