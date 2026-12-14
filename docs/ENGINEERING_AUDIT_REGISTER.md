@@ -48,13 +48,13 @@
 - **Category:** Phase 1 — Release/update
 - **Exact file / location:** `.github/workflows/android.yml`, `Validate release signing material` (around lines 35–59).
 - **Problem:** The current release workflow run failed during signing-material validation.
-- **Evidence:** Release workflow run `49156841280` failed at signing-material validation; the workflow validates the keystore, alias, and private-key password before building.
+- **Evidence:** The latest main-branch Android Release APK run `49234888139` (run 156) failed at `Validate release signing material`; the signed APK build and artifact upload were skipped. The workflow validates the keystore, alias, and private-key password before building.
 - **Impact:** A signed production APK cannot currently be produced by that workflow run.
 - **Proposed solution:** At the final Phase 1 pass, inspect the failed step logs and validate the configured signing inputs. Do not expose, print, or replace signing secrets, and do not add an unsigned production build as a workaround.
 - **Risk:** Mishandling signing material can compromise release identity or block future updates.
 - **Dependencies:** AUD-001 and AUD-002; explicitly deferred to the end of the programme.
 - **Tests:** Re-run the signed release workflow after correcting the underlying configuration; verify the APK signature and package identity.
-- **Status:** Pending
+- **Status:** Pending; confirmed still failing on main in run `49234888139`. Phase 1 remains deferred to the very end.
 
 ### AUD-004 — LoopMix splice diagnostics used an expensive lag scan
 
@@ -336,9 +336,7 @@
 - **Risk:** Adding expensive checks can lengthen CI; select targeted tasks and avoid duplicating existing compilation work.
 - **Dependencies:** Phase 9 CI review and baseline runtime measurements.
 - **Tests:** Verify the selected lint/static-analysis Gradle tasks locally and in PR CI.
-- **Status:** Pending
-
-### AUD-018 — Final physical-device and performance verification remains outstanding
+- **Status:** Pending. Physical-device testing, before/after frame/CPU/battery profiling, audio-route testing, startup/transition latency measurement, and real-device native memory checks remain deliberately deferred until implementation phases are complete.
 
 - **Priority:** P1
 - **Category:** Phase 9 — Testing / CI
@@ -560,7 +558,7 @@
 - **Risk:** Automated cleanup can change nullability assumptions or test behavior; playback, network, and download paths require regression tests. Deprecated audio APIs require explicit behavior review.
 - **Dependencies:** Current compiler output and focused regression tests.
 - **Tests:** Android unit tests, instrumented-test compilation, development APK assembly, minified dev benchmark, and source-level diff review.
-- **Status:** In progress (PR #105 merged and CI-verified; the measured compiler warning count fell from 193 to 83, with unnecessary safe calls reduced from 44 to 7. PRs #109 and #110 merged after that measurement; re-baseline main after their integration and continue the remaining cleanup).
+- **Status:** In progress. PR #105 reduced the deduplicated Kotlin diagnostics from 193 to 83; a fresh main-branch scan of Android job `151467344870` now finds 48 distinct Kotlin diagnostics after PRs #107–#112, a 75% reduction from the original baseline. Unnecessary safe calls remain at 7. PR #113 addresses seven redundant conversions in `EmbeddedArt.kt` and is awaiting CI. This count excludes the separate manifest-merger and R8 toolchain warnings.
 
 ### AUD-040 — Manifest merger reports an unmatched READ_PHONE_STATE removal directive
 
@@ -588,7 +586,7 @@
 - **Risk:** High for custom audio sink buffer sizing and session/Android Auto behavior; no buffer or bit-perfect changes should be made without regression evidence.
 - **Dependencies:** Media3 version and Android API compatibility review.
 - **Tests:** Existing playback/session/Android Auto tests, LoopMix/native regression, instrumented-test compilation, and final physical-device checks after implementation phases complete.
-- **Status:** In progress: PRs #105, #107, #109, and #110 are merged with all required checks passing. PR #111 (legacy volume/resumption compatibility override annotations) and PR #112 (11 redundant non-null assertions) are awaiting CI. PrecisionAudioSink buffer sizing, APK installer flow, Bluetooth codec reflection/Bundle fallback, and legacy volume-command compatibility remain pending or intentionally retained.
+- **Status:** In progress. PRs #105, #107, #109, #110, #111, and #112 are merged; main Check run 618 passed Android, Native LoopMix, and Listen Together Server jobs. PR #111 accurately annotates retained legacy session/player overrides; PR #112 removes compiler-proven redundant non-null assertions. Remaining diagnostics include PrecisionAudioSink buffer sizing, APK installer flow, Bluetooth codec reflection/Bundle fallback, and legacy volume-command compatibility; these need separate compatibility review and must not be changed merely to silence warnings.
 
 ### AUD-042 — Git checkout emits the legacy initial-branch hint
 
@@ -632,6 +630,62 @@
 - **Tests:** Continue running the minified dev benchmark and compare warning output after supported AGP/R8 updates.
 - **Status:** Accepted toolchain warning; no safe app-level remediation identified.
 
+### AUD-045 — Android instrumented and secondary native tests are not executed in CI
+
+- **Priority:** P2
+- **Category:** Phase 9 — Testing / CI coverage
+- **Exact file / location:** `.github/workflows/check.yml`, Android and Native LoopMix jobs.
+- **Problem:** CI compiles Android instrumented tests but does not execute them, and the native job runs only the standalone LoopMix renderer test rather than all native C++ test programs.
+- **Evidence:** The Android job runs `compileDevDebugAndroidTestKotlin` but has no emulator/device test task. The native job compiles and executes `native/loopmix/tests/loop_mix_renderer_test.cpp`; the repository also contains `app/src/main/cpp/tests/iso_packet_policy_test.cpp` and `app/src/main/cpp/bitperfect/tests/usb_stream_test.cpp`, which are not invoked by this workflow.
+- **Impact:** Compilation catches source/API errors but not runtime assertions, Android lifecycle behavior, or the USB/ISO native regression suites. A green Check workflow therefore does not establish that these tests pass.
+- **Proposed solution:** Add a cost-conscious execution strategy: run host-native C++ tests in CI where supported, and decide whether instrumented tests should use a managed emulator, a scheduled workflow, or a dedicated validation lane. Keep the normal PR workflow duration reasonable; do not add an unsigned production build.
+- **Risk:** Emulator setup can increase CI duration and introduce flaky environment-dependent tests; native host tests may require platform stubs or a dedicated CMake target.
+- **Dependencies:** Existing test harnesses and a review of test runtime/capability.
+- **Tests:** Execute both existing native C++ test binaries; demonstrate instrumented-test execution on a reproducible Android API level or document a deliberate device-only validation policy.
+- **Status:** Pending; current CI compiles instrumented tests but does not run them, and executes only one of three native C++ test files.
+
+### AUD-046 — Gradle dependency versions are not centrally governed and drift across modules
+
+- **Priority:** P2
+- **Category:** Phase 8 — Build / dependency management
+- **Exact file / location:** `app/build.gradle.kts`, `shared/build.gradle.kts`, `sharedUi/build.gradle.kts`; no `gradle/libs.versions.toml` exists.
+- **Problem:** Dependency versions are declared inline across modules, with observable version drift for shared libraries. For example, coroutines are declared as 1.10.2 in `shared` and 1.9.0 in `sharedUi` and app integrations; kotlinx serialization is declared as 1.11.0 in Android/shared dependencies and 1.7.3 in common/sharedUi source sets.
+- **Evidence:** Current main build files contain these explicit declarations and no version catalog is present in the repository tree.
+- **Impact:** Version alignment is harder to review, transitive resolution may obscure intended runtime versions, and upgrades can introduce inconsistent compile/runtime assumptions.
+- **Proposed solution:** Produce a resolved dependency report first, identify intentional compatibility constraints, then centralise versions using a version catalog or convention plugin in a separate, reviewable change. Do not blindly force every module onto the newest version.
+- **Risk:** KMP source-set dependency resolution, Compose compiler/runtime compatibility, and binary API changes can break builds or runtime behavior.
+- **Dependencies:** Resolved dependency graph and compatibility matrix.
+- **Tests:** Gradle dependency insight for affected configurations; full Android unit tests, instrumented-test compilation, development APK, R8 benchmark, native and server CI.
+- **Status:** Pending; initial source inspection confirmed version drift, but the resolved dependency graph and compatibility rationale have not yet been audited.
+
+### AUD-047 — APK and repository asset footprint needs a measured review
+
+- **Priority:** P2
+- **Category:** Phase 8 / Phase 10 — Build size and repository hygiene
+- **Exact file / location:** `app/src/main/res/font/`, `app/src/main/assets/*.onnx`, `app/libs/onnxruntime-android-1.28.0-automix.aar`, and `app/src/main/jniLibs/`.
+- **Problem:** The repository contains five SF Pro font files of roughly 2.2 MB each, two ONNX models totalling roughly 31 MB, a roughly 15 MB custom ONNX Runtime AAR, and ABI-specific native libraries. The build excludes `*.onnx` from packaged assets, but the font and native/runtime contribution to actual APK size has not been measured in the current audit.
+- **Evidence:** Main-branch Git tree file sizes; `app/build.gradle.kts` excludes ONNX model assets from APK packaging and directly includes the custom ONNX AAR.
+- **Impact:** Potentially avoidable APK size, repository clone size, and ABI-specific download cost. No size regression should be assumed without inspecting built artifacts.
+- **Proposed solution:** Capture APK Analyzer output per ABI and universal APK; identify duplicated font glyph coverage, native libraries and AAR contents; consider safe font subsetting or ABI packaging improvements only where licensing and visual coverage permit.
+- **Risk:** Font subsetting can break multilingual glyph coverage; native pruning can break device/ABI support or ONNX inference.
+- **Dependencies:** Reproducible dev APK artifacts and asset/license review.
+- **Tests:** Compare APK/AAB-equivalent artifact contents and sizes by ABI; run localization/font rendering checks and ONNX inference tests for any change.
+- **Status:** Pending; opportunity identified, no assets or dependencies removed.
+
+### AUD-048 — In-app updater requests do not consistently propagate coroutine cancellation
+
+- **Priority:** P2
+- **Category:** Phase 5 — Network/source integrations (updater transport)
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/AppUpdateChecker.kt`, `check()` and `downloadApk()`.
+- **Problem:** Both operations use synchronous OkHttp `execute()` calls inside `withContext(Dispatchers.IO)`; broad `runCatching` wrappers can convert `CancellationException` into ordinary failure, and the check/download call is not registered with the owning coroutine for prompt cancellation.
+- **Evidence:** Current main source uses `Http.client.newCall(request).execute()` in both methods and wraps the work in `runCatching`.
+- **Impact:** Leaving the screen or cancelling the owning scope may not promptly stop network work; cancellation can be reported as an ordinary update failure.
+- **Proposed solution:** Use the repository's existing cancellation-aware OkHttp bridge, propagate `CancellationException`, and keep the explicit user download-cancel behavior separate from coroutine cancellation.
+- **Risk:** Incorrect call ownership could cancel a shared request or leave partial APK files; retain checksum/size validation and cleanup guarantees.
+- **Dependencies:** Existing shared OkHttp cancellation bridge and updater state handling.
+- **Tests:** Cancellation during release metadata lookup, response-body download, and partial-file cleanup; verify no stale Ready state and no leaked request.
+- **Status:** Pending; discovered during the current source review. Implementation is separate from deferred release publication work.
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -643,11 +697,13 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-044); AGP/API 37 KMP migration remains pending (AUD-037) |
-| 9 | Testing / CI | AUD-017–018 pending |
-| 10 | Cleanup / documentation | Not yet audited |
+| 8 | Build / dependencies | R8 compatibility and CI action warnings fixed; Kotlin diagnostics reduced to 48 distinct on current main; PR #113 in CI; AGP/API 37 migration, dependency alignment and measured APK-size review pending (AUD-037, AUD-039, AUD-041, AUD-046–047) |
+| 9 | Testing / CI | Android unit and Go race suites run; instrumented tests are compile-only, two native C++ test programs are not run by CI, and lint/static-analysis plus final device/performance verification remain pending (AUD-017–018, AUD-045) |
+| 10 | Cleanup / documentation | Not yet comprehensively audited; initial asset footprint and branch inventory identified for review (AUD-047) |
 
 ## Update log
+
+- **2026-12-14:** Reconciled the master roadmap against the current main tree at `6abd745b1091fdc34cfef994b43c9f91f5f2d850`. Updated the source inventory to 757 Kotlin, 5 Java, 46 C/C++ header/source, and 21 Go files; 201 Kotlin unit-test files, 7 Android instrumented-test files, 13 Go test files, and 3 native C++ test files. Confirmed main Check run 618 passed Android, Native LoopMix, and Listen Together Server. A fresh scan of Android job `151467344870` found 48 distinct Kotlin diagnostics (down from 193 originally); PR #113 is addressing seven redundant conversions and its Android job is still running. Confirmed release workflow run `49234888139` still fails signing-material validation; Phase 1 remains deferred. Added AUD-045–AUD-048 for test execution gaps, dependency version drift, asset/APK footprint review, and updater cancellation propagation. Phase 10 remains open; no device validation or unsigned production build was introduced.
 
 - **2026-12-14:** Merged PR #104 (merge commit `e6a3a90b7b2e30f9552fb19866500e4b8193c796`) upgrading `actions/setup-java` to v5 in both workflows. Android, Native LoopMix, and Listen Together Server checks passed; the Android log no longer emitted the setup-java v4 deprecation or Node.js `punycode` warning. AUD-038 marked Fixed.
 - **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, WebView, decoder, and Bluetooth cleanup; PR #107 migrated playback/session metadata APIs and was merged with all checks passing (`b81181094ee1b091544eac6825c03ebe6699dfb7`); PR #108 configures Git's default initial branch to remove the checkout hint; PR #109 migrates AudioProcessor flush callbacks to stream metadata; PR #110 migrates video-export sequence and bitmap-loader builders; PR #111 propagates deprecation annotations to legacy session/player compatibility overrides; PR #112 removes compiler-proven redundant non-null assertions. These are still subject to CI verification.
