@@ -412,17 +412,8 @@ class PlaybackService : MediaLibraryService() {
     private var cachedLikedCookie: String? = null
     private var cachedLikedPage: YtMusicRepository.SongPage? = null
 
-    private class ExpiredBrowseContextException :
-        IllegalArgumentException("Browse context expired; reopen the folder")
-
-    private data class AutoBrowseContext(
-        val page: YtMusicRepository.SongPage,
-        val cookie: String?,
-        val source: QueueSource,
-    )
-
-    // Each browse response retains its own order, even if another client browses later.
-    private val autoBrowseContexts = LinkedHashMap<String, AutoBrowseContext>()
+    // Keeps each browser response's queue context bounded and account-scoped.
+    private val autoBrowseContexts = AutoBrowseContextRegistry()
 
     private fun autoBrowseItems(
         songs: List<Song>,
@@ -432,20 +423,7 @@ class PlaybackService : MediaLibraryService() {
     ): List<MediaItem> {
         if (songs.isEmpty()) return emptyList()
         val context = AutoBrowseContext(YtMusicRepository.SongPage(songs, continuation), cookie, source)
-        val token = synchronized(autoBrowseContexts) {
-            val existing = autoBrowseContexts.entries.firstOrNull { it.value == context }
-            if (existing != null) {
-                // Re-insert to refresh MRU order in LinkedHashMap
-                autoBrowseContexts.remove(existing.key)
-                autoBrowseContexts[existing.key] = context
-                existing.key
-            } else {
-                UUID.randomUUID().toString().also { key ->
-                    if (autoBrowseContexts.size >= 32) autoBrowseContexts.remove(autoBrowseContexts.keys.first())
-                    autoBrowseContexts[key] = context
-                }
-            }
-        }
+        val token = autoBrowseContexts.remember(context)
         return songs.mapIndexed { index, song ->
             song.toMediaItem().buildUpon()
                 .setMediaId("auto-browse:$token:$index")
@@ -10233,20 +10211,8 @@ class PlaybackService : MediaLibraryService() {
             resolveMediaItems(mediaItems)
         }
 
-        private fun autoBrowseSelection(mediaId: String): Pair<AutoBrowseContext, Int> {
-            val parts = mediaId.split(':')
-            require(parts.size == 3 && parts[0] == "auto-browse") { "Invalid browse id" }
-            val context = synchronized(autoBrowseContexts) { autoBrowseContexts[parts[1]] }
-            if (context == null) throw ExpiredBrowseContextException()
-            if (context.cookie != null) {
-                require(context.cookie == com.music.muse.data.innertube.Innertube.cookie) {
-                    "Account changed; reopen the folder"
-                }
-            }
-            val index = parts[2].toIntOrNull()
-            require(index != null && index in context.page.songs.indices) { "Invalid browse index" }
-            return context to index
-        }
+        private fun autoBrowseSelection(mediaId: String): Pair<AutoBrowseContext, Int> =
+            autoBrowseContexts.selection(mediaId, com.music.muse.data.innertube.Innertube.cookie)
 
         private suspend fun resolveMediaItems(mediaItems: List<MediaItem>): List<MediaItem> {
             val resolved = mutableListOf<MediaItem>()
