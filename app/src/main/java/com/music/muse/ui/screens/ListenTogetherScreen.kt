@@ -458,7 +458,7 @@ fun ListenTogetherScreen(
                         shareInvite()
                     },
                     onCopyCode = {
-                        scope.launch { clipboard.setClipEntry(ClipEntry.withText(plainText = state.code.orEmpty())) }
+                        scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Invite code", state.code.orEmpty()))) }
                         Toast.makeText(
                             context,
                             context.getString(R.string.copy_code),
@@ -506,7 +506,7 @@ fun ListenTogetherScreen(
         } else {
             InAParty(
                 state = state,
-                onCopy = { scope.launch { clipboard.setClipEntry(ClipEntry.withText(plainText = state.code.orEmpty())) } },
+                onCopy = { scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Invite code", state.code.orEmpty()))) } },
                 onShare = { sheet = PartySheet.Invite },
                 onShareLink = shareInvite,
                 onLeave = { scope.launch { ListenTogether.leaveParty() } },
