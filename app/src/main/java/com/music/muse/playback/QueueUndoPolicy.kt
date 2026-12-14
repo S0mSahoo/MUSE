@@ -2,6 +2,7 @@ package com.music.muse.playback
 
 import androidx.media3.common.MediaItem
 import com.music.muse.data.model.QueueEntryIdentity
+import com.music.muse.data.model.QueueTier
 
 /**
  * Pure identity and ordering rules for the queue screen's short-lived undo.
