@@ -14,6 +14,8 @@ jobs:
     name: Android
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git's default initial branch
+        run: git config --global init.defaultBranch main
       - uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -75,6 +77,8 @@ jobs:
       run:
         working-directory: server
     steps:
+      - name: Configure Git's default initial branch
+        run: git config --global init.defaultBranch main
       - uses: actions/checkout@v4
 
       - name: Set up Go
@@ -111,6 +115,8 @@ jobs:
     name: Native LoopMix
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git's default initial branch
+        run: git config --global init.defaultBranch main
       - uses: actions/checkout@v4
 
       - name: Compile LoopMix sample mapping regression
