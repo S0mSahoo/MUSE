@@ -328,15 +328,15 @@
 
 - **Priority:** P2
 - **Category:** Phase 9 — Testing / CI
-- **Exact file / location:** `.github/workflows/check.yml`, Android job steps.
-- **Problem:** CI runs Android unit tests, instrumented-test compilation, and a development APK build, but does not currently run a dedicated Android lint/static-analysis gate.
-- **Evidence:** The current workflow's Android steps cover tests, instrumented-test compilation, dev APK build, and artifact/report upload.
-- **Impact:** Some code-quality, manifest, resource, and static-analysis regressions may not be caught by the required PR checks.
-- **Proposed solution:** During Phase 9, add a focused lint/static-analysis gate with measured runtime; keep the CI fast and do not add the rejected unsigned production APK step.
-- **Risk:** Adding expensive checks can lengthen CI; select targeted tasks and avoid duplicating existing compilation work.
-- **Dependencies:** Phase 9 CI review and baseline runtime measurements.
-- **Tests:** Verify the selected lint/static-analysis Gradle tasks locally and in PR CI.
-- **Status:** Pending
+- **Exact file / location:** `.github/workflows/check.yml`, Android job.
+- **Problem:** CI previously ran Android unit tests, instrumented-test compilation, and a development APK build, but did not run Android lint.
+- **Evidence:** The Phase 9 CI update adds `./gradlew :app:lintDevDebug` as a required Android job step.
+- **Impact:** Manifest, resource, API-usage, and other Android-specific issues can now be caught during pull-request validation rather than after merge.
+- **Proposed solution:** Run the focused app-variant lint task in the normal Check workflow. Keep existing warnings visible without converting the entire legacy warning backlog into errors; do not add redundant analyzers or an unsigned production APK build.
+- **Risk:** Lint runtime adds work to CI; the focused variant task shares Gradle configuration/cache with the other Android checks.
+- **Dependencies:** Android Gradle Plugin lint task for the devDebug variant.
+- **Tests:** `./gradlew :app:lintDevDebug` on the PR head.
+- **Status:** Fixed by the Phase 9 CI update after the required Check workflow passes; existing non-fatal lint warnings remain visible for separate review.
 
 ### AUD-018 — Final physical-device and performance verification remains outstanding
 
@@ -532,7 +532,7 @@
 - **Risk:** A broad plugin/DSL migration can affect source-set wiring, variants, dependency resolution, and CI; do not combine it with the focused R8 correction.
 - **Dependencies:** Dedicated AGP 9/KMP migration plan and full CI validation.
 - **Tests:** Android unit tests, instrumented-test compilation, all app/library variants, development APK, native/server checks, and final build-configuration review.
-- **Status:** Pending
+- **Status:** Fixed by PR #115 after the AGP 9/API 37 toolchain migration passed the complete Check workflow.
 
 ### AUD-038 — GitHub Actions Java setup action is deprecated
 
@@ -632,19 +632,19 @@
 - **Tests:** Continue running the minified dev benchmark and compare warning output after supported AGP/R8 updates.
 - **Status:** Accepted toolchain warning; no safe app-level remediation identified.
 
-### AUD-045 — Android instrumented and secondary native tests are not executed in CI
+### AUD-045 — Android instrumented and secondary native tests were not executed in CI
 
 - **Priority:** P2
 - **Category:** Phase 9 — Testing / CI coverage
 - **Exact file / location:** `.github/workflows/check.yml`, Android and Native LoopMix jobs.
-- **Problem:** CI compiles Android instrumented tests but does not execute them, and the native job runs only the standalone LoopMix renderer test rather than all native C++ test programs.
-- **Evidence:** The Android job runs `compileDevDebugAndroidTestKotlin` but has no emulator/device test task. The native job compiles and executes `native/loopmix/tests/loop_mix_renderer_test.cpp`; the repository also contains `app/src/main/cpp/tests/iso_packet_policy_test.cpp` and `app/src/main/cpp/bitperfect/tests/usb_stream_test.cpp`, which are not invoked by this workflow.
-- **Impact:** Compilation catches source/API errors but not runtime assertions, Android lifecycle behavior, or the USB/ISO native regression suites. A green Check workflow therefore does not establish that these tests pass.
-- **Proposed solution:** Add a cost-conscious execution strategy: run host-native C++ tests in CI where supported, and decide whether instrumented tests should use a managed emulator, a scheduled workflow, or a dedicated validation lane. Keep the normal PR workflow duration reasonable; do not add an unsigned production build.
-- **Risk:** Emulator setup can increase CI duration and introduce flaky environment-dependent tests; native host tests may require platform stubs or a dedicated CMake target.
-- **Dependencies:** Existing test harnesses and a review of test runtime/capability.
-- **Tests:** Execute both existing native C++ test binaries; demonstrate instrumented-test execution on a reproducible Android API level or document a deliberate device-only validation policy.
-- **Status:** Pending; current CI compiles instrumented tests but does not run them, and executes only one of three native C++ test files.
+- **Problem:** CI previously compiled Android instrumented tests without executing them, and ran only the standalone LoopMix native C++ test.
+- **Evidence:** The Phase 9 CI update runs `connectedDevDebugAndroidTest` on a reproducible API 35 Google APIs x86_64 emulator and compiles/runs all three standalone native regression programs: LoopMix renderer, ISO packet policy, and USB stream.
+- **Impact:** Runtime assertions, Android lifecycle behavior, and the USB/ISO regression suites are now part of the pull-request validation path.
+- **Proposed solution:** Execute Android instrumented tests on one cost-conscious emulator configuration and all host-compatible native tests directly with the C++ compiler. Keep the existing Android unit, development APK, R8, server race/build, and LoopMix checks.
+- **Risk:** Emulator startup and runtime can increase CI duration; test failures may reveal existing environment assumptions that need focused fixes rather than disabling coverage.
+- **Dependencies:** Existing AndroidX test runner and standalone native test sources.
+- **Tests:** `connectedDevDebugAndroidTest` on API 35 x86_64; `iso_packet_policy_test`, `usb_stream_test`, and `loop_mix_renderer_test`.
+- **Status:** Fixed by the Phase 9 CI update after all required checks pass. Emulator coverage does not replace the final physical-device and hardware audio validation tracked by AUD-018.
 
 ### AUD-046 — Gradle dependency versions are not centrally governed and drift across modules
 
@@ -658,7 +658,7 @@
 - **Risk:** KMP source-set dependency resolution, Compose compiler/runtime compatibility, and binary API changes can break builds or runtime behavior.
 - **Dependencies:** Resolved dependency graph and compatibility matrix.
 - **Tests:** Gradle dependency insight for affected configurations; full Android unit tests, instrumented-test compilation, development APK, R8 benchmark, native and server CI.
-- **Status:** Pending; initial source inspection confirmed version drift, but the resolved dependency graph and compatibility rationale have not yet been audited.
+- **Status:** Fixed by PR #115: direct dependency and plugin versions are now centrally declared in the version catalog. Distinct legacy compatibility pins remain explicit rather than being forced to one version.
 
 ### AUD-047 — APK and repository asset footprint needs a measured review
 
@@ -716,6 +716,21 @@
 - **Tests:** Compose/UI unit tests where practical, Android instrumented coverage, screenshot/interaction regression where available, and measured frame timing on representative devices.
 - **Status:** Needs review; targeted LazyList/reduced-motion fixes are merged, but broad UI responsibility decomposition and measured performance work remain outstanding.
 
+### AUD-051 — First Android lint execution exposes inherited findings that need a controlled cleanup baseline
+
+- **Priority:** P2
+- **Category:** Phase 9 — Testing / CI quality gate
+- **Exact file / location:** `app:lintDevDebug` output and `app/lint-baseline.xml`.
+- **Problem:** Enabling Android lint for the first time on the existing codebase produced 279 errors, 763 warnings, and 12 hints. The error set includes 128 Media3 unstable-API opt-in findings, 82 Compose `LocalContext.current` resource lookups, 29 missing locale plural quantities, 16 implied plural-quantity findings, 13 StateFlow reads during composition, 10 Android API-level findings, and one malformed Spanish format string.
+- **Evidence:** PR #116 Check run 49260514266, Android lint report generated with AGP 9.3.2. This scan runs against source that predates the Phase 9 CI-only change.
+- **Impact:** Turning on the lint task without a controlled baseline blocks CI on inherited debt and obscures newly introduced regressions.
+- **Proposed solution:** Fix concrete API-level and malformed-format findings rather than suppressing them. Baseline only the 268 remaining inherited errors, preserving issue IDs, messages, and source paths; do not baseline `NewApi` or `StringFormatInvalid`. Keep warnings visible and require new lint errors to fail CI. Tackle the baseline progressively; never refresh it wholesale to silence new findings.
+- **Risk:** A stale baseline can retain fixed findings or make maintenance less visible; review baseline drift and remove entries as each issue is fixed.
+- **Dependencies:** AGP 9.3.2 lint runtime and the checked-in baseline.
+- **Tests:** Verify `:app:lintDevDebug` passes with only the reviewed inherited entries filtered, and prove a newly introduced lint error still fails the task.
+- **Status:** In progress; baseline and targeted fixes are committed to PR #116, pending a full CI rerun and review of any remaining API-level findings.
+
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -727,11 +742,17 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged (AUD-021–AUD-031); broad UI state/component decomposition and measured performance remain outstanding (AUD-050, AUD-018) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | R8 compatibility and CI action warnings fixed; Kotlin diagnostics reduced to 48 distinct on current main; PR #113 in CI; AGP/API 37 migration, dependency alignment and measured APK-size review pending (AUD-037, AUD-039, AUD-041, AUD-046–047) |
-| 9 | Testing / CI | Android unit and Go race suites run; instrumented tests are compile-only, two native C++ test programs are not run by CI, and lint/static-analysis plus final device/performance verification remain pending (AUD-017–018, AUD-045) |
+| 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and warning cleanup merged in PR #115; measured APK-size review remains pending (AUD-037 and AUD-046 Fixed; AUD-039/AUD-041 residual diagnostics and AUD-047 pending) |
+| 9 | Testing / CI | Android unit tests, API 35 emulator instrumented tests, all three native C++ regression suites, lint gate with a reviewed baseline for inherited findings (AUD-051), and Go race/build checks are being validated in PR CI; final physical-device/audio/performance matrix remains pending (AUD-018) |
 | 10 | Cleanup / documentation | Not yet comprehensively audited; initial asset footprint and branch inventory identified for review (AUD-047) |
 
 ## Update log
+
+- **2026-12-14:** PR #116's AGP 9.3.2 rerun removed the previous lint runtime crash and completed analysis, but exposed 279 inherited lint errors, 763 warnings and 12 hints. The 10 `NewApi` findings and one malformed Spanish percent-format string are deliberately excluded from the baseline and are being fixed; the remaining 268 inherited errors are recorded by issue/message/path in `app/lint-baseline.xml`. Warnings remain visible, and the baseline must not be regenerated wholesale. The same run passed Android unit tests, all three native C++ regressions, and Listen Together Server; lint failure skipped emulator, APK and R8 steps.
+
+- **2026-12-14:** PR #116's first Check run (`49259250166`) passed Android unit tests, all three native C++ regressions, Listen Together Server (vet/race/build/container health), and GitGuardian. The new lint gate exposed an AGP 9.3.1/JDK 17 lint runtime crash in `JavaDocParser` while analysing `FfmpegAudioDecoder.java` (`NoSuchMethodError`), not a source lint diagnostic. Android's AGP 9.3 release notes identify a JDK 17 lint/`JavaDocParser` crash fixed in AGP 9.3.2 (Issue #522845800). Updated the centralized AGP pin to 9.3.2 in PR #116; rerun the full Check workflow before treating AUD-017/AUD-045 as fixed or merging. Emulator, APK, and R8 stages were skipped after lint failed.
+
+- **2026-12-14:** Phase 9 CI execution closeout prepared: add an Android lint gate, execute the existing instrumented suite on an API 35 emulator, run all three native C++ regression programs, and retain failure reports. AUD-017 and AUD-045 are marked fixed subject to this PR's required Check workflow passing. Physical-device/audio/performance verification remains deferred under AUD-018. Reconciled the Phase 8 snapshot after PR #115 merged: AGP/API 37 toolchain migration and version catalog are complete; APK footprint and remaining warning cleanup are still open.
 
 - **2026-12-14:** Reconciled the master roadmap against the current main tree at `6abd745b1091fdc34cfef994b43c9f91f5f2d850`. Updated the source inventory to 757 Kotlin, 5 Java, 46 C/C++ header/source, and 21 Go files; 201 Kotlin unit-test files, 7 Android instrumented-test files, 13 Go test files, and 3 native C++ test files. Confirmed main Check run 618 passed Android, Native LoopMix, and Listen Together Server. A fresh scan of Android job `151467344870` found 48 distinct Kotlin diagnostics (down from 193 originally); PR #113 is addressing seven redundant conversions and its Android job is still running. Confirmed release workflow run `49234888139` still fails signing-material validation; Phase 1 remains deferred. Added AUD-045–AUD-050 for test execution gaps, dependency version drift, asset/APK footprint review, updater cancellation propagation, and remaining playback/UI decomposition work. Rechecked AUD-037 against current Android documentation: AGP 8.13 supports through API 36.1, while API 37 requires AGP 9.1.1 or newer; the current AGP 9.5 line requires Gradle 9.6. Phase 10 remains open; no device validation or unsigned production build was introduced.
 

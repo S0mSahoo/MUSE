@@ -45,6 +45,10 @@ val betaSuffix = rootProject.extra["museBetaSuffix"] as String
 android {
     namespace = "com.music.muse"
 
+    lint {
+        baseline = file("lint-baseline.xml")
+    }
+
     // AGP 9 disables these features by default; this app uses all three.
     buildFeatures {
         buildConfig = true
