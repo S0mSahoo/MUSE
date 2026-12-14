@@ -264,7 +264,7 @@
 - **Risk:** Operators using the retired nested blueprint must switch to the root blueprint; the active Render service is not modified by this repository change.
 - **Dependencies:** Confirmed root Dockerfile, server module path, Render health endpoint, and single-instance in-memory state model.
 - **Tests:** CI builds and starts the Docker image, then probes `/healthz`; Go vet, race tests, and build remain required.
-- **Status:** In progress
+- **Status:** Fixed
 
 
 ### AUD-032 — Legacy VM deployment scripts still deploy the upstream BitChord service
@@ -279,7 +279,7 @@
 - **Risk:** Anyone still operating the legacy BitChord VM must retain its own copy of those scripts outside this MUSE repository before migrating; no remote host or running service was changed.
 - **Dependencies:** Root Dockerfile and Render blueprint.
 - **Tests:** Repository tree review and container build/health smoke test in CI.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-033 — WebSocket deployment documentation advertised the wrong subprotocol
 
@@ -293,7 +293,7 @@
 - **Risk:** Existing browser clients must already use the MUSE constants; this documentation change does not alter the wire protocol.
 - **Dependencies:** Current server constants in `server/main.go`.
 - **Tests:** README/source comparison and server CI.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-034 — Runtime container used an end-of-support Alpine base and ran as root
 
@@ -307,7 +307,7 @@
 - **Risk:** The server currently needs no writable application directory; validate the actual container startup and health endpoint in CI.
 - **Dependencies:** Docker runtime and existing statically linked Go binary.
 - **Tests:** Docker build and container `/healthz` smoke test in CI; Alpine lifecycle checked against the official release table.
-- **Status:** In progress
+- **Status:** Fixed
 
 
 ### AUD-035 — Render blueprint did not expose the browser Origin allowlist
@@ -322,7 +322,7 @@
 - **Risk:** The correct browser origin is deployment-specific and must not be guessed or replaced with a wildcard.
 - **Dependencies:** Actual browser-player public origin, if one is deployed.
 - **Tests:** Render blueprint review and existing exact-origin server tests; operator must set the real origin before enabling browser clients.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-017 — CI does not yet include a dedicated Android lint/static-analysis gate
 
@@ -516,14 +516,14 @@
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
-| 7 | Listen Together server | Deployment source of truth, stale deployment assets, protocol docs, and runtime image hardened (PR pending); device validation deferred |
+| 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
 ## Update log
 
-- **2026-12-14:** Phase 7 implementation prepared: removed the stale BitChord deployment blueprint and privileged VM installer, corrected the browser WebSocket subprotocol docs, upgraded the runtime container to supported Alpine 3.24 with a non-root user, and added a Docker build/health smoke check. AUD-016 and AUD-032–AUD-035 are implemented in PR review; automated CI and final device verification are pending.
+- **2026-12-14:** Phase 7 implementation merged in PR #100 (merge commit `81fc36ff9fa5d0fa15712f961817b00d25e52d46`). Android, Native LoopMix, Listen Together Server (including Go vet, race tests, build, Docker image build and `/healthz` smoke test), and GitGuardian checks passed on the PR head. AUD-016 and AUD-032–AUD-035 marked Fixed. Live Render settings (including the actual browser origin, if used), production rollout, and final device verification remain operational follow-ups; no live service was changed.
 - **2026-12-14:** Added distinct LazyColumn content types for Search's top-track, playable-track, and browse result variants; recorded AUD-031. CI and device verification remain pending.
 - **2026-12-14:** Extended the shared reduced-motion gate to Home Top Picks, mood artwork, and sign-in banner motion, in addition to playing indicators; recorded AUD-030. CI and device verification remain pending.
 - **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.
