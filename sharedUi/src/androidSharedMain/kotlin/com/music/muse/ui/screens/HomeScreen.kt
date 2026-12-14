@@ -325,7 +325,11 @@ private fun RecentShelf(
                 contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                items(shelf.items.chunked(RECENT_TRACKS_PER_COLUMN)) { column ->
+                items(
+                    items = shelf.items.chunked(RECENT_TRACKS_PER_COLUMN),
+                    key = { column -> column.first().browseId ?: column.first().videoId ?: "${column.first().title}:${column.first().subtitle}" },
+                    contentType = { "recent-track-column" },
+                ) { column ->
                     Column(Modifier.width(columnWidth)) {
                         column.forEach { item ->
                             RecentTrackRow(
@@ -744,7 +748,11 @@ internal fun Shelf(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             leadingCard?.let { card -> item(key = "leading") { card() } }
-            items(shelf.items) { item ->
+            items(
+                items = shelf.items,
+                key = { item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}" },
+                contentType = { if (shelf.layout == ShelfLayout.VIDEO) "video-shelf-card" else "shelf-card" },
+            ) { item ->
                 if (shelf.layout == ShelfLayout.VIDEO) {
                     VideoShelfCard(
                         item = item,
