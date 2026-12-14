@@ -378,6 +378,20 @@
 - **Tests:** Android unit suite and development APK build; manually add/remove/switch accounts while the selector is open.
 - **Status:** In progress
 
+### AUD-027 — Player loading and lossless shimmer animations ignored Reduce Animation
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/PlayerControls.kt`, `ShimmerText()`; `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/PlayerLyrics.kt`, `LyricsSkeleton()`.
+- **Problem:** The lossless/output-caption shimmer and lyrics loading skeleton continued infinite animation even when Reduce Animation was enabled.
+- **Evidence:** Both composables used `rememberInfiniteTransition` without observing `PlayerSettings.reduceAnimation`; the surrounding player already used that preference for other animations.
+- **Impact:** The app kept scheduling continuous animation work for decorative loading/quality effects despite the user's reduced-motion preference, increasing draw activity and battery use.
+- **Proposed solution:** Remove the infinite animation when reduced motion is enabled and draw a static, low-contrast skeleton/label instead.
+- **Risk:** Only the animated highlight is removed under the existing preference; text, layout, loading feedback, and normal-mode animation remain.
+- **Dependencies:** Existing `PlayerSettings.reduceAnimation` flow.
+- **Tests:** Android unit suite and development APK build; manually verify lossless badge/output caption and lyrics loading with both preference states.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -387,7 +401,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, and account-selector improvements being implemented; broader pass remains |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, and reduced-motion shimmer improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -395,6 +409,7 @@
 
 ## Update log
 
+- **2026-12-14:** Extended reduced-motion review to the lossless/output-caption shimmer and lyrics loading skeleton. Both now use static presentation when Reduce Animation is enabled; recorded AUD-027. CI and device verification remain pending.
 - **2026-12-14:** Extended Phase 6 LazyList review to Home shelves and the account-profile selector. Added stable identity and content types to those collections; recorded AUD-025–AUD-026. CI and device verification remain pending.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
