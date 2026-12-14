@@ -506,6 +506,34 @@
 - **Tests:** Android unit suite and development APK build; manually verify mixed search results and incremental result updates.
 - **Status:** Fixed
 
+### AUD-036 — R8 version did not meet Kotlin 2.4 shrinker compatibility
+
+- **Priority:** P1
+- **Category:** Phase 8 — Build / dependencies
+- **Exact file / location:** `build.gradle.kts`, explicit `com.android.tools:r8` buildscript dependency; `.github/workflows/check.yml`, minified dev benchmark validation.
+- **Problem:** The explicit R8 override (8.13.23) was below the Android compatibility requirement for Kotlin 2.4. AGP 8.13.2 bundles R8 8.13.19, which is documented for Kotlin 2.3.
+- **Evidence:** PR #102 updated the override to the published Google Maven artifact R8 9.1.31. CI also ran `minifyDevBenchmarkWithR8` successfully on the PR head, in addition to Android tests, instrumented-test compilation, and the development APK build.
+- **Impact:** An older shrinker can fail or mishandle Kotlin 2.4 metadata during minification.
+- **Proposed solution:** Use the compatible published R8 9.1.31 override and retain a targeted minified development-variant CI check.
+- **Risk:** Shrinker behavior can still expose release-only rules or device/runtime issues; the targeted CI task is not a production release build.
+- **Dependencies:** AGP 8.13.2 and Kotlin Gradle Plugin 2.4.20.
+- **Tests:** `minifyDevBenchmarkWithR8`; Android unit tests; instrumented-test compilation; development APK assembly.
+- **Status:** Fixed
+
+### AUD-037 — AGP 8.13 does not officially cover the project's API 37 compile SDK
+
+- **Priority:** P1
+- **Category:** Phase 8 — Build / dependencies
+- **Exact file / location:** Root Android Gradle Plugin version in `build.gradle.kts`; `gradle.properties` unsupported compile SDK suppression; Android configuration in `app`, `shared`, and `sharedUi`.
+- **Problem:** The project compiles against API 37 while AGP 8.13 supports through API 36.1. The existing suppression property hides the warning but does not establish toolchain compatibility.
+- **Evidence:** The project currently uses AGP 8.13.2 with Kotlin Multiplatform Android library modules. AGP 9.1.1 supports API 37, but its Kotlin/KMP integration requires migration from the legacy combined Android library and Kotlin Multiplatform plugin arrangement.
+- **Impact:** Building against an API level newer than the officially supported AGP range can produce tooling gaps and less predictable build behavior.
+- **Proposed solution:** Plan a dedicated AGP 9 and Kotlin Multiplatform migration, including the new Android KMP library plugin/source-set DSL and Android app Kotlin integration, then validate all modules and CI before removing the suppression.
+- **Risk:** A broad plugin/DSL migration can affect source-set wiring, variants, dependency resolution, and CI; do not combine it with the focused R8 correction.
+- **Dependencies:** Dedicated AGP 9/KMP migration plan and full CI validation.
+- **Tests:** Android unit tests, instrumented-test compilation, all app/library variants, development APK, native/server checks, and final build-configuration review.
+- **Status:** Pending
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -517,11 +545,14 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | Not yet audited |
+| 8 | Build / dependencies | R8/Kotlin 2.4 compatibility fix merged and CI-verified (PR #102; AUD-036 Fixed); AGP/API 37 KMP migration remains pending (AUD-037) |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
 ## Update log
+
+- **2026-12-14:** Phase 8 targeted shrinker fix merged in PR #102 (merge commit `21609ca46e5a2b7b849a8b8443b510eaea8fa2d5`). R8 override is now the published 9.1.31 artifact and the minified development benchmark task passed alongside Android, Native LoopMix, Listen Together Server, and GitGuardian checks. AUD-036 marked Fixed. The separate AGP/API 37 and Kotlin Multiplatform migration remains pending as AUD-037; no production signing or live deployment configuration was changed.
+- **2026-12-14:** Phase 7 audit closeout merged in PR #101 (merge commit `889c9f64b7e6e763982200459298a7a6d1e58df1`), recording AUD-016 and AUD-032–AUD-035 as Fixed following PR #100's successful automated checks. Live Render configuration/rollout and final device verification remain operational follow-ups.
 
 - **2026-12-14:** Phase 7 implementation merged in PR #100 (merge commit `81fc36ff9fa5d0fa15712f961817b00d25e52d46`). Android, Native LoopMix, Listen Together Server (including Go vet, race tests, build, Docker image build and `/healthz` smoke test), and GitGuardian checks passed on the PR head. AUD-016 and AUD-032–AUD-035 marked Fixed. Live Render settings (including the actual browser origin, if used), production rollout, and final device verification remain operational follow-ups; no live service was changed.
 - **2026-12-14:** Added distinct LazyColumn content types for Search's top-track, playable-track, and browse result variants; recorded AUD-031. CI and device verification remain pending.
