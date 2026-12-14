@@ -3035,35 +3035,6 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    private fun resolveQueueEntryIndices(
-        before: QueueUndoFingerprint,
-        identities: List<QueueEntryIdentity>,
-        window: QueueWindow?,
-    ): List<Int> {
-        val candidates = HashMap<Pair<String, String?>, MutableList<Int>>()
-        before.items.forEachIndexed { index, item ->
-            candidates.getOrPut(item.mediaId to item.queueEntryId) { mutableListOf() } += index
-        }
-        val requested = HashSet<QueueEntryIdentity>()
-        val indices = mutableListOf<Int>()
-        identities.forEach { identity ->
-            if (!requested.add(identity)) return@forEach
-            // Keyed by both ids, so the row found is that entry's occurrence.
-            val index = candidates[identity.mediaId to identity.queueEntryId]
-                ?.getOrNull(identity.occurrence) ?: return@forEach
-            val item = before.items[index]
-            if (index > before.currentIndex && item.queueTier == QueueTier.CONTEXT) {
-                val canonicalIndex = item.canonicalIndex
-                val cycleId = item.contextCycleId
-                if (window == null || canonicalIndex == null || cycleId == null ||
-                    !window.exclude(QueueWindowEntry(canonicalIndex, cycleId))
-                ) return@forEach
-            }
-            indices += index
-        }
-        return indices.sorted()
-    }
-
     private fun sameQueueUndoRoute(
         before: QueueUndoFingerprint,
         current: QueueUndoFingerprint,
@@ -3103,7 +3074,7 @@ class PlaybackService : MediaLibraryService() {
         if (queueUndoInvalidationRevision != settlingRevision ||
             after != synchronousAfter.copy(items = after.items, window = after.window, edits = after.edits) ||
             after.edits.contextGeneration != synchronousAfter.edits.contextGeneration ||
-            !isQueueUndoSubsequence(synchronousAfter.items, after.items)
+            !QueueUndoPolicy.isSubsequence(synchronousAfter.items, after.items)
         ) return true
         val token = UUID.randomUUID().toString()
         val edit = QueueUndoEdit(
@@ -3133,7 +3104,7 @@ class PlaybackService : MediaLibraryService() {
         ) return false
 
         val contextWindow = before.window?.let { QueueWindow.restore(it) }
-        val indices = resolveQueueEntryIndices(before, identities, contextWindow)
+        val indices = QueueUndoPolicy.resolveEntryIndices(before.items, before.currentIndex, identities, contextWindow)
         if (indices.isEmpty()) return false
         val raw = before.player
         val oldPosition = (if (speakers.active) speakers.positionMs else raw.currentPosition).coerceAtLeast(0L)
@@ -3230,12 +3201,6 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /** Whether reinsertion alone can recover the snapshot without touching the decoder/clock. */
-    private fun isQueueUndoSubsequence(held: List<MediaItem>, original: List<MediaItem>): Boolean {
-        var next = 0
-        original.forEach { if (next < held.size && held[next] === it) next++ }
-        return next == held.size
-    }
-
     private suspend fun undoQueueEdit(args: Bundle): Boolean {
         checkQueueUndoValidity()
         val edit = queueUndoEdit ?: return false
@@ -3247,7 +3212,7 @@ class PlaybackService : MediaLibraryService() {
         val before = edit.before
         val restoredWindow = before.window?.let { QueueWindow.restore(it) }
         val reinsertOnly = !edit.removedCurrent &&
-            isQueueUndoSubsequence(edit.after.items, before.items)
+            QueueUndoPolicy.isSubsequence(edit.after.items, before.items)
         val position = if (edit.removedCurrent) edit.positionMs else
             (if (speakers.active) speakers.positionMs else raw.currentPosition).coerceAtLeast(0L)
         invalidateQueueUndo() // Consume before any callbacks: an inverse is never itself undoable.
