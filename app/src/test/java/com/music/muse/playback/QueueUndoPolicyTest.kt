@@ -3,7 +3,6 @@ package com.music.muse.playback
 import androidx.media3.common.MediaItem
 import com.music.muse.data.model.QueueEntryIdentity
 import com.music.muse.data.model.QueueTier
-import com.music.muse.data.model.Song
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -11,32 +10,19 @@ import org.junit.Test
 
 class QueueUndoPolicyTest {
 
-    private fun item(
+    private fun entry(
         mediaId: String,
         entryId: String? = null,
         tier: QueueTier = QueueTier.USER_QUEUE,
         canonicalIndex: Int? = null,
         cycleId: Long? = null,
-    ): MediaItem = QueueShuffle.withQueueMetadata(
-        Song(
-            videoId = mediaId,
-            title = mediaId,
-            artist = "",
-            thumbnailUrl = null,
-            queueTier = tier,
-            queueEntryId = entryId,
-        ).toMediaItem(),
-        newEntryId = entryId,
-        newCanonicalIndex = canonicalIndex,
-        newTier = tier,
-        newContextCycleId = cycleId,
-    )
+    ) = QueueUndoEntry(mediaId, entryId, tier, canonicalIndex, cycleId)
 
     @Test
     fun resolvesDuplicateMediaIdsByEntryIdentity() {
-        val items = listOf(item("same", "entry-a"), item("same", "entry-b"), item("other", "entry-c"))
-        val indices = QueueUndoPolicy.resolveEntryIndices(
-            items,
+        val entries = listOf(entry("same", "entry-a"), entry("same", "entry-b"), entry("other", "entry-c"))
+        val indices = QueueUndoPolicy.resolveEntries(
+            entries,
             currentIndex = 0,
             identities = listOf(QueueEntryIdentity("same", "entry-b", 0)),
             window = null,
@@ -46,9 +32,9 @@ class QueueUndoPolicyTest {
 
     @Test
     fun resolvesOccurrenceAmongRowsWithoutEntryIds() {
-        val items = listOf(item("same"), item("other"), item("same"))
-        val indices = QueueUndoPolicy.resolveEntryIndices(
-            items,
+        val entries = listOf(entry("same"), entry("other"), entry("same"))
+        val indices = QueueUndoPolicy.resolveEntries(
+            entries,
             currentIndex = 0,
             identities = listOf(QueueEntryIdentity("same", null, 1)),
             window = null,
@@ -58,11 +44,11 @@ class QueueUndoPolicyTest {
 
     @Test
     fun ignoresInvalidAndRepeatedRequestsAndReturnsQueueOrder() {
-        val items = listOf(item("a", "a"), item("b", "b"), item("c", "c"))
+        val entries = listOf(entry("a", "a"), entry("b", "b"), entry("c", "c"))
         val a = QueueEntryIdentity("a", "a", 0)
         val c = QueueEntryIdentity("c", "c", 0)
-        val indices = QueueUndoPolicy.resolveEntryIndices(
-            items,
+        val indices = QueueUndoPolicy.resolveEntries(
+            entries,
             currentIndex = 0,
             identities = listOf(c, a, a, QueueEntryIdentity("missing", null, 0), QueueEntryIdentity("b", "b", 3)),
             window = null,
@@ -72,13 +58,13 @@ class QueueUndoPolicyTest {
 
     @Test
     fun contextRowsRequireAValidUpcomingWindowOccurrence() {
-        val items = listOf(
-            item("current", "current", QueueTier.CONTEXT, canonicalIndex = 0, cycleId = 0L),
-            item("next", "next", QueueTier.CONTEXT, canonicalIndex = 1, cycleId = 0L),
+        val entries = listOf(
+            entry("current", "current", QueueTier.CONTEXT, canonicalIndex = 0, cycleId = 0L),
+            entry("next", "next", QueueTier.CONTEXT, canonicalIndex = 1, cycleId = 0L),
         )
         val window = QueueWindow.startAt(canonicalSize = 3, canonicalIndex = 0)
-        val indices = QueueUndoPolicy.resolveEntryIndices(
-            items,
+        val indices = QueueUndoPolicy.resolveEntries(
+            entries,
             currentIndex = 0,
             identities = listOf(QueueEntryIdentity("next", "next", 0)),
             window = window,
@@ -89,16 +75,16 @@ class QueueUndoPolicyTest {
 
     @Test
     fun contextRowsAreRejectedWithoutWindowOrOccurrenceMetadata() {
-        val noWindow = listOf(item("next", "next", QueueTier.CONTEXT, canonicalIndex = 1, cycleId = 0L))
+        val noWindow = listOf(entry("next", "next", QueueTier.CONTEXT, canonicalIndex = 1, cycleId = 0L))
         assertTrue(
-            QueueUndoPolicy.resolveEntryIndices(
+            QueueUndoPolicy.resolveEntries(
                 noWindow, 0, listOf(QueueEntryIdentity("next", "next", 0)), null,
             ).isEmpty(),
         )
-        val noMetadata = listOf(item("next", "next", QueueTier.CONTEXT))
+        val noMetadata = listOf(entry("next", "next", QueueTier.CONTEXT))
         val window = QueueWindow.startAt(canonicalSize = 3, canonicalIndex = 0)
         assertTrue(
-            QueueUndoPolicy.resolveEntryIndices(
+            QueueUndoPolicy.resolveEntries(
                 noMetadata, 0, listOf(QueueEntryIdentity("next", "next", 0)), window,
             ).isEmpty(),
         )
@@ -106,11 +92,12 @@ class QueueUndoPolicyTest {
 
     @Test
     fun subsequenceRequiresTheSameItemInstancesInTheSameOrder() {
-        val a = item("a", "a")
-        val b = item("b", "b")
-        val c = item("c", "c")
+        val a = MediaItem.Builder().setMediaId("a").build()
+        val b = MediaItem.Builder().setMediaId("b").build()
+        val c = MediaItem.Builder().setMediaId("c").build()
+        val differentA = MediaItem.Builder().setMediaId("a").build()
         assertTrue(QueueUndoPolicy.isSubsequence(listOf(a, c), listOf(a, b, c)))
         assertFalse(QueueUndoPolicy.isSubsequence(listOf(c, a), listOf(a, b, c)))
-        assertFalse(QueueUndoPolicy.isSubsequence(listOf(item("a", "a")), listOf(a)))
+        assertFalse(QueueUndoPolicy.isSubsequence(listOf(differentA), listOf(a)))
     }
 }
