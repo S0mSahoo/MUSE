@@ -762,6 +762,7 @@ fun DetailScreen(
                                 items(
                                     items = top.chunked(SONGS_PER_COLUMN),
                                     key = { column -> column.first().videoId },
+                                    contentType = { "artist-top-song-column" },
                                 ) { column ->
                                     Column(Modifier.width(columnWidth)) {
                                         column.forEach { song ->
@@ -794,6 +795,7 @@ fun DetailScreen(
                     itemsIndexed(
                         items = matches,
                         key = { _, entry -> "${entry.index}_${entry.value.videoId}" },
+                        contentType = { _, _ -> "song-row" },
                     ) { position, entry ->
                         val song = entry.value
                         val isCurrent = isCurrentRow(song)
@@ -842,6 +844,7 @@ fun DetailScreen(
                 itemsIndexed(
                     suggested,
                     key = { _, song -> "suggested-${song.videoId}" },
+                    contentType = { _, _ -> "song-row" },
                 ) { index, song ->
                     SuggestedSongRow(
                         song = song,
@@ -869,6 +872,7 @@ fun DetailScreen(
                 key = { shelf ->
                     "${shelf.title}:${shelf.moreBrowseId ?: shelf.items.firstOrNull()?.browseId ?: shelf.items.firstOrNull()?.videoId.orEmpty()}"
                 },
+                contentType = { "artist-shelf" },
             ) { shelf ->
                 val canShowAll = shelf.items.size > ARTIST_ROW_MAX_ITEMS
                 val displayItems = remember(shelf.items) {
@@ -891,6 +895,7 @@ fun DetailScreen(
                         items(
                             items = displayItems,
                             key = { item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}" },
+                            contentType = { "artist-shelf-card" },
                         ) { item ->
                             SectionCard(
                                 item = item,
