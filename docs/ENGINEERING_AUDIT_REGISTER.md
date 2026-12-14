@@ -392,6 +392,20 @@
 - **Tests:** Android unit suite and development APK build; manually verify lossless badge/output caption and lyrics loading with both preference states.
 - **Status:** In progress
 
+### AUD-028 — Explore shelf list keys could collide on duplicate titles
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/ExploreScreen.kt`, successful Explore feed shelf list.
+- **Problem:** Explore shelves were keyed only by their displayed title.
+- **Evidence:** The successful-state branch used `items(state.data, key = { it.title })`.
+- **Impact:** Distinct shelves with the same localized/display title could collide, causing invalid LazyColumn identity and incorrect state reuse.
+- **Proposed solution:** Use a composite key from title and available browse/item identity, with the list index as a final uniqueness fallback; classify all Explore shelf rows under one content type.
+- **Risk:** The index fallback is used only when provider identifiers are absent; normal shelves retain catalogue-based identity.
+- **Dependencies:** Existing `HomeShelf` and `ShelfItem` identifiers.
+- **Tests:** Android unit suite and development APK build; verify Explore refresh and navigation with multiple shelf categories.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -401,7 +415,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, and reduced-motion shimmer improvements being implemented; broader pass remains |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, and reduced-motion shimmer improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -409,6 +423,7 @@
 
 ## Update log
 
+- **2026-12-14:** Hardened Explore shelf keys against duplicate display titles by using catalogue identity and a uniqueness fallback; recorded AUD-028. CI and device verification remain pending.
 - **2026-12-14:** Extended reduced-motion review to the lossless/output-caption shimmer and lyrics loading skeleton. Both now use static presentation when Reduce Animation is enabled; recorded AUD-027. CI and device verification remain pending.
 - **2026-12-14:** Extended Phase 6 LazyList review to Home shelves and the account-profile selector. Added stable identity and content types to those collections; recorded AUD-025–AUD-026. CI and device verification remain pending.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
