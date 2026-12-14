@@ -257,14 +257,72 @@
 - **Priority:** P2
 - **Category:** Phase 7 — Listen Together server
 - **Exact file / location:** `server/render.yaml`, root-directory comment and `rootDir: backend` (around lines 1–20).
-- **Problem:** The Render blueprint still names BitChord and points at the old `backend` directory rather than the current MUSE server layout.
-- **Evidence:** The current blueprint header and service name reference BitChord; `rootDir` is `backend`.
-- **Impact:** A deployment from this blueprint may build the wrong service or fail to find the server.
-- **Proposed solution:** During Phase 7, align the blueprint name, root directory, build/start commands, and environment variables with the current Listen Together server.
-- **Risk:** Incorrect deployment settings can break production server availability.
-- **Dependencies:** Confirm the current deployment provider and server directory before editing.
-- **Tests:** Validate the Render blueprint and run the server build/tests using the configured root directory.
-- **Status:** Pending
+- **Problem:** The duplicate Render blueprint named the old BitChord service and pointed at a nonexistent `backend` directory rather than the current MUSE server layout.
+- **Evidence:** The root `render.yaml` already defines the canonical MUSE Docker deployment; the nested blueprint used stale BitChord names and Go build commands.
+- **Impact:** Competing deployment definitions could direct operators to a broken or unrelated service.
+- **Proposed solution:** Removed the obsolete nested blueprint and made the repository-root `render.yaml` the single deployment source of truth.
+- **Risk:** Operators using the retired nested blueprint must switch to the root blueprint; the active Render service is not modified by this repository change.
+- **Dependencies:** Confirmed root Dockerfile, server module path, Render health endpoint, and single-instance in-memory state model.
+- **Tests:** CI builds and starts the Docker image, then probes `/healthz`; Go vet, race tests, and build remain required.
+- **Status:** In progress
+
+
+### AUD-032 — Legacy VM deployment scripts still deploy the upstream BitChord service
+
+- **Priority:** P1
+- **Category:** Phase 7 — Listen Together server
+- **Exact file / location:** `server/deploy/`, including the deploy hook, systemd unit, setup script, and proxy configuration.
+- **Problem:** The retained VM scripts clone the upstream BitChord repository, build its old `backend` directory, and install BitChord-named services and domains. They are not a deployment path for MUSE.
+- **Evidence:** The deploy hook fetched `kushagrasinghx/BitChord`; the setup script invoked `$SRC/backend/deploy/setup.sh` and installed `bitchord-jam.service`.
+- **Impact:** An operator following these scripts could deploy or restart an unrelated upstream service instead of MUSE.
+- **Proposed solution:** Removed the obsolete VM deployment scripts. The documented root Render blueprint is the supported deployment definition; do not silently retarget the old privileged host installer.
+- **Risk:** Anyone still operating the legacy BitChord VM must retain its own copy of those scripts outside this MUSE repository before migrating; no remote host or running service was changed.
+- **Dependencies:** Root Dockerfile and Render blueprint.
+- **Tests:** Repository tree review and container build/health smoke test in CI.
+- **Status:** In progress
+
+### AUD-033 — WebSocket deployment documentation advertised the wrong subprotocol
+
+- **Priority:** P2
+- **Category:** Phase 7 — Listen Together server
+- **Exact file / location:** `server/README.md`, browser WebSocket token handshake section.
+- **Problem:** The README instructed browser clients to offer `bitchord.v1` and `bitchord.token.<token>`, while the MUSE server accepts and returns `muse.v1` and `muse.token.<token>`.
+- **Evidence:** The constants in `server/main.go` use the MUSE protocol names.
+- **Impact:** A browser client implemented from the server README could fail to authenticate or negotiate the expected subprotocol.
+- **Proposed solution:** Corrected the documented subprotocol and aligned deployment guidance with the root Render blueprint.
+- **Risk:** Existing browser clients must already use the MUSE constants; this documentation change does not alter the wire protocol.
+- **Dependencies:** Current server constants in `server/main.go`.
+- **Tests:** README/source comparison and server CI.
+- **Status:** In progress
+
+### AUD-034 — Runtime container used an end-of-support Alpine base and ran as root
+
+- **Priority:** P1
+- **Category:** Phase 7 — Listen Together server
+- **Exact file / location:** Repository-root `Dockerfile`, final runtime stage.
+- **Problem:** The runtime stage used Alpine 3.20, whose security support ended on 2026-04-01, and did not switch away from the container's default root user.
+- **Evidence:** The current Dockerfile selected `alpine:3.20` and had no `USER` directive.
+- **Impact:** The deployed server image missed ongoing base-image security updates and had unnecessary container privileges.
+- **Proposed solution:** Move the runtime to supported Alpine 3.24, create a dedicated unprivileged user, and run the server as UID/GID 10001.
+- **Risk:** The server currently needs no writable application directory; validate the actual container startup and health endpoint in CI.
+- **Dependencies:** Docker runtime and existing statically linked Go binary.
+- **Tests:** Docker build and container `/healthz` smoke test in CI; Alpine lifecycle checked against the official release table.
+- **Status:** In progress
+
+
+### AUD-035 — Render blueprint did not expose the browser Origin allowlist
+
+- **Priority:** P2
+- **Category:** Phase 7 — Listen Together server
+- **Exact file / location:** Repository-root `render.yaml`, `JAM_ALLOWED_ORIGINS` environment variable.
+- **Problem:** The server rejects browser WebSocket and presence requests unless their exact Origin is allowlisted, but the Render blueprint did not expose that operator-specific setting.
+- **Evidence:** `config.IsAllowedOrigin` defaults to an empty allowlist; `server/README.md` documents the requirement, while the root Render blueprint omitted the variable.
+- **Impact:** A browser player deployed against the Render service would be rejected until the allowlist was configured manually.
+- **Proposed solution:** Expose `JAM_ALLOWED_ORIGINS` as an unsynced, operator-managed Render environment variable and document that exact browser origins must be supplied; native clients require no Origin entry.
+- **Risk:** The correct browser origin is deployment-specific and must not be guessed or replaced with a wildcard.
+- **Dependencies:** Actual browser-player public origin, if one is deployed.
+- **Tests:** Render blueprint review and existing exact-origin server tests; operator must set the real origin before enabling browser clients.
+- **Status:** In progress
 
 ### AUD-017 — CI does not yet include a dedicated Android lint/static-analysis gate
 
@@ -458,13 +516,14 @@
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
-| 7 | Listen Together server | Known Render blueprint issue AUD-016 |
+| 7 | Listen Together server | Deployment source of truth, stale deployment assets, protocol docs, and runtime image hardened (PR pending); device validation deferred |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
 ## Update log
 
+- **2026-12-14:** Phase 7 implementation prepared: removed the stale BitChord deployment blueprint and privileged VM installer, corrected the browser WebSocket subprotocol docs, upgraded the runtime container to supported Alpine 3.24 with a non-root user, and added a Docker build/health smoke check. AUD-016 and AUD-032–AUD-035 are implemented in PR review; automated CI and final device verification are pending.
 - **2026-12-14:** Added distinct LazyColumn content types for Search's top-track, playable-track, and browse result variants; recorded AUD-031. CI and device verification remain pending.
 - **2026-12-14:** Extended the shared reduced-motion gate to Home Top Picks, mood artwork, and sign-in banner motion, in addition to playing indicators; recorded AUD-030. CI and device verification remain pending.
 - **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.

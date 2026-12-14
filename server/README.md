@@ -7,14 +7,13 @@ Both MUSE and BitChord are GPL-3.0 projects.
 
 ## Deploy on Render
 
-Create a Render Web Service using the repository root Dockerfile:
+Deploy the Render blueprint at the repository root (`render.yaml`). It builds the repository-root `Dockerfile`, exposes the service on `PORT=8080`, and probes `/healthz`. The duplicate `server/render.yaml` and legacy VM deployment scripts have been removed so there is one authoritative deployment definition.
 
-- Dockerfile: `./Dockerfile`
-- Docker context: `./`
-- Health check: `/healthz`
-- Instances: **1**
+The Render service explicitly sets `JAM_TRUST_PROXY=true` because Render terminates TLS and forwards the client address. The application default remains `false`: only enable it when the service is reachable exclusively through a trusted reverse proxy that overwrites forwarded headers. Do not expose the Go listener directly while trusting caller-supplied proxy headers.
 
-Party state is in memory. Keep one instance; do not scale horizontally without Redis/shared state.
+If a browser player is deployed, set `JAM_ALLOWED_ORIGINS` in the Render dashboard to its exact HTTPS origin (comma-separated when there are multiple). The blueprint exposes this as an operator-managed value rather than guessing a domain. Native Android clients do not need it.
+
+Party state is in memory. Keep `numInstances: 1`; do not scale horizontally without Redis/shared state.
 
 ## Local checks
 
@@ -139,8 +138,8 @@ handshake. Tokens are intentionally not accepted in the URL, which prevents
 them from being recorded in common HTTP access logs.
 
 A browser cannot set that header on a WebSocket, so the web player offers the
-token as a subprotocol instead: `Sec-WebSocket-Protocol: bitchord.v1,
-bitchord.token.<token>`. The server answers `bitchord.v1` and never echoes the
+token as a subprotocol instead: `Sec-WebSocket-Protocol: muse.v1,
+muse.token.<token>`. The server answers `muse.v1` and never echoes the
 token. The browser's `Origin` must be in `JAM_ALLOWED_ORIGINS`.
 
 Client → server:
