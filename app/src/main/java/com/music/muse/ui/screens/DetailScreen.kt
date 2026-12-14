@@ -759,7 +759,10 @@ fun DetailScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 flingBehavior = rememberSnapFlingBehavior(lazyListState = topSongsState),
                             ) {
-                                items(top.chunked(SONGS_PER_COLUMN)) { column ->
+                                items(
+                                    items = top.chunked(SONGS_PER_COLUMN),
+                                    key = { column -> column.first().videoId },
+                                ) { column ->
                                     Column(Modifier.width(columnWidth)) {
                                         column.forEach { song ->
                                             CompactSongRow(
@@ -861,7 +864,12 @@ fun DetailScreen(
             }
 
             // Albums / Singles & EPs carousels (artist pages).
-            items(page.sections) { shelf ->
+            items(
+                items = page.sections,
+                key = { shelf ->
+                    "${shelf.title}:${shelf.moreBrowseId ?: shelf.items.firstOrNull()?.browseId ?: shelf.items.firstOrNull()?.videoId.orEmpty()}"
+                },
+            ) { shelf ->
                 val canShowAll = shelf.items.size > ARTIST_ROW_MAX_ITEMS
                 val displayItems = remember(shelf.items) {
                     if (canShowAll) shelf.items.take(ARTIST_ROW_MAX_ITEMS) else shelf.items
@@ -880,7 +888,10 @@ fun DetailScreen(
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                         flingBehavior = rememberSnapFlingBehavior(lazyListState = carouselState),
                     ) {
-                        items(displayItems) { item ->
+                        items(
+                            items = displayItems,
+                            key = { item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}" },
+                        ) { item ->
                             SectionCard(
                                 item = item,
                                 palette = palette,
