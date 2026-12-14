@@ -700,7 +700,7 @@
 - **Risk:** Playback regressions, altered event ordering, ownership confusion, and synchronization changes.
 - **Dependencies:** Existing playback architecture document, lifecycle tests, and final device verification.
 - **Tests:** Focused state-machine/ownership tests, full Android unit suite, instrumented-test compilation, and final device checks for queue transitions, focus, route changes and recovery.
-- **Status:** In progress. PR #120 extracted the deterministic playback-position clock; #121 extracted the immutable transition render model; #123 extracted crossfade mix-preview geometry; and #128 now extracts the remaining pure crossfade transition-policy helpers. PR #129 separately extracts the lyrics-settings flow from PlaybackService. These are small responsibility-boundary changes; PlaybackService decomposition and the remaining CrossfadeController state/lifecycle responsibilities still require call-graph-led work.
+- **Status:** In progress. PRs #120–#123 extracted focused playback-position, transition-render, and mix-preview geometry units. PR #128 extracted pure crossfade transition-policy helpers, and PR #129 moved the lyrics-settings flow out of PlaybackService; both are now merged with all required checks passing. These are supporting boundary improvements, not phase completion. PlaybackService decomposition and the remaining CrossfadeController state/lifecycle responsibilities still require call-graph-led work.
 
 ### AUD-050 — Large Compose/UI files still need responsibility and state-boundary review
 
@@ -753,7 +753,7 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
 | 3 | Security / credentials | Core hardening merged; automated recovery and backup-policy tests retained; device-specific Keystore/restore behavior is not claimed as verified |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; decomposition continues (#120 position clock, #121 render model, and #123 mix-preview geometry merged; #128 crossfade policy and #129 lyrics-settings extraction in progress); PlaybackService and remaining controller responsibilities still need review (AUD-049) |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; focused extractions #120, #121, #123, #128 and #129 are merged; substantial PlaybackService and CrossfadeController responsibility/lifecycle work remains (AUD-049) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
 | 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged; #122 artwork-state and #124 window-layout policy extractions merged; #127 dock-frame state extraction in progress; broader UI state/component decomposition and measured performance remain outstanding (AUD-050) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
