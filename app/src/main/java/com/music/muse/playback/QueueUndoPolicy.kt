@@ -36,7 +36,7 @@ internal object QueueUndoPolicy {
         val indices = mutableListOf<Int>()
         identities.forEach { identity ->
             if (!requested.add(identity)) return@forEach
-            val index = candidates[identity.mediaId to identity.entryId]
+            val index = candidates[identity.mediaId to identity.queueEntryId]
                 ?.getOrNull(identity.occurrence) ?: return@forEach
             val item = items[index]
             if (index > currentIndex && item.queueTier == QueueTier.CONTEXT) {
