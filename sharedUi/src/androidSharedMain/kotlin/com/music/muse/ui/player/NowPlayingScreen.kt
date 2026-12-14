@@ -4709,41 +4709,4 @@ private fun Modifier.beatSyncedCanvas(
 
 
 
-/**
- * Live, masked blur for full-bleed Motion artwork. Only the lower portion is
- * softened, leaving the upper image crisp while it blends into the player
- * background. This runs on the live video layer rather than a delayed frame
- * capture, so it does not add another TextureView readback cadence.
- */
-@androidx.annotation.RequiresApi(Build.VERSION_CODES.S)
-private fun canvasGradientBlur(
-    radius: Float,
-    height: Float,
-): androidx.compose.ui.graphics.RenderEffect {
-    val mask = android.graphics.LinearGradient(
-        0f,
-        height * 0.20f,
-        0f,
-        height * 0.65f,
-        android.graphics.Color.TRANSPARENT,
-        android.graphics.Color.BLACK,
-        android.graphics.Shader.TileMode.CLAMP,
-    )
-    val maskEffect = android.graphics.RenderEffect.createShaderEffect(mask)
-    val blur = android.graphics.RenderEffect.createBlurEffect(
-        radius,
-        radius,
-        android.graphics.Shader.TileMode.CLAMP,
-    )
-    val blurredBand = android.graphics.RenderEffect.createBlendModeEffect(
-        blur,
-        maskEffect,
-        android.graphics.BlendMode.DST_IN,
-    )
-    val sharp = android.graphics.RenderEffect.createOffsetEffect(0f, 0f)
-    return android.graphics.RenderEffect.createBlendModeEffect(
-        sharp,
-        blurredBand,
-        android.graphics.BlendMode.SRC_OVER,
-    ).asComposeRenderEffect()
-}
+
