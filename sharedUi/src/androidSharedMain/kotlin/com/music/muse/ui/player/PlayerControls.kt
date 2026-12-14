@@ -2292,16 +2292,20 @@ private fun ShimmerText(
     ),
     baseAlpha: Float = 0.55f,
 ) {
-    val transition = rememberInfiniteTransition(label = "lossless-shimmer")
-    val progress = transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3_000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "lossless-shimmer-progress",
-    )
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val progress = if (reduceAnimation) {
+        null
+    } else {
+        rememberInfiniteTransition(label = "lossless-shimmer").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 3_000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "lossless-shimmer-progress",
+        )
+    }
     val tint = Color.White.copy(alpha = if (LocalPlayerChrome.current) CHROME_FULL_ALPHA else 1f)
     val baseColor = chromeWhite(baseAlpha)
     // The glyphs are laid out and drawn once, in the plain tint, and the moving
@@ -2322,7 +2326,8 @@ private fun ShimmerText(
                 drawContent()
                 val width = size.width
                 val band = width * 0.6f
-                val center = -band + progress.value * (width + 2 * band)
+                val sweep = progress?.value ?: return@drawWithContent
+                val center = -band + sweep * (width + 2 * band)
                 drawRect(
                     brush = Brush.linearGradient(
                         colorStops = arrayOf(0f to baseColor, 0.5f to tint, 1f to baseColor),
