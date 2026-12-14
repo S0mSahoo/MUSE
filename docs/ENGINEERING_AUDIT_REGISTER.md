@@ -666,13 +666,13 @@
 - **Category:** Phase 8 / Phase 10 — Build size and repository hygiene
 - **Exact file / location:** `app/src/main/res/font/`, `app/src/main/assets/*.onnx`, `app/libs/onnxruntime-android-1.28.0-automix.aar`, and `app/src/main/jniLibs/`.
 - **Problem:** The repository contains five SF Pro font files of roughly 2.2 MB each, two ONNX models totalling roughly 31 MB, a roughly 15 MB custom ONNX Runtime AAR, and ABI-specific native libraries. The build excludes `*.onnx` from packaged assets, but the font and native/runtime contribution to actual APK size has not been measured in the current audit.
-- **Evidence:** Main-branch Git tree file sizes; `app/build.gradle.kts` excludes ONNX model assets from APK packaging and directly includes the custom ONNX AAR.
+- **Evidence:** A recursive main-branch Git tree inventory at `611b64f` contains 1,446 entries and 87,519,664 bytes (83.47 MiB) of tracked blobs. The two ONNX models total 32,193,022 bytes (30.70 MiB) and are excluded from APK assets by `ignoreAssetsPattern`; `AutomixModels` downloads them on demand and verifies exact size plus SHA-256. The five SF Pro Display font files total 11,485,556 bytes (10.95 MiB); the custom ONNX Runtime AAR is 15,726,015 bytes (15.00 MiB); `app/src/main/jniLibs/` contains 6,323,364 bytes (6.03 MiB) across three ABIs. The successful CI run uploaded a 336,514,710-byte artifact archive, but that archive size is not an APK-size measurement and its contents have not yet been APK-Analyzer-reviewed.
 - **Impact:** Potentially avoidable APK size, repository clone size, and ABI-specific download cost. No size regression should be assumed without inspecting built artifacts.
 - **Proposed solution:** Capture APK Analyzer output per ABI and universal APK; identify duplicated font glyph coverage, native libraries and AAR contents; consider safe font subsetting or ABI packaging improvements only where licensing and visual coverage permit.
 - **Risk:** Font subsetting can break multilingual glyph coverage; native pruning can break device/ABI support or ONNX inference.
 - **Dependencies:** Reproducible dev APK artifacts and asset/license review.
 - **Tests:** Compare APK/AAB-equivalent artifact contents and sizes by ABI; run localization/font rendering checks and ONNX inference tests for any change.
-- **Status:** Pending; opportunity identified, no assets or dependencies removed.
+- **Status:** In progress; source-tree footprint is now measured and the ONNX model exclusion/on-demand download path is confirmed. Per-ABI and universal APK contents/sizes still need direct APK Analyzer inspection; no assets or dependencies have been removed.
 
 ### AUD-048 — In-app updater requests do not consistently propagate coroutine cancellation
 
@@ -728,7 +728,22 @@
 - **Risk:** A stale baseline can retain fixed findings or make maintenance less visible; review baseline drift and remove entries as each issue is fixed.
 - **Dependencies:** AGP 9.3.2 lint runtime and the checked-in baseline.
 - **Tests:** Verify `:app:lintDevDebug` passes with only the reviewed inherited entries filtered, and prove a newly introduced lint error still fails the task.
-- **Status:** In progress; baseline and targeted fixes are committed to PR #116, pending a full CI rerun and review of any remaining API-level findings.
+- **Status:** CI gate fixed and verified by PR #116 Check run 49278743421: lint passed with the reviewed 268-entry inherited-error baseline, and the 10 `NewApi` plus one malformed-format findings were fixed rather than baselined. The 268 inherited errors remain technical debt; remove baseline entries incrementally as each underlying issue is corrected. Do not regenerate the baseline wholesale.
+
+
+### AUD-052 — Retained Git branches need a safe stale-branch review
+
+- **Priority:** P3
+- **Category:** Phase 10 — Repository cleanup / Git hygiene
+- **Exact file / location:** Git branch refs in `S0mSahoo/MUSE`.
+- **Problem:** The repository currently retains 121 branch refs. Many appear to be completed implementation or audit branches, but branch names alone are not sufficient evidence that deletion is safe.
+- **Evidence:** GitHub branch inventory on 2026-12-14 found 121 refs. Cross-checking all 116 pull requests found 109 branches whose current head SHA exactly matches the head SHA of a merged PR. Ten other non-main branches have no matching merged PR head in the retrieved PR history; one additional ref is `main`.
+- **Impact:** Retained merged branches add clutter and make active work harder to identify. Deleting an unmerged or subsequently advanced branch could discard work.
+- **Proposed solution:** Treat the 109 exact-head merged-PR branches as cleanup candidates only after confirming the merged PR records and repository retention expectations. Separately inspect the ten non-main unmatched branches and any open PRs before considering deletion. Preserve `main`, active work, and any branch with commits not represented by a merged PR.
+- **Risk:** Premature deletion can remove unmerged work or useful recovery points; do not force-update refs or delete based only on age/name.
+- **Dependencies:** Full branch inventory, merged PR metadata, and ancestry/diff review for unmatched branches.
+- **Tests:** Re-fetch branch heads and PR merge state immediately before each deletion; verify the default branch and all open PR heads remain untouched.
+- **Status:** Inventory complete; no branches deleted. GitHub connector currently exposes branch search/update but no branch-delete action, so cleanup is documented for a supported deletion workflow rather than simulated.
 
 
 ## Phase coverage snapshot
@@ -743,10 +758,12 @@
 | 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged (AUD-021–AUD-031); broad UI state/component decomposition and measured performance remain outstanding (AUD-050, AUD-018) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and warning cleanup merged in PR #115; measured APK-size review remains pending (AUD-037 and AUD-046 Fixed; AUD-039/AUD-041 residual diagnostics and AUD-047 pending) |
-| 9 | Testing / CI | Android unit tests, API 35 emulator instrumented tests, all three native C++ regression suites, lint gate with a reviewed baseline for inherited findings (AUD-051), and Go race/build checks are being validated in PR CI; final physical-device/audio/performance matrix remains pending (AUD-018) |
-| 10 | Cleanup / documentation | Not yet comprehensively audited; initial asset footprint and branch inventory identified for review (AUD-047) |
+| 9 | Testing / CI | Android unit tests, all 22 API 35 emulator instrumented tests, all three native C++ regression suites, lint with a reviewed inherited-error baseline, dev APK and R8 benchmark, and Go race/build checks passed PR #116 Check run 49278743421; final physical-device/audio/performance matrix remains pending (AUD-018) |
+| 10 | Cleanup / documentation | Initial source-tree footprint and branch inventory measured (AUD-047, AUD-052); APK-level size analysis, remaining branch review, and broader documentation/repository hygiene audit remain open |
 
 ## Update log
+
+- **2026-12-14:** PR #116 merged as `611b64f` after Check run 660 (`49278743421`) passed Android unit tests, lint, instrumented-test compilation, all 22 API 35 emulator tests, dev APK assembly, R8, all three native C++ regressions, and Listen Together Server checks. Updated AUD-017/AUD-045/AUD-051 and Phase 9 snapshot to reflect verified CI. Began Phase 10 inventory: main tree at `611b64f` has 1,446 entries and 87,519,664 bytes of tracked blobs; confirmed the 32,193,022-byte ONNX model pair is excluded from APK assets and fetched on demand, while fonts, ONNX Runtime AAR and ABI native libraries require APK-level measurement before any size changes. Counted 121 branch refs; 109 exactly match the head SHA of a merged PR, while ten non-main branches need separate review. No branches or assets were deleted. Recorded AUD-052.
 
 - **2026-12-14:** PR #116's AGP 9.3.2 rerun removed the previous lint runtime crash and completed analysis, but exposed 279 inherited lint errors, 763 warnings and 12 hints. The 10 `NewApi` findings and one malformed Spanish percent-format string are deliberately excluded from the baseline and are being fixed; the remaining 268 inherited errors are recorded by issue/message/path in `app/lint-baseline.xml`. Warnings remain visible, and the baseline must not be regenerated wholesale. The same run passed Android unit tests, all three native C++ regressions, and Listen Together Server; lint failure skipped emulator, APK and R8 steps.
 
