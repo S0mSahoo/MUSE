@@ -3074,7 +3074,7 @@ class PlaybackService : MediaLibraryService() {
         if (queueUndoInvalidationRevision != settlingRevision ||
             after != synchronousAfter.copy(items = after.items, window = after.window, edits = after.edits) ||
             after.edits.contextGeneration != synchronousAfter.edits.contextGeneration ||
-            !isQueueUndoSubsequence(synchronousAfter.items, after.items)
+            !QueueUndoPolicy.isSubsequence(synchronousAfter.items, after.items)
         ) return true
         val token = UUID.randomUUID().toString()
         val edit = QueueUndoEdit(
