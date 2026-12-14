@@ -43,6 +43,7 @@ import com.music.muse.playback.FluidRhythmEngine
 import com.music.muse.playback.FluidRhythmFeed
 import com.music.muse.ui.graphics.forPixelAccess
 import com.music.muse.ui.graphics.toImageBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
@@ -326,8 +327,15 @@ internal fun rememberFluidArtworkTextures(imageUrl: String?): FluidArtworkTextur
             .scale(Scale.FILL)
             .precision(Precision.INEXACT)
             .build()
-        val result = runCatching { SingletonImageLoader.get(context).execute(request) }.getOrNull()
-            ?: return@LaunchedEffect
+        val result = try {
+            SingletonImageLoader.get(context).execute(request)
+        } catch (cancelled: CancellationException) {
+            // A track change owns this decode. Let LaunchedEffect cancellation
+            // stop the old request instead of treating it as a missing image.
+            throw cancelled
+        } catch (_: Exception) {
+            return@LaunchedEffect
+        }
         val bitmap = (result as? SuccessResult)?.image
             ?.toImageBitmap()
             ?.asAndroidBitmap()
