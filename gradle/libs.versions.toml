@@ -40,7 +40,6 @@ v-v0-26-3 = "v0.26.3"
 v-v0-7-0 = "v0.7.0"
 
 v-2024-12-01 = "2024.12.01"
-v-v0-26-3 = "v0.26.3"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -119,5 +118,4 @@ org-jetbrains-compose-animation-animation = { module = "org.jetbrains.compose.an
 org-jetbrains-compose-ui-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
 org-jetbrains-compose-components-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
 
-com-github-teamnewpipe-newpipeextractor = { module = "com.github.TeamNewPipe:NewPipeExtractor", version.ref = "v-v0-26-3" }
 androidx-compose-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "v-2024-12-01" }
