@@ -381,12 +381,7 @@ class CrossfadeController(
     private var rampStartMs = 0L
     private var rampStep = 0
 
-    /**
-     * The style-specific half of the plan in flight — everything [rideFilters]
-     * needs and nothing else. Fixed when the transition begins, because a plan
-     * is recomputed every tick and a bass swap that moved to a different beat
-     * halfway through the blend would be heard as the low end flapping.
-     */
+    /** Fixed configuration values used to resolve one transition's render geometry. */
     private val renderConfig = CrossfadeRender.Config(
         bassSwapWidth = BASS_SWAP_WIDTH,
         swapBeats = SWAP_BEATS,
@@ -403,6 +398,12 @@ class CrossfadeController(
     )
 
 
+    /**
+     * The style-specific half of the plan in flight — everything [rideFilters]
+     * needs and nothing else. Fixed when the transition begins, because a plan
+     * is recomputed every tick and a bass swap that moved to a different beat
+     * halfway through the blend would be heard as the low end flapping.
+     */
     private var render = CrossfadeRender(renderConfig)
 
     /** The Automix plan the transition in flight was armed from, for the mix popup; null for a standard fade. */
