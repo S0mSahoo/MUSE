@@ -387,7 +387,7 @@ class CrossfadeController(
      * is recomputed every tick and a bass swap that moved to a different beat
      * halfway through the blend would be heard as the low end flapping.
      */
-    private var render = Render()
+    private var render = CrossfadeRender(renderConfig)
 
     /** The Automix plan the transition in flight was armed from, for the mix popup; null for a standard fade. */
     private var planInFlight: TransitionPlan? = null
@@ -409,107 +409,21 @@ class CrossfadeController(
      * the nearest beat or bar of the overlap, so the bass swap, the filters
      * opening and the echo all land where a DJ would put them.
      */
-    private class Render(
-        val style: TransitionStyle = TransitionStyle.EQUAL_POWER,
-        val bassSwap: Boolean = false,
-        bassSwapFraction: Double = 0.7,
-        val filterSweep: Double = 0.0,
-        val filterVariant: FilterTransitionVariant = FilterTransitionVariant.SWEEP,
-        val vocalOverlap: Double = 0.0,
-        /** Advanced Automix: DJ fader curves, moves on the beat, phase lock, tempo ease-back. */
-        val advanced: Boolean = false,
-        /** The overlap's length in outgoing beats; 0 when the grid is not trusted. */
-        beats: Double = 0.0,
-        lockPhase: Boolean = false,
-        /** The plan's echo time; 0 for no echo out. */
-        echoSeconds: Double = 0.0,
-    ) {
-        private val grid = if (advanced && beats >= 2.0) beats else 0.0
-        val clash = vocalOverlap.coerceIn(0.0, 1.0)
 
-        /** Echo the outgoing track out rather than fading or filtering it away. Needs the grid it repeats on. */
-        val echo = grid > 0 && echoSeconds > 0.0
-        val echoSecondsF = echoSeconds.toFloat()
-
-        /** How long the repeats ring after the dry signal goes, in ms. */
-        val echoTailMs = (echoTailSeconds(echoSeconds) * 1000).toFloat()
-
-        /** Hold the two beats in phase by nudging the incoming track's speed. */
-        val phaseLock = advanced && lockPhase
-
-        val swapAt = onBeat(bassSwapFraction.coerceIn(0.05, 0.95))
-
-        /** The low end changes hands over half a beat that ends on [swapAt]; classically, centred on it. */
-        val swapWidth = if (grid > 0) SWAP_BEATS / grid else 2 * BASS_SWAP_WIDTH
-        val swapFrom = if (grid > 0) swapAt - swapWidth else swapAt - BASS_SWAP_WIDTH
-        val entryOpenBy = onBar(
-            when (filterVariant) {
-                FilterTransitionVariant.SWEEP -> ENTRY_OPEN_BY
-                FilterTransitionVariant.BASS_HANDOFF -> 0.38
-                FilterTransitionVariant.ECHO_RIDE -> 0.52
-            },
-        )
-        val vocalEntryOpenBy = onBar(entryOpenBy + (VOCAL_SAFE_ENTRY_OPEN_BY - entryOpenBy) * clash)
-        val blendEntryOpenBy = onBar(BLEND_ENTRY_OPEN_BY + (BLEND_ENTRY_CLASH_OPEN_BY - BLEND_ENTRY_OPEN_BY) * clash)
-        val blendExitFrom = onBar(BLEND_EXIT_FROM + (BLEND_EXIT_CLASH_FROM - BLEND_EXIT_FROM) * clash)
-        val filterSwapAt = onBar(
-            when (filterVariant) {
-                FilterTransitionVariant.SWEEP -> FILTER_BASS_SWAP_AT
-                FilterTransitionVariant.BASS_HANDOFF -> 0.43
-                FilterTransitionVariant.ECHO_RIDE -> 0.58
-            },
-        )
-        val filterSwapAtF = filterSwapAt.toFloat()
-
-
-        /**
-         * Where the dry outgoing signal is killed and only its echo goes on:
-         * the filter ride's bass handover. The send opens
-         * across the beat before it, so what repeats is that one beat — the
-         * DJ move of hitting echo on the last beat and pulling the fader.
-         */
-        val echoAt = onBar(FILTER_ECHO_AT)
-        val echoFrom = if (grid > 0) echoAt - 1.0 / grid else echoAt
-        val echoKill = if (grid > 0) ECHO_KILL_BEATS / grid else 0.0
-
-        /**
-         * How much of the DJ fader curve a blend keeps: all of it for two tracks
-         * that don't sing over each other, none — plain equal power — for a
-         * head-on vocal collision, where both faders up would only be louder.
-         */
-        val holdFaders = (1.0 - clash).toFloat()
-        val swapAtF = swapAt.toFloat()
-
-        /**
-         * Where a held outgoing fader starts to fall: no later than the
-         * midpoint, and at least a bar before the end, so no fall is ever
-         * steeper than one bar. A fader held at full to the swap and then
-         * dropped in the beats left was heard as the song cutting out.
-         */
-        val fallFrom = minOf(swapAtF, 0.5f, if (grid > 0) (1.0 - 4.0 / grid).toFloat() else 0.5f)
-            .coerceAtLeast(0f)
-
-        /**
-         * Where the session moves to the incoming track. Advanced: when it
-         * actually takes over — the bass swap in a blend.
-         */
-        val handoffAt = when {
-            !advanced -> HANDOFF_AT
-            style == TransitionStyle.DJ_BLEND && bassSwap -> swapAtF
-            style == TransitionStyle.DJ_FILTER && filterVariant == FilterTransitionVariant.BASS_HANDOFF -> filterSwapAtF
-            else -> HANDOFF_AT
-        }
-
-        private fun onBeat(fraction: Double): Double =
-            if (grid > 0) (round(fraction * grid) / grid).coerceIn(1.0 / grid, 1.0 - 1.0 / grid) else fraction
-
-        private fun onBar(fraction: Double): Double =
-            if (grid >= 8.0) {
-                (round(fraction * grid / 4.0) * 4.0 / grid).coerceIn(4.0 / grid, 1.0 - 4.0 / grid)
-            } else {
-                onBeat(fraction)
-            }
-    }
+    private val renderConfig = CrossfadeRender.Config(
+        bassSwapWidth = BASS_SWAP_WIDTH,
+        swapBeats = SWAP_BEATS,
+        entryOpenBy = ENTRY_OPEN_BY,
+        vocalSafeEntryOpenBy = VOCAL_SAFE_ENTRY_OPEN_BY,
+        blendEntryOpenBy = BLEND_ENTRY_OPEN_BY,
+        blendEntryClashOpenBy = BLEND_ENTRY_CLASH_OPEN_BY,
+        blendExitFrom = BLEND_EXIT_FROM,
+        blendExitClashFrom = BLEND_EXIT_CLASH_FROM,
+        filterBassSwapAt = FILTER_BASS_SWAP_AT,
+        filterEchoAt = FILTER_ECHO_AT,
+        echoKillBeats = ECHO_KILL_BEATS,
+        handoffAt = HANDOFF_AT,
+    )
 
     private var fadeStartedAt = 0L
 
@@ -1310,7 +1224,8 @@ class CrossfadeController(
         )
     }
 
-    private fun renderFor(plan: TransitionPlan, advanced: Boolean) = Render(
+    private fun renderFor(plan: TransitionPlan, advanced: Boolean) = CrossfadeRender(
+        config = renderConfig,
         style = plan.transitionStyle,
         bassSwap = plan.bassSwap,
         bassSwapFraction = plan.bassSwapFraction,
@@ -1467,7 +1382,7 @@ class CrossfadeController(
         playbackRate: Double = 1.0,
         outgoingRate: Double = 1.0,
         beatMs: Long = 0L,
-        renderStyle: Render = Render(),
+        renderStyle: CrossfadeRender = CrossfadeRender(renderConfig),
         plan: TransitionPlan? = null,
     ): Boolean {
         val out = active()
@@ -3124,7 +3039,7 @@ class CrossfadeController(
         filters.open()
         filters.parkEchoes()
         onBlendHeadroom(1f)
-        render = Render()
+        render = CrossfadeRender(renderConfig)
         nudgeUntil = 0L
 
         if (handedOff) {
