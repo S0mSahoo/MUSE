@@ -8,10 +8,9 @@ import kotlin.math.round
 /**
  * Immutable, per-transition render geometry derived from a Smart transition plan.
  *
- * This object contains no player, queue, lifecycle, coroutine, or audio-render
- * ownership. It resolves beat/bar-relative control points once when a
- * transition is armed, keeping the controller's periodic fade tick focused on
- * applying the already-resolved values.
+ * This object owns no player, queue, lifecycle, coroutine, or audio-render state.
+ * It resolves beat/bar-relative control points once when a transition is armed,
+ * leaving the controller's periodic fade tick to apply the resolved values.
  */
 internal class CrossfadeRender(
     private val config: Config,
@@ -29,6 +28,21 @@ internal class CrossfadeRender(
     /** The plan's echo time; 0 for no echo out. */
     echoSeconds: Double = 0.0,
 ) {
+    internal data class Config(
+        val bassSwapWidth: Double,
+        val swapBeats: Double,
+        val entryOpenBy: Double,
+        val vocalSafeEntryOpenBy: Double,
+        val blendEntryOpenBy: Double,
+        val blendEntryClashOpenBy: Double,
+        val blendExitFrom: Double,
+        val blendExitClashFrom: Double,
+        val filterBassSwapAt: Double,
+        val filterEchoAt: Double,
+        val echoKillBeats: Double,
+        val handoffAt: Float,
+    )
+
     private val grid = if (advanced && beats >= 2.0) beats else 0.0
     val clash = vocalOverlap.coerceIn(0.0, 1.0)
 
@@ -46,32 +60,31 @@ internal class CrossfadeRender(
 
     /** The low end changes hands over half a beat that ends on [swapAt]; classically, centred on it. */
     val swapWidth = if (grid > 0) config.swapBeats / grid else 2 * config.bassSwapWidth
-    val swapFrom = if (grid > 0) swapAt - swapWidth else swapAt - BASS_SWAP_WIDTH
+    val swapFrom = if (grid > 0) swapAt - swapWidth else swapAt - config.bassSwapWidth
     val entryOpenBy = onBar(
-    when (filterVariant) {
-        FilterTransitionVariant.SWEEP -> config.entryOpenBy
-        FilterTransitionVariant.BASS_HANDOFF -> 0.38
-        FilterTransitionVariant.ECHO_RIDE -> 0.52
-    },
+        when (filterVariant) {
+            FilterTransitionVariant.SWEEP -> config.entryOpenBy
+            FilterTransitionVariant.BASS_HANDOFF -> 0.38
+            FilterTransitionVariant.ECHO_RIDE -> 0.52
+        },
     )
     val vocalEntryOpenBy = onBar(entryOpenBy + (config.vocalSafeEntryOpenBy - entryOpenBy) * clash)
-    val blendEntryOpenBy = onBar(config.blendEntryOpenBy + (config.blendEntryClashOpenBy - BLEND_ENTRY_OPEN_BY) * clash)
-    val blendExitFrom = onBar(config.blendExitFrom + (config.blendExitClashFrom - BLEND_EXIT_FROM) * clash)
+    val blendEntryOpenBy = onBar(config.blendEntryOpenBy + (config.blendEntryClashOpenBy - config.blendEntryOpenBy) * clash)
+    val blendExitFrom = onBar(config.blendExitFrom + (config.blendExitClashFrom - config.blendExitFrom) * clash)
     val filterSwapAt = onBar(
-    when (filterVariant) {
-        FilterTransitionVariant.SWEEP -> config.filterBassSwapAt
-        FilterTransitionVariant.BASS_HANDOFF -> 0.43
-        FilterTransitionVariant.ECHO_RIDE -> 0.58
-    },
+        when (filterVariant) {
+            FilterTransitionVariant.SWEEP -> config.filterBassSwapAt
+            FilterTransitionVariant.BASS_HANDOFF -> 0.43
+            FilterTransitionVariant.ECHO_RIDE -> 0.58
+        },
     )
     val filterSwapAtF = filterSwapAt.toFloat()
 
-
     /**
      * Where the dry outgoing signal is killed and only its echo goes on:
-     * the filter ride's bass handover. The send opens
-     * across the beat before it, so what repeats is that one beat — the
-     * DJ move of hitting echo on the last beat and pulling the fader.
+     * the filter ride's bass handover. The send opens across the beat before
+     * it, so what repeats is that one beat — the DJ move of hitting echo on
+     * the last beat and pulling the fader.
      */
     val echoAt = onBar(config.filterEchoAt)
     val echoFrom = if (grid > 0) echoAt - 1.0 / grid else echoAt
@@ -86,33 +99,28 @@ internal class CrossfadeRender(
     val swapAtF = swapAt.toFloat()
 
     /**
-     * Where a held outgoing fader starts to fall: no later than the
-     * midpoint, and at least a bar before the end, so no fall is ever
-     * steeper than one bar. A fader held at full to the swap and then
-     * dropped in the beats left was heard as the song cutting out.
+     * Where a held outgoing fader starts to fall: no later than the midpoint,
+     * and at least a bar before the end, so no fall is ever steeper than one
+     * bar.
      */
     val fallFrom = minOf(swapAtF, 0.5f, if (grid > 0) (1.0 - 4.0 / grid).toFloat() else 0.5f)
-    .coerceAtLeast(0f)
+        .coerceAtLeast(0f)
 
-    /**
-     * Where the session moves to the incoming track. Advanced: when it
-     * actually takes over — the bass swap in a blend.
-     */
+    /** Where the session moves to the incoming track. */
     val handoffAt = when {
-    !advanced -> config.handoffAt
-    style == TransitionStyle.DJ_BLEND && bassSwap -> swapAtF
-    style == TransitionStyle.DJ_FILTER && filterVariant == FilterTransitionVariant.BASS_HANDOFF -> filterSwapAtF
-    else -> HANDOFF_AT
+        !advanced -> config.handoffAt
+        style == TransitionStyle.DJ_BLEND && bassSwap -> swapAtF
+        style == TransitionStyle.DJ_FILTER && filterVariant == FilterTransitionVariant.BASS_HANDOFF -> filterSwapAtF
+        else -> config.handoffAt
     }
 
     private fun onBeat(fraction: Double): Double =
-    if (grid > 0) (round(fraction * grid) / grid).coerceIn(1.0 / grid, 1.0 - 1.0 / grid) else fraction
+        if (grid > 0) (round(fraction * grid) / grid).coerceIn(1.0 / grid, 1.0 - 1.0 / grid) else fraction
 
     private fun onBar(fraction: Double): Double =
-    if (grid >= 8.0) {
-        (round(fraction * grid / 4.0) * 4.0 / grid).coerceIn(4.0 / grid, 1.0 - 4.0 / grid)
-    } else {
-        onBeat(fraction)
-    }
+        if (grid >= 8.0) {
+            (round(fraction * grid / 4.0) * 4.0 / grid).coerceIn(4.0 / grid, 1.0 - 4.0 / grid)
+        } else {
+            onBeat(fraction)
+        }
 }
-
