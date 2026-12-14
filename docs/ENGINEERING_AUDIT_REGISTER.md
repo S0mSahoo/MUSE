@@ -264,7 +264,7 @@
 - **Risk:** Operators using the retired nested blueprint must switch to the root blueprint; the active Render service is not modified by this repository change.
 - **Dependencies:** Confirmed root Dockerfile, server module path, Render health endpoint, and single-instance in-memory state model.
 - **Tests:** CI builds and starts the Docker image, then probes `/healthz`; Go vet, race tests, and build remain required.
-- **Status:** Fixed
+- **Status:** In progress
 
 
 ### AUD-032 — Legacy VM deployment scripts still deploy the upstream BitChord service
@@ -279,7 +279,7 @@
 - **Risk:** Anyone still operating the legacy BitChord VM must retain its own copy of those scripts outside this MUSE repository before migrating; no remote host or running service was changed.
 - **Dependencies:** Root Dockerfile and Render blueprint.
 - **Tests:** Repository tree review and container build/health smoke test in CI.
-- **Status:** Fixed
+- **Status:** In progress
 
 ### AUD-033 — WebSocket deployment documentation advertised the wrong subprotocol
 
@@ -293,7 +293,7 @@
 - **Risk:** Existing browser clients must already use the MUSE constants; this documentation change does not alter the wire protocol.
 - **Dependencies:** Current server constants in `server/main.go`.
 - **Tests:** README/source comparison and server CI.
-- **Status:** Fixed
+- **Status:** In progress
 
 ### AUD-034 — Runtime container used an end-of-support Alpine base and ran as root
 
@@ -307,7 +307,7 @@
 - **Risk:** The server currently needs no writable application directory; validate the actual container startup and health endpoint in CI.
 - **Dependencies:** Docker runtime and existing statically linked Go binary.
 - **Tests:** Docker build and container `/healthz` smoke test in CI; Alpine lifecycle checked against the official release table.
-- **Status:** Fixed
+- **Status:** In progress
 
 ### AUD-017 — CI does not yet include a dedicated Android lint/static-analysis gate
 
