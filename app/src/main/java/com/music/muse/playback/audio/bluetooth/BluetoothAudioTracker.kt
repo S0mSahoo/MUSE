@@ -534,37 +534,11 @@ class BluetoothAudioTracker(private val context: Context) {
         const val SOURCE_CODEC_TYPE_LC3 = 5
         const val SOURCE_CODEC_TYPE_OPUS = 6
 
-        fun mapCodecType(type: Int): String = when (type) {
-            SOURCE_CODEC_TYPE_SBC -> "SBC"
-            SOURCE_CODEC_TYPE_AAC -> "AAC"
-            SOURCE_CODEC_TYPE_APTX -> "aptX"
-            SOURCE_CODEC_TYPE_APTX_HD -> "aptX HD"
-            SOURCE_CODEC_TYPE_LDAC -> "LDAC"
-            SOURCE_CODEC_TYPE_LC3 -> "LC3"
-            SOURCE_CODEC_TYPE_OPUS -> "Opus"
-            else -> if (type > 6) "Vendor Codec ($type)" else "Unknown"
-        }
+        fun mapCodecType(type: Int): String = BluetoothCodecMappings.mapCodecType(type)
 
-        fun mapSampleRate(mask: Int): Int? = when {
-            mask in setOf(44100, 48000, 88200, 96000, 176400, 192000) -> mask
-            mask <= 0 || mask > 63 -> null
-            (mask and (1 shl 5)) != 0 -> 192000
-            (mask and (1 shl 4)) != 0 -> 176400
-            (mask and (1 shl 3)) != 0 -> 96000
-            (mask and (1 shl 2)) != 0 -> 88200
-            (mask and (1 shl 1)) != 0 -> 48000
-            (mask and (1 shl 0)) != 0 -> 44100
-            else -> null
-        }
+        fun mapSampleRate(mask: Int): Int? = BluetoothCodecMappings.mapSampleRate(mask)
 
-        fun mapBitDepth(mask: Int): Int? = when {
-            mask in setOf(16, 24, 32) -> mask
-            mask <= 0 || mask > 7 -> null
-            (mask and (1 shl 2)) != 0 -> 32
-            (mask and (1 shl 1)) != 0 -> 24
-            (mask and (1 shl 0)) != 0 -> 16
-            else -> null
-        }
+        fun mapBitDepth(mask: Int): Int? = BluetoothCodecMappings.mapBitDepth(mask)
 
         /**
          * Parses LDAC vendor-specific parameter 1 for the configured nominal quality mode.
@@ -575,13 +549,7 @@ class BluetoothAudioTracker(private val context: Context) {
          * 1002 = Connection Priority (330 kbps nominal)
          * 1003 = Adaptive Bitrate (ABR)
          */
-        fun parseLdacQualityMode(param1: Long): String? = when (param1) {
-            1000L -> "High Quality (990 kbps nominal)"
-            1001L -> "Standard (660 kbps nominal)"
-            1002L -> "Connection Priority (330 kbps nominal)"
-            1003L -> "Adaptive Bitrate (ABR)"
-            else -> null
-        }
+        fun parseLdacQualityMode(param1: Long): String? = BluetoothCodecMappings.parseLdacQualityMode(param1)
 
         /**
          * Parses LDAC bitrate information.
