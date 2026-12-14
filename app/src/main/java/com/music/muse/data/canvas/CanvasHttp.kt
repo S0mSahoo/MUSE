@@ -29,7 +29,7 @@ internal fun canvasGet(url: String, headers: Map<String, String> = emptyMap()): 
     return try {
         runCatching {
             Http.canvasClient.newCall(request).execute().use { response ->
-                if (response.isSuccessful) response.body?.string() else null
+                if (response.isSuccessful) response.body.string() else null
             }
         }.getOrNull()
     } finally {
@@ -50,7 +50,7 @@ internal fun canvasGetWithStatus(url: String, headers: Map<String, String> = emp
     return try {
         runCatching {
             Http.canvasClient.newCall(request).execute().use { response ->
-                response.code to if (response.isSuccessful) response.body?.string() else null
+                response.code to if (response.isSuccessful) response.body.string() else null
             }
         }.getOrDefault(-1 to null)
     } finally {
@@ -76,7 +76,7 @@ internal suspend fun canvasGetCancellable(
     return try {
         runCatching {
             Http.canvasClient.newCall(request).awaitResponse().use { response ->
-                if (response.isSuccessful) response.body?.string() else null
+                if (response.isSuccessful) response.body.string() else null
             }
         }.onFailure {
             if (it is CancellationException) throw it
@@ -98,7 +98,7 @@ internal suspend fun canvasGetWithStatusCancellable(
     return try {
         runCatching {
             Http.canvasClient.newCall(request).awaitResponse().use { response ->
-                response.code to if (response.isSuccessful) response.body?.string() else null
+                response.code to if (response.isSuccessful) response.body.string() else null
             }
         }.onFailure {
             if (it is CancellationException) throw it
