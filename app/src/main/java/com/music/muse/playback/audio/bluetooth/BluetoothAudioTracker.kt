@@ -415,6 +415,7 @@ class BluetoothAudioTracker(private val context: Context) {
     @Suppress("DEPRECATION")
     private fun legacyCodecType(codecConfig: android.bluetooth.BluetoothCodecConfig): Int = codecConfig.codecType
 
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.TIRAMISU)
     internal fun parseCodecConfigTyped(
         codecConfig: android.bluetooth.BluetoothCodecConfig,
         deviceName: String,
