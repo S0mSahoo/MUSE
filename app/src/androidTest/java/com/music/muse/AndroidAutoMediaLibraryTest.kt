@@ -1,7 +1,6 @@
 package com.music.muse
 
 import android.content.ComponentName
-import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaBrowser
 import androidx.media3.session.SessionToken
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -20,7 +19,6 @@ import org.junit.runner.RunWith
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-@OptIn(UnstableApi::class)
 @RunWith(AndroidJUnit4::class)
 class AndroidAutoMediaLibraryTest {
 
