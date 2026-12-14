@@ -867,13 +867,13 @@ fun DetailScreen(
             }
 
             // Albums / Singles & EPs carousels (artist pages).
-            items(
+            itemsIndexed(
                 items = page.sections,
-                key = { shelf ->
-                    "${shelf.title}:${shelf.moreBrowseId ?: shelf.items.firstOrNull()?.browseId ?: shelf.items.firstOrNull()?.videoId.orEmpty()}"
+                key = { index, shelf ->
+                    "${shelf.title}:${shelf.moreBrowseId ?: shelf.items.firstOrNull()?.browseId ?: shelf.items.firstOrNull()?.videoId ?: "index-$index"}"
                 },
-                contentType = { "artist-shelf" },
-            ) { shelf ->
+                contentType = { _, _ -> "artist-shelf" },
+            ) { _, shelf ->
                 val canShowAll = shelf.items.size > ARTIST_ROW_MAX_ITEMS
                 val displayItems = remember(shelf.items) {
                     if (canShowAll) shelf.items.take(ARTIST_ROW_MAX_ITEMS) else shelf.items
@@ -892,11 +892,11 @@ fun DetailScreen(
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                         flingBehavior = rememberSnapFlingBehavior(lazyListState = carouselState),
                     ) {
-                        items(
+                        itemsIndexed(
                             items = displayItems,
-                            key = { item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}" },
-                            contentType = { "artist-shelf-card" },
-                        ) { item ->
+                            key = { index, item -> item.browseId ?: item.videoId ?: "${item.title}:${item.subtitle}:$index" },
+                            contentType = { _, _ -> "artist-shelf-card" },
+                        ) { _, item ->
                             SectionCard(
                                 item = item,
                                 palette = palette,
