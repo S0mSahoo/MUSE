@@ -118,8 +118,7 @@ internal object BitPerfectOutput {
         val audio = context.getSystemService(AudioManager::class.java)
         val attached = when (AppSettings.bitPerfectMode.value) {
             BitPerfectMode.OFF -> false
-            BitPerfectMode.USB_ANDROID ->
-                Build.VERSION.SDK_INT >= 34 && audio?.let(MixerTransport::usbDevice) != null
+            BitPerfectMode.USB_ANDROID -> androidUsbDevice(audio) != null
             // Android's own driver lets go of the DAC while this one streams,
             // so it is looked for as a USB device, not an audio output.
             BitPerfectMode.USB_DIRECT ->
@@ -213,8 +212,7 @@ internal object BitPerfectOutput {
             directReleasedAtMs = 0L
             return false
         }
-        val usbOutput = context.getSystemService(AudioManager::class.java)
-            ?.let(MixerTransport::usbDevice) != null
+        val usbOutput = androidUsbDevice(context.getSystemService(AudioManager::class.java)) != null
         if (usbOutput) directReleasedAtMs = 0L
         return !usbOutput
     }
@@ -358,7 +356,7 @@ internal object BitPerfectOutput {
         val mode = AppSettings.bitPerfectMode.value
         val deviceId = when (mode) {
             BitPerfectMode.USB_ANDROID ->
-                context.getSystemService(AudioManager::class.java)?.let(MixerTransport::usbDevice)?.id ?: NO_DEVICE
+                androidUsbDevice(context.getSystemService(AudioManager::class.java))?.id ?: NO_DEVICE
             BitPerfectMode.USB_DIRECT ->
                 UsbDirectDevices.manager(context)?.let(UsbDirectDevices::audioDevice)?.deviceId ?: NO_DEVICE
             else -> NO_DEVICE
@@ -382,6 +380,10 @@ internal object BitPerfectOutput {
         if (_status.value.active) _status.value = Status()
         recomputeReady()
     }
+
+    /** API 34's bit-perfect USB mixer is unavailable on older Android releases. */
+    private fun androidUsbDevice(audio: AudioManager?): android.media.AudioDeviceInfo? =
+        if (Build.VERSION.SDK_INT >= 34) audio?.let { MixerTransport.usbDevice(it) } else null
 
     private fun failureScope(mode: BitPerfectMode, deviceId: Int): String =
         "$mode/$deviceId/${AppSettings.convertForLimitedDac.value}"
