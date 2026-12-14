@@ -47,7 +47,7 @@ class CancellableManifestRequestTest {
             scope.register(call)
 
             val request = launch(Dispatchers.IO) {
-                runCatching { call.execute().use { it.body?.string() } }
+                runCatching { call.execute().use { it.body.string() } }
             }
             val received = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
             assertTrue("the blocking extractor call should reach the server", received != null)
