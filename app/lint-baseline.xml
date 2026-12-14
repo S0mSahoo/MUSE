@@ -2,284 +2,806 @@
 <issues format="5" by="lint 9.3.2">
 <issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/CanvasArtworkPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/CanvasArtworkPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/CanvasArtworkPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/data/sources/DeviceCodecs.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/DirectSourceGate.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/DirectSourceGate.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/DirectSourceGate.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/DirectSourceGate.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/download/Downloads.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/DspChain.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/audio/FloatAudioProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/loopmix/LoopMixPort.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/loopmix/LoopMixPort.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/loopmix/LoopMixPort.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/LyricsShareVideo.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/LyricsShareVideo.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/MainViewModel.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/MainViewModel.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/MainViewModel.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/MainViewModel.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/widget/MediaWidgetActions.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/MusicVideoPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/MusicVideoPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/MusicVideoPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/MusicVideoPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/MusicVideoPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/player/MusicVideoPlayer.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlaybackService.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/PlayerConnection.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/QualityUpgrade.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/QualityUpgrade.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/QualityUpgrade.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/SmbDataSource.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
+</issue>
+<issue id="UnsafeOptInUsageError" message="This declaration is opt-in and its usage should be marked with `@androidx.media3.common.util.UnstableApi` or `@OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)`">
 <location file="src/main/java/com/music/muse/playback/TransitionFilterProcessor.kt" />
 </issue>
 <issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/AccountAlerts.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/AccountAlerts.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/AccountAlerts.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/player/AndroidLyricsShareSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/DiscordScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/DriveBackupScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/DriveBackupScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/DriveBackupScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/ListenTogetherScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/ListenTogetherScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/PartyServerEditor.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/PartyServerEditor.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/PartyServerEditor.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/PartyServerEditor.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/PartyServerEditor.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/PartyServerEditor.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/QueuePlaylistPicker.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/QueuePlaylistPicker.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/replay/ReplayShareSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/replay/ReplayStories.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/replay/ReplayStories.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/replay/year/ReplayYearShareSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SettingsSheet.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SourcesScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SourcesScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/screens/SourcesScreen.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/SpotifyImportAlert.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/SpotifyImportAlert.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/SpotifyImportAlert.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/SpotifyImportAlert.kt" />
+</issue>
+<issue id="LocalContextGetResourceValueCall" message="Querying resource values using LocalContext.current">
 <location file="src/main/java/com/music/muse/ui/components/SpotifyImportAlert.kt" />
 </issue>
 <issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/ui/AddonBlockedAlert.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/ui/AddonBlockedAlert.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/ui/AddonBlockedAlert.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/ui/player/AudioOutput.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/ui/screens/DiscordScreen.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
+</issue>
+<issue id="StateFlowValueCalledInComposition" message="StateFlow.value should not be called within composition">
 <location file="src/main/java/com/music/muse/MainActivity.kt" />
 </issue>
 <issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;he&quot; (Hebrew) the following quantity should also be defined: `two`">
 <location file="src/main/res/values-he/strings.xml" />
 </issue>
 <issue id="MissingQuantity" message="For locale &quot;pl&quot; (Polish) the following quantities should also be defined: `few` (e.g. &quot;2 miesiące&quot;), `many` (e.g. &quot;5 miesięcy&quot;)">
 <location file="src/main/res/values-pl/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;pl&quot; (Polish) the following quantities should also be defined: `few` (e.g. &quot;2 miesiące&quot;), `many` (e.g. &quot;5 miesięcy&quot;)">
 <location file="src/main/res/values-pl/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;pl&quot; (Polish) the following quantities should also be defined: `few` (e.g. &quot;2 miesiące&quot;), `many` (e.g. &quot;5 miesięcy&quot;)">
 <location file="src/main/res/values-pl/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;pl&quot; (Polish) the following quantities should also be defined: `few` (e.g. &quot;2 miesiące&quot;), `many` (e.g. &quot;5 miesięcy&quot;)">
 <location file="src/main/res/values-pl/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;pl&quot; (Polish) the following quantities should also be defined: `few` (e.g. &quot;2 miesiące&quot;), `many` (e.g. &quot;5 miesięcy&quot;)">
 <location file="src/main/res/values-pl/strings.xml" />
+</issue>
+<issue id="MissingQuantity" message="For locale &quot;pl&quot; (Polish) the following quantities should also be defined: `few` (e.g. &quot;2 miesiące&quot;), `many` (e.g. &quot;5 miesięcy&quot;)">
 <location file="src/main/res/values-pl/strings.xml" />
 </issue>
 <issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-hi/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-hi/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-hi/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-hi/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-fr/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-fr/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-fr/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-fr/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-pt/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-pt/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-pt/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (0, 1), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-pt/strings.xml" />
 </issue>
 <issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-ru/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-ru/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-ru/strings.xml" />
+</issue>
+<issue id="ImpliedQuantity" message="The quantity `'one'` matches more than one specific number in this locale (1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …), but the message did not include a formatting argument (such as `%d`). This is usually an internationalization error. See full issue explanation for more.">
 <location file="src/main/res/values-ru/strings.xml" />
 </issue>
 </issues>
