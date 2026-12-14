@@ -700,7 +700,7 @@
 - **Risk:** Playback regressions, altered event ordering, ownership confusion, and synchronization changes.
 - **Dependencies:** Existing playback architecture document, lifecycle tests, and final device verification.
 - **Tests:** Focused state-machine/ownership tests, full Android unit suite, instrumented-test compilation, and final device checks for queue transitions, focus, route changes and recovery.
-- **Status:** In progress. PRs #120–#123 extracted focused playback-position, transition-render, and mix-preview geometry units. PR #128 extracted pure crossfade transition-policy helpers, and PR #129 moved the lyrics-settings flow out of PlaybackService; both are now merged with all required checks passing. These are supporting boundary improvements, not phase completion. PlaybackService decomposition and the remaining CrossfadeController state/lifecycle responsibilities still require call-graph-led work.
+- **Status:** In progress. PRs #120–#123 extracted focused playback-position, transition-render, and mix-preview geometry units. PR #128 extracted pure crossfade transition-policy helpers, PR #129 moved the lyrics-settings flow out of PlaybackService, and PR #131 extracted queue-undo identity/restoration policy; all are merged with required checks passing. PR #132 continues the CrossfadeController split by extracting the deterministic analysis-status policy, with focused tests pending CI. These are supporting boundary improvements, not phase completion. PlaybackService decomposition and the remaining CrossfadeController state/lifecycle responsibilities still require call-graph-led work.
 
 ### AUD-050 — Large Compose/UI files still need responsibility and state-boundary review
 
@@ -753,7 +753,7 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
 | 3 | Security / credentials | Core hardening merged; automated recovery and backup-policy tests retained; device-specific Keystore/restore behavior is not claimed as verified |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; focused extractions #120, #121, #123, #128 and #129 are merged; substantial PlaybackService and CrossfadeController responsibility/lifecycle work remains (AUD-049) |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; focused extractions #120, #121, #123, #128, #129 and #131 are merged; #132 crossfade analysis-state extraction is in CI; substantial PlaybackService and CrossfadeController responsibility/lifecycle work remains (AUD-049) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
 | 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged; #122 artwork-state, #124 window-layout policy, and #127 dock-frame state extractions merged; broader UI state/component decomposition and measured performance remain outstanding (AUD-050) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
@@ -762,6 +762,8 @@
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-14:** PR #131 extracted queue-undo identity resolution and identity-preserving subsequence policy from `PlaybackService`; the service retains player mutation, route fingerprinting, undo expiry and restore lifecycle. Android, Native LoopMix, Listen Together Server and GitGuardian all passed, and PR #131 was squash-merged. PR #132 then extracted the crossfade analysis-state mapping into a deterministic helper with five focused state tests; it remains subject to full CI and security checks. No playback behavior, API/minSdk support, or feature flags were changed.
 
 - **2026-12-14:** PR #123 (`502c77b`), #124 (`b2bc4e5`), #125 (`0c70970`), and #126 (`090a342`) were squash-merged after every required PR check passed. Their outcomes are recorded in AUD-041/AUD-049/AUD-050 and the Phase 4/6 snapshots. Active follow-up implementation PRs: #127 (player dock-frame state), #128 (crossfade transition policy), and #129 (playback lyrics-settings flow); all remain subject to the full required CI and security checks before merge.
 
