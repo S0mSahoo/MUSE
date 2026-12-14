@@ -336,7 +336,7 @@
 - **Risk:** Adding expensive checks can lengthen CI; select targeted tasks and avoid duplicating existing compilation work.
 - **Dependencies:** Phase 9 CI review and baseline runtime measurements.
 - **Tests:** Verify the selected lint/static-analysis Gradle tasks locally and in PR CI.
-- **Status:** Pending. Physical-device testing, before/after frame/CPU/battery profiling, audio-route testing, startup/transition latency measurement, and real-device native memory checks remain deliberately deferred until implementation phases are complete.
+- **Status:** Pending. No dedicated Macrobenchmark/Baseline Profile project is present in the current tree; the only benchmark-named Android test file is a standby queue-transfer benchmark. Physical-device testing, before/after frame/CPU/battery profiling, audio-route testing, startup/transition latency measurement, and real-device native memory checks remain deliberately deferred until implementation phases are complete.
 
 - **Priority:** P1
 - **Category:** Phase 9 — Testing / CI
@@ -686,6 +686,34 @@
 - **Tests:** Cancellation during release metadata lookup, response-body download, and partial-file cleanup; verify no stale Ready state and no leaked request.
 - **Status:** Pending; discovered during the current source review. Implementation is separate from deferred release publication work.
 
+### AUD-049 — Playback service and transition controller remain very large architectural units
+
+- **Priority:** P2
+- **Category:** Phase 4 — Playback architecture / maintainability
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt` (11,132 lines, 549,765 bytes) and `CrossfadeController.kt` (4,519 lines, 219,387 bytes).
+- **Problem:** Earlier lifecycle hardening is merged, but the roadmap's broader responsibility mapping and extraction of cohesive coordinators/state machines is not complete. These files still combine many responsibilities and are expensive to reason about.
+- **Evidence:** Current main-branch source line counts and declarations; PlaybackService contains 322 functions and CrossfadeController 139 functions by a source-level count.
+- **Impact:** Higher review complexity and risk when changing queue, focus, output routing, transitions, recovery, or service lifecycle. Large files are not themselves proof of a runtime defect.
+- **Proposed solution:** Map responsibilities, state ownership, call graphs and lifecycle boundaries first. Extract only cohesive, independently testable units in small PRs; do not mechanically split files or move large functions into equally large files.
+- **Risk:** Playback regressions, altered event ordering, ownership confusion, and synchronization changes.
+- **Dependencies:** Existing playback architecture document, lifecycle tests, and final device verification.
+- **Tests:** Focused state-machine/ownership tests, full Android unit suite, instrumented-test compilation, and final device checks for queue transitions, focus, route changes and recovery.
+- **Status:** Needs review; prior reliability hardening is fixed, but the full architecture decomposition objective remains outstanding.
+
+### AUD-050 — Large Compose/UI files still need responsibility and state-boundary review
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI architecture / maintainability
+- **Exact file / location:** `NowPlayingScreen.kt` (4,932 lines), `MainActivity.kt` (6,684 lines), `MainViewModel.kt` (3,978 lines), and `SettingsSheet.kt` (3,325 lines).
+- **Problem:** The recorded Phase 6 LazyList identity, content-type, reduced-motion and cancellation findings are fixed, but the broader roadmap items—separating UI state from business logic, reducing large composable surfaces, and extracting reusable components by responsibility—have not been comprehensively audited.
+- **Evidence:** Current main-branch file line counts. These counts indicate review scope, not by themselves unnecessary recomposition or poor runtime performance.
+- **Impact:** UI changes are harder to isolate and test; broad state surfaces can make recomposition and lifecycle behavior difficult to reason about.
+- **Proposed solution:** Trace state ownership and composable call graphs; identify expensive composition/effect boundaries; extract cohesive components and state holders only where the current architecture supports it. Preserve animations, gestures, haptics, navigation and user preferences.
+- **Risk:** Visual/interaction regressions, state restoration changes, and accidental recomposition or animation behavior changes.
+- **Dependencies:** Phase 6 source fixes and final frame/jank profiling.
+- **Tests:** Compose/UI unit tests where practical, Android instrumented coverage, screenshot/interaction regression where available, and measured frame timing on representative devices.
+- **Status:** Needs review; targeted LazyList/reduced-motion fixes are merged, but broad UI responsibility decomposition and measured performance work remain outstanding.
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -693,9 +721,9 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
-| 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; broader responsibility mapping and decomposition of large playback units remain to be audited (AUD-049); final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
+| 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged (AUD-021–AUD-031); broad UI state/component decomposition and measured performance remain outstanding (AUD-050, AUD-018) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
 | 8 | Build / dependencies | R8 compatibility and CI action warnings fixed; Kotlin diagnostics reduced to 48 distinct on current main; PR #113 in CI; AGP/API 37 migration, dependency alignment and measured APK-size review pending (AUD-037, AUD-039, AUD-041, AUD-046–047) |
 | 9 | Testing / CI | Android unit and Go race suites run; instrumented tests are compile-only, two native C++ test programs are not run by CI, and lint/static-analysis plus final device/performance verification remain pending (AUD-017–018, AUD-045) |
@@ -703,7 +731,7 @@
 
 ## Update log
 
-- **2026-12-14:** Reconciled the master roadmap against the current main tree at `6abd745b1091fdc34cfef994b43c9f91f5f2d850`. Updated the source inventory to 757 Kotlin, 5 Java, 46 C/C++ header/source, and 21 Go files; 201 Kotlin unit-test files, 7 Android instrumented-test files, 13 Go test files, and 3 native C++ test files. Confirmed main Check run 618 passed Android, Native LoopMix, and Listen Together Server. A fresh scan of Android job `151467344870` found 48 distinct Kotlin diagnostics (down from 193 originally); PR #113 is addressing seven redundant conversions and its Android job is still running. Confirmed release workflow run `49234888139` still fails signing-material validation; Phase 1 remains deferred. Added AUD-045–AUD-048 for test execution gaps, dependency version drift, asset/APK footprint review, and updater cancellation propagation. Phase 10 remains open; no device validation or unsigned production build was introduced.
+- **2026-12-14:** Reconciled the master roadmap against the current main tree at `6abd745b1091fdc34cfef994b43c9f91f5f2d850`. Updated the source inventory to 757 Kotlin, 5 Java, 46 C/C++ header/source, and 21 Go files; 201 Kotlin unit-test files, 7 Android instrumented-test files, 13 Go test files, and 3 native C++ test files. Confirmed main Check run 618 passed Android, Native LoopMix, and Listen Together Server. A fresh scan of Android job `151467344870` found 48 distinct Kotlin diagnostics (down from 193 originally); PR #113 is addressing seven redundant conversions and its Android job is still running. Confirmed release workflow run `49234888139` still fails signing-material validation; Phase 1 remains deferred. Added AUD-045–AUD-050 for test execution gaps, dependency version drift, asset/APK footprint review, updater cancellation propagation, and remaining playback/UI decomposition work. Phase 10 remains open; no device validation or unsigned production build was introduced.
 
 - **2026-12-14:** Merged PR #104 (merge commit `e6a3a90b7b2e30f9552fb19866500e4b8193c796`) upgrading `actions/setup-java` to v5 in both workflows. Android, Native LoopMix, and Listen Together Server checks passed; the Android log no longer emitted the setup-java v4 deprecation or Node.js `punycode` warning. AUD-038 marked Fixed.
 - **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, WebView, decoder, and Bluetooth cleanup; PR #107 migrated playback/session metadata APIs and was merged with all checks passing (`b81181094ee1b091544eac6825c03ebe6699dfb7`); PR #108 configures Git's default initial branch to remove the checkout hint; PR #109 migrates AudioProcessor flush callbacks to stream metadata; PR #110 migrates video-export sequence and bitmap-loader builders; PR #111 propagates deprecation annotations to legacy session/player compatibility overrides; PR #112 removes compiler-proven redundant non-null assertions. These are still subject to CI verification.
