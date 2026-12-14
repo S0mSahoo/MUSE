@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import androidx.core.os.BundleCompat
 import android.os.SystemClock
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -376,12 +377,13 @@ class BluetoothAudioTracker(private val context: Context) {
             btDevice?.productName?.toString()?.trim() ?: _telemetry.value.deviceName ?: "Bluetooth Device"
         }
 
-        val codecStatus = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra(EXTRA_CODEC_STATUS, android.bluetooth.BluetoothCodecStatus::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            intent.getParcelableExtra(EXTRA_CODEC_STATUS)
-        } ?: intent.extras?.get(EXTRA_CODEC_STATUS)
+        val codecStatus = intent.extras?.let { extras ->
+            BundleCompat.getParcelable(
+                extras,
+                EXTRA_CODEC_STATUS,
+                android.bluetooth.BluetoothCodecStatus::class.java,
+            )
+        }
 
         if (codecStatus != null) {
             val parsed = parseCodecStatusObject(codecStatus, deviceName)
@@ -410,11 +412,14 @@ class BluetoothAudioTracker(private val context: Context) {
     }
 
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    @Suppress("DEPRECATION")
+    private fun legacyCodecType(codecConfig: android.bluetooth.BluetoothCodecConfig): Int = codecConfig.codecType
+
     internal fun parseCodecConfigTyped(
         codecConfig: android.bluetooth.BluetoothCodecConfig,
         deviceName: String,
     ): BluetoothTelemetry {
-        val codecType = codecConfig.codecType
+        val codecType = legacyCodecType(codecConfig)
         val sampleRateMask = codecConfig.sampleRate
         val bitsMask = codecConfig.bitsPerSample
         val codecSpecific1 = codecConfig.codecSpecific1
