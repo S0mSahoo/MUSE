@@ -51,7 +51,7 @@ object FluidRhythmFeed {
             val pending = ArrayList<FluidRhythmEvent>(current.size)
             current.forEach { event ->
                 if (event.dueAtNanos <= nowNanos) {
-                    if (loudest == null || event.level > loudest!!.level) loudest = event
+                    if (loudest == null || event.level > loudest.level) loudest = event
                 }
                 else pending += event
             }
