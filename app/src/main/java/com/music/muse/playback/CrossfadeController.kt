@@ -1949,26 +1949,12 @@ class CrossfadeController(
         )
     }
 
-    /**
-     * The overlap on each track's own timeline, as the mix popup draws it,
-     * and the context shown either side of it. Fixed by the plan, so arming
-     * and the blend agree on it.
-     */
-    private class MixGeometry(val outStart: Double, val outEnd: Double, val inStart: Double, val inEnd: Double, val ratio: Double) {
-        val outSpan get() = outEnd - outStart
-        val context get() = outSpan * MIX_VIEW_CONTEXT
-        val outFrom get() = outStart - context
-        val outTo get() = outEnd + context
-        val inFrom get() = inStart - context * ratio
-        val inTo get() = inEnd + context * ratio
-    }
-
-    private fun mixGeometry(): MixGeometry {
+    private fun mixGeometry(): CrossfadeMixGeometry {
         val outEnd = fadeEndMs / 1000.0
         val outStart = outEnd - (fadeMs / 1000.0).coerceAtLeast(0.5)
         val ratio = if (render.advanced) mediaRatio else 1.0
         val inStart = incomingCueTimeMs / 1000.0
-        return MixGeometry(outStart, outEnd, inStart, inStart + (outEnd - outStart) * ratio, ratio)
+        return CrossfadeMixGeometry(outStart, outEnd, inStart, inStart + (outEnd - outStart) * ratio, ratio, MIX_VIEW_CONTEXT)
     }
 
     /** A decoded waveform and the stretch of its track, in seconds, it covers. */
@@ -2138,7 +2124,7 @@ class CrossfadeController(
         val outEnd = maxOf(plan.transitionEnd, outStart + 0.5)
         val inStart = plan.incomingCueTime
         val ratio = plan.incomingPlaybackRate / plan.outgoingPlaybackRate.coerceAtLeast(0.01)
-        val geometry = MixGeometry(outStart, outEnd, inStart, inStart + (outEnd - outStart) * ratio, ratio)
+        val geometry = CrossfadeMixGeometry(outStart, outEnd, inStart, inStart + (outEnd - outStart) * ratio, ratio, MIX_VIEW_CONTEXT)
         val currentAnalysing = state.current == TrackAnalysisState.WAITING || state.current == TrackAnalysisState.ANALYSING
         val nextAnalysing = state.next == TrackAnalysisState.WAITING || state.next == TrackAnalysisState.ANALYSING
         val beatSeconds = if (currentAnalysis.isUsable) plan.beatSeconds else 0.0
