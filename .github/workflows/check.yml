@@ -16,6 +16,7 @@ jobs:
     steps:
       - name: Configure Git's default initial branch
         run: git config --global init.defaultBranch main
+        working-directory: ${{ github.workspace }}
       - uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -79,6 +80,7 @@ jobs:
     steps:
       - name: Configure Git's default initial branch
         run: git config --global init.defaultBranch main
+        working-directory: ${{ github.workspace }}
       - uses: actions/checkout@v4
 
       - name: Set up Go
@@ -117,6 +119,7 @@ jobs:
     steps:
       - name: Configure Git's default initial branch
         run: git config --global init.defaultBranch main
+        working-directory: ${{ github.workspace }}
       - uses: actions/checkout@v4
 
       - name: Compile LoopMix sample mapping regression
