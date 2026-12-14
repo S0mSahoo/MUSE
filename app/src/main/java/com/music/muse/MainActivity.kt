@@ -3912,10 +3912,12 @@ private fun MuseApp(
                     // the stack, so coming back to it finds it as it was left.
                     // Tabs keep theirs hoisted above, as they always have.
                     //
-                    // The playing bars hold still with the player up, the app in
-                    // the background, or this page on its way out: each frame of
-                    // them redraws the page under the glass, for nobody.
-                    val barsMotion = artworkMotion && transition.targetState == EnterExitState.Visible
+                    // The playing bars hold still when the page is not visible
+                    // or the user has asked to reduce animation: each frame redraws
+                    // the page under the glass, and reduced-motion mode should not
+                    // keep a decorative playback animation running either.
+                    val barsMotion = artworkMotion && !reducePlayerMotion &&
+                        transition.targetState == EnterExitState.Visible
                     CompositionLocalProvider(LocalPlayingBarsMotion provides barsMotion) {
                         if (destination is AppDestination.Tab) {
                             pageContent()
