@@ -680,19 +680,19 @@
 - **Category:** Phase 5 — Network/source integrations (updater transport)
 - **Exact file / location:** `app/src/main/java/com/music/muse/data/AppUpdateChecker.kt`, `check()` and `downloadApk()`.
 - **Problem:** Both operations use synchronous OkHttp `execute()` calls inside `withContext(Dispatchers.IO)`; broad `runCatching` wrappers can convert `CancellationException` into ordinary failure, and the check/download call is not registered with the owning coroutine for prompt cancellation.
-- **Evidence:** Current main source uses `Http.client.newCall(request).execute()` in both methods and wraps the work in `runCatching`.
+- **Evidence:** PR #118 (`0117992a`) replaced the updater's blocking request path with the repository's cancellation-aware OkHttp bridge, propagates coroutine cancellation, and preserves request ownership when checks/downloads overlap. Regression coverage exercises cancellation and overlapping ownership.
 - **Impact:** Leaving the screen or cancelling the owning scope may not promptly stop network work; cancellation can be reported as an ordinary update failure.
 - **Proposed solution:** Use the repository's existing cancellation-aware OkHttp bridge, propagate `CancellationException`, and keep the explicit user download-cancel behavior separate from coroutine cancellation.
 - **Risk:** Incorrect call ownership could cancel a shared request or leave partial APK files; retain checksum/size validation and cleanup guarantees.
 - **Dependencies:** Existing shared OkHttp cancellation bridge and updater state handling.
 - **Tests:** Cancellation during release metadata lookup, response-body download, and partial-file cleanup; verify no stale Ready state and no leaked request.
-- **Status:** Pending; discovered during the current source review. Implementation is separate from deferred release publication work.
+- **Status:** Fixed in PR #118; cancellation and overlapping-request ownership are covered by automated tests. Release publication/signing remains separately deferred to Phase 1.
 
 ### AUD-049 — Playback service and transition controller remain very large architectural units
 
 - **Priority:** P2
 - **Category:** Phase 4 — Playback architecture / maintainability
-- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt` (11,132 lines, 549,765 bytes) and `CrossfadeController.kt` (4,519 lines, 219,387 bytes).
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt` (11,132 lines, 549,765 bytes) and `CrossfadeController.kt` (4,478 lines, 217,713 bytes at the pre-extraction baseline).
 - **Problem:** Earlier lifecycle hardening is merged, but the roadmap's broader responsibility mapping and extraction of cohesive coordinators/state machines is not complete. These files still combine many responsibilities and are expensive to reason about.
 - **Evidence:** Current main-branch source line counts and declarations; PlaybackService contains 322 functions and CrossfadeController 139 functions by a source-level count.
 - **Impact:** Higher review complexity and risk when changing queue, focus, output routing, transitions, recovery, or service lifecycle. Large files are not themselves proof of a runtime defect.
@@ -700,7 +700,7 @@
 - **Risk:** Playback regressions, altered event ordering, ownership confusion, and synchronization changes.
 - **Dependencies:** Existing playback architecture document, lifecycle tests, and final device verification.
 - **Tests:** Focused state-machine/ownership tests, full Android unit suite, instrumented-test compilation, and final device checks for queue transitions, focus, route changes and recovery.
-- **Status:** Needs review; prior reliability hardening is fixed, but the full architecture decomposition objective remains outstanding.
+- **Status:** In progress. PR #120 extracted the deterministic playback-position clock with focused tests; this PR extracts the immutable transition render-geometry model with focused beat/bar-grid tests. PlaybackService decomposition and the remaining CrossfadeController responsibilities still require separate call-graph-led work.
 
 ### AUD-050 — Large Compose/UI files still need responsibility and state-boundary review
 
@@ -753,7 +753,7 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; broader responsibility mapping and decomposition of large playback units remain to be audited (AUD-049); final device validation pending |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; incremental decomposition is underway (PR #120 position clock; PR #121 transition render model); PlaybackService and remaining controller responsibilities still need review (AUD-049); final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged (AUD-021–AUD-031); broad UI state/component decomposition and measured performance remain outstanding (AUD-050, AUD-018) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
@@ -762,6 +762,8 @@
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-14:** Phase 4 decomposition continued: PR #120 extracted `CrossfadePositionClock` from `CrossfadeController` and added deterministic tests for player replacement, midpoint anchoring, playback speed, pause, extrapolation bounds, and reset. This PR extracts the immutable transition render-geometry model and tests classic defaults, beat/bar snapping, echo markers, phase lock, and vocal-clash clamping. This is an incremental responsibility split, not completion of AUD-049; PlaybackService and the remaining controller state machines still need separate review. Reconciled AUD-048 as Fixed from PR #118's cancellation-aware updater transport and overlap-ownership tests.
 
 - **2026-12-14:** Phase 10 closeout: refreshed the main tree at `1fd2e679` (1,447 entries, 1,168 blobs, 87,528,501 bytes / 83.47 MiB); confirmed the five SF Pro font files are referenced, ONNX models remain excluded from APK assets and are fetched with size/SHA-256 verification, and the custom ONNX Runtime AAR plus three-ABI native libraries are retained. Reconciled the available PR #116 devDebug artifact by ABI (arm64 90.47 MiB, armeabi-v7a 84.88 MiB, x86_64 92.47 MiB, universal 123.36 MiB); no safe evidence-backed asset/dependency removal was identified. The R8 benchmark task passed, but no minified APK is published by CI; signed-release comparison remains with deferred Phase 1. Rechecked all 122 branch refs against 118 closed PRs: 112 exact merged-PR head matches, nine unmatched non-main refs classified (seven closed/unmerged PR branches and two without a merged-PR match), and no open PRs. No branches were deleted because the available GitHub connection has no branch-delete operation. Checked the three tracked project documents for stale deployment naming and TODO/FIXME markers; no actionable stale documentation issue was found. Phase 10 review is closed; branch deletion and minified/release package comparison remain explicitly scoped follow-ups, not silently claimed as completed.
 
