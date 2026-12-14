@@ -737,9 +737,9 @@
 - **Category:** Phase 10 — Repository cleanup / Git hygiene
 - **Exact file / location:** Git branch refs in `S0mSahoo/MUSE`.
 - **Problem:** The repository currently retains 121 branch refs. Many appear to be completed implementation or audit branches, but branch names alone are not sufficient evidence that deletion is safe.
-- **Evidence:** GitHub branch inventory on 2026-12-14 found 121 refs. Cross-checking all 116 pull requests found 109 branches whose current head SHA exactly matches the head SHA of a merged PR. Ten other non-main branches have no matching merged PR head in the retrieved PR history; one additional ref is `main`.
+- **Evidence:** GitHub branch inventory on 2026-12-14 found 121 refs. Cross-checking all 116 pull requests found 109 branches whose current head SHA exactly matches the head SHA of a merged PR. Eleven non-main branches have no matching merged PR head in the retrieved PR history, including this audit branch; ten pre-existing non-main branches need separate review. One additional ref is `main`.
 - **Impact:** Retained merged branches add clutter and make active work harder to identify. Deleting an unmerged or subsequently advanced branch could discard work.
-- **Proposed solution:** Treat the 109 exact-head merged-PR branches as cleanup candidates only after confirming the merged PR records and repository retention expectations. Separately inspect the ten non-main unmatched branches and any open PRs before considering deletion. Preserve `main`, active work, and any branch with commits not represented by a merged PR.
+- **Proposed solution:** Treat the 109 exact-head merged-PR branches as cleanup candidates only after confirming the merged PR records and repository retention expectations. Separately inspect the ten pre-existing non-main unmatched branches and any open PRs before considering deletion. Preserve `main`, active work, and any branch with commits not represented by a merged PR.
 - **Risk:** Premature deletion can remove unmerged work or useful recovery points; do not force-update refs or delete based only on age/name.
 - **Dependencies:** Full branch inventory, merged PR metadata, and ancestry/diff review for unmatched branches.
 - **Tests:** Re-fetch branch heads and PR merge state immediately before each deletion; verify the default branch and all open PR heads remain untouched.
