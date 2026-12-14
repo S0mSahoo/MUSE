@@ -19,7 +19,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
  * This remains ordinary mutable frame data rather than Compose state, except
  * for [anchor], whose first measurement must notify the player composition.
  */
-internal class DockFrame /**
+internal class DockFrame {
+    /**
      * Where the player sits on screen with the sheet fully open. State, the
      * one field here that is: it arrives a frame after the sheet first lays
      * out, and the frame it arrives in has to hear about it.
