@@ -109,3 +109,9 @@ org-jetbrains-kotlinx-kotlinx-serialization-json-v1-7-3 = { module = "org.jetbra
 org-jsoup-jsoup = { module = "org.jsoup:jsoup", version.ref = "v-1-22-2" }
 org-mozilla-rhino = { module = "org.mozilla:rhino", version.ref = "v-1-8-1" }
 org-mozilla-rhino-engine = { module = "org.mozilla:rhino-engine", version.ref = "v-1-8-1" }
+
+org-jetbrains-compose-runtime-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+org-jetbrains-compose-foundation-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+org-jetbrains-compose-animation-animation = { module = "org.jetbrains.compose.animation:animation", version.ref = "compose-multiplatform" }
+org-jetbrains-compose-ui-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+org-jetbrains-compose-components-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
