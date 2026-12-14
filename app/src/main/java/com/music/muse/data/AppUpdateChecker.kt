@@ -251,8 +251,6 @@ object AppUpdateChecker {
             } else {
                 DownloadState.Failed(error.message ?: "Download failed")
             }
-        } finally {
-            activeDownloadCall = null
         }
     }
 
