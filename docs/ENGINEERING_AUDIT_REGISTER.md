@@ -8,8 +8,8 @@
 - **Pending** — identified, not yet implemented.
 - **In progress** — implementation or CI validation is underway.
 - **Fixed** — implementation is merged and its required automated checks passed.
-- **Verified** — final verification, including the planned device pass where applicable, is complete.
-- Device validation is intentionally deferred until the programme's final validation pass. A **Fixed** entry is not a claim that physical-device testing is complete.
+- **Verified** — final verification within the approved software and automated-validation scope is complete.
+- Physical-device verification is excluded from the approved programme completion criteria. Android unit/emulator tests, native tests, server tests, static analysis, and CI remain in scope. Hardware-specific behaviours (including USB DAC negotiation, Bluetooth routing, device-specific output behavior, and thermal/battery characteristics) are not claimed as verified. A **Fixed** entry means implementation and required automated checks are complete within this scope.
 - **Phase 1 (release/update infrastructure) is explicitly deferred to the very end.** Do not start it early. Do not add an unsigned production APK build step; inspect signed-release logs instead.
 
 ## Audit entries
@@ -714,7 +714,7 @@
 - **Risk:** Visual/interaction regressions, state restoration changes, and accidental recomposition or animation behavior changes.
 - **Dependencies:** Phase 6 source fixes and final frame/jank profiling.
 - **Tests:** Compose/UI unit tests where practical, Android instrumented coverage, screenshot/interaction regression where available, and measured frame timing on representative devices.
-- **Status:** Needs review; targeted LazyList/reduced-motion fixes are merged, but broad UI responsibility decomposition and measured performance work remain outstanding.
+- **Status:** In progress. Targeted LazyList/reduced-motion fixes are merged; PR #122 extracted canvas artwork state and crop drawing; PR #124 continues with the pure window-layout policy and breakpoint tests. Broader UI responsibility decomposition and measured performance work remain outstanding. Physical-device visual verification is outside the approved completion scope.
 
 ### AUD-051 — First Android lint execution exposes inherited findings that need a controlled cleanup baseline
 
@@ -751,17 +751,19 @@
 | Phase | Scope | Current state |
 |---|---|---|
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
-| 2 | Native audio / LoopMix | Core hardening merged; final device validation pending |
-| 3 | Security / credentials | Core hardening merged; final device validation pending |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; incremental decomposition is underway (PR #120 position clock; PR #121 transition render model); PlaybackService and remaining controller responsibilities still need review (AUD-049); final device validation pending |
-| 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged (AUD-021–AUD-031); broad UI state/component decomposition and measured performance remain outstanding (AUD-050, AUD-018) |
-| 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
+| 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
+| 3 | Security / credentials | Core hardening merged; automated recovery and backup-policy tests retained; device-specific Keystore/restore behavior is not claimed as verified |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; decomposition continues (PR #120 position clock, #121 render model merged; #123 mix-preview geometry in progress); PlaybackService and remaining controller responsibilities still need review (AUD-049) |
+| 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
+| 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes merged; PR #122 artwork-state extraction merged and #124 window-layout policy extraction in progress; broader UI state/component decomposition and measured performance remain outstanding (AUD-050) |
+| 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and warning cleanup merged in PR #115; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-037 and AUD-046 Fixed, with AUD-039/AUD-041 residual diagnostics |
-| 9 | Testing / CI | Android unit tests, all 22 API 35 emulator instrumented tests, all three native C++ regression suites, lint with a reviewed inherited-error baseline, dev APK and R8 benchmark, and Go race/build checks passed PR #116 Check run 49278743421; final physical-device/audio/performance matrix remains pending (AUD-018) |
+| 9 | Testing / CI | Android unit tests, all 22 API 35 emulator instrumented tests, all three native C++ regression suites, lint with a reviewed inherited-error baseline, dev APK and R8 benchmark, and Go race/build checks passed PR #116 Check run 49278743421; continue targeted automated regression coverage and controlled lint-baseline reduction (AUD-018, AUD-051) |
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-14:** Merged PR #121 (`273a04c`) after Android, Native LoopMix, and Listen Together Server checks passed; its immutable transition render model and deterministic beat/bar, echo, phase-lock, and vocal-clash tests are now on main. Merged PR #122 (`011a18e`) after all three required checks passed; its canvas still state and crop drawing extraction preserves existing rendering/state semantics. Opened parallel follow-ups: PR #123 extracts mix-preview timeline geometry with focused formula tests (Android and Server checks running; Native passed at last check), and PR #124 extracts player window-layout policy with breakpoint tests (all three required jobs running at last check). Updated programme completion scope per user decision: physical-device verification is excluded, while automated Android/emulator, native, server, static-analysis, and CI validation remain required; hardware-specific behaviour is not claimed as verified.
 
 - **2026-12-14:** Phase 4 decomposition continued: PR #120 extracted `CrossfadePositionClock` from `CrossfadeController` and added deterministic tests for player replacement, midpoint anchoring, playback speed, pause, extrapolation bounds, and reset. This PR extracts the immutable transition render-geometry model and tests classic defaults, beat/bar snapping, echo markers, phase lock, and vocal-clash clamping. This is an incremental responsibility split, not completion of AUD-049; PlaybackService and the remaining controller state machines still need separate review. Reconciled AUD-048 as Fixed from PR #118's cancellation-aware updater transport and overlap-ownership tests.
 
