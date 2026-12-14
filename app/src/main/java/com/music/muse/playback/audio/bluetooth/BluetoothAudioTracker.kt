@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import android.os.Parcelable
 import androidx.core.os.BundleCompat
 import android.os.SystemClock
 import android.util.Log
@@ -378,15 +379,11 @@ class BluetoothAudioTracker(private val context: Context) {
         }
 
         val codecStatus = intent.extras?.let { extras ->
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                BundleCompat.getParcelable(
-                    extras,
-                    EXTRA_CODEC_STATUS,
-                    android.bluetooth.BluetoothCodecStatus::class.java,
-                )
-            } else {
-                extras.get(EXTRA_CODEC_STATUS)
-            }
+            BundleCompat.getParcelable(
+                extras,
+                EXTRA_CODEC_STATUS,
+                Parcelable::class.java,
+            )
         }
 
         if (codecStatus != null) {
