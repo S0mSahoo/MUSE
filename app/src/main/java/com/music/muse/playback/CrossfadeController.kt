@@ -387,6 +387,22 @@ class CrossfadeController(
      * is recomputed every tick and a bass swap that moved to a different beat
      * halfway through the blend would be heard as the low end flapping.
      */
+    private val renderConfig = CrossfadeRender.Config(
+        bassSwapWidth = BASS_SWAP_WIDTH,
+        swapBeats = SWAP_BEATS,
+        entryOpenBy = ENTRY_OPEN_BY,
+        vocalSafeEntryOpenBy = VOCAL_SAFE_ENTRY_OPEN_BY,
+        blendEntryOpenBy = BLEND_ENTRY_OPEN_BY,
+        blendEntryClashOpenBy = BLEND_ENTRY_CLASH_OPEN_BY,
+        blendExitFrom = BLEND_EXIT_FROM,
+        blendExitClashFrom = BLEND_EXIT_CLASH_FROM,
+        filterBassSwapAt = FILTER_BASS_SWAP_AT,
+        filterEchoAt = FILTER_ECHO_AT,
+        echoKillBeats = ECHO_KILL_BEATS,
+        handoffAt = HANDOFF_AT,
+    )
+
+
     private var render = CrossfadeRender(renderConfig)
 
     /** The Automix plan the transition in flight was armed from, for the mix popup; null for a standard fade. */
@@ -410,20 +426,6 @@ class CrossfadeController(
      * opening and the echo all land where a DJ would put them.
      */
 
-    private val renderConfig = CrossfadeRender.Config(
-        bassSwapWidth = BASS_SWAP_WIDTH,
-        swapBeats = SWAP_BEATS,
-        entryOpenBy = ENTRY_OPEN_BY,
-        vocalSafeEntryOpenBy = VOCAL_SAFE_ENTRY_OPEN_BY,
-        blendEntryOpenBy = BLEND_ENTRY_OPEN_BY,
-        blendEntryClashOpenBy = BLEND_ENTRY_CLASH_OPEN_BY,
-        blendExitFrom = BLEND_EXIT_FROM,
-        blendExitClashFrom = BLEND_EXIT_CLASH_FROM,
-        filterBassSwapAt = FILTER_BASS_SWAP_AT,
-        filterEchoAt = FILTER_ECHO_AT,
-        echoKillBeats = ECHO_KILL_BEATS,
-        handoffAt = HANDOFF_AT,
-    )
 
     private var fadeStartedAt = 0L
 
