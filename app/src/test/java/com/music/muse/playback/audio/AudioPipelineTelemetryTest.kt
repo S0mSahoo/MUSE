@@ -241,7 +241,12 @@ class AudioPipelineTelemetryTest {
             else -> null
         }
         val audioTrackRate = actualSampleRateHz
-        val audioTrackText = audioTrackEncoding?.let { "$it / $audioTrackRate Hz" } ?: "$audioTrackRate Hz"
+        val audioTrackText = when {
+            audioTrackEncoding != null && audioTrackRate != null -> "$audioTrackEncoding / $audioTrackRate Hz"
+            audioTrackEncoding != null -> audioTrackEncoding
+            audioTrackRate != null -> "$audioTrackRate Hz"
+            else -> "—"
+        }
 
         assertEquals("—", audioTrackText)
         assertNotEquals("Float32 / 48000 Hz", audioTrackText)
@@ -260,12 +265,7 @@ class AudioPipelineTelemetryTest {
             else -> null
         }
         val audioTrackRate = actualSampleRateHz
-        val audioTrackText = when {
-            audioTrackEncoding != null && audioTrackRate != null -> "$audioTrackEncoding / $audioTrackRate Hz"
-            audioTrackEncoding != null -> audioTrackEncoding
-            audioTrackRate != null -> "$audioTrackRate Hz"
-            else -> "—"
-        }
+        val audioTrackText = "$audioTrackEncoding / $audioTrackRate Hz"
 
         assertEquals("PCM24 / 96000 Hz", audioTrackText)
     }
