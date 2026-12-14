@@ -173,6 +173,7 @@ internal class StableSessionPlayer(
         return done()
     }
 
+    @Deprecated("Deprecated by Media3; use the overload with volume flags.")
     override fun handleSetVolume(volume: Float): ListenableFuture<*> {
         delegate.volume = volume
         return done()
