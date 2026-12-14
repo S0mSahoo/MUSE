@@ -336,19 +336,21 @@
 - **Risk:** Adding expensive checks can lengthen CI; select targeted tasks and avoid duplicating existing compilation work.
 - **Dependencies:** Phase 9 CI review and baseline runtime measurements.
 - **Tests:** Verify the selected lint/static-analysis Gradle tasks locally and in PR CI.
-- **Status:** Pending. No dedicated Macrobenchmark/Baseline Profile project is present in the current tree; the only benchmark-named Android test file is a standby queue-transfer benchmark. Physical-device testing, before/after frame/CPU/battery profiling, audio-route testing, startup/transition latency measurement, and real-device native memory checks remain deliberately deferred until implementation phases are complete.
+- **Status:** Pending
+
+### AUD-018 — Final physical-device and performance verification remains outstanding
 
 - **Priority:** P1
 - **Category:** Phase 9 — Testing / CI
-- **Exact file / location:** `.github/workflows/check.yml` and the final device-validation checklist to be maintained with the programme.
+- **Exact file / location:** Device-validation matrix to be maintained with the programme; relevant playback, audio routing, LoopMix, UI and server integration paths.
 - **Problem:** Current PR CI compiles instrumented tests but does not execute the full final device matrix or sustained-playback/performance checks.
-- **Evidence:** The workflow compiles instrumented tests; the initiative explicitly defers device validation until the end.
-- **Impact:** Hardware-specific regressions in audio routing, focus, Bluetooth/USB transitions, service recreation, and long playback may remain undetected.
-- **Proposed solution:** Run one consolidated final device pass after Phases 1–10, covering LoopMix, crossfade continuity, route changes, focus/noisy interruptions, service recreation, network loss/recovery, and long-duration playback.
-- **Risk:** Device/OS/route combinations can expose issues not reproduced in emulator or host CI.
-- **Dependencies:** Completion of Phases 1–10; do not start device validation early.
-- **Tests:** Final physical-device matrix and playback/performance soak tests.
-- **Status:** Pending
+- **Evidence:** The workflow compiles instrumented tests; the initiative explicitly defers device validation until the end. No dedicated Macrobenchmark/Baseline Profile project is present in the current tree; the only benchmark-named Android test file is a standby queue-transfer benchmark.
+- **Impact:** Hardware-specific regressions in audio routing, focus, Bluetooth/USB transitions, service recreation, long playback, frame timing and battery usage may remain undetected.
+- **Proposed solution:** Complete a structured device matrix after implementation phases: representative Android versions/devices, wired/Bluetooth/USB outputs, focus/interruption, streaming/download/offline, queue/crossfade/LoopMix, Android Auto, Listen Together, memory soak, and measured CPU/battery/frame/audio latency baselines.
+- **Risk:** Device-specific behavior can differ from emulator and host CI; performance comparisons require controlled conditions and repeatable workloads.
+- **Dependencies:** Phases 2–9 implementation closeout and reproducible test builds.
+- **Tests:** Physical-device functional matrix, sustained playback, Perfetto/Android Profiler measurements, audio underrun/glitch observation, and before/after CPU, memory, battery and frame-time comparisons.
+- **Status:** Pending; deliberately deferred until implementation phases are complete.
 
 ### AUD-021 — Artist detail lazy collections lacked stable item identity
 
