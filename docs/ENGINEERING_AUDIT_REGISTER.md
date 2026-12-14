@@ -294,6 +294,62 @@
 - **Tests:** Final physical-device matrix and playback/performance soak tests.
 - **Status:** Pending
 
+### AUD-021 — Artist detail lazy collections lacked stable item identity
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/screens/DetailScreen.kt`, artist top-song columns, artist shelves, and nested shelf cards.
+- **Problem:** Several dynamic LazyRow/LazyColumn collections relied on positional identity and did not declare content types.
+- **Evidence:** The artist top-song columns, `page.sections`, and nested `displayItems` were passed to `items` without stable keys; heterogeneous row collections also shared the default content type.
+- **Impact:** When catalogue data changes, Compose can associate remembered item state with a different item and may reuse compositions across unrelated item layouts.
+- **Proposed solution:** Add identity keys derived from stable song/shelf identifiers and explicit content types for top-song columns, shelves, cards, and song rows.
+- **Risk:** Duplicate or missing provider identifiers could produce duplicate keys; fallbacks include shelf title/subtitle and the first available catalogue identifier.
+- **Dependencies:** Existing `ShelfItem`, `HomeShelf`, and `Song` identity fields.
+- **Tests:** Android unit suite and development APK build; manually verify artist shelves and top songs after data refresh and navigation.
+- **Status:** In progress
+
+### AUD-022 — Lyrics LazyColumn used positional identity and untyped row reuse
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/PlayerLyrics.kt`, `LyricsPanel()`, `itemsIndexed(lines)`.
+- **Problem:** Lyric rows had no explicit key or content type despite mixing sung lines, blank gaps, and Genius section headers.
+- **Evidence:** The lyrics LazyColumn used the default positional key and default content type for every row.
+- **Impact:** A provider replacing/refining lyrics while the panel remains composed can reuse row composition state for a different line; mixed row shapes also lose content-type-aware reuse.
+- **Proposed solution:** Key rows using timing, text hash, and index (the index disambiguates repeated identical lines); classify section headers, gaps, and lyric rows separately.
+- **Risk:** Index remains part of the key to guarantee uniqueness for duplicate lines; provider list insertions can still change subsequent identities.
+- **Dependencies:** Existing `LyricLine.timeMs` and `LyricLine.text`.
+- **Tests:** Android unit suite and development APK build; verify lyric replacement, repeated lines, scrolling, auto-follow, and line picking on device.
+- **Status:** In progress
+
+### AUD-023 — Fluid artwork animation ignored the Reduce Animation preference
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/BeatSyncFluidArtworkLayer.kt`, `BeatSyncFluidArtworkLayer()` and `rememberFluidArtworkTextures()`.
+- **Problem:** The fluid artwork shader continued its 30 Hz rhythm/render-state loop and cover morph animation while the app's Reduce Animation setting was enabled.
+- **Evidence:** The layer's frame loop was keyed only on playback state, and texture transitions always animated; unlike `ArtworkMeshBackdrop`, this renderer did not observe `PlayerSettings.reduceAnimation`.
+- **Impact:** Users who request reduced motion still receive continuous dynamic artwork updates, consuming CPU/GPU and battery unnecessarily.
+- **Proposed solution:** When reduced motion is enabled, stop the rhythm loop, settle the shader to a static frame, snap the reveal, and skip texture morph transitions.
+- **Risk:** Visual behavior changes only while the existing accessibility/performance preference is enabled; verify normal motion remains unchanged when disabled.
+- **Dependencies:** Existing `PlayerSettings.reduceAnimation` flow and fluid renderer.
+- **Tests:** Android unit suite and development APK build; verify both preference states on an Android 13+ device while monitoring frame activity.
+- **Status:** In progress
+
+### AUD-024 — Fluid artwork decode swallowed coroutine cancellation
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/BeatSyncFluidArtworkLayer.kt`, `rememberFluidArtworkTextures()`, image-loader execution.
+- **Problem:** A broad `runCatching` wrapped the suspend image-loader call and converted `CancellationException` into an ordinary missing-image result.
+- **Evidence:** The old decode path called `SingletonImageLoader.execute(request)` inside `runCatching(...).getOrNull()`.
+- **Impact:** A cancelled track-scoped decode did not preserve structured coroutine cancellation semantics and could continue the effect's failure path as if the image were simply unavailable.
+- **Proposed solution:** Rethrow `CancellationException`; handle ordinary `Exception` failures as an unavailable artwork result without swallowing fatal errors.
+- **Risk:** Minimal; ordinary image-load failures retain their existing fallback behavior.
+- **Dependencies:** Coil image loader and Compose `LaunchedEffect` lifecycle.
+- **Tests:** Android unit suite and development APK build; verify rapid track changes cancel stale fluid artwork requests.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -303,7 +359,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Not yet audited |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, and artist-detail findings being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -311,4 +367,5 @@
 
 ## Update log
 
+- **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
