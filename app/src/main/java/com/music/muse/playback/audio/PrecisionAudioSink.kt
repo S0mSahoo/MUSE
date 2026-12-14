@@ -171,6 +171,8 @@ class PrecisionAudioSink(
 
     private val loopScratch = FloatArray(AudioBlock.DEFAULT_CAPACITY_FRAMES * 2)
 
+    // Preserve the configured buffer size; replacing this requires a separate AudioOutputProvider migration.
+    @Suppress("DEPRECATION")
     override fun configure(audioSinkConfig: AudioSink.AudioSinkConfig) {
         if (isAudible()) FluidRhythmFeed.clear()
         fluidRhythmAnalyzer.reset()
