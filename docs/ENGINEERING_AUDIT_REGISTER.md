@@ -434,6 +434,20 @@
 - **Tests:** Android unit suite and development APK build; manually verify Top Picks, mood tiles, sign-in banner, and playing indicators with both preference states.
 - **Status:** In progress
 
+### AUD-031 — Search result rows shared one LazyColumn content type
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/SearchScreen.kt`, search result `itemsIndexed(section.rows)`.
+- **Problem:** Search results mix top-track placeholders, playable track rows, and browse rows but declared no content types.
+- **Evidence:** The list keyed each row by result kind and identity, but omitted the `contentType` parameter.
+- **Impact:** Compose treated distinct row layouts as one reusable content type, limiting type-aware lazy composition reuse.
+- **Proposed solution:** Assign a distinct content type for top-track, track, and browse result rows while retaining existing stable keys and result behavior.
+- **Risk:** None expected; this changes only lazy composition reuse classification.
+- **Dependencies:** Existing sealed `SearchResult` variants.
+- **Tests:** Android unit suite and development APK build; manually verify mixed search results and incremental result updates.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -443,7 +457,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, playing-indicator, and Home artwork improvements being implemented; broader pass remains |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, playing-indicator, Home artwork, and heterogeneous Search result improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -451,6 +465,7 @@
 
 ## Update log
 
+- **2026-12-14:** Added distinct LazyColumn content types for Search's top-track, playable-track, and browse result variants; recorded AUD-031. CI and device verification remain pending.
 - **2026-12-14:** Extended the shared reduced-motion gate to Home Top Picks, mood artwork, and sign-in banner motion, in addition to playing indicators; recorded AUD-030. CI and device verification remain pending.
 - **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.
 - **2026-12-14:** Hardened Explore shelf keys against duplicate display titles by using catalogue identity and a uniqueness fallback; recorded AUD-028. CI and device verification remain pending.
