@@ -1,18 +1,21 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 /* The Compose UI shared by the Android application. */
-val cmp = "1.10.3"
+val cmp = libs.versions.compose.multiplatform.get()
 
 plugins {
-    id("org.jetbrains.kotlin.multiplatform")
-    id("com.android.library")
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "com.music.muse.sharedui"
+        compileSdk = 37
+        minSdk = 26
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
@@ -54,13 +57,6 @@ kotlin {
     }
 }
 
-android {
-    namespace = "com.music.muse.sharedui"
-    compileSdk = 37
-    defaultConfig {
-        minSdk = 26
-    }
-}
 
 compose.resources {
     publicResClass = true
