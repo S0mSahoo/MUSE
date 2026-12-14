@@ -590,6 +590,20 @@
 - **Tests:** Existing playback/session/Android Auto tests, LoopMix/native regression, instrumented-test compilation, and final physical-device checks after implementation phases complete.
 - **Status:** In progress for low-risk Bluetooth adapter migration in PR #105; remaining API migrations pending.
 
+### AUD-042 — Git checkout emits the legacy initial-branch hint
+
+- **Priority:** P3
+- **Category:** Phase 8 — Build / CI tooling
+- **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, immediately before each `actions/checkout@v4` step.
+- **Problem:** Git initializes a fresh worktree using its default `master` initial branch name and emits a hint that this default will change to `main` in Git 3.0.
+- **Evidence:** Android job 151417452021 (PR #104) showed the hint during repository initialization even after `actions/setup-java@v5` removed the setup-java v4 deprecation and Node.js `punycode` warning.
+- **Impact:** The hint is not a build failure, but it adds repetitive noise to workflow logs and makes actionable warnings harder to spot.
+- **Proposed solution:** Set `git config --global init.defaultBranch main` before every checkout in both workflows.
+- **Risk:** This affects only the name Git uses for a newly initialized local repository before the requested ref is checked out; it does not change the repository's remote branch or checked-out commit.
+- **Dependencies:** None.
+- **Tests:** Full Check workflow and signed release workflow; inspect checkout logs for absence of the Git initial-branch hint.
+- **Status:** In progress (PR #108).
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -601,14 +615,14 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-041); AGP/API 37 KMP migration remains pending (AUD-037) |
+| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-042); AGP/API 37 KMP migration remains pending (AUD-037) |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
 ## Update log
 
 - **2026-12-14:** Merged PR #104 (merge commit `e6a3a90b7b2e30f9552fb19866500e4b8193c796`) upgrading `actions/setup-java` to v5 in both workflows. Android, Native LoopMix, and Listen Together Server checks passed; the Android log no longer emitted the setup-java v4 deprecation or Node.js `punycode` warning. AUD-038 marked Fixed.
-- **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, and Bluetooth cleanup. These are still subject to CI verification.
+- **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, and Bluetooth cleanup; PR #108 configures Git's default initial branch to remove the checkout hint. These are still subject to CI verification.
 - **2026-12-14:** Phase 8 targeted shrinker fix merged in PR #102 (merge commit `21609ca46e5a2b7b849a8b8443b510eaea8fa2d5`). R8 override is now the published 9.1.31 artifact and the minified development benchmark task passed alongside Android, Native LoopMix, Listen Together Server, and GitGuardian checks. AUD-036 marked Fixed. The separate AGP/API 37 and Kotlin Multiplatform migration remains pending as AUD-037; no production signing or live deployment configuration was changed.
 - **2026-12-14:** Phase 7 audit closeout merged in PR #101 (merge commit `889c9f64b7e6e763982200459298a7a6d1e58df1`), recording AUD-016 and AUD-032–AUD-035 as Fixed following PR #100's successful automated checks. Live Render configuration/rollout and final device verification remain operational follow-ups.
 
