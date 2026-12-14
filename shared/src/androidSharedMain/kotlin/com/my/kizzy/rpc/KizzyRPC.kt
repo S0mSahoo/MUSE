@@ -30,6 +30,8 @@ import kotlinx.serialization.json.jsonPrimitive
 /**
  * Modified by Zion Huang
  */
+private val KIZZY_RPC_JSON = Json { ignoreUnknownKeys = true }
+
 open class KizzyRPC(
     private val token: String,
     os: String = "Android",
