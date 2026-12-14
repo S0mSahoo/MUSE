@@ -3,6 +3,7 @@ package com.music.muse.playback
 import androidx.media3.common.MediaItem
 import com.music.muse.data.model.QueueEntryIdentity
 import com.music.muse.data.model.QueueTier
+import com.music.muse.data.model.Song
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -17,7 +18,14 @@ class QueueUndoPolicyTest {
         canonicalIndex: Int? = null,
         cycleId: Long? = null,
     ): MediaItem = QueueShuffle.withQueueMetadata(
-        MediaItem.Builder().setMediaId(mediaId).build(),
+        Song(
+            videoId = mediaId,
+            title = mediaId,
+            artist = "",
+            thumbnailUrl = null,
+            queueTier = tier,
+            queueEntryId = entryId,
+        ).toMediaItem(),
         newEntryId = entryId,
         newCanonicalIndex = canonicalIndex,
         newTier = tier,
