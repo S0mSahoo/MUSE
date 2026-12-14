@@ -1,6 +1,7 @@
 package com.music.muse
 
 import android.Manifest
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -2771,7 +2772,7 @@ private fun MuseApp(
                 val c = controller
                 if (c != null && queueSong != null) scope.launch { c.removeQueueItemWithUndo(index, queueSong) }
             },
-            onQueueSwipeToQueue = { index, queueSong -> controller?.moveQueueEntryToUser(index, queueSong) },
+            onQueueSwipeToQueue = { index, queueSong -> controller?.moveQueueEntryToUser(index, queueSong) ?: false },
             onQueueBulkAction = performQueueBulkAction,
             onQueueRemoveEntries = { entries ->
                 controller?.removeQueueEntriesWithUndo(entries)
@@ -4864,7 +4865,7 @@ private fun MuseApp(
                         songActions = null
                         scope.launch {
                             val text = TrackLog.forTrack(song, NerdStats.current.value)
-                            clipboard.setClipEntry(ClipEntry.withText(plainText = text))
+                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Track details", text)))
                             // The line count, not just "copied": it is the
                             // one thing the system's own paste confirmation
                             // doesn't say, and an empty log is a real
