@@ -14,7 +14,10 @@ jobs:
     name: Android
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Configure Git's default initial branch
+        run: git config --global init.defaultBranch main
+        working-directory: ${{ github.workspace }}
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -22,7 +25,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Write local.properties
         run: |
@@ -56,14 +59,14 @@ jobs:
         run: ./gradlew :app:minifyDevBenchmarkWithR8
 
       - name: Upload the dev APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: muse-dev-debug
           path: app/build/outputs/apk/dev/debug/*.apk
 
       - name: Upload test reports
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: android-test-reports
           path: app/build/reports/tests/
@@ -75,10 +78,13 @@ jobs:
       run:
         working-directory: server
     steps:
-      - uses: actions/checkout@v4
+      - name: Configure Git's default initial branch
+        run: git config --global init.defaultBranch main
+        working-directory: ${{ github.workspace }}
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
@@ -111,7 +117,10 @@ jobs:
     name: Native LoopMix
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Configure Git's default initial branch
+        run: git config --global init.defaultBranch main
+        working-directory: ${{ github.workspace }}
+      - uses: actions/checkout@v7
 
       - name: Compile LoopMix sample mapping regression
         run: |
