@@ -534,6 +534,62 @@
 - **Tests:** Android unit tests, instrumented-test compilation, all app/library variants, development APK, native/server checks, and final build-configuration review.
 - **Status:** Pending
 
+### AUD-038 — GitHub Actions Java setup action is deprecated
+
+- **Priority:** P2
+- **Category:** Phase 8 — Build / CI tooling
+- **Exact file / location:** `.github/workflows/check.yml` and `.github/workflows/android.yml`, JDK 17 setup steps.
+- **Problem:** Both workflows used `actions/setup-java@v4`, and the Android workflow log emitted an explicit deprecation warning directing users to v5.
+- **Evidence:** Android job 151410206104 in Check run 49217175585 reported: `setup-java v4 is deprecated and will no longer receive updates`.
+- **Impact:** Continued use leaves CI dependent on an action release that no longer receives updates and adds avoidable workflow warnings.
+- **Proposed solution:** Upgrade both workflow references to `actions/setup-java@v5`; verify the complete Android, native, and server checks. Track any remaining Node.js `punycode` deprecation separately as an upstream action/runtime dependency if v5 still emits it.
+- **Risk:** Action runtime/toolchain behavior can change; validate JDK 17 setup and Gradle cache behavior on CI.
+- **Dependencies:** None.
+- **Tests:** Full Check workflow; inspect setup logs for remaining action/runtime deprecations.
+- **Status:** In progress (PR #104).
+
+### AUD-039 — Kotlin compiler warning baseline is not controlled
+
+- **Priority:** P1
+- **Category:** Phase 8 — Build quality / Kotlin source health
+- **Exact file / location:** Android Kotlin compilation across `shared`, `sharedUi`, `app`, unit tests, and instrumented tests.
+- **Problem:** The Android CI log contains a large warning backlog that was not represented in the original Phase 8 R8-only remediation.
+- **Evidence:** A deduplicated review of Android job 151410206104 (Check run 49217175585) identified 193 distinct compiler diagnostics by source path, line, and message: 76 deprecated API/override diagnostics; 44 unnecessary safe calls; 23 opt-in or ineffective opt-in diagnostics; 18 constant-condition/Elvis diagnostics; 11 unnecessary non-null assertions; 5 Java nullability mismatches; 3 redundant conversion/cast diagnostics; and 13 other diagnostics. Repeated messages from multiple build variants were deduplicated.
+- **Impact:** Warnings obscure newly introduced defects, leave stale or unsafe assumptions harder to spot, and make toolchain/API migrations more difficult to review.
+- **Proposed solution:** Remediate diagnostics by category in small changes. Prefer removing provably redundant null handling and adding required opt-ins; use current platform/Compose/Media3 APIs where semantics are clear. Do not blanket-suppress warnings or change playback/audio behavior solely to reduce the count. Retain an evidence-based baseline and introduce a warning gate only after the existing backlog is addressed.
+- **Risk:** Automated cleanup can change nullability assumptions or test behavior; playback, network, and download paths require regression tests. Deprecated audio APIs require explicit behavior review.
+- **Dependencies:** Current compiler output and focused regression tests.
+- **Tests:** Android unit tests, instrumented-test compilation, development APK assembly, minified dev benchmark, and source-level diff review.
+- **Status:** In progress (initial low-risk remediation in PR #105; remaining diagnostics still open).
+
+### AUD-040 — Manifest merger reports an unmatched READ_PHONE_STATE removal directive
+
+- **Priority:** P3
+- **Category:** Phase 8 — Android manifest / permission hygiene
+- **Exact file / location:** `app/src/main/AndroidManifest.xml`, `uses-permission android.permission.READ_PHONE_STATE` with `tools:node="remove"`; surfaced by dev/debug manifest merge.
+- **Problem:** The merger warns that the removal directive has no matching declaration in the current dev/debug dependency manifests.
+- **Evidence:** Android job 151410206104 reports the unmatched directive for both `app/src/debug/AndroidManifest.xml` and `app/src/dev/AndroidManifest.xml`. The directive in the main manifest is an intentional defensive rule to prevent a dependency from introducing a permission the app does not request or use.
+- **Impact:** The rule creates a repeated manifest warning, but removing it would also remove the explicit guard against a future dependency declaration.
+- **Proposed solution:** Keep the least-privilege guard for now and document the warning as intentional; investigate a merger-supported targeted selector or other non-behavioral way to retain the guard without an unmatched-rule warning. Do not add the permission to the merged manifest.
+- **Risk:** Removing the directive without an equivalent guard could allow an unintended permission to enter through a future dependency update.
+- **Dependencies:** Manifest merger behavior and dependency manifest inventory.
+- **Tests:** Inspect merged manifests for dev/debug and confirm READ_PHONE_STATE is absent.
+- **Status:** Accepted warning pending a safe, warning-free merger configuration.
+
+### AUD-041 — Deprecated Android and Media3 APIs remain in playback and platform integrations
+
+- **Priority:** P1
+- **Category:** Phase 8 — Platform API compatibility
+- **Exact file / location:** `PlaybackService.kt`, `PrecisionAudioSink.kt`, `BluetoothAudioTracker.kt`, `AudioDecoder.kt`, `LyricsShareVideo.kt`, `AppUpdateChecker.kt`, and related Media3 integrations.
+- **Problem:** The warning baseline includes deprecated playback/session commands, folder metadata, audio parameter and buffer configuration APIs, Bluetooth APIs, codec APIs, decoder constants, media-export constructors, and APK installer intent constants.
+- **Evidence:** The Android job log reports deprecated `setEnableAudioTrackPlaybackParams`, legacy device-volume command constants, the old `AcceptedResultBuilder(MediaSession)` constructor, `MediaMetadata.setFolderType` and `FOLDER_TYPE_*`, `AudioSinkConfig.preferredBufferSizeOverride`, Bluetooth adapter/codec APIs, `INFO_OUTPUT_BUFFERS_CHANGED`, deprecated media-export constructors, and `Intent.ACTION_INSTALL_PACKAGE`.
+- **Impact:** Deprecated integration points can become harder to maintain and may eventually be removed; audio-path changes can also alter latency, routing, or bit-perfect output if migrated carelessly.
+- **Proposed solution:** Migrate behavior-preserving APIs first: use the current audio playback-parameter setter, flagged device-volume commands, the session/controller-aware accepted-result builder, browsable/media-type metadata, and context-provided Bluetooth services. Treat buffer sizing, codec reflection, decoder handling, installer flow, and media-export API changes as separate reviewed changes with compatibility tests.
+- **Risk:** High for custom audio sink buffer sizing and session/Android Auto behavior; no buffer or bit-perfect changes should be made without regression evidence.
+- **Dependencies:** Media3 version and Android API compatibility review.
+- **Tests:** Existing playback/session/Android Auto tests, LoopMix/native regression, instrumented-test compilation, and final physical-device checks after implementation phases complete.
+- **Status:** In progress for low-risk Bluetooth adapter migration in PR #105; remaining API migrations pending.
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -545,12 +601,13 @@
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
 | 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration and device verification remain operational follow-ups |
-| 8 | Build / dependencies | R8/Kotlin 2.4 compatibility fix merged and CI-verified (PR #102; AUD-036 Fixed); AGP/API 37 KMP migration remains pending (AUD-037) |
+| 8 | Build / dependencies | R8/Kotlin 2.4 fix merged (AUD-036); warning inventory and low-risk cleanup in progress (AUD-038–AUD-041); AGP/API 37 KMP migration remains pending (AUD-037) |
 | 9 | Testing / CI | AUD-017–018 pending |
 | 10 | Cleanup / documentation | Not yet audited |
 
 ## Update log
 
+- **2026-12-14:** Expanded Phase 8 to include warning hygiene after reviewing the Android CI logs. Recorded AUD-038–AUD-041: setup-java v4 deprecation, a 193-diagnostic deduplicated Kotlin warning baseline, the intentional unmatched READ_PHONE_STATE removal guard, and deprecated Android/Media3 integration APIs. PR #104 upgrades setup-java to v5; PR #105 begins low-risk Kotlin, Compose, test, response-body, and Bluetooth cleanup. These are still subject to CI verification.
 - **2026-12-14:** Phase 8 targeted shrinker fix merged in PR #102 (merge commit `21609ca46e5a2b7b849a8b8443b510eaea8fa2d5`). R8 override is now the published 9.1.31 artifact and the minified development benchmark task passed alongside Android, Native LoopMix, Listen Together Server, and GitGuardian checks. AUD-036 marked Fixed. The separate AGP/API 37 and Kotlin Multiplatform migration remains pending as AUD-037; no production signing or live deployment configuration was changed.
 - **2026-12-14:** Phase 7 audit closeout merged in PR #101 (merge commit `889c9f64b7e6e763982200459298a7a6d1e58df1`), recording AUD-016 and AUD-032–AUD-035 as Fixed following PR #100's successful automated checks. Live Render configuration/rollout and final device verification remain operational follow-ups.
 
