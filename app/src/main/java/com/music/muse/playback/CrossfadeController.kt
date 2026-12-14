@@ -1949,7 +1949,7 @@ class CrossfadeController(
         )
     }
 
-    private fun mixGeometry(): MixGeometry {
+    private fun mixGeometry(): CrossfadeMixGeometry {
         val outEnd = fadeEndMs / 1000.0
         val outStart = outEnd - (fadeMs / 1000.0).coerceAtLeast(0.5)
         val ratio = if (render.advanced) mediaRatio else 1.0
