@@ -9054,6 +9054,8 @@ class PlaybackService : MediaLibraryService() {
                 .setMaxVolume(100)
                 .build()
 
+            // Retain the legacy commands alongside their flags-aware variants for older controllers.
+            @Suppress("DEPRECATION")
             val DEVICE_VOLUME_COMMANDS = intArrayOf(
                 Player.COMMAND_GET_DEVICE_VOLUME,
                 Player.COMMAND_SET_DEVICE_VOLUME,
