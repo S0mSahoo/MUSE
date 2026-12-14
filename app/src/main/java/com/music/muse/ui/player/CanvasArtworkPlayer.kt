@@ -56,7 +56,6 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
-import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import com.music.muse.ui.graphics.FADE_CURVE_STOPS
@@ -135,7 +134,6 @@ private class Teardown {
  * flashing a black square over it. [CanvasArtwork.fallbackUrl] gets one try if
  * the first rendition won't decode.
  */
-@OptIn(UnstableApi::class)
 @Composable
 internal fun AndroidCanvasArtworkPlayer(
     canvas: CanvasArtwork,

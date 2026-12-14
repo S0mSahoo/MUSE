@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebStorage
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.music.muse.data.DebugLog as Log
@@ -181,8 +182,8 @@ object SpotifyToken {
                 webChromeClient = QuietWebChromeClient()
 
                 webViewClient = object : WebViewClient() {
-                    override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean =
-                        !isAllowedSpotifyWebUrl(url)
+                    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
+                        !isAllowedSpotifyWebUrl(request.url.toString())
 
                     override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
                         super.onPageStarted(view, url, favicon)
@@ -338,7 +339,7 @@ object SpotifyToken {
         val body = runCatching {
             Http.canvasClient.newCall(request).awaitResponse().use { response ->
                 lastCode = response.code
-                if (response.isSuccessful) response.body?.string() else null
+                if (response.isSuccessful) response.body.string() else null
             }
         }.onFailure {
             if (it is CancellationException) throw it
@@ -390,7 +391,7 @@ object SpotifyToken {
             .build()
         val (html, deviceId) = runCatching {
             Http.canvasClient.newCall(request).awaitResponse().use { response ->
-                val body = response.body?.string()
+                val body = response.body.string()
                 val spT = response.headers("Set-Cookie").firstNotNullOfOrNull { header ->
                     Regex("""sp_t=([^;]+)""").find(header)?.groupValues?.get(1)
                 }

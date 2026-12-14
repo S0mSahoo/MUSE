@@ -1,7 +1,6 @@
 package com.music.muse.playback.loopmix
 
 import androidx.media3.common.C
-import androidx.media3.common.util.UnstableApi
 import com.music.muse.playback.smart.VersionAudioAligner
 import java.util.concurrent.atomic.AtomicLong
 
@@ -142,8 +141,7 @@ class LoopMixPort {
      * best matches the song it takes over from, and the correlation there.
      * Null before the capture, or for silence.
      */
-    @OptIn(UnstableApi::class)
-    fun spliceLag(maxLag: Int = 960): Pair<Int, Double>? {
+        fun spliceLag(maxLag: Int = 960): Pair<Int, Double>? {
         if (!spliceCaptured || maxLag < 0) return null
 
         // The same FFT-backed correlation engine already used by version alignment

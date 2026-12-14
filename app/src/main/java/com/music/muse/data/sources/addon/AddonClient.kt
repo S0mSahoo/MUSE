@@ -403,7 +403,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                 } else {
                     when {
                         response.isSuccessful ->
-                            return@withContext response.body?.string()?.takeIf { it.isNotBlank() }
+                            return@withContext response.body.string()?.takeIf { it.isNotBlank() }
                                 ?: throw AddonException("Empty response")
                         response.code == 404 -> throw AddonNotFound()
                         response.code >= 500 -> throw AddonUnavailable("HTTP ${response.code}")

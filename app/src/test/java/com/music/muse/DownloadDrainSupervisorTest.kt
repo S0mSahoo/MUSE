@@ -2,6 +2,7 @@ package com.music.muse
 
 import com.music.muse.download.DrainSupervisor
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
@@ -25,6 +26,7 @@ import org.junit.Test
  * boolean helper could not have failed when that happened, which is why the
  * helper is gone and the decision now lives in something a test can drive.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class DownloadDrainSupervisorTest {
 
     private class Harness {
