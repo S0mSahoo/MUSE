@@ -16,6 +16,8 @@ import com.music.muse.data.LocalMediaRepository
 import com.music.muse.data.LikeState
 import com.music.muse.data.YtMusicRepository
 import com.music.muse.data.TopPicks
+import com.music.muse.data.lyrics.LyricLine
+import com.music.muse.data.lyrics.LyricsSource
 import com.music.muse.data.AppleArtistPhotos
 import com.music.muse.data.model.ArtistRef
 import com.music.muse.data.model.TopPick
