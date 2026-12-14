@@ -576,7 +576,7 @@ class CrossfadeController(
     /** [beatAt]'s answer — seconds past the last beat, and that beat's length — without allocating. */
     private val beatScratch = DoubleArray(2)
 
-    /** Where each side of the blend really is between the player's own reports — see [PositionClock]. */
+    /** Where each side of the blend really is between the player's own reports — see [CrossfadePositionClock]. */
     private val outClock = CrossfadePositionClock(HALF_TICK_NANOS, MAX_EXTRAPOLATION_NANOS)
     private val inClock = CrossfadePositionClock(HALF_TICK_NANOS, MAX_EXTRAPOLATION_NANOS)
 
