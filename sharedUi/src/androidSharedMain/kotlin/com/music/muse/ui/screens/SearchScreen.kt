@@ -373,6 +373,13 @@ fun SearchScreen(
                                     is SearchResult.Browse -> "browse_${row.item.browseId}_$index"
                                 }
                             },
+                            contentType = { _, row ->
+                                when (row) {
+                                    is SearchResult.TopTrack -> "top-track"
+                                    is SearchResult.Track -> "track-row"
+                                    is SearchResult.Browse -> "browse-row"
+                                }
+                            },
                         ) { index, row ->
                             when (row) {
                                 is SearchResult.TopTrack -> Unit

@@ -294,6 +294,160 @@
 - **Tests:** Final physical-device matrix and playback/performance soak tests.
 - **Status:** Pending
 
+### AUD-021 — Artist detail lazy collections lacked stable item identity
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/screens/DetailScreen.kt`, artist top-song columns, artist shelves, and nested shelf cards.
+- **Problem:** Several dynamic LazyRow/LazyColumn collections relied on positional identity and did not declare content types.
+- **Evidence:** The artist top-song columns, `page.sections`, and nested `displayItems` were passed to `items` without stable keys; heterogeneous row collections also shared the default content type.
+- **Impact:** When catalogue data changes, Compose can associate remembered item state with a different item and may reuse compositions across unrelated item layouts.
+- **Proposed solution:** Add identity keys derived from stable song/shelf identifiers and explicit content types for top-song columns, shelves, cards, and song rows.
+- **Risk:** Duplicate or missing provider identifiers could produce duplicate keys; fallbacks include shelf title/subtitle and the first available catalogue identifier.
+- **Dependencies:** Existing `ShelfItem`, `HomeShelf`, and `Song` identity fields.
+- **Tests:** Android unit suite and development APK build; manually verify artist shelves and top songs after data refresh and navigation.
+- **Status:** In progress
+
+### AUD-022 — Lyrics LazyColumn used positional identity and untyped row reuse
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/PlayerLyrics.kt`, `LyricsPanel()`, `itemsIndexed(lines)`.
+- **Problem:** Lyric rows had no explicit key or content type despite mixing sung lines, blank gaps, and Genius section headers.
+- **Evidence:** The lyrics LazyColumn used the default positional key and default content type for every row.
+- **Impact:** A provider replacing/refining lyrics while the panel remains composed can reuse row composition state for a different line; mixed row shapes also lose content-type-aware reuse.
+- **Proposed solution:** Key rows using timing, text hash, and index (the index disambiguates repeated identical lines); classify section headers, gaps, and lyric rows separately.
+- **Risk:** Index remains part of the key to guarantee uniqueness for duplicate lines; provider list insertions can still change subsequent identities.
+- **Dependencies:** Existing `LyricLine.timeMs` and `LyricLine.text`.
+- **Tests:** Android unit suite and development APK build; verify lyric replacement, repeated lines, scrolling, auto-follow, and line picking on device.
+- **Status:** In progress
+
+### AUD-023 — Fluid artwork animation ignored the Reduce Animation preference
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/BeatSyncFluidArtworkLayer.kt`, `BeatSyncFluidArtworkLayer()` and `rememberFluidArtworkTextures()`.
+- **Problem:** The fluid artwork shader continued its 30 Hz rhythm/render-state loop and cover morph animation while the app's Reduce Animation setting was enabled.
+- **Evidence:** The layer's frame loop was keyed only on playback state, and texture transitions always animated; unlike `ArtworkMeshBackdrop`, this renderer did not observe `PlayerSettings.reduceAnimation`.
+- **Impact:** Users who request reduced motion still receive continuous dynamic artwork updates, consuming CPU/GPU and battery unnecessarily.
+- **Proposed solution:** When reduced motion is enabled, stop the rhythm loop, settle the shader to a static frame, snap the reveal, and skip texture morph transitions.
+- **Risk:** Visual behavior changes only while the existing accessibility/performance preference is enabled; verify normal motion remains unchanged when disabled.
+- **Dependencies:** Existing `PlayerSettings.reduceAnimation` flow and fluid renderer.
+- **Tests:** Android unit suite and development APK build; verify both preference states on an Android 13+ device while monitoring frame activity.
+- **Status:** In progress
+
+### AUD-024 — Fluid artwork decode swallowed coroutine cancellation
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/BeatSyncFluidArtworkLayer.kt`, `rememberFluidArtworkTextures()`, image-loader execution.
+- **Problem:** A broad `runCatching` wrapped the suspend image-loader call and converted `CancellationException` into an ordinary missing-image result.
+- **Evidence:** The old decode path called `SingletonImageLoader.execute(request)` inside `runCatching(...).getOrNull()`.
+- **Impact:** A cancelled track-scoped decode did not preserve structured coroutine cancellation semantics and could continue the effect's failure path as if the image were simply unavailable.
+- **Proposed solution:** Rethrow `CancellationException`; handle ordinary `Exception` failures as an unavailable artwork result without swallowing fatal errors.
+- **Risk:** Minimal; ordinary image-load failures retain their existing fallback behavior.
+- **Dependencies:** Coil image loader and Compose `LaunchedEffect` lifecycle.
+- **Tests:** Android unit suite and development APK build; verify rapid track changes cancel stale fluid artwork requests.
+- **Status:** In progress
+
+### AUD-025 — Home shelf LazyRows lacked stable identity
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/HomeScreen.kt`, `RecentShelf()` and `Shelf()`.
+- **Problem:** Recent-track columns and regular home shelf cards were submitted to LazyRows without stable item keys or content types.
+- **Evidence:** `items(shelf.items.chunked(RECENT_TRACKS_PER_COLUMN))` and `items(shelf.items)` relied on positional identity.
+- **Impact:** Home feed refreshes can shift item identity and cause unnecessary composition reuse or loss of per-item state; video and still cards also share an unspecified content type.
+- **Proposed solution:** Key recent columns by their first stable catalogue item and key shelf cards by browse/video identity with title/subtitle fallback; distinguish recent columns, video cards, and still cards by content type.
+- **Risk:** Fallback identity depends on provider title/subtitle when catalogue IDs are missing; duplicate fallback values should be monitored in provider data.
+- **Dependencies:** Existing `ShelfItem` and `HomeShelf` identity/layout fields.
+- **Tests:** Android unit suite and development APK build; manually refresh Home shelves and verify horizontal scroll continuity.
+- **Status:** In progress
+
+### AUD-026 — Account profile selector rows relied on positional identity
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/components/AccountProfileSelector.kt`, account headings and profile rows.
+- **Problem:** Profile rows were emitted using only a count-based LazyColumn item builder without keys; account section headings were also unkeyed.
+- **Evidence:** `items(account.profiles.size)` and anonymous `item` entries were used inside the account loop.
+- **Impact:** If account/profile lists change while the selector remains composed, positional identity can associate row state with another account or profile.
+- **Proposed solution:** Key account headings by account ID and profile rows by account ID plus profile ID; declare a profile-row content type.
+- **Risk:** Profile IDs must be unique within an account; the composite key scopes them to the owning account.
+- **Dependencies:** Existing `accountId` and `profileId` fields.
+- **Tests:** Android unit suite and development APK build; manually add/remove/switch accounts while the selector is open.
+- **Status:** In progress
+
+### AUD-027 — Player loading and lossless shimmer animations ignored Reduce Animation
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/PlayerControls.kt`, `ShimmerText()`; `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/PlayerLyrics.kt`, `LyricsSkeleton()`.
+- **Problem:** The lossless/output-caption shimmer and lyrics loading skeleton continued infinite animation even when Reduce Animation was enabled.
+- **Evidence:** Both composables used `rememberInfiniteTransition` without observing `PlayerSettings.reduceAnimation`; the surrounding player already used that preference for other animations.
+- **Impact:** The app kept scheduling continuous animation work for decorative loading/quality effects despite the user's reduced-motion preference, increasing draw activity and battery use.
+- **Proposed solution:** Remove the infinite animation when reduced motion is enabled and draw a static, low-contrast skeleton/label instead.
+- **Risk:** Only the animated highlight is removed under the existing preference; text, layout, loading feedback, and normal-mode animation remain.
+- **Dependencies:** Existing `PlayerSettings.reduceAnimation` flow.
+- **Tests:** Android unit suite and development APK build; manually verify lossless badge/output caption and lyrics loading with both preference states.
+- **Status:** In progress
+
+### AUD-028 — Explore shelf list keys could collide on duplicate titles
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/ExploreScreen.kt`, successful Explore feed shelf list.
+- **Problem:** Explore shelves were keyed only by their displayed title.
+- **Evidence:** The successful-state branch used `items(state.data, key = { it.title })`.
+- **Impact:** Distinct shelves with the same localized/display title could collide, causing invalid LazyColumn identity and incorrect state reuse.
+- **Proposed solution:** Use a composite key from title and available browse/item identity, with the list index as a final uniqueness fallback; classify all Explore shelf rows under one content type.
+- **Risk:** The index fallback is used only when provider identifiers are absent; normal shelves retain catalogue-based identity.
+- **Dependencies:** Existing `HomeShelf` and `ShelfItem` identifiers.
+- **Tests:** Android unit suite and development APK build; verify Explore refresh and navigation with multiple shelf categories.
+- **Status:** In progress
+
+### AUD-029 — Search playing bars continued animating in Reduce Animation mode
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/MainActivity.kt`, `barsMotion` composition-local provider; `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/components/Common.kt`, `SearchPlayingBars()`.
+- **Problem:** The search/library playing-indicator bars were paused when their page was hidden, but not when Reduce Animation was enabled.
+- **Evidence:** `barsMotion` depended on artwork visibility and navigation transition state only; `SearchPlayingBars` runs a frame loop while that composition local is true.
+- **Impact:** A decorative 40 Hz draw loop could continue despite the user's reduced-motion preference.
+- **Proposed solution:** Include the existing `reducePlayerMotion` preference in the central `barsMotion` gate so all row indicators become static consistently.
+- **Risk:** The playing indicator becomes static only under the existing preference; playback state and row content remain unchanged.
+- **Dependencies:** Existing `AppSettings.reduceAnimation` state and `LocalPlayingBarsMotion`.
+- **Tests:** Android unit suite and development APK build; manually verify playing bars in Home, Search, and Library with both preference states.
+- **Status:** In progress
+
+### AUD-030 — Home artwork loops ignored the Reduce Animation preference
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `app/src/main/java/com/music/muse/MainActivity.kt`, `artworkMotion` gate; `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/HomeScreen.kt`, Top Picks, mood artwork, and sign-in banner motion.
+- **Problem:** Home's decorative Top Picks/mood mesh loops were gated by foreground/player visibility, but not by Reduce Animation.
+- **Evidence:** `artworkMotion` was computed as `appForeground && !showNowPlaying`; the setting was collected later for player docking and did not participate in this gate.
+- **Impact:** Decorative mesh animation could continue on Home even when the user had requested reduced motion.
+- **Proposed solution:** Move the existing reduced-motion state collection before the shared motion gate and include it in `artworkMotion`, pausing Home artwork and row animation consistently.
+- **Risk:** Only decorative Home motion is paused; artwork, colors, cards, navigation, and playback remain intact.
+- **Dependencies:** Existing `AppSettings.reduceAnimation` flow and `LocalArtworkMotion`.
+- **Tests:** Android unit suite and development APK build; manually verify Top Picks, mood tiles, sign-in banner, and playing indicators with both preference states.
+- **Status:** In progress
+
+### AUD-031 — Search result rows shared one LazyColumn content type
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI / Compose performance
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/screens/SearchScreen.kt`, search result `itemsIndexed(section.rows)`.
+- **Problem:** Search results mix top-track placeholders, playable track rows, and browse rows but declared no content types.
+- **Evidence:** The list keyed each row by result kind and identity, but omitted the `contentType` parameter.
+- **Impact:** Compose treated distinct row layouts as one reusable content type, limiting type-aware lazy composition reuse.
+- **Proposed solution:** Assign a distinct content type for top-track, track, and browse result rows while retaining existing stable keys and result behavior.
+- **Risk:** None expected; this changes only lazy composition reuse classification.
+- **Dependencies:** Existing sealed `SearchResult` variants.
+- **Tests:** Android unit suite and development APK build; manually verify mixed search results and incremental result updates.
+- **Status:** In progress
+
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -303,7 +457,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Not yet audited |
+| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, playing-indicator, Home artwork, and heterogeneous Search result improvements being implemented; broader pass remains |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -311,4 +465,11 @@
 
 ## Update log
 
+- **2026-12-14:** Added distinct LazyColumn content types for Search's top-track, playable-track, and browse result variants; recorded AUD-031. CI and device verification remain pending.
+- **2026-12-14:** Extended the shared reduced-motion gate to Home Top Picks, mood artwork, and sign-in banner motion, in addition to playing indicators; recorded AUD-030. CI and device verification remain pending.
+- **2026-12-14:** Added the Reduce Animation preference to the central playing-bars motion gate, preventing decorative 40 Hz row redraws when reduced motion is requested; recorded AUD-029. CI and device verification remain pending.
+- **2026-12-14:** Hardened Explore shelf keys against duplicate display titles by using catalogue identity and a uniqueness fallback; recorded AUD-028. CI and device verification remain pending.
+- **2026-12-14:** Extended reduced-motion review to the lossless/output-caption shimmer and lyrics loading skeleton. Both now use static presentation when Reduce Animation is enabled; recorded AUD-027. CI and device verification remain pending.
+- **2026-12-14:** Extended Phase 6 LazyList review to Home shelves and the account-profile selector. Added stable identity and content types to those collections; recorded AUD-025–AUD-026. CI and device verification remain pending.
+- **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.

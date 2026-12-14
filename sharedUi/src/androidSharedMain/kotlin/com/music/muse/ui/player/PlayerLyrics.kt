@@ -1683,15 +1683,19 @@ private fun Modifier.lyricParticles(
  * as it took to find out that it did.
  */
 @Composable
-private fun LyricsSkeleton(modifier: Modifier = Modifier) {
-    val sweep = rememberInfiniteTransition(label = "lyricsSkeleton").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            tween(SKELETON_PERIOD_MS, easing = LinearEasing),
-        ),
-        label = "sweep",
-    )
+private fun LyricsSkeleton(reduceAnimation: Boolean, modifier: Modifier = Modifier) {
+    val sweep = if (reduceAnimation) {
+        null
+    } else {
+        rememberInfiniteTransition(label = "lyricsSkeleton").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                tween(SKELETON_PERIOD_MS, easing = LinearEasing),
+            ),
+            label = "sweep",
+        )
+    }
     BoxWithConstraints(
         // No gutter of its own: the list this stands in for bleeds out to the
         // panel's full width and puts the gutter back as content padding, so
@@ -1719,17 +1723,22 @@ private fun LyricsSkeleton(modifier: Modifier = Modifier) {
                                 .drawWithCache {
                                     val full = column.toPx()
                                     val band = full * 0.45f
-                                    val startX = -band + sweep.value * (full + band * 2)
-                                    val brush = Brush.horizontalGradient(
-                                        colors = listOf(
-                                            Color.White.copy(alpha = 0.10f),
-                                            Color.White.copy(alpha = 0.26f),
-                                            Color.White.copy(alpha = 0.10f),
-                                        ),
-                                        startX = startX,
-                                        endX = startX + band,
-                                    )
-                                    onDrawBehind { drawRect(brush) }
+                                    val progress = sweep?.value
+                                    if (progress == null) {
+                                        onDrawBehind { drawRect(Color.White.copy(alpha = 0.10f)) }
+                                    } else {
+                                        val startX = -band + progress * (full + band * 2)
+                                        val brush = Brush.horizontalGradient(
+                                            colors = listOf(
+                                                Color.White.copy(alpha = 0.10f),
+                                                Color.White.copy(alpha = 0.26f),
+                                                Color.White.copy(alpha = 0.10f),
+                                            ),
+                                            startX = startX,
+                                            endX = startX + band,
+                                        )
+                                        onDrawBehind { drawRect(brush) }
+                                    }
                                 },
                         )
                     }
@@ -2055,7 +2064,7 @@ internal fun LyricsPanel(
         // "None" is a finding, and it is only worth reporting once the lookup
         // has actually come back with it.
         if (looking) {
-            LyricsSkeleton(empty)
+            LyricsSkeleton(reduceAnimation = reduceAnimation, modifier = empty)
         } else {
             Box(empty, contentAlignment = Alignment.Center) {
                 Text(
@@ -2097,7 +2106,22 @@ internal fun LyricsPanel(
         ),
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
-        itemsIndexed(lines) { index, line ->
+        itemsIndexed(
+            items = lines,
+            // Lyrics are stable for a track, but a provider can replace or refine
+            // the line list while this panel remains composed. Include the line's
+            // timing and content so remembered row state is not carried to a
+            // different lyric at the same position; the index disambiguates
+            // repeated lines with identical text and timestamps.
+            key = { index, line -> "${line.timeMs}:${line.text.hashCode()}:$index" },
+            contentType = { _, line ->
+                when {
+                    !isSynced && isGeniusSectionHeader(line.text) -> "section-header"
+                    !isSynced && line.isGap -> "gap"
+                    else -> "lyric"
+                }
+            },
+        ) { index, line ->
             if (!isSynced && isGeniusSectionHeader(line.text)) {
                 val sectionTitle = line.text.removePrefix("[").removeSuffix("]").trim()
                 Column(
