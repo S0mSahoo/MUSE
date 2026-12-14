@@ -306,7 +306,7 @@
 - **Risk:** Duplicate or missing provider identifiers could produce duplicate keys; fallbacks include shelf title/subtitle and the first available catalogue identifier.
 - **Dependencies:** Existing `ShelfItem`, `HomeShelf`, and `Song` identity fields.
 - **Tests:** Android unit suite and development APK build; manually verify artist shelves and top songs after data refresh and navigation.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-022 — Lyrics LazyColumn used positional identity and untyped row reuse
 
@@ -320,7 +320,7 @@
 - **Risk:** Index remains part of the key to guarantee uniqueness for duplicate lines; provider list insertions can still change subsequent identities.
 - **Dependencies:** Existing `LyricLine.timeMs` and `LyricLine.text`.
 - **Tests:** Android unit suite and development APK build; verify lyric replacement, repeated lines, scrolling, auto-follow, and line picking on device.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-023 — Fluid artwork animation ignored the Reduce Animation preference
 
@@ -334,7 +334,7 @@
 - **Risk:** Visual behavior changes only while the existing accessibility/performance preference is enabled; verify normal motion remains unchanged when disabled.
 - **Dependencies:** Existing `PlayerSettings.reduceAnimation` flow and fluid renderer.
 - **Tests:** Android unit suite and development APK build; verify both preference states on an Android 13+ device while monitoring frame activity.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-024 — Fluid artwork decode swallowed coroutine cancellation
 
@@ -348,7 +348,7 @@
 - **Risk:** Minimal; ordinary image-load failures retain their existing fallback behavior.
 - **Dependencies:** Coil image loader and Compose `LaunchedEffect` lifecycle.
 - **Tests:** Android unit suite and development APK build; verify rapid track changes cancel stale fluid artwork requests.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-025 — Home shelf LazyRows lacked stable identity
 
@@ -362,7 +362,7 @@
 - **Risk:** Fallback identity depends on provider title/subtitle when catalogue IDs are missing; duplicate fallback values should be monitored in provider data.
 - **Dependencies:** Existing `ShelfItem` and `HomeShelf` identity/layout fields.
 - **Tests:** Android unit suite and development APK build; manually refresh Home shelves and verify horizontal scroll continuity.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-026 — Account profile selector rows relied on positional identity
 
@@ -376,7 +376,7 @@
 - **Risk:** Profile IDs must be unique within an account; the composite key scopes them to the owning account.
 - **Dependencies:** Existing `accountId` and `profileId` fields.
 - **Tests:** Android unit suite and development APK build; manually add/remove/switch accounts while the selector is open.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-027 — Player loading and lossless shimmer animations ignored Reduce Animation
 
@@ -390,7 +390,7 @@
 - **Risk:** Only the animated highlight is removed under the existing preference; text, layout, loading feedback, and normal-mode animation remain.
 - **Dependencies:** Existing `PlayerSettings.reduceAnimation` flow.
 - **Tests:** Android unit suite and development APK build; manually verify lossless badge/output caption and lyrics loading with both preference states.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-028 — Explore shelf list keys could collide on duplicate titles
 
@@ -404,7 +404,7 @@
 - **Risk:** The index fallback is used only when provider identifiers are absent; normal shelves retain catalogue-based identity.
 - **Dependencies:** Existing `HomeShelf` and `ShelfItem` identifiers.
 - **Tests:** Android unit suite and development APK build; verify Explore refresh and navigation with multiple shelf categories.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-029 — Search playing bars continued animating in Reduce Animation mode
 
@@ -418,7 +418,7 @@
 - **Risk:** The playing indicator becomes static only under the existing preference; playback state and row content remain unchanged.
 - **Dependencies:** Existing `AppSettings.reduceAnimation` state and `LocalPlayingBarsMotion`.
 - **Tests:** Android unit suite and development APK build; manually verify playing bars in Home, Search, and Library with both preference states.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-030 — Home artwork loops ignored the Reduce Animation preference
 
@@ -432,7 +432,7 @@
 - **Risk:** Only decorative Home motion is paused; artwork, colors, cards, navigation, and playback remain intact.
 - **Dependencies:** Existing `AppSettings.reduceAnimation` flow and `LocalArtworkMotion`.
 - **Tests:** Android unit suite and development APK build; manually verify Top Picks, mood tiles, sign-in banner, and playing indicators with both preference states.
-- **Status:** In progress
+- **Status:** Fixed
 
 ### AUD-031 — Search result rows shared one LazyColumn content type
 
@@ -446,7 +446,7 @@
 - **Risk:** None expected; this changes only lazy composition reuse classification.
 - **Dependencies:** Existing sealed `SearchResult` variants.
 - **Tests:** Android unit suite and development APK build; manually verify mixed search results and incremental result updates.
-- **Status:** In progress
+- **Status:** Fixed
 
 ## Phase coverage snapshot
 
@@ -457,7 +457,7 @@
 | 3 | Security / credentials | Core hardening merged; final device validation pending |
 | 4 | Playback lifecycle and reliability | Implementation merged; final device validation pending |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91 and #93); final device validation pending |
-| 6 | UI / Compose performance | Targeted player, lyrics, artwork, artist-detail, home-shelf, account-selector, Explore identity, reduced-motion shimmer, playing-indicator, Home artwork, and heterogeneous Search result improvements being implemented; broader pass remains |
+| 6 | UI / Compose performance | Core source-audit fixes merged and CI-verified (PR #98; AUD-021–AUD-031 Fixed); physical-device and measured performance validation pending |
 | 7 | Listen Together server | Known Render blueprint issue AUD-016 |
 | 8 | Build / dependencies | Not yet audited |
 | 9 | Testing / CI | AUD-017–018 pending |
@@ -471,5 +471,6 @@
 - **2026-12-14:** Hardened Explore shelf keys against duplicate display titles by using catalogue identity and a uniqueness fallback; recorded AUD-028. CI and device verification remain pending.
 - **2026-12-14:** Extended reduced-motion review to the lossless/output-caption shimmer and lyrics loading skeleton. Both now use static presentation when Reduce Animation is enabled; recorded AUD-027. CI and device verification remain pending.
 - **2026-12-14:** Extended Phase 6 LazyList review to Home shelves and the account-profile selector. Added stable identity and content types to those collections; recorded AUD-025–AUD-026. CI and device verification remain pending.
+- **2026-12-14:** Merged Phase 6 UI/Compose implementation PR #98 (`b474cbcd`). AUD-021–AUD-031 are Fixed after successful Check run 49213279889: Android unit tests, Android instrumented-test compilation, development APK assembly, Native LoopMix regression, and Listen Together Server vet/race/build all passed. This is automated verification only; physical-device validation and before/after frame/CPU/battery profiling remain outstanding.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
