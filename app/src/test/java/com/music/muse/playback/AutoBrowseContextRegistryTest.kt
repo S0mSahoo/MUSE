@@ -2,7 +2,6 @@ package com.music.muse.playback
 
 import com.music.muse.data.model.Song
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,10 +19,10 @@ class AutoBrowseContextRegistryTest {
         id: String,
         cookie: String? = null,
         continuation: String? = null,
-    ) = autoBrowseContext(
-        songs = listOf(song(id)),
-        continuation = continuation,
+    ) = AutoBrowseContext(
+        page = com.music.muse.data.YtMusicRepository.SongPage(listOf(song(id)), continuation),
         cookie = cookie,
+        source = QueueSource("Browse", com.music.muse.data.model.PlaybackSourceType.BROWSE, "browse-folder"),
     )
 
     @Test
