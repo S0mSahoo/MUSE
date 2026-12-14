@@ -13,7 +13,7 @@ internal class CrossfadeMixGeometry(
     val inStart: Double,
     val inEnd: Double,
     val ratio: Double,
-    contextFraction: Double,
+    private val contextFraction: Double,
 ) {
     val outSpan: Double get() = outEnd - outStart
     val context: Double get() = outSpan * contextFraction
