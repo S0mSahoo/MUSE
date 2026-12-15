@@ -595,6 +595,11 @@ class CrossfadeController(
         visualCurrentIndex = C.INDEX_UNSET
     }
 
+    // MediaMetadata.equals does not compare the contents of extras.
+    private fun sameVisualQueueItem(expected: MediaItem, actual: MediaItem?): Boolean =
+        actual != null && expected == actual && expected.queueEntryId == actual.queueEntryId &&
+            expected.queueTier == actual.queueTier
+
     /**
      * Raw playlist mutations can bypass the session wrapper. Allow the controller's pure
      * append reconciliation and the service's post-handoff history trim/rotation, but
