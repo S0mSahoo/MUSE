@@ -48,13 +48,13 @@
 - **Category:** Phase 1 — Release/update
 - **Exact file / location:** `.github/workflows/android.yml`, `Validate release signing material` (around lines 35–59).
 - **Problem:** The current release workflow run failed during signing-material validation.
-- **Evidence:** The latest main-branch Android Release APK run `49456879232` (run 205, commit `1d7828eda0`) failed at `Validate release signing material`; the signed APK build and artifact upload were skipped. Run 206 (`49457520028`) is in progress on current main `b3785183bf`. The workflow validates the keystore, alias, and private-key password before building.
+- **Evidence:** The latest main-branch Android Release APK run `49458017154` (run 207, commit `b79949fc08`) failed at `Validate release signing material`; the signed APK build and artifact upload were skipped. No signing secrets were changed; see the workflow run for the failed validation step.
 - **Impact:** A signed production APK cannot currently be produced by that workflow run.
 - **Proposed solution:** At the final Phase 1 pass, inspect the failed step logs and validate the configured signing inputs. Do not expose, print, or replace signing secrets, and do not add an unsigned production build as a workaround.
 - **Risk:** Mishandling signing material can compromise release identity or block future updates.
 - **Dependencies:** AUD-001 and AUD-002; explicitly deferred to the end of the programme.
 - **Tests:** Re-run the signed release workflow after correcting the underlying configuration; verify the APK signature and package identity.
-- **Status:** Pending; latest completed release run 205 failed at `Validate release signing material`; run 206 is currently running on main. Phase 1 remains deferred to the very end; signing secrets were not modified and no unsigned production build was introduced.
+- **Status:** Pending; latest completed release run 207 failed at `Validate release signing material`. Phase 1 remains deferred to the very end; signing secrets were not modified and no unsigned production build was introduced.
 
 ### AUD-004 — LoopMix splice diagnostics used an expensive lag scan
 
@@ -799,7 +799,7 @@
 - **Risk:** Some expected native-library or platform failures may be represented as `Error`; normalize only explicitly recoverable cases at the JNI boundary rather than swallowing every `Error`.
 - **Dependencies:** `LoopMixSession.build()`, `LoopMixRenderer` JNI exception translation, and PR #148's now-merged `CrossfadeController.kt` changes.
 - **Tests:** Verify recoverable build exceptions still select fallback, `CancellationException` propagates, `OutOfMemoryError` is not swallowed, and a partially built session/renderer is still closed exactly once.
-- **Status:** In progress in PR #155. The helper narrows fallback handling to recoverable `Exception`, rethrows cancellation, and lets fatal `Error` subclasses propagate. The helper and its five regression tests were committed to main in preparation commits `790677c4` and `d880786a` (unused test imports removed in `743b73e8`) after a branch argument was inadvertently omitted from two file-creation calls; the production `CrossfadeController.beginLoop()` call-site integration remains in PR #155. On the current PR head, Native LoopMix, Server and GitGuardian passed while Android tests were still running. The main Check workflow is revalidating the new helper/tests.
+- **Status:** Fixed in PR #155, merged as `b79949fc0817370c70be1cb4221df63aae91166c` after all required Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Listen Together Server and GitGuardian checks passed. Recoverable exceptions still use the normal-crossfade fallback; cancellation and fatal JVM Errors propagate.
 ### AUD-057 — Account-switch cleanup can swallow coroutine cancellation
 
 - **Priority:** P2
@@ -820,15 +820,17 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
 | 3 | Security / credentials | Core credential/backup hardening, automated recovery tests and #154 account-switch cancellation handling are merged and fully CI-verified; device-specific Keystore/restore behavior is not claimed as verified (AUD-057) |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146, #147, #148 and #151 are merged; #155 LoopMix fatal-error handling is in CI; PlaybackService/CrossfadeController decomposition remains substantial (AUD-049, AUD-056) |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146, #147, #148, #151 and #155 are merged; #154 account-switch cancellation handling is also merged; substantial PlaybackService/CrossfadeController decomposition remains (AUD-049) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
 | 6 | UI / Compose performance | LazyList/reduced-motion fixes and #122, #124, #127, #135–#137, #140, #142, #143, #149, #150 and #152 are merged; broader UI decomposition and measured performance remain outstanding (AUD-050) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog, Bluetooth telemetry mapping #134 and source-encoding policy #151 are merged; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-039/AUD-041 residual diagnostics remain |
-| 9 | Testing / CI | Fresh tree at `b3785183bf`: 805 Kotlin (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 Go tests) and 3 native C++ test files. #148, #149, #150, #151 and #152 completed full Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Server and GitGuardian checks; #154 also completed all four required check suites. #155 has Android unit/lint/instrumented-test compilation and API 35 emulator checks passed, with R8 running; Native LoopMix, Server and GitGuardian are green. Main Check #787 is queued on current main. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
+| 9 | Testing / CI | Fresh main tree at `b79949fc08`: 805 Kotlin (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 Go tests) and 3 native C++ test files. #148, #149, #150, #151, #152, #154 and #155 all completed full Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Server and GitGuardian checks. Main Check #789 is running on the current main commit; main Release APK run #207 failed at signing-material validation. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-15:** PR #155 (LoopMix fatal build-error handling) passed Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Listen Together Server and GitGuardian and was squash-merged as `b79949fc08`. Marked AUD-056 Fixed. Confirmed the merged main tree at `b79949fc08` contains 805 Kotlin files (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 tests) and 3 native C++ regression files. Main Check #789 is in progress; Android Release run #207 again failed at `Validate release signing material`. Phase 1 remains deferred; no secrets were changed and no unsigned production build was introduced.
 
 - **2026-12-15:** PR #154 (account-switch cancellation handling) passed Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Listen Together Server and GitGuardian and was squash-merged as `b3785183bf`. Marked AUD-057 Fixed. Refreshed the main source/test inventory to 805 Kotlin files (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 tests) and 3 native C++ test files. Main Check #787 is queued on `b3785183bf`; Android Release run #205 failed at signing-material validation and run #206 is underway.
 
