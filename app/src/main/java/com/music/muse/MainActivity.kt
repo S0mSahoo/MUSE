@@ -381,6 +381,8 @@ import com.music.muse.ui.theme.SystemBarIcons
 import com.music.muse.ui.utils.guardSheetFromContentTouches
 import com.music.muse.ui.utils.rememberIosOverscrollFactory
 import com.music.muse.ui.performance.resolvePerformanceRefreshRate
+import com.music.muse.ui.performance.ScrollToTopPlan
+import com.music.muse.ui.performance.scrollToTopPlan
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
@@ -6435,41 +6437,48 @@ private const val TAB_SEARCH = 4
  * animates the remaining short distance — avoiding long-distance scroll inconsistencies.
  */
 private suspend fun LazyListState.scrollToTopEased() {
-    val firstIndex = this.firstVisibleItemIndex
-    val scrollOffset = this.firstVisibleItemScrollOffset
-    if (firstIndex == 0 && scrollOffset == 0) return // already at top
+    val firstIndex = firstVisibleItemIndex
+    val scrollOffset = firstVisibleItemScrollOffset
+    val visibleItems = layoutInfo.visibleItemsInfo
+    when (
+        val plan = scrollToTopPlan(
+            firstVisibleItemIndex = firstIndex,
+            firstVisibleItemScrollOffset = scrollOffset,
+            visibleItemSizes = visibleItems.map { it.size },
+            farListThreshold = FAR_LIST_THRESHOLD,
+        )
+    ) {
+        ScrollToTopPlan.AlreadyAtTop,
+        ScrollToTopPlan.NoVisibleItems,
+        -> return
 
-    val visibleItems = this.layoutInfo.visibleItemsInfo
-    if (visibleItems.isEmpty()) return // empty list guard
-
-    val avgHeight: Float = visibleItems.sumOf { it.size }.toFloat() / visibleItems.size
-    val estimatedDistance: Float = avgHeight * firstIndex + scrollOffset
-
-    if (firstIndex > FAR_LIST_THRESHOLD) {
-        // Far list: jump to a bounded index near the top, then animate the remainder.
-        val targetIndex = firstIndex - FAR_LIST_THRESHOLD.coerceAtMost(firstIndex)
-        this.scrollToItem(targetIndex)
-        kotlinx.coroutines.delay(16L) // layout settle after scrollToItem
-        val remainingOffset: Float = this.firstVisibleItemScrollOffset.toFloat() +
-            visibleItems.getOrNull(0)?.size?.toFloat().orZero()
-        if (remainingOffset > 0) {
-            this.animateScrollBy(
-                value = -remainingOffset,
-                animationSpec = tween(SCROLL_TO_TOP_DURATION_MS, easing = FastOutSlowInEasing),
-            )
+        is ScrollToTopPlan.Far -> {
+            // Far list: jump to a bounded index near the top, then animate the remainder.
+            scrollToItem(plan.targetIndex)
+            kotlinx.coroutines.delay(16L) // layout settle after scrollToItem
+            val remainingOffset = this.firstVisibleItemScrollOffset.toFloat() +
+                visibleItems.getOrNull(0)?.size?.toFloat().orZero()
+            if (remainingOffset > 0) {
+                animateScrollBy(
+                    value = -remainingOffset,
+                    animationSpec = tween(SCROLL_TO_TOP_DURATION_MS, easing = FastOutSlowInEasing),
+                )
+            }
         }
-    } else {
-        // Near distance: animate the full estimated distance.
-        if (estimatedDistance > 0) {
-            this.animateScrollBy(
-                value = -estimatedDistance,
-                animationSpec = tween(SCROLL_TO_TOP_DURATION_MS, easing = FastOutSlowInEasing),
-            )
+
+        is ScrollToTopPlan.Near -> {
+            // Near distance: animate the full estimated distance.
+            if (plan.estimatedDistancePx > 0) {
+                animateScrollBy(
+                    value = -plan.estimatedDistancePx,
+                    animationSpec = tween(SCROLL_TO_TOP_DURATION_MS, easing = FastOutSlowInEasing),
+                )
+            }
         }
     }
     // Finish at exactly index 0 with a short settling scroll.
     if (this.firstVisibleItemIndex != 0 || this.firstVisibleItemScrollOffset != 0) {
-        this.animateScrollToItem(0)
+        animateScrollToItem(0)
     }
 }
 
