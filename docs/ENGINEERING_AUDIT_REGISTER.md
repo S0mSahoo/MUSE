@@ -787,6 +787,19 @@
 - **Dependencies:** Existing Last.fm login dialog state.
 - **Tests:** Full Android unit/lint/instrumented CI; inspect the diff to confirm the UI branch is presentation-only.
 - **Status:** In progress in PR #152. GitGuardian, Native LoopMix and Server passed; Android remained in progress at the last status check.
+### AUD-056 — LoopMix construction can suppress fatal errors
+
+- **Priority:** P2
+- **Category:** Phase 2 / Phase 4 — Native audio stability and playback recovery
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/CrossfadeController.kt`, `beginLoop()` build coroutine and its `catch (failure: Throwable)` branch.
+- **Problem:** LoopMix construction rethrows `CancellationException` but catches every other `Throwable`, logs it as an ordinary build failure, and falls back to the normal crossfade path.
+- **Evidence:** `LoopMixRenderer` JNI control calls translate native `std::bad_alloc` into Java `OutOfMemoryError`; `LoopMixSession.build()` allocates decoded regions and native deck data before returning a session. The broad catch can therefore suppress a fatal memory error rather than allowing the process/runtime to handle it.
+- **Impact:** Continuing playback after memory exhaustion may compound memory pressure, obscure the root failure, or cause a later crash in a less controlled location.
+- **Proposed solution:** Catch only expected recoverable build exceptions after reviewing the failures emitted by `LoopMixSession.build()` and JNI. Preserve cancellation propagation and keep the existing `finally` cleanup/ownership transfer. Let fatal `Error` subclasses such as `OutOfMemoryError` propagate.
+- **Risk:** Some expected native-library or platform failures may be represented as `Error`; normalize only explicitly recoverable cases at the JNI boundary rather than swallowing every `Error`.
+- **Dependencies:** `LoopMixSession.build()`, `LoopMixRenderer` JNI exception translation, and active PR #148 touching `CrossfadeController.kt`.
+- **Tests:** Verify recoverable build exceptions still select fallback, `CancellationException` propagates, `OutOfMemoryError` is not swallowed, and a partially built session/renderer is still closed exactly once.
+- **Status:** Pending. Identified during the 2026-12-15 source scan. Implementation is deliberately queued until PR #148 is merged or otherwise resolved to avoid editing the same `CrossfadeController.kt` concurrently.
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -794,7 +807,7 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
 | 3 | Security / credentials | Core hardening merged; automated recovery and backup-policy tests retained; device-specific Keystore/restore behavior is not claimed as verified |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146 and #147 are merged; #148 beat-grid continuity policy is in CI; substantial PlaybackService and CrossfadeController responsibility/lifecycle work remains (AUD-049) |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146 and #147 are merged; #148 beat-grid continuity policy is in CI; broad LoopMix failure handling needs a focused follow-up (AUD-049, AUD-056) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
 | 6 | UI / Compose performance | LazyList/reduced-motion fixes and #122, #124, #127, #135–#137, #140, #142 and #143 are merged; #149 AutoMix sleeve-share policy and #150 long-track duration correction are in CI; broader UI decomposition and measured performance remain outstanding (AUD-050, AUD-053, AUD-055) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
@@ -803,6 +816,8 @@
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-15:** Added AUD-056 after tracing `CrossfadeController.beginLoop()` through `LoopMixSession.build()` into the JNI control-call exception bridge. Native `std::bad_alloc` is surfaced as Java `OutOfMemoryError`, but the controller's broad `catch (Throwable)` converts it into a normal-loop fallback. Keep this as a focused playback-stability fix; do not overlap PR #148's active edit to `CrossfadeController.kt`.
 
 - **2026-12-15:** Refreshed Phase 9 source/test inventory at main `ce266df2a0`: 793 Kotlin, 5 Java, 46 C/C++ header/source, and 21 Go files; 216 Kotlin `src/test`, 11 Kotlin `commonTest`, 7 Android instrumented-test, 13 Go, and 3 native C++ test files.
 - **2026-12-15:** Reconciled the register to main at `ce266df2a0` after PRs #146 and #147 merged. PR #146 extracted AutoMix visual queue-timeline validation with identity/handoff regression tests; PR #147 extracted beat-marker planning from `CrossfadeController` while preserving downbeat anchoring and normalized marker behavior. Their required Android, Native LoopMix, Server and GitGuardian checks passed. Reviewed active PRs #148–#152: #148 beat-grid continuity policy; #149 static AutoMix sleeve-share policy; #150 hour-aware duration formatting with parser round-trip tests; #151 pure source-encoding metadata precedence; #152 Last.fm nullable error rendering. None is marked fixed before its required CI passes and merge. At last check, #148–#151 had Native LoopMix, Server and GitGuardian green, while Android jobs were still running (unit tests passed for #148/#149; #150/#151 test tasks were running); #152 had GitGuardian, Native LoopMix and Server green, with Android still running. Main Check run #761 had Android unit tests passed with lint underway. Latest Android Release APK run #197 failed at signing-material validation; Phase 1 remains deferred, secrets were not modified, and no unsigned production build was added. Added AUD-053–AUD-055 for the long-track duration mismatch and two focused nullability cleanups. Large-file line counts were refreshed from the recursive main tree; AUD-049 and AUD-050 remain in progress, not declared complete.
