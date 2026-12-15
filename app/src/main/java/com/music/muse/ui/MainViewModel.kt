@@ -3677,7 +3677,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             removeAccount(current)
             return
         }
-        viewModelScope.launch { runCatching { com.music.muse.data.listentogether.ListenTogether.leaveParty() } }
+        com.music.muse.data.listentogether.ListenTogether.leavePartyOnSessionEnd()
         authStore.signOut()
         listenerCache.clear()
         Innertube.cookie = null

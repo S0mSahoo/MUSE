@@ -1120,6 +1120,25 @@ object ListenTogether {
         }
     }
 
+    /**
+     * Signs out of the app's Google account without tying party cleanup to a
+     * screen/ViewModel lifecycle. The party token is a separate credential, so
+     * this application-owned scope must clear it even after the caller returns.
+     *
+     * Server slot release remains best-effort and asynchronous, matching
+     * [leaveParty]'s existing behavior.
+     */
+    fun leavePartyOnSessionEnd() {
+        scope.launch {
+            runBestEffortPartyLeave(
+                leave = ::leaveParty,
+                onFailure = { failure ->
+                    Log.w(TAG, "could not clear party membership on sign out: ${redact(failure.message)}")
+                },
+            )
+        }
+    }
+
     /** Give up this device's slot. The party carries on without it. */
     suspend fun leaveParty() = switchMutex.withLock {
         withContext(Dispatchers.IO) {
