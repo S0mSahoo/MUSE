@@ -800,22 +800,37 @@
 - **Dependencies:** `LoopMixSession.build()`, `LoopMixRenderer` JNI exception translation, and active PR #148 touching `CrossfadeController.kt`.
 - **Tests:** Verify recoverable build exceptions still select fallback, `CancellationException` propagates, `OutOfMemoryError` is not swallowed, and a partially built session/renderer is still closed exactly once.
 - **Status:** Pending. Identified during the 2026-12-15 source scan. Implementation is deliberately queued until PR #148 is merged or otherwise resolved to avoid editing the same `CrossfadeController.kt` concurrently.
+### AUD-057 — Account-switch cleanup can swallow coroutine cancellation
+
+- **Priority:** P2
+- **Category:** Phase 3 — Security / account-session lifecycle
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/MainViewModel.kt`, `switchAccount()`; best-effort `ListenTogether.leaveParty()` and the enclosing transition failure handler.
+- **Problem:** The suspend `leaveParty()` call was wrapped in `runCatching`, which treats `CancellationException` as an ordinary cleanup failure. The enclosing `catch (Throwable)` also swallowed cancellation and fatal `Error` subclasses.
+- **Evidence:** `ListenTogether.leaveParty()` is suspend and waits for a mutex before performing IO and clearing party state. `switchAccount()` has already persisted its transition journal before this cleanup and then detaches listener state/cookies and changes the active account.
+- **Impact:** A cancelled ViewModel-owned account switch could continue teardown after its owner is cancelled. A partially completed switch remains journaled for recovery, but cancellation should not be converted into ordinary success/failure handling; fatal errors should not be hidden either.
+- **Proposed solution:** Keep party leave best-effort for ordinary `Exception` failures, explicitly rethrow `CancellationException`, and narrow the enclosing handler to recoverable exceptions so fatal `Error` subclasses propagate. Preserve the durable transition journal for resume/rollback.
+- **Risk:** Incorrectly treating ordinary party-server failure as fatal could prevent account switching; preserve best-effort behavior for ordinary exceptions while propagating cancellation and fatal errors.
+- **Dependencies:** `ListenTogether.leaveParty()`, `AccountTransitionJournal`, and `AuthStore` transition recovery.
+- **Tests:** Verify ordinary party cleanup failure is non-blocking, cancellation propagates to the switch owner, fatal errors propagate, and existing account-transition journal tests remain green.
+- **Status:** In progress in PR #154. The helper and MainViewModel changes are committed; the current corrected head `ba751baa77` has GitGuardian green and Check run #773 is pending. The previous head's Android/native/server checks do not count as validation of the corrected commit.
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
 |---|---|---|
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
-| 3 | Security / credentials | Core hardening merged; automated recovery and backup-policy tests retained; device-specific Keystore/restore behavior is not claimed as verified |
+| 3 | Security / credentials | Core credential/backup hardening and automated recovery tests are merged; #154 account-switch cancellation handling is in CI; device-specific Keystore/restore behavior is not claimed as verified (AUD-057) |
 | 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146 and #147 are merged; #148 beat-grid continuity policy is in CI; broad LoopMix failure handling needs a focused follow-up (AUD-049, AUD-056) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
 | 6 | UI / Compose performance | LazyList/reduced-motion fixes and #122, #124, #127, #135–#137, #140, #142 and #143 are merged; #149 AutoMix sleeve-share policy and #150 long-track duration correction are in CI; broader UI decomposition and measured performance remain outstanding (AUD-050, AUD-053, AUD-055) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and Bluetooth telemetry mapping #134 are merged; #151 source-encoding policy and #152 Last.fm nullability cleanup are in CI; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-039/AUD-041/AUD-054 residual diagnostics remain |
-| 9 | Testing / CI | Fresh tree at `ce266df2a0`: 793 Kotlin, 5 Java, 46 C/C++ source/header files and 21 Go files; tests include 216 Kotlin `src/test`, 11 Kotlin `commonTest`, 7 Android instrumented-test, 13 Go and 3 native C++ files. The established Android unit/lint/API 35 emulator/dev-APK/R8, native C++, GitGuardian and Go race/build gates remain required. #148–#152 have Native LoopMix, Server and GitGuardian green; Android jobs are still executing. Main Check after #147 has Android unit tests passed and lint underway. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
+| 9 | Testing / CI | Fresh tree at `ce266df2a0`: 793 Kotlin, 5 Java, 46 C/C++ source/header files and 21 Go files; tests include 216 Kotlin `src/test`, 11 Kotlin `commonTest`, 7 Android instrumented-test, 13 Go and 3 native C++ files. The established Android unit/lint/API 35 emulator/dev-APK/R8, native C++, GitGuardian and Go race/build gates remain required. #148–#152 have Native LoopMix, Server and GitGuardian green; Android jobs are still executing. #154's corrected head has GitGuardian green and Check run #773 pending. Main Check after #147 has Android unit tests passed and lint underway. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-15:** Added AUD-057 after tracing the account-switch suspend cleanup into `ListenTogether.leaveParty()`. `runCatching` and the outer `catch (Throwable)` could suppress cancellation/fatal errors after the durable transition journal was written. PR #154 replaces best-effort party cleanup with a cancellation-aware helper, narrows the enclosing recovery catch, and tests ordinary failures, cancellation, and `OutOfMemoryError` propagation. Its corrected head is `ba751baa77`; GitGuardian is green and Check run #773 is pending.
 
 - **2026-12-15:** Added AUD-056 after tracing `CrossfadeController.beginLoop()` through `LoopMixSession.build()` into the JNI control-call exception bridge. Native `std::bad_alloc` is surfaced as Java `OutOfMemoryError`, but the controller's broad `catch (Throwable)` converts it into a normal-loop fallback. Keep this as a focused playback-stability fix; do not overlap PR #148's active edit to `CrossfadeController.kt`.
 
