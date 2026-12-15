@@ -2163,9 +2163,9 @@ fun SettingsScreen(
             title = { Text(stringResource(R.string.lastfm_login)) },
             text = {
                 Column {
-                    if (lastfmError != null) {
+                    lastfmError?.let { error ->
                         Text(
-                            text = lastfmError!!,
+                            text = error,
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(bottom = 8.dp),
