@@ -16,25 +16,26 @@ internal object AutoMixVisualTimelinePolicy {
         armedQueue: List<MediaItem>,
         armedCurrentIndex: Int,
         currentIndex: Int,
-        currentQueue: List<MediaItem>,
+        currentQueueSize: Int,
+        currentItemAt: (Int) -> MediaItem?,
         handedOff: Boolean,
         currentNextIndex: Int,
         incomingArmedIndex: Int,
     ): Boolean {
         val trim = armedCurrentIndex - currentIndex
         val retained = armedQueue.size - trim
-        if (currentIndex !in currentQueue.indices || trim < 0 || (!handedOff && trim != 0) ||
-            retained > currentQueue.size
+        if (currentIndex !in 0 until currentQueueSize || trim < 0 || (!handedOff && trim != 0) ||
+            retained > currentQueueSize
         ) return false
 
-        if ((0 until retained).any { !sameQueueItem(armedQueue[it + trim], currentQueue[it]) }) {
+        if ((0 until retained).any { !sameQueueItem(armedQueue[it + trim], currentItemAt(it)) }) {
             return false
         }
         return handedOff || currentNextIndex == incomingArmedIndex
     }
 
     // MediaMetadata.equals does not compare the contents of extras.
-    private fun sameQueueItem(expected: MediaItem, actual: MediaItem): Boolean =
-        expected == actual && expected.queueEntryId == actual.queueEntryId &&
+    private fun sameQueueItem(expected: MediaItem, actual: MediaItem?): Boolean =
+        actual != null && expected == actual && expected.queueEntryId == actual.queueEntryId &&
             expected.queueTier == actual.queueTier
 }
