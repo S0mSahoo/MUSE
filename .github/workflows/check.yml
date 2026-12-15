@@ -49,6 +49,9 @@ jobs:
       - name: Tests
         run: ./gradlew testDevDebugUnitTest
 
+      - name: Shared Kotlin Multiplatform host tests
+        run: ./gradlew :shared:testAndroidHostTest :sharedUi:testAndroidHostTest
+
       - name: Android lint static analysis
         run: ./gradlew :app:lintDevDebug
 
@@ -100,6 +103,8 @@ jobs:
           name: android-test-reports
           path: |
             app/build/reports/tests/
+            shared/build/reports/tests/
+            sharedUi/build/reports/tests/
             app/build/reports/androidTests/
             app/build/reports/lint-results-devDebug.*
             app/build/outputs/androidTest-results/
