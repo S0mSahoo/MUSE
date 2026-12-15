@@ -2116,9 +2116,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 addons.map { addon ->
                     async {
                         withTimeoutOrNull(ADDON_SEARCH_TIMEOUT_MS) {
-                            withTimeoutOrNull(ADDON_SEARCH_TIMEOUT_MS) {
-                                runCatchingCancellable { addon.search(q, limit = ADDON_SEARCH_LIMIT) }.getOrDefault(emptyList())
-                            } ?: emptyList()
+                            runCatchingCancellable { addon.search(q, limit = ADDON_SEARCH_LIMIT) }.getOrDefault(emptyList())
                         } ?: emptyList()
                     }
                 }.map { it.await() }
