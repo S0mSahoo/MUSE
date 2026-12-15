@@ -2510,51 +2510,41 @@ private fun BitPerfectMode.localizedLabel(): String = stringResource(
 
 /** Whether this phone can use [this] at all, independent of what is plugged in. */
 private val BitPerfectMode.isSupported: Boolean
-    get() = when (this) {
-        BitPerfectMode.OFF -> true
-        BitPerfectMode.USB_ANDROID -> Build.VERSION.SDK_INT >= 34
-        BitPerfectMode.DAP_EXCLUSIVE -> Build.VERSION.SDK_INT >= 27
-        BitPerfectMode.USB_DIRECT -> true
-    }
+    get() = isSupportedOn(Build.VERSION.SDK_INT)
 
 @Composable
-private fun BitPerfectMode.description(): String = stringResource(
-    when {
-        this == BitPerfectMode.USB_ANDROID && !isSupported -> R.string.bit_perfect_requires_android_14
-        this == BitPerfectMode.DAP_EXCLUSIVE && !isSupported -> R.string.bit_perfect_requires_android_8_1
-        this == BitPerfectMode.OFF -> R.string.bit_perfect_mode_off_subtitle
-        this == BitPerfectMode.USB_ANDROID -> R.string.bit_perfect_mode_usb_android_subtitle
-        this == BitPerfectMode.USB_DIRECT -> R.string.bit_perfect_mode_usb_direct_subtitle
-        else -> R.string.bit_perfect_mode_dap_exclusive_subtitle
-    },
-)
+private fun BitPerfectMode.description(): String = stringResource(descriptionResource(isSupported))
 
 /**
  * What the exclusive output is doing now, rather than what was asked of it:
  * a mode can be on while the playing track still goes through the mixer.
  */
 @Composable
-private fun bitPerfectSubtitle(mode: BitPerfectMode, status: BitPerfectOutput.Status): String = when {
-    mode == BitPerfectMode.OFF || !mode.isSupported -> mode.description()
-    status.active && status.dacLimited -> stringResource(
-        R.string.bit_perfect_status_dac_limited,
-        status.deviceName.orEmpty(),
-        "%.1f".format(status.sampleRateHz / 1000.0),
-        status.outputBits,
-    )
-    status.active && !status.exact -> stringResource(
-        R.string.bit_perfect_status_inexact,
-        status.deviceName.orEmpty(),
-    )
-    status.active -> stringResource(
-        R.string.bit_perfect_status_active,
-        status.deviceName.orEmpty(),
-        "%.1f".format(status.sampleRateHz / 1000.0),
-        status.outputBits,
-    )
-    status.fallbackReason != null -> stringResource(R.string.bit_perfect_status_unavailable, status.fallbackReason)
-    else -> stringResource(R.string.bit_perfect_status_waiting)
-}
+private fun bitPerfectSubtitle(mode: BitPerfectMode, status: BitPerfectOutput.Status): String =
+    when (val presentation = bitPerfectStatusPresentation(mode, status, Build.VERSION.SDK_INT)) {
+        is BitPerfectStatusPresentation.ModeDescription -> stringResource(presentation.resourceId)
+        is BitPerfectStatusPresentation.DacLimited -> stringResource(
+            R.string.bit_perfect_status_dac_limited,
+            presentation.deviceName,
+            "%.1f".format(presentation.sampleRateHz / 1000.0),
+            presentation.outputBits,
+        )
+        is BitPerfectStatusPresentation.Inexact -> stringResource(
+            R.string.bit_perfect_status_inexact,
+            presentation.deviceName,
+        )
+        is BitPerfectStatusPresentation.Active -> stringResource(
+            R.string.bit_perfect_status_active,
+            presentation.deviceName,
+            "%.1f".format(presentation.sampleRateHz / 1000.0),
+            presentation.outputBits,
+        )
+        is BitPerfectStatusPresentation.Unavailable -> stringResource(
+            R.string.bit_perfect_status_unavailable,
+            presentation.reason,
+        )
+        BitPerfectStatusPresentation.Waiting -> stringResource(R.string.bit_perfect_status_waiting)
+    }
 
 // ---- Building blocks --------------------------------------------------------
 
