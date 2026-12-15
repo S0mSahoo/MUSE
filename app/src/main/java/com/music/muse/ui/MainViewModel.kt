@@ -1771,7 +1771,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** This app's own Replay chart for the month — Top Picks' second opinion, and all it has signed out. */
     private suspend fun localTaste(): TopPicks.LocalTaste {
-        val month = runCatching { ListeningStats.summary(ReplayPeriod.THIS_MONTH) }.getOrNull()
+        val month = runCatchingCancellable { ListeningStats.summary(ReplayPeriod.THIS_MONTH) }.getOrNull()
             ?: return TopPicks.LocalTaste()
         return TopPicks.LocalTaste(
             artists = month.artists.take(10).map { ArtistRef(name = it.title, browseId = it.browseId) },
@@ -2116,7 +2116,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 addons.map { addon ->
                     async {
                         withTimeoutOrNull(ADDON_SEARCH_TIMEOUT_MS) {
-                            runCatching { addon.search(q, limit = ADDON_SEARCH_LIMIT) }.getOrDefault(emptyList())
+                            withTimeoutOrNull(ADDON_SEARCH_TIMEOUT_MS) {
+                                runCatchingCancellable { addon.search(q, limit = ADDON_SEARCH_LIMIT) }.getOrDefault(emptyList())
+                            } ?: emptyList()
                         } ?: emptyList()
                     }
                 }.map { it.await() }
@@ -2160,7 +2162,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             _librarySongs.value = if (!LocalMediaRepository.hasStoragePermission(context)) {
                 UiState.Error(text(R.string.storage_required_read))
             } else {
-                runCatching { LocalMediaRepository.getLocalMusic(context) }.fold(
+                runCatchingCancellable { LocalMediaRepository.getLocalMusic(context) }.fold(
                     onSuccess = { songs ->
                         if (songs.isEmpty()) UiState.Error(text(R.string.no_local_audio_found))
                         else UiState.Success(songs)
@@ -2449,9 +2451,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     // Per-source, so one slow or unreachable server delays the
                     // results by at most this much rather than for as long as
                     // its socket takes to give up.
-                    runCatching {
-                        withTimeout(SOURCE_SEARCH_TIMEOUT_MS) { source.search(query, SOURCE_SEARCH_LIMIT) }
-                    }.getOrDefault(emptyList())
+                    withTimeoutOrNull(SOURCE_SEARCH_TIMEOUT_MS) {
+                        runCatchingCancellable { source.search(query, SOURCE_SEARCH_LIMIT) }.getOrDefault(emptyList())
+                    } ?: emptyList()
                 }
             }
 
@@ -2485,12 +2487,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // here would also pin JioSaavn's quick answer ahead of the addon.
         if (DirectSourceGate.isActive()) return
         viewModelScope.launch {
-            runCatching {
+            runCatchingCancellable {
                 val audio = song
                 // A source-backed row resolves through its own source already
                 // and never takes the YouTube path — warming either half of
                 // this for one would be work nothing asks for.
-                if (SourceRegistry.parseTrackKey(audio.videoId) != null) return@runCatching
+                if (SourceRegistry.parseTrackKey(audio.videoId) != null) return@runCatchingCancellable
                 // JioSaavn first, on the same reasoning as the queue's
                 // read-ahead: it is the copy that will actually be played if it
                 // has the track, so warming YouTube's URL instead warms the one
@@ -2509,7 +2511,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 )
                 if (warmed != null) {
                     StreamChoice.remember(audio.videoId, warmed, substituted = true)
-                    return@runCatching
+                    return@runCatchingCancellable
                 }
                 // Disabled, or hasn't got it: the tap path falls back to
                 // YouTube, so that is what is worth having ready.
@@ -2634,7 +2636,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun remoteSongsState(remote: RemoteLibrary): UiState<List<Song>> =
-        com.music.muse.data.remote.RemoteListing.state(runCatching { remote.songs() }, text(remote.emptyRes))
+        com.music.muse.data.remote.RemoteListing.state(runCatchingCancellable { remote.songs() }, text(remote.emptyRes))
 
     /**
      * Re-reads an open remote-library page after its server settings change.
@@ -2858,12 +2860,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // The list only had a thumbnail; the full-size cover replaces it
             // once this page has asked for it.
             launch {
-                val cover = runCatching { SpotifyLibrary.cover(playlistId) }.getOrNull() ?: return@launch
+                val cover = runCatchingCancellable { SpotifyLibrary.cover(playlistId) }.getOrNull() ?: return@launch
                 _detailStack.value = _detailStack.value.map {
                     if (it.browseId == browseId) it.copy(thumbnailUrl = cover) else it
                 }
             }
-            val tracks = runCatching {
+            val tracks = runCatchingCancellable {
                 SpotifyLibrary.tracks(playlistId) { soFar ->
                     setSongs(UiState.Success(soFar.map { it.asPendingSong() }))
                 }
@@ -2881,7 +2883,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     launch {
                         gate.withPermit {
                             if (!open()) return@withPermit
-                            val match = runCatching { SpotifyImporter.matchTrack(track) }.getOrNull()
+                            val match = runCatchingCancellable { SpotifyImporter.matchTrack(track) }.getOrNull()
                             val found = match?.copy(thumbnailUrl = match.thumbnailUrl ?: track.imageUrl)
                                 ?: track.asPendingSong().let {
                                     it.copy(videoId = SPOTIFY_MISSING_PREFIX + track.id)
