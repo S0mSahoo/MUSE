@@ -2160,7 +2160,7 @@ class CrossfadeController(
                 inStart = geometry.inStart,
                 inEnd = geometry.inEnd,
                 beats = beats,
-                beatMarks = beatMarks(currentAnalysis, outStart, outEnd, beatSeconds),
+                beatMarks = MixBeatMarkerPlanner.plan(currentAnalysis.downbeats, outStart, outEnd, beatSeconds),
                 fadeOut = fadeOut,
                 fadeIn = fadeIn,
                 bassSwapAt = when {
@@ -2190,18 +2190,6 @@ class CrossfadeController(
         mixPreviewKey = ""
     }
 
-    /** Beats inside [outStart]..[outEnd] on [analysis]'s grid, as fractions of it, for the popup's grid lines. */
-    private fun beatMarks(analysis: TrackAnalysis, outStart: Double, outEnd: Double, beatSeconds: Double): FloatArray {
-        if (beatSeconds <= 0) return FloatArray(0)
-        val span = outEnd - outStart
-        val anchor = analysis.downbeats.lastOrNull { it <= outStart } ?: outStart
-        val first = anchor + ceil((outStart - anchor) / beatSeconds) * beatSeconds
-        return generateSequence(first) { it + beatSeconds }
-            .takeWhile { it <= outEnd + 1e-6 }
-            .map { ((it - outStart) / span).toFloat() }
-            .toList().toFloatArray()
-    }
-
     /**
      * Lays the blend just started out for the mix popup: both tracks' cards,
      * where the overlap sits on each timeline, its beats and the faders it
@@ -2217,7 +2205,7 @@ class CrossfadeController(
         val outSpan = geometry.outSpan
         val beatSeconds = plan.beatSeconds
         val beats = if (beatSeconds > 0) (outSpan / beatSeconds).roundToInt() else 0
-        val marks = beatMarks(outgoingAnalysis, outStart, outEnd, beatSeconds)
+        val marks = MixBeatMarkerPlanner.plan(outgoingAnalysis.downbeats, outStart, outEnd, beatSeconds)
         val wallSpan = (fadeMs * if (render.advanced) mediaRatio else 1.0).toFloat()
         val samples = MIX_VIEW_FADER_POINTS
         val fadeOut = FloatArray(samples) { outgoingLevel(it / (samples - 1f), wallSpan).coerceIn(0f, 1f) }
