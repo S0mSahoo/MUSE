@@ -813,22 +813,37 @@
 - **Dependencies:** `ListenTogether.leaveParty()`, `AccountTransitionJournal`, and `AuthStore` transition recovery.
 - **Tests:** Verify ordinary party cleanup failure is non-blocking, cancellation propagates to the switch owner, fatal errors propagate, and existing account-transition journal tests remain green.
 - **Status:** Fixed in PR #154, merged as `b3785183bf3fe974511fd2ae23665a3a7a02a2c0` after Android unit tests, lint, instrumented-test compilation, API 35 emulator tests, dev APK, R8, Native LoopMix, Listen Together Server and GitGuardian all passed. Ordinary party cleanup failures remain best-effort; cancellation and fatal Errors propagate.
+### AUD-058 — Single-account sign-out ties party cleanup to ViewModel lifecycle
+
+- **Priority:** P2
+- **Category:** Phase 3 — Security / account-session lifecycle
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/MainViewModel.kt`, `signOut()`; the call to `ListenTogether.leaveParty()`.
+- **Problem:** Single-account sign-out launches party cleanup in `viewModelScope` and immediately clears the Google session. The cleanup can be cancelled when the ViewModel is cleared, while the party token is stored separately in ListenTogether's encrypted preferences.
+- **Evidence:** `ListenTogether.leaveParty()` acquires the singleton's `switchMutex`, clears the in-memory and encrypted party token/state, then schedules server slot release in ListenTogether's own IO scope. `AuthStore.signOut()` clears Google account credentials but does not clear the separate party token. If the ViewModel-owned cleanup is cancelled before acquiring the mutex, the local party membership can remain active after sign-out.
+- **Impact:** A user can appear signed out of MUSE while the app still retains an active Listen Together membership/credential, and the server slot may remain occupied beyond the intended leave.
+- **Proposed solution:** Launch sign-out party cleanup from ListenTogether's existing application-owned scope, not the screen/ViewModel scope. Keep the same asynchronous, best-effort semantics for expected failures; propagate cancellation and fatal Errors rather than swallowing them.
+- **Risk:** Cleanup must remain serialized by `switchMutex` and must not block the sign-out UI or alter multi-account transactional switching.
+- **Dependencies:** `ListenTogether.leaveParty()`, its application-owned `CoroutineScope(SupervisorJob() + Dispatchers.IO)`, and `AuthStore.signOut()`.
+- **Tests:** Verify ordinary cleanup exceptions remain best-effort, cancellation propagates to the application-scope owner, and fatal `Error` subclasses are not suppressed.
+- **Status:** In progress in PR #156. The call is moved to `ListenTogether.leavePartyOnSessionEnd()` and a focused policy test suite is added. Android, Native LoopMix, Listen Together Server and GitGuardian checks are running; no CI outcome is claimed yet.
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
 |---|---|---|
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
-| 3 | Security / credentials | Core credential/backup hardening, automated recovery tests and #154 account-switch cancellation handling are merged and fully CI-verified; device-specific Keystore/restore behavior is not claimed as verified (AUD-057) |
+| 3 | Security / credentials | Core credential/backup hardening, automated recovery tests and #154 account-switch cancellation handling are merged and fully CI-verified; #156 single-account sign-out party cleanup is in CI; device-specific Keystore/restore behavior is not claimed as verified (AUD-057, AUD-058) |
 | 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146, #147, #148, #151 and #155 are merged; #154 account-switch cancellation handling is also merged; substantial PlaybackService/CrossfadeController decomposition remains (AUD-049) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
 | 6 | UI / Compose performance | LazyList/reduced-motion fixes and #122, #124, #127, #135–#137, #140, #142, #143, #149, #150 and #152 are merged; broader UI decomposition and measured performance remain outstanding (AUD-050) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog, Bluetooth telemetry mapping #134 and source-encoding policy #151 are merged; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-039/AUD-041 residual diagnostics remain |
-| 9 | Testing / CI | Fresh main tree at `b79949fc08`: 805 Kotlin (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 Go tests) and 3 native C++ test files. #148, #149, #150, #151, #152, #154 and #155 all completed full Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Server and GitGuardian checks. Main Check #789 is running on the current main commit; main Release APK run #207 failed at signing-material validation. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
+| 9 | Testing / CI | Fresh main tree at `b79949fc08`: 805 Kotlin (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 Go tests) and 3 native C++ test files. #148, #149, #150, #151, #152, #154 and #155 completed full Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Server and GitGuardian checks. #156 validation is running on its head. Main Check #789 is running on current main; main Release APK run #207 failed at signing-material validation. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-15:** Added AUD-058 after tracing the single-account `MainViewModel.signOut()` path into `ListenTogether.leaveParty()`. The old cleanup ran in `viewModelScope`, while the separate party token/state is owned by ListenTogether and is not cleared by `AuthStore.signOut()`. PR #156 moves the asynchronous best-effort cleanup to ListenTogether's existing application-owned IO scope and adds tests for ordinary failures, cancellation, and fatal Errors. Its required checks are still running.
 
 - **2026-12-15:** PR #155 (LoopMix fatal build-error handling) passed Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Listen Together Server and GitGuardian and was squash-merged as `b79949fc08`. Marked AUD-056 Fixed. Confirmed the merged main tree at `b79949fc08` contains 805 Kotlin files (565 production, 222 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 tests) and 3 native C++ regression files. Main Check #789 is in progress; Android Release run #207 again failed at `Validate release signing material`. Phase 1 remains deferred; no secrets were changed and no unsigned production build was introduced.
 
