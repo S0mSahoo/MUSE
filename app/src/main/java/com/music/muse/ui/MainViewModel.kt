@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.muse.R
 import com.music.muse.auth.AuthStore
+import com.music.muse.auth.runBestEffortAccountSwitchCleanup
 import com.music.muse.auth.SignedIn
 import com.music.muse.auth.GoogleAccountSession
 import com.music.muse.auth.YouTubeProfile
