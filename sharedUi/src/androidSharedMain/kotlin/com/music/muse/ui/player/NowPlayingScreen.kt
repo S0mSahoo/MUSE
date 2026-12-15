@@ -495,10 +495,6 @@ private const val DOCK_FADE_FLOOR = 1f / 255f
  * them — the sheet's offset already drives every frame that reads them.
  */
 
-/** The endpoint of the ordinary sleeve, not the animated clip's current share. */
-internal fun autoMixStaticSleeveShare(fullBleed: Boolean, settledShare: Float, revealing: Boolean): Float =
-    if (!revealing) settledShare else if (fullBleed) 1f else 0f
-
 /** The same bottom feather for the sleeve and a still drawn below the hero host. */
 private fun Modifier.artworkBottomFade(shown: () -> Float, fraction: () -> Float): Modifier = drawWithContent {
     drawContent()
