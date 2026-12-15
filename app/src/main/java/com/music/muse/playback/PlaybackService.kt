@@ -7850,11 +7850,10 @@ class PlaybackService : MediaLibraryService() {
             }
         }
 
-        val sourceEncoding = if (inputFormat.sampleMimeType != null && inputFormat.sampleMimeType != "audio/raw") {
-            inputFormat.sampleMimeType!!
-        } else {
-            format.sampleMimeType ?: "audio/raw"
-        }
+        val sourceEncoding = resolveAudioSourceEncoding(
+            inputMimeType = inputFormat.sampleMimeType,
+            outputMimeType = format.sampleMimeType,
+        )
 
         val source = SourceDescriptor(
             encoding = sourceEncoding,
