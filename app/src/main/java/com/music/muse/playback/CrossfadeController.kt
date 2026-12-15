@@ -602,12 +602,12 @@ class CrossfadeController(
      */
     fun checkAutoMixVisualTimeline(player: ExoPlayer) {
         val visual = AutoMixVisualFeed.pending(visualGeneration) ?: return
-        val currentQueue = (0 until player.mediaItemCount).map(player::getMediaItemAt)
         if (!AutoMixVisualTimelinePolicy.isValid(
                 armedQueue = visualQueue,
                 armedCurrentIndex = visualCurrentIndex,
                 currentIndex = player.currentMediaItemIndex,
-                currentQueue = currentQueue,
+                currentQueueSize = player.mediaItemCount,
+                currentItemAt = player::getMediaItemAt,
                 handedOff = handedOff,
                 currentNextIndex = player.nextMediaItemIndex,
                 incomingArmedIndex = visual.incoming.armedIndex,
@@ -615,7 +615,7 @@ class CrossfadeController(
         ) {
             cancelAutoMixVisual()
         } else {
-            visualQueue = currentQueue
+            visualQueue = (0 until player.mediaItemCount).map(player::getMediaItemAt)
             visualCurrentIndex = player.currentMediaItemIndex
         }
     }
