@@ -1,6 +1,6 @@
 # MUSE Engineering Audit Register
 
-**Last updated:** 2026-12-14  
+**Last updated:** 2026-12-15  
 **Scope:** Ten-phase repository engineering initiative. This register records known findings, their evidence, dependencies, tests, and current status. Update it after every merged PR; add newly discovered small issues without duplicating an existing record.
 
 ## Status and sequencing rules
@@ -48,13 +48,13 @@
 - **Category:** Phase 1 — Release/update
 - **Exact file / location:** `.github/workflows/android.yml`, `Validate release signing material` (around lines 35–59).
 - **Problem:** The current release workflow run failed during signing-material validation.
-- **Evidence:** The latest main-branch Android Release APK run `49234888139` (run 156) failed at `Validate release signing material`; the signed APK build and artifact upload were skipped. The workflow validates the keystore, alias, and private-key password before building.
+- **Evidence:** The latest main-branch Android Release APK run `49451840280` (run 197, commit `ce266df2a0`) failed at `Validate release signing material`; the signed APK build and artifact upload were skipped. The workflow validates the keystore, alias, and private-key password before building.
 - **Impact:** A signed production APK cannot currently be produced by that workflow run.
 - **Proposed solution:** At the final Phase 1 pass, inspect the failed step logs and validate the configured signing inputs. Do not expose, print, or replace signing secrets, and do not add an unsigned production build as a workaround.
 - **Risk:** Mishandling signing material can compromise release identity or block future updates.
 - **Dependencies:** AUD-001 and AUD-002; explicitly deferred to the end of the programme.
 - **Tests:** Re-run the signed release workflow after correcting the underlying configuration; verify the APK signature and package identity.
-- **Status:** Pending; confirmed still failing on main in run `49234888139`. Phase 1 remains deferred to the very end.
+- **Status:** Pending; confirmed still failing on main in run `49451840280` (run 197) at `Validate release signing material`. Phase 1 remains deferred to the very end; signing secrets were not modified and no unsigned production build was introduced.
 
 ### AUD-004 — LoopMix splice diagnostics used an expensive lag scan
 
@@ -560,7 +560,7 @@
 - **Risk:** Automated cleanup can change nullability assumptions or test behavior; playback, network, and download paths require regression tests. Deprecated audio APIs require explicit behavior review.
 - **Dependencies:** Current compiler output and focused regression tests.
 - **Tests:** Android unit tests, instrumented-test compilation, development APK assembly, minified dev benchmark, and source-level diff review.
-- **Status:** In progress. PR #105 reduced the deduplicated Kotlin diagnostics from 193 to 83; the latest recorded main-branch scan (Android job `151467344870`) found 48 distinct Kotlin diagnostics after PRs #107–#112, a 75% reduction from the original baseline. PR #113 subsequently merged its seven redundant-conversion fixes in `EmbeddedArt.kt`; no fresh post-#113 diagnostic count has been recorded yet. The seven unnecessary safe calls and separate manifest-merger/R8 toolchain warnings remain part of the follow-up review.
+- **Status:** In progress. PR #105 reduced the deduplicated Kotlin diagnostics from 193 to 83; the latest recorded main-branch scan (Android job `151467344870`) found 48 distinct Kotlin diagnostics after PRs #107–#112, a 75% reduction from the original baseline. PR #113 subsequently merged its seven redundant-conversion fixes in `EmbeddedArt.kt`; no fresh post-#113 diagnostic count has been recorded. PR #151 separately extracts source-MIME selection from `PlaybackService` to remove a redundant non-null assertion, and PR #152 replaces a Last.fm error non-null assertion with a nullable binding; both await complete required CI. These focused cleanups do not establish a new warning count. The seven unnecessary safe calls and separate manifest-merger/R8 toolchain warnings remain part of the follow-up review.
 
 ### AUD-040 — Manifest merger reports an unmatched READ_PHONE_STATE removal directive
 
@@ -692,7 +692,7 @@
 
 - **Priority:** P2
 - **Category:** Phase 4 — Playback architecture / maintainability
-- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt` (11,132 lines, 549,765 bytes) and `CrossfadeController.kt` (4,478 lines, 217,713 bytes at the pre-extraction baseline).
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt` (11,049 lines, 546,103 bytes) and `CrossfadeController.kt` (4,317 lines, 209,551 bytes) on main at `ce266df2a0`.
 - **Problem:** Earlier lifecycle hardening is merged, but the roadmap's broader responsibility mapping and extraction of cohesive coordinators/state machines is not complete. These files still combine many responsibilities and are expensive to reason about.
 - **Evidence:** Current main-branch source line counts and declarations; PlaybackService contains 322 functions and CrossfadeController 139 functions by a source-level count.
 - **Impact:** Higher review complexity and risk when changing queue, focus, output routing, transitions, recovery, or service lifecycle. Large files are not themselves proof of a runtime defect.
@@ -700,13 +700,13 @@
 - **Risk:** Playback regressions, altered event ordering, ownership confusion, and synchronization changes.
 - **Dependencies:** Existing playback architecture document, lifecycle tests, and final device verification.
 - **Tests:** Focused state-machine/ownership tests, full Android unit suite, instrumented-test compilation, and final device checks for queue transitions, focus, route changes and recovery.
-- **Status:** In progress. PRs #120–#123 extracted focused playback-position, transition-render, and mix-preview geometry units. PR #128 extracted pure crossfade transition-policy helpers, PR #129 moved the lyrics-settings flow out of PlaybackService, PR #131 extracted queue-undo identity/restoration policy, and PR #132 extracted the deterministic crossfade analysis-state mapping; all are merged after the required Android unit/lint/API 35 emulator/dev-APK/R8, Native LoopMix, Listen Together Server and GitGuardian gates passed. PR #132 adds five focused tests for waiting, analysing, analysed, refining and failed states, while leaving analysis lookup, player/item ownership and UI publication in `CrossfadeController`. These are supporting boundary improvements, not phase completion. PlaybackService decomposition and the remaining CrossfadeController state/lifecycle responsibilities still require call-graph-led work.
+- **Status:** In progress. Earlier merged work includes #120–#123, #128, #129, #131 and #132. PR #141 extracted bounded-continuation retry backoff from `PlaybackService`, preserving the 2s/5s/15s schedule. PR #146 extracted AutoMix visual queue-timeline validation with queue-identity, handoff and history-trim tests. PR #147 extracted Smart Mix beat-marker planning from `CrossfadeController`, preserving downbeat anchoring and normalized marker behavior; its Android, Native LoopMix, Server and GitGuardian checks passed before merge. PR #148 extracts beat-grid continuity comparison with the existing 0.5% tempo and 25ms anchor tolerances and boundary tests; Native LoopMix, Server and GitGuardian passed, while Android was still running lint and downstream emulator/dev-APK/R8 steps remained pending. These are supporting policy extractions, not phase completion. PlaybackService decomposition and the remaining CrossfadeController state/lifecycle responsibilities still require call-graph-led work.
 
 ### AUD-050 — Large Compose/UI files still need responsibility and state-boundary review
 
 - **Priority:** P2
 - **Category:** Phase 6 — UI architecture / maintainability
-- **Exact file / location:** `NowPlayingScreen.kt` (4,932 lines), `MainActivity.kt` (6,684 lines), `MainViewModel.kt` (3,978 lines), and `SettingsSheet.kt` (3,325 lines).
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/NowPlayingScreen.kt` (4,713 lines), `app/src/main/java/com/music/muse/MainActivity.kt` (6,487 lines), `app/src/main/java/com/music/muse/ui/MainViewModel.kt` (3,739 lines), and `app/src/main/java/com/music/muse/ui/screens/SettingsSheet.kt` (3,295 lines) on main at `ce266df2a0`.
 - **Problem:** The recorded Phase 6 LazyList identity, content-type, reduced-motion and cancellation findings are fixed, but the broader roadmap items—separating UI state from business logic, reducing large composable surfaces, and extracting reusable components by responsibility—have not been comprehensively audited.
 - **Evidence:** Current main-branch file line counts. These counts indicate review scope, not by themselves unnecessary recomposition or poor runtime performance.
 - **Impact:** UI changes are harder to isolate and test; broad state surfaces can make recomposition and lifecycle behavior difficult to reason about.
@@ -714,7 +714,7 @@
 - **Risk:** Visual/interaction regressions, state restoration changes, and accidental recomposition or animation behavior changes.
 - **Dependencies:** Phase 6 source fixes and final frame/jank profiling.
 - **Tests:** Compose/UI unit tests where practical, Android instrumented coverage, screenshot/interaction regression where available, and measured frame timing on representative devices.
-- **Status:** In progress. Targeted LazyList/reduced-motion fixes are merged; PR #122 extracted canvas artwork state and crop drawing; PR #124 extracted the pure window-layout policy; PR #127 extracted player dock-frame state; PR #135 extracted the player artwork gradient-blur helper; PR #136 extracted the lyrics lookup/provider-selection lifecycle into a coordinator; and PR #137 extracted the paired frosted track-sort/device-folder menus from `MainActivity`. These merged changes passed all required checks. PR #140 extracts the settings search matcher into a separately tested unit while leaving searchable group collection and Compose rendering in `SettingsSheet`. Broader UI decomposition and measured performance work remain outstanding. Physical-device visual verification is outside the approved completion scope.
+- **Status:** In progress. Targeted LazyList/reduced-motion fixes and merged extractions #122, #124, #127, #135, #136, #137, #140, #142 and #143 passed their required automated checks. PR #149 extracts the pure AutoMix static-sleeve share decision from `NowPlayingScreen` and adds tests for settled, full-bleed reveal and non-full-bleed reveal states; Native LoopMix, Server and GitGuardian are green, Android unit tests passed and lint was still running. PR #150 addresses a separate long-track duration formatting defect in `MainActivity`: the old formatter emitted total minutes (`62:33`) instead of `H:MM:SS` for a 1h02m33s track, which could be parsed as a much shorter duration during download-side lyric matching. The fix and round-trip tests are in CI. Broader UI decomposition and measured performance work remain outstanding. Physical-device visual verification is outside the approved completion scope.
 
 ### AUD-051 — First Android lint execution exposes inherited findings that need a controlled cleanup baseline
 
@@ -746,6 +746,47 @@
 - **Status:** Review complete for Phase 10. All remaining non-main unmatched refs are classified and intentionally retained. The available GitHub connection exposes branch search and ref update but no branch-delete operation, so no branch was deleted or force-updated. Deleting the 112 merged-PR refs remains an administrative cleanup action outside this run.
 
 
+### AUD-053 — Long-track duration backfill used minute-only formatting
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI / metadata correctness
+- **Exact file / location:** `app/src/main/java/com/music/muse/MainActivity.kt`, `downloadSong` / `formatDurationText` (the formatter used when active-player duration is copied into a song before download).
+- **Problem:** The formatter emitted total minutes and seconds for every duration. For a 1h02m33s track it produced `62:33` instead of the parser-compatible `1:02:33`.
+- **Evidence:** The existing `Song.durationMillis()` parser and `SongDurationTest` explicitly support `H:MM:SS`. The player-duration backfill passes the formatted value into download-side lyrics lookup when a queue row has no duration.
+- **Impact:** An hour-long mix could be interpreted as 62 minutes rather than 62 minutes and 33 seconds. Lyrics providers that use duration for matching/ranking could select a mismatched recording or fail to match correctly.
+- **Proposed solution:** Format durations below one hour as `M:SS` and durations of one hour or more as `H:MM:SS`, preserving whole-second flooring and using the existing parser's accepted form.
+- **Risk:** Incorrect boundary formatting could change duration parsing; preserve minute/hour boundaries and negative-value handling.
+- **Dependencies:** Existing `Song.durationMillis()` parser.
+- **Tests:** Unit tests for minute boundaries, the one-hour boundary, multi-hour values, negative values, and round-trip through `Song.durationMillis()`.
+- **Status:** In progress in PR #150. The focused formatter and regression tests are in the Android Check workflow; Android tests were still running at the last status check. No duration or playback behavior has been merged yet.
+
+### AUD-054 — Playback source-encoding selection contains a redundant non-null assertion
+
+- **Priority:** P3
+- **Category:** Phase 8 — Kotlin warning hygiene / playback metadata
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt`, source-encoding selection around `inputFormat.sampleMimeType` (main line ~7854).
+- **Problem:** The code checks `sampleMimeType != null` and then uses `sampleMimeType!!` in the same branch.
+- **Evidence:** The value is selected as metadata with existing precedence: a non-raw input MIME type wins; otherwise output MIME type is used; if output MIME is absent the fallback is `audio/raw`.
+- **Impact:** The assertion creates avoidable nullability noise and obscures a small, deterministic decision. This is not evidence of an audio-rendering defect.
+- **Proposed solution:** Extract the precedence into a pure helper and pass the nullable MIME values directly, preserving the existing fallback order.
+- **Risk:** A changed precedence could mislabel the source format in telemetry; do not change renderer configuration or sample conversion.
+- **Dependencies:** Existing `SourceDescriptor` metadata consumers.
+- **Tests:** Encoded-input precedence, raw-input fallback, absent input with output, and both formats absent.
+- **Status:** In progress in PR #151. The policy and tests are in the Android Check workflow; Android tests were still running at the last status check. No sink, bit-perfect negotiation, routing, or render-path changes are included.
+
+### AUD-055 — Last.fm login error rendering uses a non-null assertion
+
+- **Priority:** P3
+- **Category:** Phase 6 — UI nullability / warning hygiene
+- **Exact file / location:** `app/src/main/java/com/music/muse/ui/screens/SettingsSheet.kt`, Last.fm login dialog error text.
+- **Problem:** The dialog checks `lastfmError != null` and then reads the delegated mutable state through `lastfmError!!`.
+- **Evidence:** `lastfmError` is a nullable Compose state value; the assertion is used only to supply the optional error string to `Text`.
+- **Impact:** The assertion is unnecessary UI nullability noise and adds no user-visible value.
+- **Proposed solution:** Render the message using `lastfmError?.let { error -> ... }`, retaining the same text, styling, spacing, and visibility behavior.
+- **Risk:** The error message could disappear if the nullable branch is changed incorrectly; keep the same nullable condition and presentation.
+- **Dependencies:** Existing Last.fm login dialog state.
+- **Tests:** Full Android unit/lint/instrumented CI; inspect the diff to confirm the UI branch is presentation-only.
+- **Status:** In progress in PR #152. GitGuardian passed; Android, Native LoopMix and Server checks were still running at the last status check.
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -753,15 +794,17 @@
 | 1 | Release/update infrastructure | Deferred to the very end; AUD-001–003 pending |
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
 | 3 | Security / credentials | Core hardening merged; automated recovery and backup-policy tests retained; device-specific Keystore/restore behavior is not claimed as verified |
-| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; focused extractions #120–#123, #128, #129, #131, #132, #139 and #141 are merged; substantial PlaybackService and CrossfadeController responsibility/lifecycle work remains (AUD-049) |
+| 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146 and #147 are merged; #148 beat-grid continuity policy is in CI; substantial PlaybackService and CrossfadeController responsibility/lifecycle work remains (AUD-049) |
 | 5 | Network/source integrations | Core hardening merged (PRs #84–#91, #93 and #118); automated cancellation and source reliability coverage retained |
-| 6 | UI / Compose performance | LazyList identity/content types, reduced-motion and artwork cancellation fixes plus #122 artwork-state, #124 window-layout policy, #127 dock-frame state, #135 gradient-blur helper, #136 lyrics coordinator, #137 frosted menus, #140 settings search matcher, #142 scroll-to-top planning and #143 bit-perfect status presentation are merged; broader UI decomposition and measured performance remain outstanding (AUD-050) |
+| 6 | UI / Compose performance | LazyList/reduced-motion fixes and #122, #124, #127, #135–#137, #140, #142 and #143 are merged; #149 AutoMix sleeve-share policy and #150 long-track duration correction are in CI; broader UI decomposition and measured performance remain outstanding (AUD-050, AUD-053, AUD-055) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
-| 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and warning cleanup merged in PR #115; Bluetooth telemetry mapping extraction #134 merged with full checks; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-037 and AUD-046 Fixed, with AUD-039/AUD-041 residual diagnostics |
-| 9 | Testing / CI | Android unit tests, all 22 API 35 emulator instrumented tests, all three native C++ regression suites, lint with a reviewed inherited-error baseline, dev APK and R8 benchmark, and Go race/build checks passed PR #116 Check run 49278743421; continue targeted automated regression coverage and controlled lint-baseline reduction (AUD-018, AUD-051) |
+| 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog and Bluetooth telemetry mapping #134 are merged; #151 source-encoding policy and #152 Last.fm nullability cleanup are in CI; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-039/AUD-041/AUD-054 residual diagnostics remain |
+| 9 | Testing / CI | The established Android unit/lint/API 35 emulator/dev-APK/R8, three native C++ regression suites, GitGuardian and Go race/build gates remain required. #148–#151 have Native LoopMix, Server and GitGuardian green; Android jobs are still executing. #152 has GitGuardian green with Android/native/server jobs still executing. Main Check after #147 has Android unit tests passed and lint underway. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051) |
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
+
+- **2026-12-15:** Reconciled the register to main at `ce266df2a0` after PRs #146 and #147 merged. PR #146 extracted AutoMix visual queue-timeline validation with identity/handoff regression tests; PR #147 extracted beat-marker planning from `CrossfadeController` while preserving downbeat anchoring and normalized marker behavior. Their required Android, Native LoopMix, Server and GitGuardian checks passed. Reviewed active PRs #148–#152: #148 beat-grid continuity policy; #149 static AutoMix sleeve-share policy; #150 hour-aware duration formatting with parser round-trip tests; #151 pure source-encoding metadata precedence; #152 Last.fm nullable error rendering. None is marked fixed before its required CI passes and merge. At last check, #148–#151 had Native LoopMix, Server and GitGuardian green, while Android jobs were still running (unit tests passed for #148/#149; #150/#151 test tasks were running); #152 had GitGuardian green and its Android/native/server jobs still running. Main Check run #761 had Android unit tests passed with lint underway. Latest Android Release APK run #197 failed at signing-material validation; Phase 1 remains deferred, secrets were not modified, and no unsigned production build was added. Added AUD-053–AUD-055 for the long-track duration mismatch and two focused nullability cleanups. Large-file line counts were refreshed from the recursive main tree; AUD-049 and AUD-050 remain in progress, not declared complete.
 
 - **2026-12-15:** Reconciled PRs #141–#144 after merge. PR #141 extracts bounded-continuation retry backoff from `PlaybackService`, preserving the 2s/5s/15s schedule and success reset; PR #142 extracts the pure near/far LazyList scroll-to-top plan; PR #143 extracts bit-perfect status/API-level presentation mapping. Each implementation PR passed Android, Native LoopMix, Listen Together Server and GitGuardian on its current head before squash merge. PR #144 reconciles this register. The post-merge main Check workflow is running; its Native LoopMix and Listen Together Server jobs have passed, while Android is still executing unit tests. Next work remains call-graph-led Phase 4/6 decomposition and the fresh post-PR-113 Kotlin diagnostic scan for AUD-039. Phase 1 remains deferred to the very end; no unsigned production APK build was added, and physical-device verification remains outside the approved completion scope.
 
