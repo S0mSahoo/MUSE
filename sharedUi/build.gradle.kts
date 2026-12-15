@@ -11,6 +11,8 @@ plugins {
 
 kotlin {
     android {
+        // Keep the KMP commonTest source set attached to a host compilation.
+        withHostTest {}
         namespace = "com.music.muse.sharedui"
         compileSdk = 37
         minSdk = 26

@@ -8,6 +8,9 @@ plugins {
 
 kotlin {
     android {
+        // The shared module has commonTest model, playlist, server-clock and
+        // playback-policy tests. Attach them to a JVM host-test compilation.
+        withHostTest {}
         namespace = "com.music.muse.shared"
         compileSdk = 37
         minSdk = 26

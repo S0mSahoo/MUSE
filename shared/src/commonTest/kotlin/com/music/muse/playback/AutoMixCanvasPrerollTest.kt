@@ -9,10 +9,12 @@ class AutoMixCanvasPrerollTest {
 
     @Test
     fun `standby decoder starts only when ready and within preroll lead`() {
-        assertFalse(AutoMixArtworkTuning.shouldPreRollCanvas(11.49, window, incomingReady = true))
-        assertFalse(AutoMixArtworkTuning.shouldPreRollCanvas(11.5, window, incomingReady = false))
-        assertTrue(AutoMixArtworkTuning.shouldPreRollCanvas(11.5, window, incomingReady = true))
-        assertTrue(AutoMixArtworkTuning.shouldPreRollCanvas(12.0, window, incomingReady = true))
+        val prerollStartsAt = window.startSeconds - AutoMixArtworkTuning.CANVAS_PREROLL_LEAD_SECONDS
+
+        assertFalse(AutoMixArtworkTuning.shouldPreRollCanvas(prerollStartsAt - 0.01, window, incomingReady = true))
+        assertFalse(AutoMixArtworkTuning.shouldPreRollCanvas(prerollStartsAt, window, incomingReady = false))
+        assertTrue(AutoMixArtworkTuning.shouldPreRollCanvas(prerollStartsAt, window, incomingReady = true))
+        assertTrue(AutoMixArtworkTuning.shouldPreRollCanvas(window.startSeconds, window, incomingReady = true))
     }
 
     @Test
