@@ -387,7 +387,6 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
-import java.util.Locale
 
 /** A full first screen of a native YouTube Music radio before AutoPlay tops it up. */
 /** How much of an artist page's header scrolls away before the top fade begins. */
@@ -6358,13 +6357,7 @@ private fun playingYouTubesOwn(videoId: String, controller: MediaController?): B
     )
 }
 
-/** `M:SS`/`H:MM:SS`, the same shape [String?.durationMillis] parses back. */
-private fun formatDurationText(ms: Long): String {
-    val totalSeconds = ms / 1000
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    return "%d:%02d".format(Locale.ROOT, minutes, seconds)
-}
+
 
 /**
  * How far short of the end a seek is allowed to land.
