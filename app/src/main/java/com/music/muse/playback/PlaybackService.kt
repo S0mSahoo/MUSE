@@ -203,9 +203,6 @@ import java.util.UUID
 /** Session command used by both the player UI and the media notification. */
 const val ACTION_TOGGLE_AUTOPLAY = "com.music.muse.action.TOGGLE_AUTOPLAY"
 
-/** Backoff before each retry of a failed bounded continuation page. */
-private val BOUNDED_CONTINUATION_RETRIES_MS = longArrayOf(2_000L, 5_000L, 15_000L)
-
 /** Session command used by album/playlist playback to install a bounded context. */
 const val ACTION_START_BOUNDED_CONTEXT = "com.music.muse.action.START_BOUNDED_CONTEXT"
 const val ACTION_CLEAR_BOUNDED_CONTEXT = "com.music.muse.action.CLEAR_BOUNDED_CONTEXT"
@@ -3580,7 +3577,7 @@ class PlaybackService : MediaLibraryService() {
     private fun startBoundedContinuationLoading(contextToken: String) {
         boundedContinuationJob?.cancel()
         boundedContinuationJob = scope.launch {
-            var failures = 0
+            val retryPolicy = BoundedContinuationRetryPolicy()
             while (isActive && boundedContextToken == contextToken) {
                 val request = boundedContextRegistry.claimContinuation(contextToken) ?: return@launch
                 val page = withContext(Dispatchers.IO) {
@@ -3592,14 +3589,15 @@ class PlaybackService : MediaLibraryService() {
                     // queue and the page cut short; retry with backoff, then
                     // hand the walk back to the detail page.
                     boundedContextRegistry.fail(request)
-                    if (++failures > BOUNDED_CONTINUATION_RETRIES_MS.size) {
+                    val retryDelayMs = retryPolicy.onFailure()
+                    if (retryDelayMs == null) {
                         boundedContextRequest?.handoffToken?.let(BoundedContextRequests::release)
                         return@launch
                     }
-                    delay(BOUNDED_CONTINUATION_RETRIES_MS[failures - 1])
+                    delay(retryDelayMs)
                     continue
                 }
-                failures = 0
+                retryPolicy.onSuccess()
                 val source = boundedContextSource
                 val songs = page.songs.map { song ->
                     if (source == null) song else song.copy(
