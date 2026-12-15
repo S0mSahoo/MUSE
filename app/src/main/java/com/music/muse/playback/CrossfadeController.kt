@@ -1883,7 +1883,7 @@ class CrossfadeController(
      * scrubber runs its own beat clock and only leans on this anchor, so
      * re-sending the same grid thirty times a second just wakes every
      * collector for nothing. A new value goes out when the tempo changes, the
-     * anchor drifts past [ANCHOR_TOLERANCE_NANOS] — a pause, a stall, the
+     * anchor drifts past [MixBeatGridContinuityPolicy.ANCHOR_TOLERANCE_NANOS] — a pause, a stall, the
      * grid moving to the other song — or playback starts or stops.
      */
     private fun publishBlend(out: ExoPlayer, into: ExoPlayer, force: Boolean = false) {
@@ -2263,14 +2263,8 @@ class CrossfadeController(
     }
 
     /** Whether [beatMs] and [anchor] describe the grid [last] already published, to within a tick's jitter. */
-    private fun sameGrid(last: MixBlend, beatMs: Float, anchor: Long): Boolean {
-        if (beatMs <= 0f || last.beatMs <= 0f) return beatMs <= 0f && last.beatMs <= 0f
-        if (abs(beatMs - last.beatMs) > beatMs * TEMPO_TOLERANCE) return false
-        val beatNanos = (beatMs * 1_000_000.0).toLong().coerceAtLeast(1L)
-        // Distance between the two anchors, the short way round one beat.
-        val offset = Math.floorMod(anchor - last.beatAnchorNanos, beatNanos)
-        return minOf(offset, beatNanos - offset) <= ANCHOR_TOLERANCE_NANOS
-    }
+    private fun sameGrid(last: MixBlend, beatMs: Float, anchor: Long): Boolean =
+        MixBeatGridContinuityPolicy.isSameGrid(last.beatMs, last.beatAnchorNanos, beatMs, anchor)
 
     /**
      * Starts [Phase.SLEEP_FADE]: the track playing right now is faded to
@@ -4255,10 +4249,8 @@ class CrossfadeController(
          * before it is worth sending. Above a tick's worth of position jitter,
          * well under what the eye reads as a pulse off the beat.
          */
-        const val ANCHOR_TOLERANCE_NANOS = 25_000_000L
 
         /** Relative tempo change worth re-publishing; beatmatch rates are fixed per blend. */
-        const val TEMPO_TOLERANCE = 0.005f
 
         const val IDLE_STEP_MS = 250L
 
