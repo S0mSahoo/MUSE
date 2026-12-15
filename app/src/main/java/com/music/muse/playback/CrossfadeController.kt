@@ -2544,20 +2544,18 @@ class CrossfadeController(
             val builtSession = AtomicReference<LoopMixSession?>()
             try {
                 val session = withContext(Dispatchers.Default) {
-                    try {
-                        LoopMixSession.build(plan, outItem.mediaId, inItem.mediaId, sampleRate, inLevel) { side, from, to ->
-                            if (side == LoopMix.Side.OUT) {
-                                loopRegion(outItem, durationMs, from, to, sampleRate)
-                            } else {
-                                loopRegion(inItem, nextDurationMs, from, to, sampleRate)
+                    buildLoopMixOrNull(
+                        build = {
+                            LoopMixSession.build(plan, outItem.mediaId, inItem.mediaId, sampleRate, inLevel) { side, from, to ->
+                                if (side == LoopMix.Side.OUT) {
+                                    loopRegion(outItem, durationMs, from, to, sampleRate)
+                                } else {
+                                    loopRegion(inItem, nextDurationMs, from, to, sampleRate)
+                                }
                             }
-                        }
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (failure: Throwable) {
-                        Log.w(TAG, "loop build failed", failure)
-                        null
-                    }.also(builtSession::set)
+                        },
+                        onFailure = { failure -> Log.w(TAG, "loop build failed", failure) },
+                    ).also(builtSession::set)
                 }
                 if (phase != Phase.LOOP_ARMING || outgoing !== out) return@launch
                 if (session == null) {
