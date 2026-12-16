@@ -952,3 +952,16 @@
 - **2026-12-14:** Merged Phase 6 UI/Compose implementation PR #98 (`b474cbcd`). AUD-021–AUD-031 are Fixed after successful Check run 49213279889: Android unit tests, Android instrumented-test compilation, development APK assembly, Native LoopMix regression, and Listen Together Server vet/race/build all passed. This is automated verification only; physical-device validation and before/after frame/CPU/battery profiling remain outstanding.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
+
+
+### AUD-063 — Source linkage failures must not escape the source fallback boundary
+
+- **Priority:** P1
+- **Category:** Phase 5 — Network/source integrations; Phase 4 — Playback reliability
+- **Exact file / location:** `app/src/main/java/com/music/muse/data/sources/SourceResolver.kt`, `attempt()`.
+- **Problem:** Source calls were isolated from ordinary exceptions and coroutine cancellation, but not from `LinkageError`. A source adapter compiled against an unavailable optional method/class could therefore escape the fallback boundary and fail the playback loader instead of allowing another source to serve the track.
+- **Evidence:** The source boundary wraps search and stream calls through `attempt()`; it previously caught only `Exception`. New regression cases inject `NoSuchMethodError` during search and `NoClassDefFoundError` during stream opening and verify another backend can still win.
+- **Impact:** A single incompatible source/library can interrupt a track even when a healthy fallback backend is available.
+- **Proposed solution:** Treat `LinkageError` as an isolated source failure, log its type and cause, continue the source race, and continue to rethrow coroutine cancellation. Do not catch fatal VM errors.
+- **Tests:** Source resolver tests for linkage failures during both catalogue search and stream opening, with a healthy backend fallback; full Android unit/lint/emulator/dev-APK/R8 and cross-platform CI.
+- **Status:** In progress; implementation and CI validation are underway.
