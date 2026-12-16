@@ -6485,43 +6485,8 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /** Sample rate, channel count and bit depth as a FLAC STREAMINFO block states them. */
-    private class FlacStreamInfo(val sampleRateHz: Int, val channels: Int, val bitDepth: Int)
-
-    /**
-     * The STREAMINFO block carried in this format's initialization data, for a
-     * FLAC stream that has one.
-     *
-     * The offset is found rather than assumed. Media3 hands the block over
-     * with a `fLaC` marker in front of it from both the MP4 and the raw path,
-     * but that is its business and not something worth depending on, so all
-     * three shapes — marker, bare block header, bare body — are recognised by
-     * looking for the header itself: a metadata block type of 0 (STREAMINFO)
-     * followed by a 24-bit length of 34.
-     */
-    private fun Format.flacStreamInfo(): FlacStreamInfo? {
-        if (sampleMimeType != MimeTypes.AUDIO_FLAC) return null
-        val data = initializationData.firstOrNull() ?: return null
-        fun byteAt(i: Int) = data[i].toInt() and 0xFF
-        fun headerAt(i: Int) = data.size > i + 3 &&
-            (byteAt(i) and 0x7F) == 0 &&
-            byteAt(i + 1) == 0 && byteAt(i + 2) == 0 && byteAt(i + 3) == STREAM_INFO_BYTES
-        val body = when {
-            data.size >= 4 && String(data, 0, 4, Charsets.US_ASCII) == "fLaC" ->
-                if (headerAt(4)) 8 else 4
-            headerAt(0) -> 4
-            else -> 0
-        }
-        if (data.size < body + STREAM_INFO_BYTES) return null
-        fun at(i: Int) = byteAt(body + i)
-        // STREAMINFO opens with two 16-bit block sizes and two 24-bit frame
-        // sizes — ten bytes — and then packs, without alignment, a 20-bit
-        // sample rate, a 3-bit channel count and a 5-bit sample depth, the
-        // last two both stored one less than they mean.
-        val sampleRate = (at(10) shl 12) or (at(11) shl 4) or (at(12) shr 4)
-        val channels = ((at(12) shr 1) and 0x07) + 1
-        val bitDepth = (((at(12) and 0x01) shl 4) or (at(13) shr 4)) + 1
-        return FlacStreamInfo(sampleRate, channels, bitDepth).takeIf { sampleRate > 0 }
-    }
+    private fun Format.flacStreamInfo(): FlacStreamInfo? =
+        FlacStreamInfoParser.parse(sampleMimeType, initializationData)
 
     /**
      * Publishes what the decoder is really being fed, for "stats for nerds"
@@ -10621,9 +10586,6 @@ class PlaybackService : MediaLibraryService() {
             // MUSE owns stereo enhancement; never stack Android's spatializer/HRTF on top.
             .setSpatializationBehavior(C.SPATIALIZATION_BEHAVIOR_NEVER)
             .build()
-
-        /** Length of a FLAC STREAMINFO block, which the format fixes at 34 bytes. */
-        const val STREAM_INFO_BYTES = 34
 
         const val CHANNEL_ID = "muse_playback"
         const val SESSION_ID = "MusePlayback"
