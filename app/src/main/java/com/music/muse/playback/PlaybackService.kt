@@ -1459,6 +1459,71 @@ class PlaybackService : MediaLibraryService() {
 
     }
 
+    /** Analytics callbacks have the same queued-after-removal race as player callbacks. */
+    private val formatListeners = IdentityHashMap<ExoPlayer, AnalyticsListener>()
+
+    private fun addFormatListener(owner: ExoPlayer) {
+        if (formatListeners.containsKey(owner)) return
+        val ownership = PlaybackListenerOwner(owner)
+        val listener = object : AnalyticsListener by formatListener {
+            override fun onAudioInputFormatChanged(
+                eventTime: AnalyticsListener.EventTime,
+                format: Format,
+                decoderReuseEvaluation: DecoderReuseEvaluation?,
+            ) {
+                if (ownership.isCurrent(this@PlaybackService.player)) {
+                    formatListener.onAudioInputFormatChanged(eventTime, format, decoderReuseEvaluation)
+                }
+            }
+
+            override fun onAudioPositionAdvancing(
+                eventTime: AnalyticsListener.EventTime,
+                playoutStartSystemTimeMs: Long,
+            ) {
+                if (ownership.isCurrent(this@PlaybackService.player)) {
+                    formatListener.onAudioPositionAdvancing(eventTime, playoutStartSystemTimeMs)
+                }
+            }
+
+            override fun onPlaybackStateChanged(eventTime: AnalyticsListener.EventTime, state: Int) {
+                if (ownership.isCurrent(this@PlaybackService.player)) {
+                    formatListener.onPlaybackStateChanged(eventTime, state)
+                }
+            }
+
+            override fun onAudioDecoderInitialized(
+                eventTime: AnalyticsListener.EventTime,
+                decoderName: String,
+                initializedTimestampMs: Long,
+                initializationDurationMs: Long,
+            ) {
+                if (ownership.isCurrent(this@PlaybackService.player)) {
+                    formatListener.onAudioDecoderInitialized(
+                        eventTime,
+                        decoderName,
+                        initializedTimestampMs,
+                        initializationDurationMs,
+                    )
+                }
+            }
+
+            override fun onAudioTrackInitialized(
+                eventTime: AnalyticsListener.EventTime,
+                audioTrackConfig: AudioSink.AudioTrackConfig,
+            ) {
+                if (ownership.isCurrent(this@PlaybackService.player)) {
+                    formatListener.onAudioTrackInitialized(eventTime, audioTrackConfig)
+                }
+            }
+        }
+        formatListeners[owner] = listener
+        owner.addAnalyticsListener(listener)
+    }
+
+    private fun removeFormatListener(owner: ExoPlayer) {
+        formatListeners.remove(owner)?.let(owner::removeAnalyticsListener)
+    }
+
     /**
      * Which track an analytics event is about, taken off the event's own window.
      *
@@ -2031,7 +2096,7 @@ class PlaybackService : MediaLibraryService() {
         // configured with. Treated as a trigger rather than a source: the
         // publisher reads the format off the player, so it can't go stale
         // against the track the bitrate is looked up for.
-        exoPlayer.addAnalyticsListener(formatListener)
+        addFormatListener(exoPlayer)
 
         reportProgress()
         watchDirectWindow()
@@ -2909,7 +2974,7 @@ class PlaybackService : MediaLibraryService() {
         setSessionOwner(incoming, owns = true)
 
         removePlaybackListener(outgoing)
-        outgoing.removeAnalyticsListener(formatListener)
+        removeFormatListener(outgoing)
 
         player = incoming
         spare = outgoing
@@ -2919,7 +2984,7 @@ class PlaybackService : MediaLibraryService() {
         spareFilter = heldFilter
 
         addPlaybackListener(incoming)
-        incoming.addAnalyticsListener(formatListener)
+        addFormatListener(incoming)
         adoptFormatOf(incoming)
 
         switchSessionPlayer(incoming, requireNotNull(crossfade))
@@ -4245,7 +4310,7 @@ class PlaybackService : MediaLibraryService() {
         setSessionOwner(incoming, owns = true)
 
         removePlaybackListener(outgoing)
-        outgoing.removeAnalyticsListener(formatListener)
+        removeFormatListener(outgoing)
         // The fields move before the listeners are attached, so anything the
         // first callback reads already describes the new arrangement.
         player = incoming
@@ -4254,7 +4319,7 @@ class PlaybackService : MediaLibraryService() {
         activeFilter = spareFilter
         spareFilter = heldFilter
         addPlaybackListener(incoming)
-        incoming.addAnalyticsListener(formatListener)
+        addFormatListener(incoming)
         adoptFormatOf(incoming)
 
         switchSessionPlayer(incoming, requireNotNull(crossfade))
@@ -7964,7 +8029,7 @@ class PlaybackService : MediaLibraryService() {
             oldActive.playWhenReady = false
             crossfade?.release()
             removePlaybackListener(oldActive)
-            oldActive.removeAnalyticsListener(formatListener)
+            removeFormatListener(oldActive)
 
             configuredFloatOutput = enableFloat
             activeFilter = transitionFilterA
@@ -8001,7 +8066,7 @@ class PlaybackService : MediaLibraryService() {
                 setupLoudness(items.getOrNull(index.coerceIn(items.indices))?.mediaId)
             }
             addPlaybackListener(active)
-            active.addAnalyticsListener(formatListener)
+            addFormatListener(active)
 
             val controller = createCrossfadeController()
             newCrossfade = controller
@@ -8018,7 +8083,7 @@ class PlaybackService : MediaLibraryService() {
             runCatching { newCrossfade?.release() }
             runCatching {
                 newActive?.let(::removePlaybackListener)
-                newActive?.removeAnalyticsListener(formatListener)
+                newActive?.let(::removeFormatListener)
                 newActive?.release()
             }
             runCatching { newSpare?.release() }
@@ -8031,7 +8096,7 @@ class PlaybackService : MediaLibraryService() {
             setSessionOwner(oldActive, owns = true)
             setSessionOwner(oldSpare, owns = false)
             addPlaybackListener(oldActive)
-            oldActive.addAnalyticsListener(formatListener)
+            addFormatListener(oldActive)
             AppSettings.audioSessionId.value = oldActive.audioSessionId
 
             val restoredCrossfade = createCrossfadeController()
@@ -8821,7 +8886,7 @@ class PlaybackService : MediaLibraryService() {
         mediaSession?.release()
         mediaSession = null
         player?.let(::removePlaybackListener)
-        player?.removeAnalyticsListener(formatListener)
+        player?.let(::removeFormatListener)
         player?.release()
         player = null
         // Released too, and not conditionally: mid-crossfade it is holding a
