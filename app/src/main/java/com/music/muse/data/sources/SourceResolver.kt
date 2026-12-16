@@ -1478,6 +1478,19 @@ object SourceResolver {
         block()
     } catch (e: CancellationException) {
         throw e
+    } catch (e: LinkageError) {
+        // Source implementations can cross library/ABI boundaries (including
+        // addon adapters and optional decoder integrations). A missing method
+        // or class is a failure of this source, not a reason to take down the
+        // playback loader thread or abandon the other sources in the race.
+        // Keep cancellation distinct and deliberately do not catch fatal VM
+        // errors such as OutOfMemoryError.
+        TrackLog.w(
+            TAG,
+            "${source.displayName} has an incompatible runtime dependency: ${e.javaClass.simpleName}: ${e.message}",
+            e,
+        )
+        null
     } catch (e: Exception) {
         TrackLog.w(TAG, "${source.displayName} failed: ${e.javaClass.simpleName}: ${e.message}")
         null
