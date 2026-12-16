@@ -3,6 +3,7 @@ package codes
 import (
 	"strings"
 	"testing"
+	"errors"
 )
 
 func TestNormalise(t *testing.T) {
@@ -39,7 +40,8 @@ func TestIsValid(t *testing.T) {
 func TestNewCode(t *testing.T) {
 	seen := make(map[string]bool)
 	for i := 0; i < 100; i++ {
-		code := NewCode()
+		code, err := NewCode()
+		if err != nil { t.Fatalf("NewCode() error: %v", err) }
 		if !IsValid(code) {
 			t.Fatalf("NewCode() = %q, which IsValid rejects", code)
 		}
@@ -54,3 +56,11 @@ func TestNewCode(t *testing.T) {
 		}
 	}
 }
+
+func TestNewCodeFailsClosedWhenEntropyFails(t *testing.T) {
+	_, err := newCode(failingReader{})
+	if err == nil { t.Fatal("newCode() succeeded without secure entropy") }
+}
+
+type failingReader struct{}
+func (failingReader) Read([]byte) (int, error) { return 0, errors.New("entropy unavailable") }
