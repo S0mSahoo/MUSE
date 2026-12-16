@@ -682,6 +682,34 @@ class CrossfadeController(
         }
     }
 
+    /** The registered listener captures the physical player, not just its session role. */
+    private var listeningListener: Player.Listener? = null
+
+    private fun ownerListenerFor(owner: ExoPlayer): Player.Listener =
+        object : Player.Listener by listener {
+            private fun isCurrentOwner(): Boolean = listeningTo === owner && active() === owner
+
+            override fun onPositionDiscontinuity(
+                oldPosition: Player.PositionInfo,
+                newPosition: Player.PositionInfo,
+                reason: Int,
+            ) {
+                if (isCurrentOwner()) listener.onPositionDiscontinuity(oldPosition, newPosition, reason)
+            }
+
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                if (isCurrentOwner()) listener.onMediaItemTransition(mediaItem, reason)
+            }
+
+            override fun onPlayerError(error: PlaybackException) {
+                if (isCurrentOwner()) listener.onPlayerError(error)
+            }
+
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (isCurrentOwner()) listener.onPlayWhenReadyChanged(playWhenReady, reason)
+            }
+        }
+
     /**
      * The session player ran off the end of its track, unheld, before the
      * handoff took it off that track — so it is now playing the song this
@@ -720,9 +748,13 @@ class CrossfadeController(
      */
     internal fun listenTo(target: ExoPlayer) {
         if (listeningTo === target) return
-        listeningTo?.removeListener(listener)
-        target.addListener(listener)
+        listeningTo?.let { previous ->
+            listeningListener?.let(previous::removeListener)
+        }
         listeningTo = target
+        val ownedListener = ownerListenerFor(target)
+        listeningListener = ownedListener
+        target.addListener(ownedListener)
     }
 
     fun start() {
@@ -760,8 +792,11 @@ class CrossfadeController(
         loopSession = null
         endEase(clickless = false)
         releaseHold()
-        listeningTo?.removeListener(listener)
+        listeningTo?.let { owner ->
+            listeningListener?.let(owner::removeListener)
+        }
         listeningTo = null
+        listeningListener = null
         active().volume = 1f
         AppSettings.smartMixInProgress.value = false
         AppSettings.smartMixBlend.value = null
