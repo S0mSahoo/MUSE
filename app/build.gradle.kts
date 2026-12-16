@@ -468,3 +468,25 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
     }
 }
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
+
+/*
+ * Compose Multiplatform resources from :sharedUi are addressed at runtime as
+ * assets under composeResources/<resource-package>/.... Some release APKs
+ * built with the Android KMP library target have omitted that asset tree when
+ * consuming the library project, leaving generated Res references intact but
+ * their backing files absent (the first visible failure is onboarding's logo).
+ * Stage the common resource tree into the application asset merge explicitly.
+ * This keeps every drawable, font, string and file resource together rather
+ * than patching only the first resource that happens to be loaded.
+ */
+val sharedUiComposeResourceAssets = layout.buildDirectory.dir("generated/sharedUiComposeResources/assets")
+val stageSharedUiComposeResources = tasks.register<Sync>("stageSharedUiComposeResources") {
+    from(project(":sharedUi").layout.projectDirectory.dir("src/commonMain/composeResources"))
+    into(sharedUiComposeResourceAssets.map { it.dir("composeResources/com.music.muse.sharedui.resources") })
+}
+
+android.sourceSets.getByName("main").assets.srcDir(sharedUiComposeResourceAssets)
+
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn(stageSharedUiComposeResources)
+}
