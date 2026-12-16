@@ -92,6 +92,36 @@ func TestValidateAvatarUrl(t *testing.T) {
 	}
 }
 
+func TestValidateRejectsMalformedAvatarUrls(t *testing.T) {
+	for _, value := range []string{
+		"https://",
+		"http:///avatar.png",
+		"https://user:pass@example.com/avatar.png",
+		"ftp://example.com/avatar.png",
+		"https://example.com:bad/avatar.png",
+		"https://example.com\\n/avatar.png",
+	} {
+		req := validRequest()
+		req.AvatarUrl = &value
+		if err := req.Validate(); err == nil {
+			t.Errorf("malformed avatar URL %q accepted", value)
+		}
+	}
+}
+
+func TestValidateAcceptsAbsoluteAvatarUrls(t *testing.T) {
+	for _, value := range []string{
+		"http://example.com/avatar.png",
+		"https://cdn.example.com/path/avatar.png?size=128",
+	} {
+		req := validRequest()
+		req.AvatarUrl = &value
+		if err := req.Validate(); err != nil {
+			t.Errorf("valid avatar URL %q rejected: %v", value, err)
+		}
+	}
+}
+
 func TestValidateMaxMembers(t *testing.T) {
 	for _, n := range []int{2, 5, 10} {
 		req := validRequest()
