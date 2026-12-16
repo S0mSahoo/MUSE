@@ -3,6 +3,7 @@ package party
 import (
 	"fmt"
 	"math"
+	"errors"
 	"testing"
 
 	"github.com/S0mSahoo/MUSE/server/codes"
@@ -558,3 +559,18 @@ func TestPlaybackPositionsClampToTrackDuration(t *testing.T) {
 		t.Fatalf("paused PositionAt = %d, want track duration 1000", got)
 	}
 }
+
+func TestJoinFailsClosedWhenCredentialEntropyFails(t *testing.T) {
+	original := randReader
+	randReader = failingEntropyReader{}
+	t.Cleanup(func() { randReader = original })
+	p := NewParty("ENTROP")
+	_, err := p.Join("user", "device", "Member", nil, "")
+	if pe, ok := err.(*PartyError); !ok || pe.Code != "secure_random_unavailable" {
+		t.Fatalf("expected secure_random_unavailable, got %v", err)
+	}
+	if len(p.Members) != 0 { t.Fatalf("failed credential generation created %d members", len(p.Members)) }
+}
+
+type failingEntropyReader struct{}
+func (failingEntropyReader) Read([]byte) (int, error) { return 0, errors.New("entropy unavailable") }
