@@ -510,7 +510,7 @@ class CrossfadeController(
     private var easeStepMs = 0L
     private var easeNextAtMs = 0L
     private var easeItemIndex = 0
-    private var softSpeedJob: Job? = null
+    private val softSpeedJob = PlaybackJobOwner()
 
     /**
      * True while a transition is armed or running.
@@ -800,6 +800,10 @@ class CrossfadeController(
         }
         loopSession = null
         endEase(clickless = false)
+        // The controller is also replaced during output rebuilds, while the
+        // service scope remains active. Do not let a gain ramp keep writing to
+        // the retired physical player.
+        softSpeedJob.cancel()
         releaseHold()
         listeningTo?.let { owner ->
             listeningListener?.let(owner::removeListener)
@@ -3814,8 +3818,7 @@ class CrossfadeController(
         if (clickless) {
             setPlaybackSpeedClickless(player, AppSettings.playbackSpeed.value)
         } else {
-            softSpeedJob?.cancel()
-            softSpeedJob = null
+            softSpeedJob.cancel()
             player.volume = 1f
             player.setPlaybackSpeed(AppSettings.playbackSpeed.value)
         }
@@ -3834,8 +3837,7 @@ class CrossfadeController(
             player.setPlaybackSpeed(target)
             return
         }
-        softSpeedJob?.cancel()
-        softSpeedJob = scope.launch {
+        softSpeedJob.replace(scope.launch {
             val level = player.volume
             try {
                 for (step in 1..SPEED_NOTCH_STEPS) {
@@ -3851,7 +3853,7 @@ class CrossfadeController(
             } finally {
                 if (player === active() && phase == Phase.IDLE) player.volume = level
             }
-        }
+        })
     }
 
     /** See [onBlendHeadroom]. */
