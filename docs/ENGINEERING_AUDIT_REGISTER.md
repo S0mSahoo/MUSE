@@ -952,3 +952,16 @@
 - **2026-12-14:** Merged Phase 6 UI/Compose implementation PR #98 (`b474cbcd`). AUD-021–AUD-031 are Fixed after successful Check run 49213279889: Android unit tests, Android instrumented-test compilation, development APK assembly, Native LoopMix regression, and Listen Together Server vet/race/build all passed. This is automated verification only; physical-device validation and before/after frame/CPU/battery profiling remain outstanding.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
+
+
+### AUD-064 — Optional AutoMix artwork preparation must fail independently
+
+- **Priority:** P2
+- **Category:** Phase 6 — UI rendering / Motion Canvas; Phase 4 — playback transition reliability
+- **Exact file / location:** `sharedUi/src/androidSharedMain/kotlin/com/music/muse/ui/player/ArtworkMeshBackdrop.kt`, `prefetchAutoMixArtwork()`.
+- **Problem:** The incoming AutoMix cover warm-up launches multiple optional image preparations (mini cover, mesh, blur, palette and full cover). A thrown exception from an ancillary preparation could cancel the coroutine scope and prevent the remaining artwork stages from completing.
+- **Evidence:** The mini-cover job is a child of the same coroutine scope and is joined before the full cover is retained; an uncaught child failure propagates through the scope. The new stage wrapper converts ordinary optional-stage failures to a miss while preserving cancellation.
+- **Impact:** A failed optional image decode or cache read could discard other successfully preparable artwork and degrade the incoming transition even though its main cover could still be loaded.
+- **Proposed solution:** Isolate each optional preparation stage, continue with the remaining stages after ordinary failures, and continue to propagate cancellation when the transition is replaced or disarmed. Keep the same cache keys, generation checks, and visual fallback behavior.
+- **Tests:** Unit tests for successful stage results, optional exception isolation, and cancellation propagation; full Android Check including lint, API 35 emulator, dev APK/R8, Native LoopMix, Listen Together Server and GitGuardian.
+- **Status:** In progress; implementation and CI validation are underway.
