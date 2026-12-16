@@ -87,6 +87,26 @@ jobs:
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug
 
+      - name: Verify shared Compose resources are packaged in the APK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          apks = sorted(Path("app/build/outputs/apk/dev/debug").glob("*.apk"))
+          if not apks:
+              raise SystemExit("No dev debug APK was produced")
+          expected = "assets/composeResources/com.music.muse.sharedui.resources/drawable/ic_logo.xml"
+          packaged = []
+          for apk in apks:
+              with ZipFile(apk) as archive:
+                  if expected in archive.namelist():
+                      packaged.append(apk.name)
+          if not packaged:
+              raise SystemExit(f"Missing {expected} from all dev debug APKs: {[p.name for p in apks]}")
+          print(f"Verified {expected} in: {', '.join(packaged)}")
+          PY
+
       - name: Verify the minified dev benchmark with R8
         run: ./gradlew :app:minifyDevBenchmarkWithR8
 
