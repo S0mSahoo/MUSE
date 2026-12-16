@@ -556,9 +556,7 @@ class CrossfadeController(
     private var visualGeneration: Long? = null
     private var visualQueue: List<MediaItem> = emptyList()
     private var visualCurrentIndex = C.INDEX_UNSET
-    private val visualDeckErrors = object : Player.Listener {
-        override fun onPlayerError(error: PlaybackException) = cancelAutoMixVisual()
-    }
+    private var visualDeckErrorRegistrations: List<Pair<ExoPlayer, Player.Listener>> = emptyList()
 
     fun cancelAutoMixVisual() = AutoMixVisualFeed.cancel(visualGeneration)
 
@@ -578,18 +576,29 @@ class CrossfadeController(
         }
         val from = trackAt(out.currentMediaItemIndex) ?: return
         val to = trackAt(nextIndex) ?: return
+        clearAutoMixVisual()
         visualQueue = items
         visualCurrentIndex = from.armedIndex
-        visualGeneration = AutoMixVisualFeed.arm(from, to)
-        out.addListener(visualDeckErrors)
-        into.addListener(visualDeckErrors)
+        val generation = AutoMixVisualFeed.arm(from, to)
+        visualGeneration = generation
+        visualDeckErrorRegistrations = listOf(out, into).map { deck ->
+            val listener = object : Player.Listener {
+                override fun onPlayerError(error: PlaybackException) {
+                    // A callback may already be queued when this registration is
+                    // removed. It must not cancel artwork armed by a later mix.
+                    if (visualGeneration == generation) cancelAutoMixVisual()
+                }
+            }
+            deck.addListener(listener)
+            deck to listener
+        }
     }
 
     private fun clearAutoMixVisual() {
-        if (visualGeneration == null) return
+        if (visualGeneration == null && visualDeckErrorRegistrations.isEmpty()) return
         cancelAutoMixVisual()
-        outgoing?.removeListener(visualDeckErrors)
-        incoming?.removeListener(visualDeckErrors)
+        visualDeckErrorRegistrations.forEach { (deck, listener) -> deck.removeListener(listener) }
+        visualDeckErrorRegistrations = emptyList()
         visualGeneration = null
         visualQueue = emptyList()
         visualCurrentIndex = C.INDEX_UNSET
