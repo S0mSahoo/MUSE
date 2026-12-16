@@ -52,6 +52,7 @@ import com.music.muse.data.model.CARD_ART_PX
 import com.music.muse.data.model.QueueEntryIdentity
 import com.music.muse.data.model.ROW_ART_PX
 import com.music.muse.data.model.artworkAt
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
