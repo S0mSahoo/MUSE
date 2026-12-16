@@ -964,7 +964,7 @@
 - **Impact:** An operating-system entropy failure could weaken party-code/member credentials or cause duplicate/guessable identities; malformed avatar URLs could cross the protocol boundary.
 - **Proposed solution:** Propagate secure-random failures through party-code allocation and member creation, return a bounded service-unavailable error without mutating membership, and parse avatar URLs before accepting them. Preserve existing wire fields and valid HTTP(S) URL behavior.
 - **Tests:** Go unit tests for code-generation entropy failure, membership creation atomicity on entropy failure, avatar URL acceptance/rejection, and concurrent presence updates; full Listen Together Server CI including race tests.
-- **Status:** In progress; implementation and CI validation are underway.
+- **Status:** Fixed; merged and required automated checks passed.
 
 ### AUD-063 — Source linkage failures must not escape the source fallback boundary
 
@@ -976,7 +976,7 @@
 - **Impact:** A single incompatible source/library can interrupt a track even when a healthy fallback backend is available.
 - **Proposed solution:** Treat `LinkageError` as an isolated source failure, log its type and cause, continue the source race, and continue to rethrow coroutine cancellation. Do not catch fatal VM errors.
 - **Tests:** Source resolver tests for linkage failures during both catalogue search and stream opening, with a healthy backend fallback; full Android unit/lint/emulator/dev-APK/R8 and cross-platform CI.
-- **Status:** In progress; implementation and CI validation are underway.
+- **Status:** Fixed; merged and required automated checks passed.
 
 ### AUD-064 — Optional AutoMix artwork preparation must fail independently
 
@@ -988,4 +988,4 @@
 - **Impact:** A failed optional image decode or cache read could discard other successfully preparable artwork and degrade the incoming transition even though its main cover could still be loaded.
 - **Proposed solution:** Isolate each optional preparation stage, continue with the remaining stages after ordinary failures, and continue to propagate cancellation when the transition is replaced or disarmed. Keep the same cache keys, generation checks, and visual fallback behavior.
 - **Tests:** Unit tests for successful stage results, optional exception isolation, and cancellation propagation; full Android Check including lint, API 35 emulator, dev APK/R8, Native LoopMix, Listen Together Server and GitGuardian.
-- **Status:** In progress; implementation and CI validation are underway.
+- **Status:** Fixed; merged and required automated checks passed.
