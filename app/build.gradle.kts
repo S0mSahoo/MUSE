@@ -471,22 +471,42 @@ tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(veri
 
 /*
  * Compose Multiplatform resources from :sharedUi are addressed at runtime as
- * assets under composeResources/<resource-package>/.... Some release APKs
- * built with the Android KMP library target have omitted that asset tree when
- * consuming the library project, leaving generated Res references intact but
- * their backing files absent (the first visible failure is onboarding's logo).
- * Stage the common resource tree into the application asset merge explicitly.
- * This keeps every drawable, font, string and file resource together rather
- * than patching only the first resource that happens to be loaded.
+ * assets under composeResources/<resource-package>/.... The production APK
+ * that exposed the crash contained generated Res references but omitted the
+ * backing asset tree. Stage the complete common resource set and register it
+ * through AGP's Variant Sources API so the generated directory is wired into
+ * every Android variant without the deprecated SourceSet Provider API.
  */
-val sharedUiComposeResourceAssets = layout.buildDirectory.dir("generated/sharedUiComposeResources/assets")
-val stageSharedUiComposeResources = tasks.register<Sync>("stageSharedUiComposeResources") {
-    from(project(":sharedUi").layout.projectDirectory.dir("src/commonMain/composeResources"))
-    into(sharedUiComposeResourceAssets.map { it.dir("composeResources/com.music.muse.sharedui.resources") })
+abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
+    @get:org.gradle.api.tasks.InputDirectory
+    abstract val sourceDirectory: org.gradle.api.file.DirectoryProperty
+
+    @get:org.gradle.api.tasks.OutputDirectory
+    abstract val outputDirectory: org.gradle.api.file.DirectoryProperty
+
+    @org.gradle.api.tasks.TaskAction
+    fun stage() {
+        val target = outputDirectory.get().asFile
+        project.delete(target)
+        project.copy {
+            from(sourceDirectory)
+            into(target.resolve("composeResources/com.music.muse.sharedui.resources"))
+        }
+    }
 }
 
-android.sourceSets.getByName("main").assets.srcDir(sharedUiComposeResourceAssets)
+val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
+    "stageSharedUiComposeResources"
+) {
+    sourceDirectory.set(
+        project(":sharedUi").layout.projectDirectory.dir("src/commonMain/composeResources")
+    )
+    outputDirectory.set(layout.buildDirectory.dir("generated/sharedUiComposeResources/assets"))
+}
 
-tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
-    dependsOn(stageSharedUiComposeResources)
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(
+        stageSharedUiComposeResources,
+        StageSharedUiComposeResources::outputDirectory,
+    )
 }
