@@ -98,15 +98,24 @@ object JamInviteLink {
     private fun sanitizeServerUrl(raw: String?): String? {
         val trimmed = raw?.trim()?.trimEnd('/') ?: return null
         if (trimmed.isBlank()) return null
-        val withScheme = if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
-            trimmed
-        } else {
-            "https://$trimmed"
-        }
+
+        // A supplied URI scheme must be HTTP(S). Do not turn an unsupported
+        // scheme such as ftp://host into the malformed https://ftp://host.
+        val schemePrefix = Regex("^[A-Za-z][A-Za-z0-9+.-]*://").find(trimmed)?.value
+        if (schemePrefix != null &&
+            !schemePrefix.startsWith("http://", ignoreCase = true) &&
+            !schemePrefix.startsWith("https://", ignoreCase = true)
+        ) return null
+        if ("://" in trimmed && schemePrefix == null) return null
+
+        val withScheme = if (schemePrefix != null) trimmed else "https://$trimmed"
         val uri = runCatching { URI(withScheme) }.getOrNull() ?: return null
-        if (uri.host.isNullOrBlank()) return null
+        if (uri.scheme?.equals("http", ignoreCase = true) != true &&
+            uri.scheme?.equals("https", ignoreCase = true) != true
+        ) return null
+        if (uri.host.isNullOrBlank() || uri.rawUserInfo != null) return null
+        if (uri.port != -1 && uri.port !in 1..65_535) return null
         return withScheme
     }
 
 }
-
