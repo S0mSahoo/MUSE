@@ -5,6 +5,7 @@ import (
 	"crypto/subtle"
 	"encoding/hex"
 	"fmt"
+	"io"
 	"math"
 	"sort"
 	"sync"
@@ -626,13 +627,17 @@ func (p *Party) Join(userId, deviceId, displayName string, avatarUrl *string, re
 		return nil, NewPartyError(409, "party_full", fmt.Sprintf("This party is full (%d devices).", p.MaxMembers))
 	}
 
+	memberID, err := randomHex(8)
+	if err != nil { return nil, NewPartyError(503, "secure_random_unavailable", "Secure credentials could not be generated. Please try again.") }
+	token, err := randomToken(24)
+	if err != nil { return nil, NewPartyError(503, "secure_random_unavailable", "Secure credentials could not be generated. Please try again.") }
 	m := &Member{
-		MemberId:          randomHex(8),
+		MemberId:          memberID,
 		UserId:            userId,
 		DeviceId:          deviceId,
 		DisplayName:       displayName,
 		AvatarUrl:         avatarUrl,
-		Token:             randomToken(24),
+		Token:             token,
 		IsHost:            len(p.Members) == 0,
 		Connected:         false,
 		JoinedAtMs:        now,
@@ -875,7 +880,8 @@ func (s *PartyStore) CreateWithLimits(maxParties, maxMembers int) (*Party, error
 	}
 
 	for i := 0; i < 12; i++ {
-		code := codes.NewCode()
+		code, err := codes.NewCode()
+		if err != nil { return nil, NewPartyError(503, "secure_random_unavailable", "Secure credentials could not be generated. Please try again.") }
 		if _, exists := s.parties[code]; !exists {
 		p := NewPartyWithMaxMembers(code, maxMembers)
 			s.parties[code] = p
@@ -963,14 +969,16 @@ func (s *PartyStore) Sweep(now int64) []*Party {
 	return changed
 }
 
-func randomHex(n int) string {
+var randReader io.Reader = rand.Reader
+
+func randomHex(n int) (string, error) {
 	b := make([]byte, n)
-	rand.Read(b)
-	return hex.EncodeToString(b)
+	if _, err := io.ReadFull(randReader, b); err != nil { return "", fmt.Errorf("generate member identifier: %w", err) }
+	return hex.EncodeToString(b), nil
 }
 
-func randomToken(n int) string {
+func randomToken(n int) (string, error) {
 	b := make([]byte, n)
-	rand.Read(b)
-	return hex.EncodeToString(b)
+	if _, err := io.ReadFull(randReader, b); err != nil { return "", fmt.Errorf("generate member token: %w", err) }
+	return hex.EncodeToString(b), nil
 }
