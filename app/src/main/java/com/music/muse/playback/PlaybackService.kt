@@ -956,10 +956,9 @@ class PlaybackService : MediaLibraryService() {
     /**
      * Everything the service books against the player it is currently on.
      *
-     * A field rather than an anonymous object registered once, because the
-     * session moves between two players at every crossfade — see [adoptPlayer]
-     * — and this has to move with it. It is attached to exactly one player at a
-     * time: the one [player] names.
+     * The behavior lives here, while [addPlaybackListener] creates a
+     * player-owned adapter for each registration. That adapter rejects events
+     * from a player after the session has moved to its peer.
      */
     private val playbackListener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) {
@@ -1345,7 +1344,7 @@ class PlaybackService : MediaLibraryService() {
         playbackListeners.remove(owner)?.let(owner::removeListener)
     }
 
-    /** Registered alongside [playbackListener], and moved with it. */
+    /** Analytics behavior delegated through the same per-player ownership boundary. */
     private val formatListener = object : AnalyticsListener {
         override fun onAudioInputFormatChanged(
             eventTime: AnalyticsListener.EventTime,
