@@ -2339,12 +2339,7 @@ private const val CACHE_WARNING_MB = 2048
  */
 private const val CACHE_UNLIMITED_STOP_MB = 10 * 1024 + 512
 
-/** "512 MB", "2 GB", "2.5 GB" — whichever reads more naturally at that size. */
-private fun formatCacheSize(mb: Int): String {
-    if (mb < 1024) return "$mb MB"
-    val gb = mb / 1024f
-    return if (gb == gb.toInt().toFloat()) "${gb.toInt()} GB" else "%.1f GB".format(Locale.ROOT, gb)
-}
+
 
 /** Who you're signed in as, straight from YouTube Music's account menu. */
 @Composable
