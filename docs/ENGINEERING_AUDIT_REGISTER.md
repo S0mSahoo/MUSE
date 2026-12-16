@@ -1,6 +1,6 @@
 # MUSE Engineering Audit Register
 
-**Last updated:** 2026-12-15  
+**Last updated:** 2026-12-16  
 **Scope:** Ten-phase repository engineering initiative. This register records known findings, their evidence, dependencies, tests, and current status. Update it after every merged PR; add newly discovered small issues without duplicating an existing record.
 
 ## Status and sequencing rules
@@ -838,7 +838,7 @@
 - **Risk:** Enabling dormant tests can expose stale expectations or platform assumptions; fix tests against the current production behavior rather than weakening the production implementation.
 - **Dependencies:** Android KMP library plugin version/configuration and the existing commonTest source sets.
 - **Tests:** Run all shared host tests as a required CI step and confirm the test count/results in Gradle reports.
-- **Status:** In progress in PR #157. The first run exposed an outdated AutoMix Canvas preroll boundary assertion after production tuning changed to a 1.0-second lead. The test now derives its boundary from `CANVAS_PREROLL_LEAD_SECONDS`; on corrected head `b6144ad0de`, the Android unit tests and the new shared KMP host-test task have passed, while API 35 emulator tests are running. Native LoopMix and Listen Together Server passed.
+- **Status:** Fixed in PR #157, merged as `5f07fecc8c908508479df1ae2c85882106258a04`. Shared and sharedUi Android KMP host tests are enabled and run as required CI tasks. The previously dormant `commonTest` suites now execute. The stale AutoMix Canvas preroll boundary assertion was corrected to derive its expected boundary from `CANVAS_PREROLL_LEAD_SECONDS`; this updates the test expectation to the existing production tuning and does not change production playback timing. Main Check #806 passed the Android, Native LoopMix and Listen Together Server jobs.
 
 ### AUD-060 — Listen Together suspend request wrappers swallowed cancellation
 
@@ -852,7 +852,7 @@
 - **Risk:** Changing failure classification could alter party fallback or user-visible error behavior; keep ordinary `Exception` handling and existing state transitions unchanged.
 - **Dependencies:** Ktor request/body cancellation semantics and ListenTogether party mutex/state lifecycle.
 - **Tests:** Verify success, ordinary exception-as-failure, cancellation propagation and fatal `OutOfMemoryError` propagation; run full Android and server/native checks.
-- **Status:** In progress in PR #158. The suspend-aware `runCatchingCancellable` helper and the health probe/create/join/target-first switch/invite-preview/error-body replacements are committed. Native LoopMix and Listen Together Server passed; Android unit/lint/instrumented/API 35 emulator/dev-APK steps have passed and the R8 benchmark is running. Full Android validation and merge are still pending.
+- **Status:** Fixed in PR #158, merged as `7b290f084236fab79d60626e8b4dce5844dabf48`. The suspend-aware `runCatchingCancellable` helper now preserves cancellation and fatal-error propagation across the identified Listen Together suspend request paths while retaining ordinary request-failure behavior. PR checks passed before merge.
 ### AUD-061 — MainViewModel suspend data requests can swallow cancellation
 
 - **Priority:** P2
@@ -865,7 +865,7 @@
 - **Risk:** Incorrect timeout placement could change request budgets or cause source failures to cancel the full search; preserve existing timeout values and ordinary-failure fallback semantics.
 - **Dependencies:** Search job ownership, addon/source timeout constants, remote library state, Spotify importer and local media repository.
 - **Tests:** Verify success, ordinary exception-as-failure, cancellation propagation and fatal `OutOfMemoryError` propagation. Run the full Android unit/lint/instrumented/emulator/dev-APK/R8, Native LoopMix, Server and GitGuardian checks.
-- **Status:** In progress in PR #160. A shared helper and regression tests are added; the current corrected head `927ad10f31` also preserves the existing single addon timeout rather than nesting/resetting it. Its fresh Check run #800 is underway; no CI result is yet claimed.
+- **Status:** Fixed in PR #160, merged as `34c835867be2e067ef457d7963df87640795166f`. MainViewModel suspend data/search operations now preserve parent cancellation and fatal JVM errors while retaining ordinary-failure fallback behavior. Addon/source timeout handling preserves the existing timeout budgets. Regression tests cover success, recoverable exceptions, cancellation and fatal errors. The complete required CI passed before merge; main Check #806 also passed.
 ## Phase coverage snapshot
 
 | Phase | Scope | Current state |
@@ -874,11 +874,11 @@
 | 2 | Native audio / LoopMix | Core hardening merged; automated native regression coverage retained; hardware-specific output validation is excluded from this programme scope |
 | 3 | Security / credentials | Core credential/backup hardening, automated recovery tests, #154 account-switch cancellation and #156 single-account sign-out cleanup are merged and fully CI-verified; device-specific Keystore/restore behavior is not claimed as verified (AUD-057, AUD-058) |
 | 4 | Playback lifecycle and reliability | Core lifecycle/recovery hardening merged; #120–#123, #128, #129, #131, #132, #139, #141, #146, #147, #148, #151 and #155 are merged; remaining PlaybackService/CrossfadeController decomposition is substantial (AUD-049) |
-| 5 | Network/source integrations | Core source/network hardening remains merged and validated; #158 adds cancellation propagation to Listen Together suspend request wrappers and #160 addresses MainViewModel addon/source/local/remote/Spotify suspend calls, both in CI (AUD-060, AUD-061) |
+| 5 | Network/source integrations | Core source/network hardening and the latest cancellation fixes are merged and CI-verified; #158 and #160 close AUD-060 and AUD-061. Remaining work is the broader Canvas/HTTP transport, timeout, response-bound and source reliability review. |
 | 6 | UI / Compose performance | LazyList/reduced-motion fixes and #122, #124, #127, #135–#137, #140, #142, #143, #149, #150 and #152 are merged; broader UI decomposition and measured performance remain outstanding (AUD-050) |
 | 7 | Listen Together server | Repository implementation merged and automated CI-verified (PR #100; AUD-016, AUD-032–AUD-035 Fixed); live deployment configuration remains an operational follow-up |
 | 8 | Build / dependencies | AGP 9/API 37 migration, Gradle/Kotlin toolchain update, version catalog, Bluetooth telemetry mapping #134 and source-encoding policy #151 are merged; source/devDebug footprint review closed (AUD-047); minified/release package comparison remains a Phase 1 follow-up; AUD-039/AUD-041 residual diagnostics remain |
-| 9 | Testing / CI | Main tree at `fe0fcb4deb`: 807 Kotlin (566 production, 223 `src/test`, 11 `commonTest`, 7 Android instrumented), 5 Java, 46 C/C++ source/header, 21 Go (13 Go tests), and 3 native C++ test files. Main Check #795 has Native LoopMix/Server green and Android at R8. PR #157: Android unit tests and new shared KMP host-test task passed on corrected head `b6144ad0de`; API 35 emulator tests are running. PR #158: Android unit/lint/instrumented/API35/dev-APK passed and R8 is running. PR #160's corrected head #800 is in Android tests. Continue targeted regression coverage and controlled lint-baseline reduction (AUD-018, AUD-039, AUD-051, AUD-059) |
+| 9 | Testing / CI | Main Check #806 on `34c835867be2e067ef457d7963df87640795166f` passed Android unit tests, shared KMP host tests, lint, API 35 emulator instrumented tests, dev APK/R8, Native LoopMix and Listen Together Server. PRs #157, #158 and #160 are merged and close AUD-059–061. Continue targeted regression coverage, controlled lint-baseline reduction and a fresh source/test inventory (AUD-018, AUD-039, AUD-051). |
 | 10 | Cleanup / documentation | **Closed:** latest source-tree inventory and devDebug APK footprint measured; asset references and ONNX delivery verified; no unjustified assets/dependencies removed; repository docs checked; all branch refs classified, with unmatched refs retained safely (AUD-047, AUD-052). Minified/release package comparison and branch-ref deletion are explicitly deferred follow-ups, not unverified claims of completion. |
 
 ## Update log
