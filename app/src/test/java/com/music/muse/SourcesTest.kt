@@ -1183,6 +1183,65 @@ class SourcesTest {
             format?.let { SourceStream(url = "https://$displayName/$trackId", format = it) }
     }
 
+    private class LinkageFailingSource(
+        private val failSearch: Boolean,
+        private val failStream: Boolean,
+    ) : MusicSource {
+        override val displayName = "Incompatible addon"
+        override val configId = displayName
+        override val kind = SourceKind.ADDON
+
+        override suspend fun health() = SourceHealth.Ok()
+
+        override suspend fun search(
+            query: String,
+            limit: Int,
+            waitForAll: Boolean,
+            request: StreamRequest?,
+            target: TrackMatcher.Target?,
+        ): List<Song> {
+            if (failSearch) throw NoSuchMethodError("optional extractor API is unavailable")
+            return listOf(
+                Song(
+                    videoId = "incompatible-track",
+                    title = RACE_TITLE,
+                    artist = RACE_ARTIST,
+                    thumbnailUrl = null,
+                    durationText = "2:00",
+                ),
+            )
+        }
+
+        override suspend fun stream(trackId: String, request: StreamRequest): SourceStream? {
+            if (failStream) throw NoClassDefFoundError("optional stream adapter is unavailable")
+            return SourceStream("https://incompatible/$trackId", StreamFormat("flac", kbps = 900))
+        }
+    }
+
+    @Test
+    fun `linkage failure during source search does not abort other backends`() = runBlocking {
+        val healthy = FakeSource("healthy", 0, StreamFormat("opus", kbps = 160))
+        val result = SourceResolver.bestAcross(
+            listOf(LinkageFailingSource(failSearch = true, failStream = false), healthy),
+            raceTarget(),
+            StreamRequest.Best,
+        )
+
+        assertEquals("https://healthy/healthy-1", result?.second?.url)
+    }
+
+    @Test
+    fun `linkage failure while opening a source stream does not abort other backends`() = runBlocking {
+        val healthy = FakeSource("healthy", 0, StreamFormat("opus", kbps = 160))
+        val result = SourceResolver.bestAcross(
+            listOf(LinkageFailingSource(failSearch = false, failStream = true), healthy),
+            raceTarget(),
+            StreamRequest.Best,
+        )
+
+        assertEquals("https://healthy/healthy-1", result?.second?.url)
+    }
+
     private fun raceTarget() = TrackMatcher.Target(RACE_TITLE, RACE_ARTIST, durationSec = 120)
 
     /** A source holding several rows, each streaming its own format. */
