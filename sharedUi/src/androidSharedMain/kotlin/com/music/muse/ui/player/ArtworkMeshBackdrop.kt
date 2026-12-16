@@ -209,7 +209,8 @@ suspend fun prefetchAutoMixArtwork(
     if (meshCache[imageUrl] == null) {
         val request = artworkPixelsRequest(context, imageUrl, ART_PX, MESH_PX)
         val result = runOptionalArtworkStage { loader.execute(request) }
-        (result as? SuccessResult)?.image?.toImageBitmap()?.let { runOptionalArtworkStage { cacheStillMesh(imageUrl, it) } }
+        val bitmap = runOptionalArtworkStage { (result as? SuccessResult)?.image?.toImageBitmap() }
+        bitmap?.let { runOptionalArtworkStage { cacheStillMesh(imageUrl, it) } }
     }
     if (!wantsCover()) return@coroutineScope
     ambient.mesh = meshCache[imageUrl]
