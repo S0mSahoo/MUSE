@@ -84,11 +84,13 @@ func TestValidateAvatarUrl(t *testing.T) {
 		t.Errorf("blank avatarUrl should become nil")
 	}
 
-	req = validRequest()
-	bad := "ftp://example.com/a.png"
-	req.AvatarUrl = &bad
-	if err := req.Validate(); err == nil {
-		t.Errorf("non-http avatarUrl accepted")
+	for _, bad := range []string{
+		"ftp://example.com/a.png", "https://", "https:///missing-host",
+		"https://user:pass@example.com/avatar.png", "https:opaque-value", "https://?query-only",
+	} {
+		req = validRequest()
+		req.AvatarUrl = &bad
+		if err := req.Validate(); err == nil { t.Errorf("invalid avatarUrl %q accepted", bad) }
 	}
 }
 
