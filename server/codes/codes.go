@@ -2,6 +2,8 @@ package codes
 
 import (
 	"crypto/rand"
+	"errors"
+	"io"
 	"math/big"
 	"strings"
 	"unicode"
@@ -13,20 +15,24 @@ const (
 )
 
 // NewCode generates a 6-character party code using cryptographically secure random choice.
-func NewCode() string {
+var entropyReader io.Reader = rand.Reader
+
+func NewCode() (string, error) {
+	return newCode(entropyReader)
+}
+
+func newCode(reader io.Reader) (string, error) {
 	var sb strings.Builder
 	sb.Grow(CodeLength)
 	alphaLen := big.NewInt(int64(len(Alphabet)))
 	for i := 0; i < CodeLength; i++ {
-		idx, err := rand.Int(rand.Reader, alphaLen)
+		idx, err := rand.Int(reader, alphaLen)
 		if err != nil {
-			// Fallback: should practically never happen with crypto/rand
-			sb.WriteByte(Alphabet[0])
-			continue
+			return "", errors.New("generate party code: secure random source unavailable")
 		}
 		sb.WriteByte(Alphabet[idx.Int64()])
 	}
-	return sb.String()
+	return sb.String(), nil
 }
 
 // Normalise cleans a user-entered code:
