@@ -952,3 +952,16 @@
 - **2026-12-14:** Merged Phase 6 UI/Compose implementation PR #98 (`b474cbcd`). AUD-021–AUD-031 are Fixed after successful Check run 49213279889: Android unit tests, Android instrumented-test compilation, development APK assembly, Native LoopMix regression, and Listen Together Server vet/race/build all passed. This is automated verification only; physical-device validation and before/after frame/CPU/battery profiling remain outstanding.
 - **2026-12-14:** Started Phase 6 source-level work on artist-detail LazyList identity/content types, lyrics row identity/content types, reduced-motion handling for the 30 Hz fluid artwork renderer, and cancellation-safe artwork decoding. See AUD-021–AUD-024; implementation is in progress pending CI and device verification.
 - **2026-12-14:** Reconciled merged PRs #74, #78, #81, #83–#91, and #93 with their regression-test evidence, including single-flight/cache behavior. PR #90 passed Android unit tests, instrumented-test compilation, and the development APK build (run 49161891330). PR #91 passed the full Android, instrumented-test compilation, and development APK checks (run 49162611303). PR #93 passed Android, instrumented-test compilation, development APK, Native LoopMix, and Listen Together Server checks (run 49163349904). AUD-014, AUD-015, and AUD-020 are Fixed. Phase 5 implementation and its automated checks are complete; final physical-device validation remains deferred to the programme's final pass. Phase 1 remains explicitly deferred to the very end. Phase 7 Render blueprint and Phase 9 CI/device-validation gaps remain open.
+
+
+### AUD-062 — Listen Together credential generation must fail closed
+
+- **Priority:** P1
+- **Category:** Phase 3 — Security / credentials; Phase 7 — Listen Together server
+- **Exact file / location:** `server/codes/codes.go`, `server/party/party.go`, `server/protocol/protocol.go`.
+- **Problem:** Party-code generation substituted a predictable alphabet character when secure randomness failed. Member ID and bearer-token generation ignored `crypto/rand.Read` errors, allowing incomplete or predictable credentials to be created during an entropy-source failure. Avatar URL validation also relied on a string prefix rather than parsing an absolute HTTP(S) URL.
+- **Evidence:** The prior implementations ignored entropy read failures and accepted URL strings without verifying a hostname or rejecting embedded credentials. The new regression tests inject a failing entropy reader and exercise malformed, opaque, hostless, and credential-bearing avatar URLs.
+- **Impact:** An operating-system entropy failure could weaken party-code/member credentials or cause duplicate/guessable identities; malformed avatar URLs could cross the protocol boundary.
+- **Proposed solution:** Propagate secure-random failures through party-code allocation and member creation, return a bounded service-unavailable error without mutating membership, and parse avatar URLs before accepting them. Preserve existing wire fields and valid HTTP(S) URL behavior.
+- **Tests:** Go unit tests for code-generation entropy failure, membership creation atomicity on entropy failure, avatar URL acceptance/rejection, and concurrent presence updates; full Listen Together Server CI including race tests.
+- **Status:** In progress; implementation and CI validation are underway.

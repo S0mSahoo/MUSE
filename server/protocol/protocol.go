@@ -2,6 +2,7 @@ package protocol
 
 import (
 	"errors"
+	"net/url"
 	"strings"
 )
 
@@ -97,9 +98,11 @@ func (r *JoinRequest) Validate() error {
 			r.AvatarUrl = nil
 		} else if len(trimmed) > 1000 {
 			return errors.New("avatarUrl must not exceed 1000 characters")
-		} else if !strings.HasPrefix(trimmed, "http://") && !strings.HasPrefix(trimmed, "https://") {
-			return errors.New("avatarUrl must be an http(s) URL")
 		} else {
+			parsed, err := url.Parse(trimmed)
+			if err != nil || parsed == nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Hostname() == "" || parsed.User != nil || parsed.Opaque != "" {
+				return errors.New("avatarUrl must be an absolute http(s) URL without credentials")
+			}
 			r.AvatarUrl = &trimmed
 		}
 	}
