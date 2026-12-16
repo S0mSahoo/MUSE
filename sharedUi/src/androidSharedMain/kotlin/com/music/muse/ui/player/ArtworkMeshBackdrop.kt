@@ -152,6 +152,25 @@ private fun artworkPixelsRequest(
     .forPixelAccess()
     .build()
 
+/**
+ * Run one optional part of the AutoMix artwork warm-up.
+ *
+ * A missing mesh, blur, palette, or mini-cover must not cancel the other
+ * preparations: the still cover and transition can proceed without any one
+ * of those decorations. Cancellation means the owning transition was replaced
+ * or disarmed, so it must still stop the whole warm-up.
+ *
+ * Public so the Android app's unit tests can exercise this contract across
+ * the shared UI module boundary.
+ */
+suspend fun <T> runOptionalArtworkStage(block: suspend () -> T): T? = try {
+    block()
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (_: Exception) {
+    null
+}
+
 /** Warms one incoming cover. Call on Main, like the effects that own the URL-keyed ambient caches. */
 suspend fun prefetchAutoMixArtwork(
     context: PlatformContext,
@@ -170,14 +189,16 @@ suspend fun prefetchAutoMixArtwork(
     // with an inexact row-sized decode, using the same crop scale as AsyncImage.
     val miniJob = launch {
         if (!wantsMiniCover()) return@launch
-        val mini = loader.execute(
-            ImageRequest.Builder(context)
-                .data(imageUrl.artworkAt(ROW_ART_PX))
-                .size(ROW_ART_PX)
-                .scale(Scale.FILL)
-                .precision(Precision.INEXACT)
-                .build(),
-        )
+        val mini = runOptionalArtworkStage {
+            loader.execute(
+                ImageRequest.Builder(context)
+                    .data(imageUrl.artworkAt(ROW_ART_PX))
+                    .size(ROW_ART_PX)
+                    .scale(Scale.FILL)
+                    .precision(Precision.INEXACT)
+                    .build(),
+            )
+        }
         if (mini is SuccessResult && wantsMiniCover()) AutoMixPreparedCover.retainMini(generation, mini)
     }
 
@@ -186,27 +207,29 @@ suspend fun prefetchAutoMixArtwork(
     preparedAutoMixAmbient = ambient
     if (meshCache[imageUrl] == null) {
         val request = artworkPixelsRequest(context, imageUrl, ART_PX, MESH_PX)
-        val result = loader.execute(request)
-        (result as? SuccessResult)?.image?.toImageBitmap()?.let { cacheStillMesh(imageUrl, it) }
+        val result = runOptionalArtworkStage { loader.execute(request) }
+        (result as? SuccessResult)?.image?.toImageBitmap()?.let { runOptionalArtworkStage { cacheStillMesh(imageUrl, it) } }
     }
     if (!wantsCover()) return@coroutineScope
     ambient.mesh = meshCache[imageUrl]
-    if (fullBlurCache[imageUrl] == null) loadFullArtworkBlur(context, imageUrl, ART_PX)
+    if (fullBlurCache[imageUrl] == null) runOptionalArtworkStage { loadFullArtworkBlur(context, imageUrl, ART_PX) }
     if (!wantsCover()) return@coroutineScope
     ambient.blur = fullBlurCache[imageUrl]
-    val palette = prefetchArtworkPalette(context, imageUrl)
+    val palette = runOptionalArtworkStage { prefetchArtworkPalette(context, imageUrl) }
     if (wantsCover()) ambient.palette = palette
 
     // Coil can give different decode sizes the same key. Leave the full-player
     // cover in that slot when URLs coincide; retain the mini decode separately.
     miniJob.join()
     if (!wantsCover()) return@coroutineScope
-    val cover = loader.execute(
-        playerCoverRequest(context, imageUrl.artworkAt(ART_PX))
-            .scale(Scale.FILL)
-            .precision(Precision.INEXACT)
-            .build(),
-    )
+    val cover = runOptionalArtworkStage {
+        loader.execute(
+            playerCoverRequest(context, imageUrl.artworkAt(ART_PX))
+                .scale(Scale.FILL)
+                .precision(Precision.INEXACT)
+                .build(),
+        )
+    }
     if (cover is SuccessResult && wantsCover()) AutoMixPreparedCover.retain(generation, cover)
 }
 
