@@ -4589,24 +4589,10 @@ class PlaybackService : MediaLibraryService() {
      */
     private class PermanentAwareLoadErrorPolicy : DefaultLoadErrorHandlingPolicy() {
         override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
-            if (isPermanent(loadErrorInfo.exception)) return C.TIME_UNSET
+            if (PermanentLoadErrorClassifier.isPermanent(loadErrorInfo.exception)) return C.TIME_UNSET
             return super.getRetryDelayMsFor(loadErrorInfo)
         }
 
-        private fun isPermanent(error: Throwable?): Boolean {
-            var cause = error
-            var depth = 0
-            while (cause != null && depth++ < CAUSE_DEPTH) {
-                if (cause is StreamResolver.PermanentlyUnplayableException) return true
-                cause = cause.cause?.takeIf { it !== cause }
-            }
-            return false
-        }
-
-        private companion object {
-            /** Media3 and the coroutine machinery both wrap; nothing nests deeper than this. */
-            const val CAUSE_DEPTH = 8
-        }
     }
 
     /** Counts every byte a player reads, cache or network, progressive or DASH. */
