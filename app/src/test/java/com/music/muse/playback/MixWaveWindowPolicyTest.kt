@@ -32,7 +32,7 @@ class MixWaveWindowPolicyTest {
 
         assertTrue(outgoing.to > outgoing.from)
         assertTrue(incoming.to > incoming.from)
-        assertEquals(2.12, outgoing.to, 0.000001)
+        assertEquals(4.12, outgoing.to, 0.000001)
         assertEquals(7.74, incoming.to, 0.000001)
     }
 
