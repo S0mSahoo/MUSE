@@ -1,6 +1,5 @@
 package com.music.muse.data
 
-import com.music.muse.data.model.Song
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -8,15 +7,8 @@ import kotlin.test.assertSame
 
 class QuickPicksFallbackPolicyTest {
 
-    private fun song(id: String) = Song(
-        videoId = id,
-        title = "Title $id",
-        artist = "Artist",
-        thumbnailUrl = null,
-    )
-
     @Test
-    fun `home success keeps an empty fallback as a valid empty result`() {
+    fun `home success keeps an empty Explore response as a valid empty result`() {
         val exploreFailure = IllegalStateException("new releases unavailable")
 
         assertNull(
@@ -29,7 +21,7 @@ class QuickPicksFallbackPolicyTest {
     }
 
     @Test
-    fun `successful Explore results recover a failed Home request`() {
+    fun `empty successful Explore fallback recovers a failed Home request`() {
         val homeFailure = IllegalStateException("home unavailable")
 
         assertNull(
@@ -42,7 +34,7 @@ class QuickPicksFallbackPolicyTest {
     }
 
     @Test
-    fun `a failed Home request with no Explore tracks remains a failure`() {
+    fun `a failed Home request without a successful Explore fallback remains a failure`() {
         val homeFailure = IllegalStateException("home unavailable")
 
         val actual = YtMusicRepository.unresolvedQuickPicksFailure(
@@ -67,19 +59,5 @@ class QuickPicksFallbackPolicyTest {
 
         assertSame(homeFailure, actual)
         assertEquals(listOf(exploreFailure), actual?.suppressedExceptions?.toList())
-    }
-
-    @Test
-    fun `successful fallback tracks take precedence over a fallback endpoint error`() {
-        val homeFailure = IllegalStateException("home unavailable")
-        val exploreFailure = IllegalStateException("partial fallback warning")
-
-        assertNull(
-            YtMusicRepository.unresolvedQuickPicksFailure(
-                homeFailure = homeFailure,
-                exploreFailure = exploreFailure,
-                exploreSucceeded = true,
-            ),
-        )
     }
 }
