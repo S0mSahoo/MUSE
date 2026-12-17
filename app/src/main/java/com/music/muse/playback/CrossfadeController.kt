@@ -2093,10 +2093,6 @@ class CrossfadeController(
      * nothing, and the preview is still the right picture until the blend
      * replaces it.
      */
-    private fun expireMixPreview() {
-        mixViewCoordinator.expirePreview(phaseIdle = phase == Phase.IDLE)
-    }
-
     /**
      * Lays the blend just started out for the mix popup: both tracks' cards,
      * where the overlap sits on each timeline, its beats and the faders it
@@ -2151,10 +2147,6 @@ class CrossfadeController(
                 },
             ),
         )
-    }
-
-    private fun clearMixView() {
-        mixViewCoordinator.clearActiveView()
     }
 
     /** Whether [beatMs] and [anchor] describe the grid [last] already published, to within a tick's jitter. */
