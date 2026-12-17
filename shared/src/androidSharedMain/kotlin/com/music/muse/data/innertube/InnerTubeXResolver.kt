@@ -9,11 +9,13 @@ import com.metrolist.innertubex.cipher.RemotePlayerConfigStore
 import com.metrolist.innertubex.cipher.YouTubeCipherService
 import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.innertubex.extraction.ContentHints
+import com.metrolist.innertubex.extraction.ExtractedStream
 import com.metrolist.innertubex.extraction.InnerTubeExtractor
 import com.metrolist.innertubex.extraction.PoTokenResult
 import com.metrolist.innertubex.extraction.TokenProvider
 import com.metrolist.innertubex.extraction.TokenProviderCapabilities
 
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
 import com.metrolist.innertubex.extraction.YtConfigParserImpl
 import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
@@ -153,7 +155,7 @@ object InnerTubeXResolver {
     }
 
     private val http = HttpClient(OkHttp) {
-        engine { preconfigured = Http.client }
+        engine { preconfigured = Http.client.newBuilder().addInterceptor(PlayabilityLog.interceptor).build() }
         install(ContentNegotiation) {
             json(Json { ignoreUnknownKeys = true; explicitNulls = false; encodeDefaults = true })
         }
@@ -238,33 +240,70 @@ object InnerTubeXResolver {
         requireM4a: Boolean = false,
         uploaded: Boolean = false,
         premium: Boolean = false,
+        anonymousOnly: Boolean = false,
+        client: String? = null,
     ): Extracted? {
         innerTube.cookie = Innertube.cookie
         innerTube.visitorData = Innertube.ensureVisitorData()
         innerTube.locale = YouTubeLocale(gl = Innertube.currentRegion, hl = Innertube.currentLanguage)
-        // Premium's rung is ~256kbps; a ceiling under that couldn't keep it.
         val premiumOpus = premium && !requireM4a && maxKbps >= PREMIUM_OPUS_KBPS
+        val hints = ContentHints(isUploaded = true.takeIf { uploaded })
+            .withPremium(premiumOpus)
+            .withStreamCapabilities(allowHls = false, allowSabr = false, allowBoundedRange = true)
+        val excludedClients = excludedFor(videoId) + skipClients +
+            (if (anonymousOnly) ACCOUNT_CLIENT_IDS else emptySet())
+        val audioQuality = when {
+            requireM4a -> AudioQuality.MP4
+            maxKbps <= LOW_KBPS -> AudioQuality.LOW
+            premiumOpus -> AudioQuality.HIGH
+            else -> AudioQuality.AUTO
+        }
+        if (client != null) {
+            val named = extractor.extract(
+                videoId = videoId,
+                hints = hints.copy(playbackClientOverrideId = client),
+                excludedClients = excludedClients,
+                audioQuality = audioQuality,
+                clientPlaybackNonce = generateClientPlaybackNonce(),
+            ) ?: return null
+            return remember(videoId, named)
+        }
+        if (signedInFirst(premiumOpus, uploaded, excludedClients)) {
+            val signedIn = try {
+                extractor.extract(
+                    videoId = videoId,
+                    hints = hints.copy(playbackClientOverrideId = SIGNED_IN_CLIENT),
+                    excludedClients = excludedClients,
+                    audioQuality = audioQuality,
+                    clientPlaybackNonce = generateClientPlaybackNonce(),
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                TrackLog.d(TAG, "signed-in $SIGNED_IN_CLIENT found nothing for $videoId: " + e.message, about = videoId)
+                null
+            }
+            if (signedIn != null && signedIn.sabrBootstrap == null) return remember(videoId, signedIn)
+            onSignedInFirstFailed()
+        }
         val stream = extractor.extract(
             videoId = videoId,
-            hints = ContentHints(isUploaded = true.takeIf { uploaded })
-                .withPremium(premiumOpus)
-                .withStreamCapabilities(allowHls = false, allowSabr = false, allowBoundedRange = true),
-            excludedClients = excludedFor(videoId) + skipClients,
-            audioQuality = when {
-                requireM4a -> AudioQuality.MP4
-                maxKbps <= LOW_KBPS -> AudioQuality.LOW
-                premiumOpus -> AudioQuality.HIGH
-                else -> AudioQuality.AUTO
-            },
+            hints = hints,
+            excludedClients = excludedClients,
+            audioQuality = audioQuality,
             clientPlaybackNonce = generateClientPlaybackNonce(),
         ) ?: return null
+        return remember(videoId, stream)
+    }
+
+    private fun remember(videoId: String, stream: ExtractedStream): Extracted {
         check(stream.sabrBootstrap == null) { "SABR is not supported by this playback engine" }
         val mime = stream.mimeType.orEmpty()
         val extracted = Extracted(
             videoId = videoId,
             url = stream.audioUrl,
             kbps = (stream.bitrate ?: 0) / 1000,
-            mimeType = if (stream.codecs.isNullOrBlank()) mime else "$mime; codecs=\"${stream.codecs}\"",
+            mimeType = if (stream.codecs.isNullOrBlank()) mime else mime + "; codecs=\"" + stream.codecs + "\"",
             loudnessDb = stream.loudnessDb,
             clientName = stream.clientName,
             profileId = stream.profileId,
@@ -273,6 +312,36 @@ object InnerTubeXResolver {
         if (minted.size >= MAX_REMEMBERED) minted.clear()
         minted[extracted.url] = extracted
         return extracted
+    }
+
+    // ---- Signed-in first ----------------------------------------------------
+
+    @Volatile
+    private var signedInFailures = 0
+
+    @Volatile
+    private var signedInPausedUntil = 0L
+
+    private fun signedInFirst(premiumOpus: Boolean, uploaded: Boolean, excludedClients: Set<String>): Boolean =
+        !premiumOpus && !uploaded &&
+            !Innertube.cookie.isNullOrBlank() &&
+            excludedClients.none(::isSignedInClient) &&
+            MonotonicClock.nowMs() >= signedInPausedUntil
+
+    private fun isSignedInClient(profileId: String): Boolean =
+        profileId == SIGNED_IN_CLIENT || profileId.startsWith(SIGNED_IN_CLIENT + "__")
+
+    fun onProbed(profileId: String, playable: Boolean) {
+        if (!isSignedInClient(profileId)) return
+        if (playable) signedInFailures = 0 else onSignedInFirstFailed()
+    }
+
+    private fun onSignedInFirstFailed() {
+        if (++signedInFailures < SIGNED_IN_FAILURE_LIMIT) return
+        signedInFailures = 0
+        signedInPausedUntil = MonotonicClock.nowMs() + SIGNED_IN_PAUSE_MS
+        TrackLog.w(TAG, "signed-in " + SIGNED_IN_CLIENT + " failed " + SIGNED_IN_FAILURE_LIMIT +
+            " times; anonymous clients first temporarily")
     }
 
     /** A music video's picture: a video-only stream, and the identity its fetch has to wear. */
@@ -398,6 +467,8 @@ object InnerTubeXResolver {
     fun onSessionChanged() {
         excluded.clear()
         minted.clear()
+        signedInFailures = 0
+        signedInPausedUntil = 0L
         // A new cookie or visitor means a new player config and PoToken binding.
         if (prefs != null) warm(0)
         _sessionGeneration.update { it + 1 }
@@ -416,6 +487,13 @@ object InnerTubeXResolver {
     /** Itag 774, Premium's Opus rung. */
     private const val PREMIUM_OPUS_KBPS = 256
     private const val EXCLUDE_MS = 10 * 60 * 1000L
+    const val VISIONOS_CLIENT = "VISIONOS_0_1"
+    private const val SIGNED_IN_CLIENT = "WEB_REMIX"
+    private const val SIGNED_IN_FAILURE_LIMIT = 3
+    private const val SIGNED_IN_PAUSE_MS = 30 * 60 * 1000L
+    private val ACCOUNT_CLIENT_IDS: Set<String> by lazy {
+        PlaybackClientCatalog.manifests.filter { it.client.loginSupported }.mapTo(HashSet()) { it.id }
+    }
     private const val MAX_REMEMBERED = 64
     /** Off the cold-start path; the first tap on a track is rarely sooner. */
     private const val WARM_DELAY_MS = 2_000L
