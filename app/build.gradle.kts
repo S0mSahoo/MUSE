@@ -470,54 +470,52 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
 
 /*
- * Compose Multiplatform's Android resource task emits more than the source
- * files: it also generates runtime metadata (.cvr) required by Res.string.
- * Those generated assets live in :sharedUi's copy*ComposeResourcesToAndroidAssets
- * output. Copy that complete output into the app variant; copying only
- * src/commonMain/composeResources omits the metadata and crashes at runtime.
+ * Compose Multiplatform prepares commonMain resources (including generated
+ * .cvr string metadata) under resourceGenerator/preparedResources. The Android
+ * copy task has no configured output for this KMP Android library, so consume
+ * the prepared commonMain directory directly instead of guessing at its copy
+ * task outputs. Preserve the package directory expected by the Compose runtime.
  */
 abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
-    @get:org.gradle.api.tasks.InputFiles
-    @get:org.gradle.api.tasks.PathSensitive(org.gradle.api.tasks.PathSensitivity.RELATIVE)
-    abstract val sourceFiles: org.gradle.api.file.ConfigurableFileCollection
+    @get:org.gradle.api.tasks.InputDirectory
+    abstract val sourceDirectory: org.gradle.api.file.DirectoryProperty
 
     @get:org.gradle.api.tasks.OutputDirectory
     abstract val outputDirectory: org.gradle.api.file.DirectoryProperty
 
     @org.gradle.api.tasks.TaskAction
     fun stage() {
-        val inputs = sourceFiles.files.filter { it.exists() }
-        if (inputs.isEmpty()) {
+        val source = sourceDirectory.get().asFile
+        val metadata = source.walkTopDown().any {
+            it.isFile && it.name.endsWith(".cvr")
+        }
+        if (!source.isDirectory || !metadata) {
             throw org.gradle.api.GradleException(
-                "No generated Compose Android assets were found. " +
-                    "Check the :sharedUi Compose resource generation tasks."
+                "Prepared Compose resources or .cvr metadata are missing at: $source"
             )
         }
+
         val target = outputDirectory.get().asFile
         project.delete(target)
         project.copy {
-            from(inputs)
-            into(target)
+            from(source)
+            into(target.resolve("composeResources/com.music.muse.sharedui.resources"))
         }
     }
 }
 
-val sharedUiComposeAssetsTasks = project(":sharedUi").tasks.matching {
-    // The Compose plugin also registers Android source-set copy tasks whose
-    // outputDirectory is intentionally unset when that source set has no
-    // resources (for example copyAndroidMainComposeResourcesToAndroidAssets).
-    // Depending on those tasks makes Gradle fail validation before staging.
-    // Select only tasks that actually declare an output.
-    it.name.endsWith("ComposeResourcesToAndroidAssets") &&
-        it.outputs.files.files.isNotEmpty()
-}
+val sharedUiProject = project(":sharedUi")
+val prepareSharedUiCommonResources =
+    sharedUiProject.tasks.named("prepareComposeResourcesTaskForCommonMain")
 val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
     "stageSharedUiComposeResources"
 ) {
-    dependsOn(sharedUiComposeAssetsTasks)
-    sourceFiles.from(provider {
-        sharedUiComposeAssetsTasks.flatMap { it.outputs.files.files }
-    })
+    dependsOn(prepareSharedUiCommonResources)
+    sourceDirectory.set(
+        sharedUiProject.layout.buildDirectory.dir(
+            "generated/compose/resourceGenerator/preparedResources/commonMain/composeResources"
+        )
+    )
     outputDirectory.set(layout.buildDirectory.dir("generated/sharedUiComposeResources/assets"))
 }
 
