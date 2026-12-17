@@ -23,7 +23,7 @@ class QuickPicksFallbackPolicyTest {
             YtMusicRepository.unresolvedQuickPicksFailure(
                 homeFailure = null,
                 exploreFailure = exploreFailure,
-                exploreSongs = emptyList(),
+                exploreSucceeded = false,
             ),
         )
     }
@@ -36,7 +36,7 @@ class QuickPicksFallbackPolicyTest {
             YtMusicRepository.unresolvedQuickPicksFailure(
                 homeFailure = homeFailure,
                 exploreFailure = null,
-                exploreSongs = listOf(song("fallback")),
+                exploreSucceeded = true,
             ),
         )
     }
@@ -48,7 +48,7 @@ class QuickPicksFallbackPolicyTest {
         val actual = YtMusicRepository.unresolvedQuickPicksFailure(
             homeFailure = homeFailure,
             exploreFailure = null,
-            exploreSongs = emptyList(),
+            exploreSucceeded = false,
         )
 
         assertSame(homeFailure, actual)
@@ -62,7 +62,7 @@ class QuickPicksFallbackPolicyTest {
         val actual = YtMusicRepository.unresolvedQuickPicksFailure(
             homeFailure = homeFailure,
             exploreFailure = exploreFailure,
-            exploreSongs = emptyList(),
+            exploreSucceeded = false,
         )
 
         assertSame(homeFailure, actual)
@@ -78,7 +78,7 @@ class QuickPicksFallbackPolicyTest {
             YtMusicRepository.unresolvedQuickPicksFailure(
                 homeFailure = homeFailure,
                 exploreFailure = exploreFailure,
-                exploreSongs = listOf(song("fallback")),
+                exploreSucceeded = true,
             ),
         )
     }
