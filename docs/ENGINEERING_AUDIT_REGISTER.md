@@ -1017,3 +1017,16 @@
 - **Safety:** Keep stream resolution, source validation, credentials and addon authentication unchanged. Do not copy BitChord's auth protocol. Do not treat this feature as a proven fix for the user's 10–15-minute buffering report.
 - **Verification:** Unit tests for exact video-to-audio matching, invalid video candidates, query fallback, parallel source cancellation, bounded preference, failure isolation, addon-list invalidation, and the full Android/KMP/native/server CI matrix.
 - **Status:** In progress; implementation and verification tracked in the associated pull request.
+
+
+### AUD-067 — Playback diagnostics do not isolate player startup latency from stream resolution
+
+- **Priority:** P1 — diagnostic gap for the reported long-buffering incident
+- **Category:** Phase 4 — Playback reliability; Phase 5 — Network/source integrations; Phase 9 — Testing/observability
+- **Classification:** Observability gap, not a confirmed runtime defect.
+- **Evidence:** MUSE's `StreamResolver` already emits per-strategy and total resolution timings. `PlaybackService` had no matching measurement from the active player's media-item transition through `STATE_READY` to the first `onAudioPositionAdvancing` event. These represent separate stages and must not be collapsed into one resolver number.
+- **Expected behavior:** For each actively selected media item, diagnostics should record monotonic elapsed time to player readiness and to audio-position advancement, correlated by media ID.
+- **Proposed solution:** Add a bounded in-memory timing state machine; start it after the service's active-player transition (excluding internal quality swaps), record the first ready event, and close it on first audio-position-advancing. Emit only durations and media ID through existing TrackLog redaction. Keep it off the audio render callback.
+- **Measurement interpretation:** Compare `PLAYBACK_STARTUP` events with `StreamResolver` per-strategy and total timings. A long resolver interval points to URL/source discovery; a short resolver interval and long transition-to-ready interval points to player preparation/buffering; a long transition-to-audio interval after ready points to output start / load-control behavior. These are diagnostic brackets, not a claim that the timing alone proves the root cause.
+- **Tests:** Deterministic monotonic-time tests for READY and audio-start intervals, duplicate READY callbacks, repeated transitions, missing transition events, bounded retention, and invalid deltas.
+- **Status:** In progress; implementation and CI verification tracked in the associated pull request.
