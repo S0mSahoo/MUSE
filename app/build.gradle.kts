@@ -468,3 +468,45 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
     }
 }
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
+
+/*
+ * Compose Multiplatform resources from :sharedUi are addressed at runtime as
+ * assets under composeResources/<resource-package>/.... The production APK
+ * that exposed the crash contained generated Res references but omitted the
+ * backing asset tree. Stage the complete common resource set and register it
+ * through AGP's Variant Sources API so the generated directory is wired into
+ * every Android variant without the deprecated SourceSet Provider API.
+ */
+abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
+    @get:org.gradle.api.tasks.InputDirectory
+    abstract val sourceDirectory: org.gradle.api.file.DirectoryProperty
+
+    @get:org.gradle.api.tasks.OutputDirectory
+    abstract val outputDirectory: org.gradle.api.file.DirectoryProperty
+
+    @org.gradle.api.tasks.TaskAction
+    fun stage() {
+        val target = outputDirectory.get().asFile
+        project.delete(target)
+        project.copy {
+            from(sourceDirectory)
+            into(target.resolve("composeResources/com.music.muse.sharedui.resources"))
+        }
+    }
+}
+
+val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
+    "stageSharedUiComposeResources"
+) {
+    sourceDirectory.set(
+        project(":sharedUi").layout.projectDirectory.dir("src/commonMain/composeResources")
+    )
+    outputDirectory.set(layout.buildDirectory.dir("generated/sharedUiComposeResources/assets"))
+}
+
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(
+        stageSharedUiComposeResources,
+        StageSharedUiComposeResources::outputDirectory,
+    )
+}
