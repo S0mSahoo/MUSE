@@ -4,6 +4,22 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Upload the signed APKs to an existing GitHub Release
+        required: false
+        type: boolean
+        default: false
+      release_tag:
+        description: Existing release tag to update when publish_release is enabled
+        required: false
+        type: string
+        default: ""
+  release:
+    types: [published]
+
+permissions:
+  contents: write
 
 jobs:
   build-prod-release:
@@ -68,8 +84,94 @@ jobs:
     - name: Build Signed Prod Release APK
       run: ./gradlew assembleProdRelease
 
+    # The updater selects assets by the app's configured "Muse-" prefix and
+    # needs a universal fallback plus the device's ABI-specific signed APK.
+    - name: Normalize signed APK names for update discovery
+      run: |
+        python3 - <<'PY'
+        from pathlib import Path
+        import re
+        import shutil
+
+        version_file = Path("build.gradle.kts").read_text()
+        match = re.search(r'extra\\["museVersionName"\\]\\s*=\\s*"([^"]+)"', version_file)
+        if not match:
+            raise SystemExit("Could not determine museVersionName from build.gradle.kts")
+        version = match.group(1)
+
+        source_dir = Path("app/build/outputs/apk/prod/release")
+        sources = sorted(source_dir.glob("*.apk"))
+        if not sources:
+            raise SystemExit("No production APKs were produced")
+
+        destination = Path("release-assets")
+        destination.mkdir(exist_ok=True)
+        expected = {f"Muse-{version}.apk"}
+        abi_suffixes = ("armeabi-v7a", "arm64-v8a", "x86_64")
+        for source in sources:
+            name = source.name.lower()
+            if "universal" in name:
+                suffix = ""
+            else:
+                abi = next((abi for abi in abi_suffixes if abi in name), None)
+                if abi is None:
+                    raise SystemExit(f"Unrecognized APK split name: {source.name}")
+                suffix = f"_{abi}"
+                expected.add(f"Muse-{version}{suffix}.apk")
+            target = destination / f"Muse-{version}{suffix}.apk"
+            shutil.copy2(source, target)
+
+        actual = {path.name for path in destination.glob("*.apk")}
+        missing = expected - actual
+        if missing:
+            raise SystemExit(f"Missing expected release APKs: {sorted(missing)}")
+        print("Prepared signed update assets:")
+        for path in sorted(destination.glob("*.apk")):
+            print(f"  {path.name} ({path.stat().st_size} bytes)")
+        PY
+
+    - name: Verify all update APKs are signed
+      run: |
+        APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+        test -x "$APKSIGNER" || { echo "::error::apksigner was not found"; exit 1; }
+        for apk in release-assets/*.apk; do
+          "$APKSIGNER" verify --verbose "$apk"
+        done
+
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v6
       with:
         name: muse-prod-release-signed
-        path: app/build/outputs/apk/prod/release/*.apk
+        path: release-assets/*.apk
+
+    - name: Publish signed APKs to the GitHub Release
+      if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if [ "$GITHUB_EVENT_NAME" = "release" ]; then
+          tag="$GITHUB_REF_NAME"
+        else
+          tag="${{ inputs.release_tag }}"
+        fi
+        if [ -z "$tag" ]; then
+          echo "::error::Set release_tag when manually publishing APKs."
+          exit 1
+        fi
+        version="$(python3 - <<'PY'
+        from pathlib import Path
+        import re
+        text = Path("build.gradle.kts").read_text()
+        match = re.search(r'extra\\["museVersionName"\\]\\s*=\\s*"([^"]+)"', text)
+        if not match:
+            raise SystemExit("Could not determine museVersionName")
+        print(match.group(1))
+        PY
+        )"
+        tag_version="${tag#v}"
+        if [ "$tag_version" != "$version" ]; then
+          echo "::error::Release tag $tag does not match app version $version."
+          exit 1
+        fi
+        gh release view "$tag" >/dev/null
+        gh release upload "$tag" release-assets/*.apk
