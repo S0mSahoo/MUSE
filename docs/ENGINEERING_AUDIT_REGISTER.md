@@ -1015,4 +1015,4 @@
 - **Proposed change:** Search active addons concurrently using MUSE's own `TrackMatcher` and source ordering; reject video rows; preserve `CancellationException`; let a fast addon answer win or allow only a 400 ms preference window after a valid YouTube answer; cancel the unused lookup; and memoize positive and negative addon attempts only for the same ordered active-addon set.
 - **Safety:** Keep stream resolution, source validation, credentials and addon authentication unchanged. Do not copy BitChord's auth protocol. Do not treat this feature as a proven fix for the user's 10–15-minute buffering report.
 - **Verification:** Unit tests for exact video-to-audio matching, invalid video candidates, query fallback, parallel source cancellation, bounded preference, failure isolation, addon-list invalidation, and the full Android/KMP/native/server CI matrix.
-- **Status:** In progress; implementation and verification tracked in the associated pull request.
+- **Status:** Verified and merged — PR #187 merged on 2026-12-17 after the full Android Check, Native LoopMix, Listen Together Server and GitGuardian checks passed.
