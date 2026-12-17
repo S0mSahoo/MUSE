@@ -503,7 +503,13 @@ abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
 }
 
 val sharedUiComposeAssetsTasks = project(":sharedUi").tasks.matching {
-    it.name.endsWith("ComposeResourcesToAndroidAssets")
+    // The Compose plugin also registers Android source-set copy tasks whose
+    // outputDirectory is intentionally unset when that source set has no
+    // resources (for example copyAndroidMainComposeResourcesToAndroidAssets).
+    // Depending on those tasks makes Gradle fail validation before staging.
+    // Select only tasks that actually declare an output.
+    it.name.endsWith("ComposeResourcesToAndroidAssets") &&
+        it.outputs.files.files.isNotEmpty()
 }
 val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
     "stageSharedUiComposeResources"
