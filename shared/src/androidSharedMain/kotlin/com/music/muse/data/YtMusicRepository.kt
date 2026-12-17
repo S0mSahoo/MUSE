@@ -207,8 +207,15 @@ object YtMusicRepository {
      * Recommended discovery tracks for Quick Picks, strictly excluding listening history and recents.
      */
     suspend fun quickPicks(excludeSongIds: Set<String> = emptySet()): Result<List<Song>> = call("quickPicks") {
-        val homeRaw = runCatching { Innertube.browse("FEmusic_home") }.getOrNull()
-        val shelves = if (homeRaw != null) InnertubeParser.parseHome(homeRaw) else emptyList()
+        var homeFailure: Exception? = null
+        val shelves = try {
+            InnertubeParser.parseHome(Innertube.browse("FEmusic_home"))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            homeFailure = failure
+            emptyList()
+        }
 
         // 1. Direct "Quick picks" or "Mix" or "Recommendations" shelf
         val qpShelf = shelves.firstOrNull {
@@ -271,7 +278,15 @@ object YtMusicRepository {
         if (uniqueAllHome.isNotEmpty()) return@call uniqueAllHome
 
         // 4. Explore / New releases
-        val explore = runCatching { shelvesOf("FEmusic_new_releases") }.getOrDefault(emptyList())
+        var exploreFailure: Exception? = null
+        val explore = try {
+            shelvesOf("FEmusic_new_releases")
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            exploreFailure = failure
+            emptyList()
+        }
         val exploreSongs = explore.flatMap { shelf ->
             shelf.items.mapNotNull { item ->
                 item.videoId?.takeUnless { it in excludeSongIds }?.let { vid ->
@@ -287,8 +302,27 @@ object YtMusicRepository {
 
         if (exploreSongs.isNotEmpty()) return@call exploreSongs
 
+        // When Home failed, Explore is the independent fallback. Keep a
+        // successful fallback (including the no-results case when Home worked)
+        // distinct from both endpoints failing; the caller can then memoize a
+        // real failure instead of caching a false successful-empty response.
+        unresolvedQuickPicksFailure(homeFailure, exploreFailure, exploreSongs)?.let { throw it }
+
         // 5. Fallback if everything was filtered out
         allHomeTrackSongs.ifEmpty { exploreSongs }
+    }
+
+    internal fun unresolvedQuickPicksFailure(
+        homeFailure: Exception?,
+        exploreFailure: Exception?,
+        exploreSongs: List<Song>,
+    ): Exception? {
+        val failure = homeFailure ?: return null
+        if (exploreSongs.isNotEmpty()) return null
+        if (exploreFailure != null && exploreFailure !== failure) {
+            failure.addSuppressed(exploreFailure)
+        }
+        return failure
     }
 
     private const val HISTORY = "FEmusic_history"
