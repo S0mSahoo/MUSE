@@ -9,7 +9,12 @@ import okio.BufferedSource
 import okio.ForwardingSource
 import okio.Source
 import okio.buffer
+import java.util.concurrent.AbstractExecutorService
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.SynchronousQueue
+import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 
@@ -40,6 +45,29 @@ import java.util.concurrent.atomic.AtomicLong
  * request was slow.
  */
 object Http {
+
+    /** Closing a Ktor client must not shut down the process-wide OkHttp dispatcher. */
+    private class ProcessLifetimeExecutor(
+        private val delegate: ExecutorService,
+    ) : AbstractExecutorService() {
+        override fun execute(command: Runnable) = delegate.execute(command)
+        override fun shutdown() = Unit
+        override fun shutdownNow(): MutableList<Runnable> = mutableListOf()
+        override fun isShutdown() = false
+        override fun isTerminated() = false
+        override fun awaitTermination(timeout: Long, unit: TimeUnit): Boolean = false
+    }
+
+    private val dispatcherExecutor: ExecutorService = ProcessLifetimeExecutor(
+        ThreadPoolExecutor(0, Int.MAX_VALUE, 60, TimeUnit.SECONDS, SynchronousQueue()) { task ->
+            Thread(task, "Muse-OkHttp-Dispatcher").apply { isDaemon = false }
+        },
+    )
+
+    /** Evict stale connections off the caller's thread after a route change. */
+    private val connectionEvictor = Executors.newSingleThreadExecutor { task ->
+        Thread(task, "Muse-connection-evictor").apply { isDaemon = true }
+    }
 
     // ---- Temporary data-usage instrumentation --------------------------
     //
@@ -133,7 +161,9 @@ object Http {
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
-        .dispatcher(Dispatcher().apply { maxRequestsPerHost = 16 })
+        .dispatcher(Dispatcher(dispatcherExecutor).apply { maxRequestsPerHost = 16 })
+        .dns(YouTubeAddressFamily.dns)
+        .addInterceptor(YouTubeAddressFamily.connectGuard)
         .connectionPool(ConnectionPool(16, 5, TimeUnit.MINUTES))
         .apply { if (USAGE_LOGGING_ENABLED) addNetworkInterceptor(usageInterceptor) }
         .build()
@@ -196,6 +226,11 @@ object Http {
     val client: OkHttpClient = baseClient.newBuilder()
         .addInterceptor(webDavInterceptor)
         .build()
+
+    /** Drops YouTube and media sockets so the next attempt observes the new network route. */
+    fun evictConnections() {
+        connectionEvictor.execute { client.connectionPool.evictAll() }
+    }
 
 
     /**
