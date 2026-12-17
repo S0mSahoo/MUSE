@@ -55,7 +55,7 @@ object AppUpdateChecker {
 
     private const val CACHE_SUBDIR = "updates"
 
-    private const val LATEST_RELEASE_URL = ""
+    internal const val LATEST_RELEASE_URL = "https://api.github.com/repos/S0mSahoo/MUSE/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -84,7 +84,11 @@ object AppUpdateChecker {
     suspend fun check() = withContext(Dispatchers.IO) {
         if (LATEST_RELEASE_URL.isBlank()) return@withContext
         try {
-            val request = Request.Builder().url(LATEST_RELEASE_URL).build()
+            val request = Request.Builder()
+                .url(LATEST_RELEASE_URL)
+                .header("Accept", "application/vnd.github+json")
+                .header("X-GitHub-Api-Version", "2022-11-28")
+                .build()
             val body = Http.client.newCall(request).useCancellableResponse { response ->
                 if (!response.isSuccessful) null else response.body.string()
             } ?: return@withContext
