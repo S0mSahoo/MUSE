@@ -53,6 +53,19 @@ class PlaybackStartupTimingTest {
     }
 
     @Test
+    fun `invalid audio callback does not consume a pending measurement`() {
+        val timing = PlaybackStartupTiming()
+        timing.onMediaItemTransition("video", 100L)
+        timing.onReady("video", 120L)
+
+        assertNull(timing.onAudioPositionAdvancing("video", 90L))
+        assertEquals(
+            PlaybackStartupTiming.AudioStarted("video", 20L, 30L),
+            timing.onAudioPositionAdvancing("video", 130L),
+        )
+    }
+
+    @Test
     fun `transition cache is bounded`() {
         val timing = PlaybackStartupTiming(maxEntries = 2)
         timing.onMediaItemTransition("one", 1L)
