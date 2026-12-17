@@ -1,6 +1,6 @@
 # MUSE Engineering Audit Register
 
-**Last updated:** 2026-12-16  
+**Last updated:** 2026-12-17  
 **Scope:** Ten-phase repository engineering initiative. This register records known findings, their evidence, dependencies, tests, and current status. Update it after every merged PR; add newly discovered small issues without duplicating an existing record.
 
 ## Status and sequencing rules
@@ -989,3 +989,16 @@
 - **Proposed solution:** Isolate each optional preparation stage, continue with the remaining stages after ordinary failures, and continue to propagate cancellation when the transition is replaced or disarmed. Keep the same cache keys, generation checks, and visual fallback behavior.
 - **Tests:** Unit tests for successful stage results, optional exception isolation, and cancellation propagation; full Android Check including lint, API 35 emulator, dev APK/R8, Native LoopMix, Listen Together Server and GitGuardian.
 - **Status:** Fixed; merged and required automated checks passed.
+
+
+### AUD-065 — Android Auto Recents, Quick Picks and Home caches are not account-scoped
+
+- **Priority:** P1
+- **Category:** Phase 4 — Playback reliability; Phase 5 — Network/source integrations
+- **Exact file / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt`, Recents, Quick Picks and Home browse caches and their snapshot methods.
+- **Problem:** These three caches retain timestamp/data pairs without the account cookie used to fetch them. Their snapshot methods return cached rows without validating the active account. A fetch can also finish after an account switch and repopulate a cache with rows from the previous account.
+- **Evidence:** The current implementation of `cachedRecentsSongs()`, `cachedQuickPicksSongs()`, `cachedHomeFeed()`, `snapshotRecents()`, `snapshotQuickPicks()`, and `snapshotHome()` did not carry an account identity. The adjacent Liked Music and playlist-card caches already track the Innertube cookie, demonstrating the intended account boundary.
+- **Impact:** Android Auto may show stale personalized rows after switching accounts on the same running service. An in-flight response may publish data after its account is no longer active.
+- **Proposed solution:** Use account-bound in-memory cache entries; invalidate values and failure cooldowns when the active cookie changes; reject results whose request cookie no longer matches; cache successful empty results separately from failures; and bound repeated Quick Picks failures with a cooldown. Preserve cancellation propagation and existing browse TTLs.
+- **Tests:** Account cache unit tests for account changes, switching back, stale snapshots, in-flight old-account results, successful empty responses, failure cooldown expiry, and cooldown isolation. Full Android Check and cross-platform CI.
+- **Status:** In progress; implementation and CI verification tracked in the associated pull request.
