@@ -58,6 +58,14 @@ jobs:
       - name: Compile Android instrumented tests
         run: ./gradlew compileDevDebugAndroidTestKotlin
 
+      - name: Diagnose Compose resource generation
+        run: |
+          ./gradlew :sharedUi:tasks --all | grep -Ei 'compose|resource' || true
+          echo "Generated Compose metadata files:"
+          find sharedUi/build -type f -name '*.cvr' -print || true
+          echo "Generated Compose asset directories:"
+          find sharedUi/build -type d -path '*generated*assets*' -print || true
+
       - name: Prepare Android emulator acceleration
         run: |
           if [ -e /dev/kvm ]; then
@@ -87,7 +95,7 @@ jobs:
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug
 
-      - name: Verify shared Compose resources are packaged in the APK
+      - name: Verify shared Compose resources are packaged in the dev APK
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -96,15 +104,44 @@ jobs:
           apks = sorted(Path("app/build/outputs/apk/dev/debug").glob("*.apk"))
           if not apks:
               raise SystemExit("No dev debug APK was produced")
-          expected = "assets/composeResources/com.music.muse.sharedui.resources/drawable/ic_logo.xml"
-          packaged = []
+          expected = [
+              "assets/composeResources/com.music.muse.sharedui.resources/drawable/ic_logo.xml",
+              "assets/composeResources/com.music.muse.sharedui.resources/values/strings.commonMain.cvr",
+          ]
+          for apk in apks:
+              with ZipFile(apk) as archive:
+                  names = set(archive.namelist())
+                  missing = [path for path in expected if path not in names]
+                  if not missing:
+                      print(f"Verified all shared Compose assets in {apk.name}")
+          if not any(
+              all(path in ZipFile(apk).namelist() for path in expected)
+              for apk in apks
+          ):
+              raise SystemExit(f"Shared Compose assets missing from all dev debug APKs: {expected}")
+          PY
+
+      - name: Build the production release APK
+        run: ./gradlew :app:assembleProdRelease
+
+      - name: Verify generated Compose metadata survives production packaging
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          apks = sorted(Path("app/build/outputs/apk/prod/release").glob("*.apk"))
+          if not apks:
+              raise SystemExit("No production release APK was produced")
+          expected = "assets/composeResources/com.music.muse.sharedui.resources/values/strings.commonMain.cvr"
+          verified = []
           for apk in apks:
               with ZipFile(apk) as archive:
                   if expected in archive.namelist():
-                      packaged.append(apk.name)
-          if not packaged:
-              raise SystemExit(f"Missing {expected} from all dev debug APKs: {[p.name for p in apks]}")
-          print(f"Verified {expected} in: {', '.join(packaged)}")
+                      verified.append(apk.name)
+          if not verified:
+              raise SystemExit(f"Missing {expected} from all production APKs: {[p.name for p in apks]}")
+          print(f"Verified generated Compose metadata in: {', '.join(verified)}")
           PY
 
       - name: Verify the minified dev benchmark with R8

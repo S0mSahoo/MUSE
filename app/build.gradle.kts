@@ -470,12 +470,11 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
 
 /*
- * Compose Multiplatform resources from :sharedUi are addressed at runtime as
- * assets under composeResources/<resource-package>/.... The production APK
- * that exposed the crash contained generated Res references but omitted the
- * backing asset tree. Stage the complete common resource set and register it
- * through AGP's Variant Sources API so the generated directory is wired into
- * every Android variant without the deprecated SourceSet Provider API.
+ * Compose Multiplatform prepares commonMain resources (including generated
+ * .cvr string metadata) under resourceGenerator/preparedResources. The Android
+ * copy task has no configured output for this KMP Android library, so consume
+ * the prepared commonMain directory directly instead of guessing at its copy
+ * task outputs. Preserve the package directory expected by the Compose runtime.
  */
 abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
     @get:org.gradle.api.tasks.InputDirectory
@@ -486,23 +485,43 @@ abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
 
     @org.gradle.api.tasks.TaskAction
     fun stage() {
+        val source = sourceDirectory.get().asFile
+        val metadata = source.walkTopDown().any {
+            it.isFile && it.name.endsWith(".cvr")
+        }
+        if (!source.isDirectory || !metadata) {
+            throw org.gradle.api.GradleException(
+                "Prepared Compose resources or .cvr metadata are missing at: $source"
+            )
+        }
+
         val target = outputDirectory.get().asFile
         project.delete(target)
         project.copy {
-            from(sourceDirectory)
+            from(source)
             into(target.resolve("composeResources/com.music.muse.sharedui.resources"))
         }
     }
 }
 
+val sharedUiProject = project(":sharedUi")
+val prepareSharedUiCommonResources = sharedUiProject.tasks.matching {
+    it.name == "prepareComposeResourcesTaskForCommonMain"
+}
 val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
     "stageSharedUiComposeResources"
 ) {
+    // The KMP plugin registers this task lazily; use a live task collection so
+    // app configuration does not look it up before :sharedUi has created it.
+    dependsOn(prepareSharedUiCommonResources)
     sourceDirectory.set(
-        project(":sharedUi").layout.projectDirectory.dir("src/commonMain/composeResources")
+        sharedUiProject.layout.buildDirectory.dir(
+            "generated/compose/resourceGenerator/preparedResources/commonMain/composeResources"
+        )
     )
     outputDirectory.set(layout.buildDirectory.dir("generated/sharedUiComposeResources/assets"))
 }
+
 
 androidComponents.onVariants { variant ->
     variant.sources.assets?.addGeneratedSourceDirectory(
