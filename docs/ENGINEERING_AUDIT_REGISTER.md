@@ -1028,3 +1028,14 @@
 - **Measurement interpretation:** Compare `PLAYBACK_STARTUP` events with `StreamResolver` per-strategy and total timings. A long resolver interval points to URL/source discovery; a short resolver interval and long transition-to-ready interval points to player preparation/buffering; a long transition-to-audio interval after ready points to output start / load-control behavior. These are diagnostic brackets, not a claim that the timing alone proves the root cause.
 - **Tests:** Deterministic monotonic-time tests for READY and audio-start intervals, duplicate READY callbacks, repeated transitions, missing transition events, bounded retention, and invalid deltas.
 - **Status:** In progress; implementation and CI verification tracked in the associated pull request.
+
+
+### AUD-069 — Stream resolver timings disappear when a stage fails or is cancelled
+
+- **Priority:** P1 — diagnostic gap for long-buffering reports
+- **Category:** Phase 4 — Playback reliability; Phase 5 — Network/source integrations; Phase 9 — Observability
+- **Evidence:** `StreamResolver.timed` previously emitted `TIMING` only through `block().also`, so any failed or cancelled InnerTubeX, probe, HLS or NewPipe stage had no elapsed-duration line.
+- **Impact:** The longest failing stage can be absent from the timeline, making it difficult to distinguish a slow source request from repeated failure/recovery and player preparation.
+- **Proposed solution:** Emit a monotonic duration from a `finally` path and classify the outcome as success, failed exception type or cancelled, while rethrowing the original exception unchanged.
+- **Tests:** Deterministic host tests for successful return, failure identity, cancellation identity and invalid monotonic deltas.
+- **Status:** In progress; PR #198 implementation and full CI verification tracked separately.
