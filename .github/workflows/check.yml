@@ -58,6 +58,14 @@ jobs:
       - name: Compile Android instrumented tests
         run: ./gradlew compileDevDebugAndroidTestKotlin
 
+      - name: Diagnose Compose resource generation
+        run: |
+          ./gradlew :sharedUi:tasks --all | grep -Ei 'compose|resource' || true
+          echo "Generated Compose metadata files:"
+          find sharedUi/build -type f -name '*.cvr' -print || true
+          echo "Generated Compose asset directories:"
+          find sharedUi/build -type d -path '*generated*assets*' -print || true
+
       - name: Prepare Android emulator acceleration
         run: |
           if [ -e /dev/kvm ]; then
