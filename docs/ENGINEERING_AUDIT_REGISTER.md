@@ -1040,3 +1040,13 @@
 - **Safety / blocker:** The release-signing workflow currently fails its keystore password validation. No secret was changed and no unsigned APK is published. Update discovery and asset publishing are implemented here, but a signed end-to-end release remains blocked until the repository's signing credentials are corrected and a release run succeeds.
 - **Tests:** URL contract, ABI preference, universal fallback, uploaded-state filtering, unrelated-asset rejection, and empty-asset handling; production APK normalization and `apksigner verify` in the release workflow.
 - **Status:** In progress; implementation and CI tracked in the associated pull request.
+
+### AUD-069 — Stream resolver timings disappear when a stage fails or is cancelled
+
+- **Priority:** P1 — diagnostic gap for long-buffering reports
+- **Category:** Phase 4 — Playback reliability; Phase 5 — Network/source integrations; Phase 9 — Observability
+- **Evidence:** `StreamResolver.timed` previously emitted `TIMING` only through `block().also`, so any failed or cancelled InnerTubeX, probe, HLS or NewPipe stage had no elapsed-duration line.
+- **Impact:** The longest failing stage can be absent from the timeline, making it difficult to distinguish a slow source request from repeated failure/recovery and player preparation.
+- **Proposed solution:** Emit a monotonic duration from a `finally` path and classify the outcome as success, failed exception type or cancelled, while rethrowing the original exception unchanged.
+- **Tests:** Deterministic host tests for successful return, failure identity, cancellation identity and invalid monotonic deltas.
+- **Status:** In progress; PR #198 implementation and full CI verification tracked separately.
