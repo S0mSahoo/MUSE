@@ -470,12 +470,11 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
 
 /*
- * Compose Multiplatform resources from :sharedUi are addressed at runtime as
- * assets under composeResources/<resource-package>/.... The production APK
- * that exposed the crash contained generated Res references but omitted the
- * backing asset tree. Stage the complete common resource set and register it
- * through AGP's Variant Sources API so the generated directory is wired into
- * every Android variant without the deprecated SourceSet Provider API.
+ * Compose Multiplatform's Android resource task emits more than the source
+ * files: it also generates runtime metadata (.cvr) required by Res.string.
+ * Those generated assets live in :sharedUi's copy*ComposeResourcesToAndroidAssets
+ * output. Copy that complete output into the app variant; copying only
+ * src/commonMain/composeResources omits the metadata and crashes at runtime.
  */
 abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
     @get:org.gradle.api.tasks.InputDirectory
@@ -490,16 +489,20 @@ abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
         project.delete(target)
         project.copy {
             from(sourceDirectory)
-            into(target.resolve("composeResources/com.music.muse.sharedui.resources"))
+            into(target)
         }
     }
 }
 
+val sharedUiComposeAssetsTask = ":sharedUi:copyReleaseComposeResourcesToAndroidAssets"
 val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
     "stageSharedUiComposeResources"
 ) {
+    dependsOn(sharedUiComposeAssetsTask)
     sourceDirectory.set(
-        project(":sharedUi").layout.projectDirectory.dir("src/commonMain/composeResources")
+        project(":sharedUi").layout.buildDirectory.dir(
+            "generated/assets/copyReleaseComposeResourcesToAndroidAssets"
+        )
     )
     outputDirectory.set(layout.buildDirectory.dir("generated/sharedUiComposeResources/assets"))
 }
