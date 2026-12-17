@@ -306,7 +306,7 @@ object YtMusicRepository {
         // successful fallback (including the no-results case when Home worked)
         // distinct from both endpoints failing; the caller can then memoize a
         // real failure instead of caching a false successful-empty response.
-        unresolvedQuickPicksFailure(homeFailure, exploreFailure, exploreSongs)?.let { throw it }
+        unresolvedQuickPicksFailure(homeFailure, exploreFailure, exploreSucceeded = exploreFailure == null)?.let { throw it }
 
         // 5. Fallback if everything was filtered out
         allHomeTrackSongs.ifEmpty { exploreSongs }
@@ -315,10 +315,10 @@ object YtMusicRepository {
     internal fun unresolvedQuickPicksFailure(
         homeFailure: Exception?,
         exploreFailure: Exception?,
-        exploreSongs: List<Song>,
+        exploreSucceeded: Boolean,
     ): Exception? {
         val failure = homeFailure ?: return null
-        if (exploreSongs.isNotEmpty()) return null
+        if (exploreSucceeded) return null
         if (exploreFailure != null && exploreFailure !== failure) {
             failure.addSuppressed(exploreFailure)
         }
