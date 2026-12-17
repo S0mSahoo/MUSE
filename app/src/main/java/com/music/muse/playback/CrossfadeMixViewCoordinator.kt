@@ -67,12 +67,18 @@ internal class CrossfadeMixViewCoordinator(
     ) {
         if (!shouldPrefetchMixWaves(AppSettings.smartMixView.value, AppSettings.smartMixPreview.value)) return
 
-        val span = (outEnd - outStart).coerceAtLeast(MIN_MIX_SPAN_SECONDS)
-        val pad = span * MIX_VIEW_CONTEXT + MIX_PREFETCH_PAD_SECONDS
-        val outFrom = (outStart - pad).coerceAtLeast(0.0)
-        val outTo = outEnd + pad
-        val inFrom = (inStart - pad * ratio).coerceAtLeast(0.0)
-        val inTo = inStart + (span + pad) * ratio
+        val (outWindow, inWindow) = MixWaveWindowPolicy.calculate(
+            outStart = outStart,
+            outEnd = outEnd,
+            inStart = inStart,
+            ratio = ratio,
+            context = MIX_VIEW_CONTEXT,
+            padSeconds = MIX_PREFETCH_PAD_SECONDS,
+        )
+        val outFrom = outWindow.from
+        val outTo = outWindow.to
+        val inFrom = inWindow.from
+        val inTo = inWindow.to
         val pair = "${outItem.mediaId}->${inItem.mediaId}"
         if (mixWavePair != null && mixWavePair != pair) failedWaveAt.clear()
 
