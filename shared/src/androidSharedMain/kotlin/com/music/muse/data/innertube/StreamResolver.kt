@@ -779,15 +779,14 @@ object StreamResolver {
     private const val HEDGE_DELAY_MS = 1_500L
 
     /** Logs how long [block] took, whatever it returns — a timing probe, not a control flow change. */
-    private suspend inline fun <T> timed(label: String, crossinline block: suspend () -> T): T =
+    private suspend fun <T> timed(label: String, block: suspend () -> T): T =
         ResolverTiming.measure(
             nowMs = MonotonicClock::nowMs,
             onFinished = { elapsedMs, outcome ->
                 TrackLog.d(TAG, "TIMING $label: ${elapsedMs}ms outcome=$outcome")
             },
-        ) {
-            block()
-        }
+            block = block,
+        )
 
     /**
      * A resolved stream: the URL, and what the format behind it turned out to
