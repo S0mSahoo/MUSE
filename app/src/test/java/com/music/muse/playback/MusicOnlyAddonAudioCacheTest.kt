@@ -28,6 +28,14 @@ class MusicOnlyAddonAudioCacheTest {
     }
 
     @Test
+    fun `editing a source instance invalidates the old match even when its config id is unchanged`() {
+        val cache = MusicOnlyAddonAudioCache()
+        cache.remember("video", listOf("addon-a#instance-1"), match("addon-a"))
+
+        assertNull(cache.get("video", listOf("addon-a#instance-2")))
+    }
+
+    @Test
     fun `negative addon result is memoized for the same active source set`() {
         val cache = MusicOnlyAddonAudioCache()
 
