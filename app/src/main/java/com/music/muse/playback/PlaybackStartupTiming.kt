@@ -63,8 +63,9 @@ internal class PlaybackStartupTiming(
     @Synchronized
     fun onAudioPositionAdvancing(mediaId: String?, atMs: Long): AudioStarted? {
         if (mediaId.isNullOrBlank()) return null
-        val state = started.remove(mediaId) ?: return null
+        val state = started[mediaId] ?: return null
         val elapsed = elapsedSince(state.atMs, atMs) ?: return null
+        started.remove(mediaId)
         val readyElapsed = state.readyAtMs?.let { elapsedSince(state.atMs, it) }
         return AudioStarted(
             mediaId = mediaId,
