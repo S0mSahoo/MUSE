@@ -120,6 +120,7 @@ import com.music.muse.data.model.BrowseItem
 import com.music.muse.data.model.ShelfItem
 import com.music.muse.data.model.artworkAt
 import com.music.muse.data.model.QueueTier
+import com.music.muse.data.sources.AddonAudioMatch
 import com.music.muse.data.sources.SourceRegistry
 import com.music.muse.download.Downloads
 import java.util.IdentityHashMap
