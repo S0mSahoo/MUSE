@@ -350,27 +350,43 @@ class PlaybackService : MediaLibraryService() {
     /**
      * [YtMusicRepository.recents] cached for Android Auto's browse tree.
      */
-    private var cachedRecents: Pair<Long, List<Song>>? = null
-    private val recentsMutex = Mutex()
     private val RECENTS_CACHE_TTL_MS = 30_000L
+    private val BROWSE_CACHE_FAILURE_COOLDOWN_MS = 10_000L
+    private val recentsBrowseCache = AccountScopedBrowseCache<List<Song>>(
+        ttlMs = RECENTS_CACHE_TTL_MS,
+        failureCooldownMs = BROWSE_CACHE_FAILURE_COOLDOWN_MS,
+    )
+    private val recentsMutex = Mutex()
 
     private suspend fun cachedRecentsSongs(): List<Song> = recentsMutex.withLock {
-        cachedRecents?.let { (at, songs) ->
-            if (SystemClock.elapsedRealtime() - at < RECENTS_CACHE_TTL_MS && songs.isNotEmpty()) return songs
+        val cookie = com.music.muse.data.innertube.Innertube.cookie
+        val now = SystemClock.elapsedRealtime()
+        recentsBrowseCache.fresh(cookie, now)?.let { return@withLock it }
+        if (recentsBrowseCache.isFailureCoolingDown(cookie, now)) {
+            return@withLock recentsBrowseCache.snapshot(cookie).orEmpty()
         }
-        val songs = try {
-            withTimeoutOrNull(4000L) {
-                YtMusicRepository.recents().getOrNull()
-            } ?: emptyList()
+
+        val result = try {
+            withTimeoutOrNull(4000L) { YtMusicRepository.recents() }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            emptyList()
+            null
         }
-        if (songs.isNotEmpty()) {
-            cachedRecents = SystemClock.elapsedRealtime() to songs
-            songs.forEach { songCache[it.videoId] = it }
+        val currentCookie = com.music.muse.data.innertube.Innertube.cookie
+        if (currentCookie != cookie) {
+            recentsBrowseCache.snapshot(currentCookie)
+            return@withLock emptyList()
         }
+        val songs = result?.getOrNull()
+        if (songs == null) {
+            recentsBrowseCache.recordFailureIfCurrent(cookie, currentCookie, SystemClock.elapsedRealtime())
+            return@withLock recentsBrowseCache.snapshot(currentCookie).orEmpty()
+        }
+        if (!recentsBrowseCache.putIfCurrent(cookie, currentCookie, SystemClock.elapsedRealtime(), songs)) {
+            return@withLock emptyList()
+        }
+        songs.forEach { songCache[it.videoId] = it }
         songs
     }
 
@@ -378,28 +394,46 @@ class PlaybackService : MediaLibraryService() {
      * [YtMusicRepository.quickPicks] cached for Android Auto's browse tree.
      * Excludes listening history songs to guarantee strictly unique data.
      */
-    private var cachedQuickPicks: Pair<Long, List<Song>>? = null
-    private val quickPicksMutex = Mutex()
     private val QUICK_PICKS_CACHE_TTL_MS = 60_000L
+    private val QUICK_PICKS_FAILURE_COOLDOWN_MS = 30_000L
+    private val quickPicksBrowseCache = AccountScopedBrowseCache<List<Song>>(
+        ttlMs = QUICK_PICKS_CACHE_TTL_MS,
+        failureCooldownMs = QUICK_PICKS_FAILURE_COOLDOWN_MS,
+    )
+    private val quickPicksMutex = Mutex()
 
     private suspend fun cachedQuickPicksSongs(): List<Song> = quickPicksMutex.withLock {
-        cachedQuickPicks?.let { (at, songs) ->
-            if (SystemClock.elapsedRealtime() - at < QUICK_PICKS_CACHE_TTL_MS && songs.isNotEmpty()) return songs
+        val cookie = com.music.muse.data.innertube.Innertube.cookie
+        val now = SystemClock.elapsedRealtime()
+        quickPicksBrowseCache.fresh(cookie, now)?.let { return@withLock it }
+        if (quickPicksBrowseCache.isFailureCoolingDown(cookie, now)) {
+            return@withLock quickPicksBrowseCache.snapshot(cookie).orEmpty()
         }
-        val recentsIds = cachedRecents?.second?.mapTo(HashSet()) { it.videoId } ?: emptySet()
-        val songs = try {
+
+        val recentsIds = recentsBrowseCache.snapshot(cookie)?.mapTo(HashSet()) { it.videoId } ?: emptySet()
+        val result = try {
             withTimeoutOrNull(4000L) {
-                YtMusicRepository.quickPicks(excludeSongIds = recentsIds).getOrNull()
-            } ?: emptyList()
+                YtMusicRepository.quickPicks(excludeSongIds = recentsIds)
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            emptyList()
+            null
         }
-        if (songs.isNotEmpty()) {
-            cachedQuickPicks = SystemClock.elapsedRealtime() to songs
-            songs.forEach { songCache[it.videoId] = it }
+        val currentCookie = com.music.muse.data.innertube.Innertube.cookie
+        if (currentCookie != cookie) {
+            quickPicksBrowseCache.snapshot(currentCookie)
+            return@withLock emptyList()
         }
+        val songs = result?.getOrNull()
+        if (songs == null) {
+            quickPicksBrowseCache.recordFailureIfCurrent(cookie, currentCookie, SystemClock.elapsedRealtime())
+            return@withLock quickPicksBrowseCache.snapshot(currentCookie).orEmpty()
+        }
+        if (!quickPicksBrowseCache.putIfCurrent(cookie, currentCookie, SystemClock.elapsedRealtime(), songs)) {
+            return@withLock emptyList()
+        }
+        songs.forEach { songCache[it.videoId] = it }
         songs
     }
 
@@ -478,25 +512,42 @@ class PlaybackService : MediaLibraryService() {
         songs
     }
 
-    private var cachedHome: Pair<Long, com.music.muse.data.model.HomeFeed>? = null
-    private val homeMutex = Mutex()
     private val HOME_CACHE_TTL_MS = 60_000L
     private val HOME_NETWORK_TIMEOUT_MS = 2_500L
+    private val homeBrowseCache = AccountScopedBrowseCache<com.music.muse.data.model.HomeFeed>(
+        ttlMs = HOME_CACHE_TTL_MS,
+        failureCooldownMs = BROWSE_CACHE_FAILURE_COOLDOWN_MS,
+    )
+    private val homeMutex = Mutex()
 
     private suspend fun cachedHomeFeed(): com.music.muse.data.model.HomeFeed? = homeMutex.withLock {
-        cachedHome?.let { (at, feed) ->
-            if (SystemClock.elapsedRealtime() - at < HOME_CACHE_TTL_MS) return feed
+        val cookie = com.music.muse.data.innertube.Innertube.cookie
+        val now = SystemClock.elapsedRealtime()
+        homeBrowseCache.fresh(cookie, now)?.let { return@withLock it }
+        if (homeBrowseCache.isFailureCoolingDown(cookie, now)) {
+            return@withLock homeBrowseCache.snapshot(cookie)
         }
-        val feed = try {
-            withTimeoutOrNull(HOME_NETWORK_TIMEOUT_MS) {
-                YtMusicRepository.home().getOrNull()
-            }
+
+        val result = try {
+            withTimeoutOrNull(HOME_NETWORK_TIMEOUT_MS) { YtMusicRepository.home() }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             null
-        } ?: return null
-        cachedHome = SystemClock.elapsedRealtime() to feed
+        }
+        val currentCookie = com.music.muse.data.innertube.Innertube.cookie
+        if (currentCookie != cookie) {
+            homeBrowseCache.snapshot(currentCookie)
+            return@withLock null
+        }
+        val feed = result?.getOrNull()
+        if (feed == null) {
+            homeBrowseCache.recordFailureIfCurrent(cookie, currentCookie, SystemClock.elapsedRealtime())
+            return@withLock homeBrowseCache.snapshot(currentCookie)
+        }
+        if (!homeBrowseCache.putIfCurrent(cookie, currentCookie, SystemClock.elapsedRealtime(), feed)) {
+            return@withLock null
+        }
         feed
     }
 
@@ -545,8 +596,12 @@ class PlaybackService : MediaLibraryService() {
         cards
     }
 
-    private fun snapshotRecents(): List<Song> = cachedRecents?.second.orEmpty()
-    private fun snapshotQuickPicks(): List<Song> = cachedQuickPicks?.second.orEmpty()
+    private fun snapshotRecents(): List<Song> =
+        recentsBrowseCache.snapshot(com.music.muse.data.innertube.Innertube.cookie).orEmpty()
+
+    private fun snapshotQuickPicks(): List<Song> =
+        quickPicksBrowseCache.snapshot(com.music.muse.data.innertube.Innertube.cookie).orEmpty()
+
     private fun snapshotLiked(): List<Song> {
         val cookie = com.music.muse.data.innertube.Innertube.cookie
         return if (cookie != null && cookie == cachedLikedCookie) cachedLiked?.second.orEmpty() else emptyList()
@@ -555,16 +610,17 @@ class PlaybackService : MediaLibraryService() {
         val cookie = com.music.muse.data.innertube.Innertube.cookie
         return if (cookie != null && cookie == cachedPlaylistCookie) cachedPlaylistCards?.second.orEmpty() else emptyList()
     }
-    private fun snapshotHome(): com.music.muse.data.model.HomeFeed? = cachedHome?.second
+    private fun snapshotHome(): com.music.muse.data.model.HomeFeed? =
+        homeBrowseCache.snapshot(com.music.muse.data.innertube.Innertube.cookie)
 
     private fun isFresh(at: Long, ttlMs: Long): Boolean =
         SystemClock.elapsedRealtime() - at < ttlMs
 
     private fun isRecentsFresh(): Boolean =
-        cachedRecents?.let { (at, songs) -> songs.isNotEmpty() && isFresh(at, RECENTS_CACHE_TTL_MS) } ?: false
+        recentsBrowseCache.isFresh(com.music.muse.data.innertube.Innertube.cookie, SystemClock.elapsedRealtime())
 
     private fun isQuickPicksFresh(): Boolean =
-        cachedQuickPicks?.let { (at, songs) -> songs.isNotEmpty() && isFresh(at, QUICK_PICKS_CACHE_TTL_MS) } ?: false
+        quickPicksBrowseCache.isFresh(com.music.muse.data.innertube.Innertube.cookie, SystemClock.elapsedRealtime())
 
     private fun isLikedFresh(): Boolean =
         snapshotLiked().isNotEmpty() && cachedLiked?.let { (at, _) -> isFresh(at, LIKED_CACHE_TTL_MS) } == true
