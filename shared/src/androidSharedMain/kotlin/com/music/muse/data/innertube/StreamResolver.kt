@@ -6,6 +6,7 @@ import com.music.muse.data.TrackLog
 import com.music.muse.data.Http
 import com.music.muse.data.useCancellableResponse
 import com.music.muse.data.NerdStats
+import com.music.muse.data.YouTubeAddressFamily
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -16,6 +17,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -562,35 +565,161 @@ object StreamResolver {
         playRefusedUpload: Boolean = false,
     ): Stream? {
         val skip = mutableSetOf<String>()
-        repeat(INNERTUBEX_ATTEMPTS) { attempt ->
-            val found = try {
-                InnerTubeXResolver.extract(videoId, maxKbps, skip, requireM4a, uploaded, premiumAudio())
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                TrackLog.w(TAG, "InnerTubeX failed for $videoId: ${e.javaClass.simpleName}: ${e.message}")
-                return null
-            } ?: return null
-            val verdict = timed("$videoId InnerTubeX ${found.profileId} probe") { probe(found.url) }
-            if (verdict == Probe.OK) {
-                TrackLog.d(TAG, "resolved $videoId via InnerTubeX ${found.profileId} @ ${found.kbps}kbps")
-                return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
-            }
-            TrackLog.w(TAG, "InnerTubeX ${found.profileId} minted an unusable URL for $videoId: $verdict")
+        val named = mutableSetOf<String>()
+        fun visionOsDue() = !uploaded && VISIONOS !in named && skip.none(::isVisionOs)
+        var ipv4Trial: String? = null
+        var trialClient: String? = null
+        try {
+            var attempt = 0
+            while (attempt < INNERTUBEX_ATTEMPTS) {
+                val probed = when {
+                    attempt == 0 && ipv4Trial == null && !uploaded ->
+                        hedgedAsk(videoId, maxKbps, skip, requireM4a, named)
+                    attempt >= 1 && ipv4Trial == null && visionOsDue() -> {
+                        named += VISIONOS
+                        TrackLog.d(TAG, "$videoId: asking visionOS by name")
+                        askAndProbe(videoId, maxKbps, skip, requireM4a, uploaded = false, client = VISIONOS)
+                    }
+                    else -> askAndProbe(videoId, maxKbps, skip, requireM4a, uploaded, client = trialClient)
+                } ?: break
+                val found = probed.found
+                val verdict = probed.verdict
+                skip += probed.alsoFailed
+                val trialEnded = ipv4Trial != null
+                ipv4Trial?.let { YouTubeAddressFamily.endTrial(it, played = verdict == Probe.OK) }
+                ipv4Trial = null
+                trialClient = null
+                if (verdict == Probe.OK) {
+                    TrackLog.d(TAG, "resolved $videoId via InnerTubeX ${found.profileId} @ ${found.kbps}kbps")
+                    return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
+                }
+                TrackLog.w(TAG, "InnerTubeX ${found.profileId} minted an unusable URL for $videoId: $verdict")
 
-            if (playRefusedUpload && uploaded && verdict == Probe.REFUSED) {
-                TrackLog.w(TAG, "playing $videoId's upload stream despite the probe: it is the only copy")
-                return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
-            }
-            skip += found.profileId
+                // A cross-family player/media connection can refuse every client alike.
+                // Retry the same client once with YouTube pinned to IPv4 before excluding it.
+                if (verdict == Probe.REFUSED && !trialEnded) {
+                    ipv4Trial = YouTubeAddressFamily.beginTrial()
+                    trialClient = VISIONOS.takeIf { isVisionOs(found.profileId) }
+                    if (ipv4Trial != null) continue
+                }
 
-            if (escalateToUpload && attempt == 0 && !uploaded &&
-                verdict == Probe.REFUSED && !Innertube.cookie.isNullOrBlank()
-            ) {
-                askAsUpload(videoId, maxKbps, requireM4a)?.let { return it }
+                if (playRefusedUpload && uploaded && verdict == Probe.REFUSED) {
+                    TrackLog.w(TAG, "playing $videoId's upload stream despite the probe: it is the only copy")
+                    return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
+                }
+                skip += found.profileId
+
+                if (escalateToUpload && attempt == 0 && !uploaded &&
+                    verdict == Probe.REFUSED && !Innertube.cookie.isNullOrBlank()
+                ) {
+                    askAsUpload(videoId, maxKbps, requireM4a)?.let { return it }
+                }
+                attempt++
+            }
+        } finally {
+            ipv4Trial?.let { YouTubeAddressFamily.endTrial(it, played = false) }
+        }
+        if (visionOsDue()) {
+            TrackLog.d(TAG, "$videoId: nothing from InnerTubeX's own order; asking visionOS by name")
+            val last = askAndProbe(videoId, maxKbps, skip, requireM4a, uploaded = false, client = VISIONOS)
+            if (last?.verdict == Probe.OK) {
+                TrackLog.d(TAG, "resolved $videoId via InnerTubeX ${last.found.profileId} @ ${last.found.kbps}kbps")
+                return Stream(last.found.url, last.found.kbps, last.found.mimeType, last.found.loudnessDb)
+            }
+            last?.let {
+                TrackLog.w(TAG, "InnerTubeX ${it.found.profileId} minted an unusable URL for $videoId: ${it.verdict}")
             }
         }
         return null
+    }
+
+    private const val VISIONOS = InnerTubeXResolver.VISIONOS_CLIENT
+
+    private fun isVisionOs(profileId: String) = profileId.startsWith(VISIONOS)
+
+    private class Probed(
+        val found: InnerTubeXResolver.Extracted,
+        val verdict: Probe,
+        val alsoFailed: Set<String> = emptySet(),
+    )
+
+    private suspend fun askAndProbe(
+        videoId: String,
+        maxKbps: Int,
+        skip: Set<String>,
+        requireM4a: Boolean,
+        uploaded: Boolean,
+        anonymousOnly: Boolean = false,
+        client: String? = null,
+    ): Probed? {
+        val found = try {
+            InnerTubeXResolver.extract(
+                videoId, maxKbps, skip, requireM4a, uploaded, premiumAudio(), anonymousOnly, client,
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            TrackLog.w(TAG, "InnerTubeX failed for $videoId: ${e.javaClass.simpleName}: ${e.message}")
+            return null
+        } ?: return null
+        val verdict = timed("$videoId InnerTubeX ${found.profileId} probe") {
+            probe(found.url)
+        }
+        InnerTubeXResolver.onProbed(found.profileId, playable = verdict == Probe.OK)
+        return Probed(found, verdict)
+    }
+
+    private suspend fun hedgedAsk(
+        videoId: String,
+        maxKbps: Int,
+        skip: Set<String>,
+        requireM4a: Boolean,
+        named: MutableSet<String>,
+    ): Probed? {
+        val primary = resolverScope.async(TrackLog.about(videoId)) {
+            askAndProbe(videoId, maxKbps, skip, requireM4a, uploaded = false)
+        }
+        var hedge: Deferred<Probed?>? = null
+        try {
+            if (withTimeoutOrNull(HEDGE_DELAY_MS) { primary.join() } != null) return primary.await()
+            val visionOs = skip.none(::isVisionOs)
+            if (visionOs) named += VISIONOS
+            TrackLog.d(
+                TAG,
+                "$videoId: nothing playable after ${HEDGE_DELAY_MS}ms; asking " +
+                    (if (visionOs) "visionOS" else "anonymous clients") + " alongside",
+            )
+            hedge = resolverScope.async(TrackLog.about(videoId)) {
+                if (visionOs) {
+                    askAndProbe(videoId, maxKbps, skip, requireM4a, uploaded = false, client = VISIONOS)
+                } else {
+                    askAndProbe(videoId, maxKbps, skip, requireM4a, uploaded = false, anonymousOnly = true)
+                }
+            }
+            val pending = mutableListOf(primary, hedge)
+            val failed = mutableListOf<Pair<Deferred<Probed?>, Probed>>()
+            while (pending.isNotEmpty()) {
+                val (done, result) = select {
+                    pending.forEach { deferred -> deferred.onAwait { deferred to it } }
+                }
+                pending.remove(done)
+                if (result?.verdict == Probe.OK) {
+                    TrackLog.d(
+                        TAG,
+                        "$videoId: the " + (if (done === primary) "first ask" else "hedge") +
+                            " won with ${result.found.profileId}",
+                    )
+                    return result
+                }
+                if (result != null) failed += done to result
+            }
+            val lead = failed.firstOrNull { it.first === primary } ?: failed.firstOrNull() ?: return null
+            val others = failed.filter { it !== lead }.mapTo(HashSet()) { it.second.found.profileId }
+            return Probed(lead.second.found, lead.second.verdict, others)
+        } finally {
+            primary.cancel()
+            hedge?.cancel()
+        }
     }
 
     /** One ask for [videoId] as the user's own upload; a hit is remembered in [UploadedTracks]. */
@@ -645,6 +774,9 @@ object StreamResolver {
         InnerTubeXResolver.headersFor(url) ?: PlayerClient.forStreamUrl(url).mediaHeaders()
 
     private const val INNERTUBEX_ATTEMPTS = 3
+
+    /** Start an alternate client when the first resolution has not produced playable bytes. */
+    private const val HEDGE_DELAY_MS = 1_500L
 
     /** Logs how long [block] took, whatever it returns — a timing probe, not a control flow change. */
     private suspend inline fun <T> timed(label: String, block: suspend () -> T): T {
