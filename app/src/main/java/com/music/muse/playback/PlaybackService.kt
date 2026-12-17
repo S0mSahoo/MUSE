@@ -4854,10 +4854,7 @@ class PlaybackService : MediaLibraryService() {
      * cached, so recovery keeps every complete entry — see [AudioCache.discard].
      */
     private fun isNetworkFault(error: PlaybackException): Boolean =
-        error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
-            error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ||
-            error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS ||
-            AudioCache.isOffline()
+        PlaybackRecoveryPolicy.isNetworkFault(error.errorCode, offline = AudioCache.isOffline())
 
     /**
      * Puts a track that died mid-read back on its feet.
@@ -4956,10 +4953,10 @@ class PlaybackService : MediaLibraryService() {
         // more full walks for an answer already in hand — and in the report they
         // were exactly that, at roughly seventeen youtubei requests each.
         val verdict = permanentReason(error)
-        val givingUp = verdict != null || attempts > MAX_RECOVERIES
+        val givingUp = PlaybackRecoveryPolicy.shouldGiveUp(verdict != null, attempts, MAX_RECOVERIES)
         // A track that has never made a sound has *failed to start*, whatever
         // the error was, and the queue should move past it once the attempts are
-        // spent — see [skipReason]. Read here rather than after the delay below,
+        // spent — see [PlaybackRecoveryPolicy.skipDecision]. Read here rather than after the delay below,
         // because the seek-and-prepare of an unrelated recovery could move the
         // player on in between.
         val neverStarted = audibleMediaId != mediaId
@@ -5051,9 +5048,26 @@ class PlaybackService : MediaLibraryService() {
                 // the outside that is indistinguishable from a hung app — which
                 // is what the report describes and what "it was stuck on my
                 // phone too" means. Moving on is the only honest answer.
-                skipReason(verdict, error, neverStarted, attempts)?.let { reason ->
-                    withContext(Dispatchers.Main) {
-                        if (recoveryState.isCurrent(ticket)) skipPastUnplayable(mediaId, reason)
+                withContext(Dispatchers.Main) {
+                    if (!recoveryState.isCurrent(ticket)) return@withContext
+                    val decision = PlaybackRecoveryPolicy.skipDecision(
+                        permanentVerdict = verdict,
+                        neverStarted = neverStarted,
+                        attempts = attempts,
+                        errorCodeName = error.errorCodeName,
+                        consecutiveErrorSkips = consecutiveErrorSkips,
+                        maxConsecutiveSkips = MAX_CONSECUTIVE_SKIPS,
+                    )
+                    if (decision.skipLimitReached) {
+                        TrackLog.w(
+                            "Muse",
+                            "$MAX_CONSECUTIVE_SKIPS tracks in a row failed to start; " +
+                                "this is the queue or the connection, not the track — stopping here",
+                        )
+                    }
+                    decision.reason?.let { reason ->
+                        if (verdict == null) consecutiveErrorSkips++
+                        skipPastUnplayable(mediaId, reason)
                     }
                 }
                 return@launch
@@ -5312,60 +5326,6 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         return true
-    }
-
-    /**
-     * Why a track that has run out of attempts should be left behind, or null
-     * to park on it as the queue used to.
-     *
-     * Two things get past here.
-     *
-     * A [verdict] always does, unconditionally and exactly as it did before this
-     * function existed: the resolver has established the track cannot be served
-     * by anyone, and a playlist with a run of age-gated or region-locked tracks
-     * in it should walk straight through them.
-     *
-     * Everything else gets past only when the track never made a sound. The
-     * error itself is not consulted — a 403, a dead socket, a codec that will
-     * not initialise and a cache entry that will not open are all, from the
-     * listener's side, the same event: they pressed play and nothing happened.
-     * Waiting for a *classification* of that is what left the queue parked on
-     * tracks whose only sin was an error nobody had taught the service to name.
-     * What is consulted is [neverStarted], because the one failure that must not
-     * move the queue is the one in the middle of a song someone is listening to:
-     * the attempts are spent, the recovery has already put them back where they
-     * were twice, and jumping to the next track at that point would take the
-     * song away rather than rescue it.
-     *
-     * [MAX_CONSECUTIVE_SKIPS] is the floor under the rest. Nothing here can tell
-     * a broken track from a broken network, and offline every track in the queue
-     * fails identically — so without a limit a dropped connection would quietly
-     * walk to the end of the queue, spending a full attempt budget per track,
-     * and hand back a queue the listener no longer recognises. Stopping instead
-     * leaves the error on the player, which is what puts a message on screen,
-     * and leaves the queue where it was. The count only resets when something
-     * actually plays, so a working track anywhere in a bad patch restores the
-     * full allowance. Verdicts are exempt: they are a statement about one track
-     * rather than a guess, and their skipping is behaviour that already works.
-     */
-    private fun skipReason(
-        verdict: String?,
-        error: PlaybackException,
-        neverStarted: Boolean,
-        attempts: Int,
-    ): String? {
-        if (verdict != null) return verdict
-        if (!neverStarted) return null
-        if (consecutiveErrorSkips >= MAX_CONSECUTIVE_SKIPS) {
-            TrackLog.w(
-                "Muse",
-                "$MAX_CONSECUTIVE_SKIPS tracks in a row failed to start; " +
-                    "this is the queue or the connection, not the track — stopping here",
-            )
-            return null
-        }
-        consecutiveErrorSkips++
-        return "failed to start after $attempts attempts (${error.errorCodeName})"
     }
 
     /**
