@@ -12,20 +12,20 @@ import com.music.muse.data.sources.AddonAudioMatch
 internal class MusicOnlyAddonAudioCache {
 
     internal data class Attempt(
-        val activeAddonIds: List<String>,
+        val activeAddonKeys: List<String>,
         val match: AddonAudioMatch?,
     )
 
     private val attempts = HashMap<String, Attempt>()
 
     @Synchronized
-    fun get(videoId: String, activeAddonIds: List<String>): Attempt? {
-        if (activeAddonIds.isEmpty()) {
+    fun get(videoId: String, activeAddonKeys: List<String>): Attempt? {
+        if (activeAddonKeys.isEmpty()) {
             attempts.remove(videoId)
             return null
         }
         val cached = attempts[videoId] ?: return null
-        if (cached.activeAddonIds != activeAddonIds) {
+        if (cached.activeAddonKeys != activeAddonKeys) {
             attempts.remove(videoId)
             return null
         }
@@ -33,12 +33,12 @@ internal class MusicOnlyAddonAudioCache {
     }
 
     @Synchronized
-    fun remember(videoId: String, activeAddonIds: List<String>, match: AddonAudioMatch?) {
-        if (activeAddonIds.isEmpty()) {
+    fun remember(videoId: String, activeAddonKeys: List<String>, match: AddonAudioMatch?) {
+        if (activeAddonKeys.isEmpty()) {
             attempts.remove(videoId)
             return
         }
-        attempts[videoId] = Attempt(activeAddonIds.toList(), match)
+        attempts[videoId] = Attempt(activeAddonKeys.toList(), match)
     }
 
     /** Keep only queue rows that can be converted now or prepared next. */
