@@ -94,7 +94,7 @@ jobs:
         import shutil
 
         version_file = Path("build.gradle.kts").read_text()
-        match = re.search(r'extra\\["museVersionName"\\]\\s*=\\s*"([^"]+)"', version_file)
+        match = re.search(r'extra\["museVersionName"\]\s*=\s*"([^"]+)"', version_file)
         if not match:
             raise SystemExit("Could not determine museVersionName from build.gradle.kts")
         version = match.group(1)
@@ -106,7 +106,8 @@ jobs:
 
         destination = Path("release-assets")
         destination.mkdir(exist_ok=True)
-        expected = {f"Muse-{version}.apk"}
+        abi_suffixes = ("armeabi-v7a", "arm64-v8a", "x86_64")
+        expected = {f"Muse-{version}.apk", *(f"Muse-{version}_{abi}.apk" for abi in abi_suffixes)}
         abi_suffixes = ("armeabi-v7a", "arm64-v8a", "x86_64")
         for source in sources:
             name = source.name.lower()
@@ -162,7 +163,7 @@ jobs:
         from pathlib import Path
         import re
         text = Path("build.gradle.kts").read_text()
-        match = re.search(r'extra\\["museVersionName"\\]\\s*=\\s*"([^"]+)"', text)
+        match = re.search(r'extra\["museVersionName"\]\s*=\s*"([^"]+)"', text)
         if not match:
             raise SystemExit("Could not determine museVersionName")
         print(match.group(1))
