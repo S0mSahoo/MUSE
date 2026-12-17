@@ -613,6 +613,9 @@ class PlaybackService : MediaLibraryService() {
     private fun snapshotHome(): com.music.muse.data.model.HomeFeed? =
         homeBrowseCache.snapshot(com.music.muse.data.innertube.Innertube.cookie)
 
+    private fun isFresh(at: Long, ttlMs: Long): Boolean =
+        SystemClock.elapsedRealtime() - at < ttlMs
+
     private fun isRecentsFresh(): Boolean =
         recentsBrowseCache.isFresh(com.music.muse.data.innertube.Innertube.cookie, SystemClock.elapsedRealtime())
 
