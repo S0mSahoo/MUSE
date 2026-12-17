@@ -4926,7 +4926,7 @@ class PlaybackService : MediaLibraryService() {
         val givingUp = PlaybackRecoveryPolicy.shouldGiveUp(verdict != null, attempts, MAX_RECOVERIES)
         // A track that has never made a sound has *failed to start*, whatever
         // the error was, and the queue should move past it once the attempts are
-        // spent — see [skipReason]. Read here rather than after the delay below,
+        // spent — see [PlaybackRecoveryPolicy.skipDecision]. Read here rather than after the delay below,
         // because the seek-and-prepare of an unrelated recovery could move the
         // player on in between.
         val neverStarted = audibleMediaId != mediaId
