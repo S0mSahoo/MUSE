@@ -663,9 +663,12 @@ object StreamResolver {
             TrackLog.w(TAG, "InnerTubeX failed for $videoId: ${e.javaClass.simpleName}: ${e.message}")
             return null
         } ?: return null
-        val verdict = timed("$videoId InnerTubeX ${found.profileId} probe") {
-            runInterruptible(Dispatchers.IO) { probe(found.url) }
-        }
+        val probeStarted = MonotonicClock.nowMs()
+        val verdict = runInterruptible(Dispatchers.IO) { probe(found.url) }
+        TrackLog.d(
+            TAG,
+            "TIMING $videoId InnerTubeX ${found.profileId} probe: ${MonotonicClock.nowMs() - probeStarted}ms",
+        )
         InnerTubeXResolver.onProbed(found.profileId, playable = verdict == Probe.OK)
         return Probed(found, verdict)
     }
