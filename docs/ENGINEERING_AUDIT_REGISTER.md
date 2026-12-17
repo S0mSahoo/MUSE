@@ -1028,3 +1028,15 @@
 - **Measurement interpretation:** Compare `PLAYBACK_STARTUP` events with `StreamResolver` per-strategy and total timings. A long resolver interval points to URL/source discovery; a short resolver interval and long transition-to-ready interval points to player preparation/buffering; a long transition-to-audio interval after ready points to output start / load-control behavior. These are diagnostic brackets, not a claim that the timing alone proves the root cause.
 - **Tests:** Deterministic monotonic-time tests for READY and audio-start intervals, duplicate READY callbacks, repeated transitions, missing transition events, bounded retention, and invalid deltas.
 - **Status:** Verified and merged — PR #191 merged on 2026-12-17 after full Android, Native LoopMix, Listen Together Server and GitGuardian checks passed.
+
+### AUD-068 — Automatic update checking is disabled and releases do not publish installable APK assets
+
+- **Priority:** P1
+- **Category:** Phase 1 — Release/update infrastructure
+- **Classification:** Confirmed configuration and release-contract gap.
+- **Evidence:** `AppUpdateChecker.LATEST_RELEASE_URL` is blank, so `check()` returns before querying GitHub. The current latest release is `v1.11.0` and contains only model files, while `.github/workflows/android.yml` builds the signed production APKs as workflow artifacts and does not publish them to the release. The APK selector expects the `Muse-` prefix, while the default AGP APK names do not use that prefix.
+- **Expected behavior:** The updater should query the project's published latest release, select a signed installable ABI APK (or universal fallback), and verify the published asset size/digest before installation.
+- **Proposed solution:** Use the repository's official GitHub Releases latest API endpoint; normalize the signed universal and ABI APK names to the configured `Muse-` prefix; verify each APK signature in CI; upload assets to an existing release when a release is published, with a manual dispatch option for an existing tag; and require the tag version to match the app's version.
+- **Safety / blocker:** The release-signing workflow currently fails its keystore password validation. No secret was changed and no unsigned APK is published. Update discovery and asset publishing are implemented here, but a signed end-to-end release remains blocked until the repository's signing credentials are corrected and a release run succeeds.
+- **Tests:** URL contract, ABI preference, universal fallback, uploaded-state filtering, unrelated-asset rejection, and empty-asset handling; production APK normalization and `apksigner verify` in the release workflow.
+- **Status:** In progress; implementation and CI tracked in the associated pull request.
