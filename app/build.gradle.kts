@@ -505,11 +505,14 @@ abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
 }
 
 val sharedUiProject = project(":sharedUi")
-val prepareSharedUiCommonResources =
-    sharedUiProject.tasks.named("prepareComposeResourcesTaskForCommonMain")
+val prepareSharedUiCommonResources = sharedUiProject.tasks.matching {
+    it.name == "prepareComposeResourcesTaskForCommonMain"
+}
 val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
     "stageSharedUiComposeResources"
 ) {
+    // The KMP plugin registers this task lazily; use a live task collection so
+    // app configuration does not look it up before :sharedUi has created it.
     dependsOn(prepareSharedUiCommonResources)
     sourceDirectory.set(
         sharedUiProject.layout.buildDirectory.dir(
