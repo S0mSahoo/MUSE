@@ -477,8 +477,9 @@ tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(veri
  * src/commonMain/composeResources omits the metadata and crashes at runtime.
  */
 abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
-    @get:org.gradle.api.tasks.InputDirectory
-    abstract val sourceDirectory: org.gradle.api.file.DirectoryProperty
+    @get:org.gradle.api.tasks.InputFiles
+    @get:org.gradle.api.tasks.PathSensitive(org.gradle.api.tasks.PathSensitivity.RELATIVE)
+    abstract val sourceFiles: org.gradle.api.file.ConfigurableFileCollection
 
     @get:org.gradle.api.tasks.OutputDirectory
     abstract val outputDirectory: org.gradle.api.file.DirectoryProperty
@@ -488,24 +489,25 @@ abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
         val target = outputDirectory.get().asFile
         project.delete(target)
         project.copy {
-            from(sourceDirectory)
+            from(sourceFiles)
             into(target)
         }
     }
 }
 
-val sharedUiComposeAssetsTask = ":sharedUi:copyReleaseComposeResourcesToAndroidAssets"
+val sharedUiComposeAssetsTasks = project(":sharedUi").tasks.matching {
+    it.name.endsWith("ComposeResourcesToAndroidAssets")
+}
 val stageSharedUiComposeResources = tasks.register<StageSharedUiComposeResources>(
     "stageSharedUiComposeResources"
 ) {
-    dependsOn(sharedUiComposeAssetsTask)
-    sourceDirectory.set(
-        project(":sharedUi").layout.buildDirectory.dir(
-            "generated/assets/copyReleaseComposeResourcesToAndroidAssets"
-        )
-    )
+    dependsOn(sharedUiComposeAssetsTasks)
+    sourceFiles.from(provider {
+        sharedUiComposeAssetsTasks.flatMap { it.outputs.files.files }
+    })
     outputDirectory.set(layout.buildDirectory.dir("generated/sharedUiComposeResources/assets"))
 }
+
 
 androidComponents.onVariants { variant ->
     variant.sources.assets?.addGeneratedSourceDirectory(
