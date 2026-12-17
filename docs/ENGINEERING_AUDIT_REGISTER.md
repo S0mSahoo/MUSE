@@ -1002,3 +1002,17 @@
 - **Proposed solution:** Use account-bound in-memory cache entries; invalidate values and failure cooldowns when the active cookie changes; reject results whose request cookie no longer matches; cache successful empty results separately from failures; and bound repeated Quick Picks failures with a cooldown. Preserve cancellation propagation and existing browse TTLs.
 - **Tests:** Account cache unit tests for account changes, switching back, stale snapshots, in-flight old-account results, successful empty responses, failure cooldown expiry, and cooldown isolation. Full Android Check and cross-platform CI.
 - **Status:** In progress; implementation and CI verification tracked in the associated pull request.
+
+### AUD-066 — Music-only playback does not use installed addon audio matching
+
+- **Priority:** P2
+- **Category:** Phase 4 — Playback reliability; Phase 5 — Network/source integrations
+- **Classification:** Behavioral/reliability improvement; not dead code and not evidence of the reported multi-minute buffering cause.
+- **Exact files / location:** `app/src/main/java/com/music/muse/playback/PlaybackService.kt`, `app/src/main/java/com/music/muse/data/sources/SourceResolver.kt`, `app/src/main/java/com/music/muse/playback/MusicOnlyPlayback.kt`, and `shared/src/androidSharedMain/kotlin/com/music/muse/data/sources/TrackMatcher.kt`.
+- **Current MUSE behavior:** Music-only conversion asks YouTube Music for an audio version. The normal addon stream resolver is separate and does not expose an addon metadata-only audio-match path to this conversion.
+- **Comparative evidence:** BitChord main at `7fea3d11b6e76d142ff78ce36fd24034c820cac0` concurrently searches YouTube Music and enabled addons for a music-only row, accepts strict official-audio matches for video uploads, and gives addons a bounded preference window of 400 ms after a valid YouTube answer.
+- **Expected behavior:** An enabled addon may supply the catalogue audio row when it confidently matches the selected music video, without allowing an addon request to extend the existing 15-second overall hold.
+- **Proposed change:** Search active addons concurrently using MUSE's own `TrackMatcher` and source ordering; reject video rows; preserve `CancellationException`; let a fast addon answer win or allow only a 400 ms preference window after a valid YouTube answer; cancel the unused lookup; and memoize positive and negative addon attempts only for the same ordered active-addon set.
+- **Safety:** Keep stream resolution, source validation, credentials and addon authentication unchanged. Do not copy BitChord's auth protocol. Do not treat this feature as a proven fix for the user's 10–15-minute buffering report.
+- **Verification:** Unit tests for exact video-to-audio matching, invalid video candidates, query fallback, parallel source cancellation, bounded preference, failure isolation, addon-list invalidation, and the full Android/KMP/native/server CI matrix.
+- **Status:** In progress; implementation and verification tracked in the associated pull request.
