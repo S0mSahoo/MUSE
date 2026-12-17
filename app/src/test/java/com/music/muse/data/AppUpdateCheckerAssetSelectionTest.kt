@@ -1,11 +1,6 @@
 package com.music.muse.data
 
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
-import kotlinx.serialization.json.add
+import kotlinx.serialization.json.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -27,7 +22,7 @@ class AppUpdateCheckerAssetSelectionTest {
     }
 
     private fun release(vararg assets: JsonObject): JsonObject = buildJsonObject {
-        putJsonArray("assets") { assets.forEach(::add) }
+        put("assets", buildJsonArray { assets.forEach { add(it) } })
     }
 
     @Test
