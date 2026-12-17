@@ -17,7 +17,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.currentCoroutineContext
@@ -663,12 +662,9 @@ object StreamResolver {
             TrackLog.w(TAG, "InnerTubeX failed for $videoId: ${e.javaClass.simpleName}: ${e.message}")
             return null
         } ?: return null
-        val probeStarted = MonotonicClock.nowMs()
-        val verdict = runInterruptible(Dispatchers.IO) { probe(found.url) }
-        TrackLog.d(
-            TAG,
-            "TIMING $videoId InnerTubeX ${found.profileId} probe: ${MonotonicClock.nowMs() - probeStarted}ms",
-        )
+        val verdict = timed("$videoId InnerTubeX ${found.profileId} probe") {
+            probe(found.url)
+        }
         InnerTubeXResolver.onProbed(found.profileId, playable = verdict == Probe.OK)
         return Probed(found, verdict)
     }
