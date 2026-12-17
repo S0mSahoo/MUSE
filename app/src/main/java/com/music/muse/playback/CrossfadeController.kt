@@ -2065,7 +2065,8 @@ class CrossfadeController(
         )
 
         mixViewCoordinator.publishPreview(
-            MixTransitionView(
+            ids = ids,
+            view = MixTransitionView(
                 outgoing = deck(currentItem, currentAnalysis, duration, currentAnalysing, geometry.outFrom, geometry.outTo),
                 incoming = deck(nextItem, nextAnalysis, nextDuration, nextAnalysing, geometry.inFrom, geometry.inTo),
                 outStart = outStart,
