@@ -108,7 +108,6 @@ jobs:
         destination.mkdir(exist_ok=True)
         abi_suffixes = ("armeabi-v7a", "arm64-v8a", "x86_64")
         expected = {f"Muse-{version}.apk", *(f"Muse-{version}_{abi}.apk" for abi in abi_suffixes)}
-        abi_suffixes = ("armeabi-v7a", "arm64-v8a", "x86_64")
         for source in sources:
             name = source.name.lower()
             if "universal" in name:
