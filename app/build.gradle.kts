@@ -486,10 +486,17 @@ abstract class StageSharedUiComposeResources : org.gradle.api.DefaultTask() {
 
     @org.gradle.api.tasks.TaskAction
     fun stage() {
+        val inputs = sourceFiles.files.filter { it.exists() }
+        if (inputs.isEmpty()) {
+            throw org.gradle.api.GradleException(
+                "No generated Compose Android assets were found. " +
+                    "Check the :sharedUi Compose resource generation tasks."
+            )
+        }
         val target = outputDirectory.get().asFile
         project.delete(target)
         project.copy {
-            from(sourceFiles)
+            from(inputs)
             into(target)
         }
     }
