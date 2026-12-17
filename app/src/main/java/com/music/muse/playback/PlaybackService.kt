@@ -7319,10 +7319,13 @@ class PlaybackService : MediaLibraryService() {
      */
     private val musicOnlyAddonAudioAttempts = MusicOnlyAddonAudioCache()
 
-    private fun activeMusicOnlyAddonIds(): List<String> =
+    private fun activeMusicOnlyAddonKeys(): List<String> =
         SourceRegistry.activeForPlayback()
             .filter { it.kind == SourceKind.ADDON }
-            .map { it.configId }
+            // The same config id can be edited to point at another server.
+            // Include the live instance identity without retaining the instance
+            // or exposing addon URLs/credentials in the cache key.
+            .map { "${it.configId}#${System.identityHashCode(it)}" }
 
     /**
      * Turns the playing row and the next one into their audio versions, for
@@ -7341,23 +7344,23 @@ class PlaybackService : MediaLibraryService() {
         val rowIds = rows.map { exoPlayer.getMediaItemAt(it).mediaId }.toSet()
         MusicOnlyPlayback.forgetExcept(rowIds)
         musicOnlyAddonAudioAttempts.retain(rowIds)
-        val activeAddonIds = activeMusicOnlyAddonIds()
+        val activeAddonKeys = activeMusicOnlyAddonKeys()
 
         for (index in rows) {
             val item = exoPlayer.getMediaItemAt(index)
             if (!MusicOnlyPlayback.wants(item)) continue
             val video = item.toSong()
-            val addonAttempt = musicOnlyAddonAudioAttempts.get(video.videoId, activeAddonIds)
-            if (activeAddonIds.isNotEmpty() && addonAttempt == null) {
+            val addonAttempt = musicOnlyAddonAudioAttempts.get(video.videoId, activeAddonKeys)
+            if (activeAddonKeys.isNotEmpty() && addonAttempt == null) {
                 // Give enabled addons a chance even when YouTube Music has a
                 // cached answer: the resolver returns that cached answer
                 // immediately, then allows only a short addon preference window.
-                lookUpMusicOnly(video, activeAddonIds)
+                lookUpMusicOnly(video, activeAddonKeys)
                 continue
             }
             val audio = addonAttempt?.match?.song ?: YtMusicRepository.cachedAudioVersion(video.videoId)
             when {
-                audio == null -> lookUpMusicOnly(video, activeAddonIds)
+                audio == null -> lookUpMusicOnly(video, activeAddonKeys)
                 audio.videoId == video.videoId || audio.isVideo -> MusicOnlyPlayback.settle(video.videoId)
                 else -> {
                     applyMusicOnly(
@@ -7377,11 +7380,11 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    private fun lookUpMusicOnly(video: Song, requestedAddonIds: List<String>) {
+    private fun lookUpMusicOnly(video: Song, requestedAddonKeys: List<String>) {
         if (musicOnlyLookups[video.videoId]?.isActive == true) return
         musicOnlyLookups[video.videoId] = scope.launch {
             val resolution = withTimeoutOrNull(MusicOnlyPlayback.ANSWER_TIMEOUT_MS) {
-                if (requestedAddonIds.isEmpty()) {
+                if (requestedAddonKeys.isEmpty()) {
                     val youtubeAudio = try {
                         YtMusicRepository.resolveAudio(video)
                     } catch (cancelled: CancellationException) {
@@ -7402,18 +7405,18 @@ class PlaybackService : MediaLibraryService() {
 
             // A source may be edited, disabled, removed, or reordered while its
             // search is in flight. Never publish its answer against a new set.
-            val currentAddonIds = activeMusicOnlyAddonIds()
-            if (currentAddonIds != requestedAddonIds) {
+            val currentAddonKeys = activeMusicOnlyAddonKeys()
+            if (currentAddonKeys != requestedAddonKeys) {
                 val live = player ?: return@launch
                 convertVideosAround(live)
                 return@launch
             }
 
-            if (requestedAddonIds.isNotEmpty()) {
+            if (requestedAddonKeys.isNotEmpty()) {
                 val addonMatch = resolution?.addonSourceConfigId?.let { sourceId ->
                     resolution.song?.let { song -> AddonAudioMatch(sourceId, song) }
                 }
-                musicOnlyAddonAudioAttempts.remember(video.videoId, requestedAddonIds, addonMatch)
+                musicOnlyAddonAudioAttempts.remember(video.videoId, requestedAddonKeys, addonMatch)
                 addonMatch?.let {
                     TrackLog.d(
                         "Muse",
