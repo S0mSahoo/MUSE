@@ -1017,6 +1017,9 @@ class PlaybackService : MediaLibraryService() {
      * player-owned adapter for each registration. That adapter rejects events
      * from a player after the session has moved to its peer.
      */
+    /** Correlates media-item selection with ready and first-audio events. */
+    private val playbackStartupTiming = PlaybackStartupTiming()
+
     private val playbackListener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) {
             val activePlayer = this@PlaybackService.player ?: return
@@ -1173,6 +1176,10 @@ class PlaybackService : MediaLibraryService() {
             ) {
                 swappingMediaId = null
                 return
+            }
+
+            mediaItem?.mediaId?.let { mediaId ->
+                playbackStartupTiming.onMediaItemTransition(mediaId, SystemClock.elapsedRealtime())
             }
 
             // A receiver, if it is the speaker, is put on whatever became
@@ -1450,6 +1457,17 @@ class PlaybackService : MediaLibraryService() {
             eventTime: AnalyticsListener.EventTime,
             playoutStartSystemTimeMs: Long,
         ) {
+            playbackStartupTiming.onAudioPositionAdvancing(
+                eventTime.mediaId(),
+                SystemClock.elapsedRealtime(),
+            )?.let { started ->
+                TrackLog.i(
+                    "PLAYBACK_STARTUP",
+                    "media transition -> audio position advancing in ${started.transitionToAudioMs}ms " +
+                        "(ready=${started.transitionToReadyMs?.let { "${it}ms" } ?: "not observed"})",
+                    about = started.mediaId,
+                )
+            }
             val cutAt = swapCutAt ?: return
             swapCutAt = null
             TrackLog.d(
@@ -1466,6 +1484,18 @@ class PlaybackService : MediaLibraryService() {
          * and opening an audio track. Only the first is ours to shorten.
          */
         override fun onPlaybackStateChanged(eventTime: AnalyticsListener.EventTime, state: Int) {
+            if (state == Player.STATE_READY) {
+                playbackStartupTiming.onReady(
+                    eventTime.mediaId(),
+                    SystemClock.elapsedRealtime(),
+                )?.let { ready ->
+                    TrackLog.i(
+                        "PLAYBACK_STARTUP",
+                        "media transition -> STATE_READY in ${ready.transitionToReadyMs}ms",
+                        about = ready.mediaId,
+                    )
+                }
+            }
             val cutAt = swapCutAt ?: return
             if (state == Player.STATE_READY) {
                 TrackLog.d(
