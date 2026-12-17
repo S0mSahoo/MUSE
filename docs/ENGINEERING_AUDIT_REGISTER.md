@@ -1001,7 +1001,7 @@
 - **Impact:** Android Auto may show stale personalized rows after switching accounts on the same running service. An in-flight response may publish data after its account is no longer active.
 - **Proposed solution:** Use account-bound in-memory cache entries; invalidate values and failure cooldowns when the active cookie changes; reject results whose request cookie no longer matches; cache successful empty results separately from failures; and bound repeated Quick Picks failures with a cooldown. Preserve cancellation propagation and existing browse TTLs.
 - **Tests:** Account cache unit tests for account changes, switching back, stale snapshots, in-flight old-account results, successful empty responses, failure cooldown expiry, and cooldown isolation. Full Android Check and cross-platform CI.
-- **Status:** In progress; implementation and CI verification tracked in the associated pull request.
+- **Status:** Verified and merged — PR #183 merged on 2026-12-17 after the full Android Check, Native LoopMix, Listen Together Server and GitGuardian checks passed.
 
 ### AUD-066 — Music-only playback does not use installed addon audio matching
 
