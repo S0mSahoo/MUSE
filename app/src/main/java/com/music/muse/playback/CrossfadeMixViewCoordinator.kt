@@ -151,12 +151,12 @@ internal class CrossfadeMixViewCoordinator(
             return false
         }
         mixPreviewKey = key
-        mixPreviewIds = ids
         return true
     }
 
-    fun publishPreview(view: MixTransitionView) {
-        AppSettings.smartMixPreview.value = withWaves(view, mixPreviewIds)
+    fun publishPreview(ids: Pair<String, String>, view: MixTransitionView) {
+        mixPreviewIds = ids
+        AppSettings.smartMixPreview.value = withWaves(view, ids)
     }
 
     fun publishActiveView(ids: Pair<String, String>, view: MixTransitionView) {
