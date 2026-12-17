@@ -1,8 +1,10 @@
 package com.music.muse.data.sources
 
 import com.music.muse.data.model.Song
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -66,6 +68,7 @@ class SourceResolverMusicOnlyTest {
         val result = SourceResolver.audioTrackAcross(
             sources = listOf(source("addon-a") { listOf(videoCandidate) }),
             target = videoTarget,
+            request = StreamRequest.Best,
         )
 
         assertNull(result)
@@ -81,6 +84,7 @@ class SourceResolverMusicOnlyTest {
                 if (query == queries.last()) listOf(audio) else emptyList()
             }),
             target = videoTarget,
+            request = StreamRequest.Best,
         )
 
         assertEquals(queries, seen)
@@ -102,11 +106,38 @@ class SourceResolverMusicOnlyTest {
         val result = SourceResolver.audioTrackAcross(
             sources = listOf(slow, fast),
             target = videoTarget,
+            request = StreamRequest.Best,
         )
 
         assertEquals("fast-addon", result?.sourceConfigId)
         assertEquals(audio, result?.song)
         assertTrue(slowCancelled)
+    }
+
+    @Test
+    fun `cancelling the music-only lookup cancels outstanding addon searches`() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        var cancelled = false
+        val waiting = source("waiting-addon") {
+            try {
+                started.complete(Unit)
+                awaitCancellation()
+            } finally {
+                cancelled = true
+            }
+        }
+        val job = launch {
+            SourceResolver.audioTrackAcross(
+                sources = listOf(waiting),
+                target = videoTarget,
+                request = StreamRequest.Best,
+            )
+        }
+
+        started.await()
+        job.cancelAndJoin()
+
+        assertTrue(cancelled)
     }
 
     @Test
@@ -117,6 +148,7 @@ class SourceResolverMusicOnlyTest {
         val result = SourceResolver.audioTrackAcross(
             sources = listOf(broken, healthy),
             target = videoTarget,
+            request = StreamRequest.Best,
         )
 
         assertEquals("healthy-addon", result?.sourceConfigId)
