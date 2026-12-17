@@ -52,6 +52,7 @@ class SourceResolverMusicOnlyTest {
         val result = SourceResolver.audioTrackAcross(
             sources = listOf(source("addon-a") { listOf(audio) }),
             target = videoTarget,
+            request = StreamRequest.Best,
         )
 
         assertEquals("addon-a", result?.sourceConfigId)
