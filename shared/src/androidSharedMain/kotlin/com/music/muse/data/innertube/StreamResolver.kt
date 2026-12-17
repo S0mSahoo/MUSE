@@ -781,7 +781,7 @@ object StreamResolver {
     /** Logs how long [block] took, whatever it returns — a timing probe, not a control flow change. */
     private suspend fun <T> timed(label: String, block: suspend () -> T): T =
         ResolverTiming.measure(
-            nowMs = MonotonicClock::nowMs,
+            nowMs = { MonotonicClock.nowMs() },
             onFinished = { elapsedMs, outcome ->
                 TrackLog.d(TAG, "TIMING $label: ${elapsedMs}ms outcome=$outcome")
             },
