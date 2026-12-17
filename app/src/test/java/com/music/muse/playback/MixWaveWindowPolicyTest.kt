@@ -44,7 +44,7 @@ class MixWaveWindowPolicyTest {
     }
 
     @Test
-    fun `incoming padding is scaled for slower playback`() {
+    fun `faster incoming playback scales the incoming waveform window`() {
         val (_, faster) = MixWaveWindowPolicy.calculate(
             outStart = 10.0,
             outEnd = 18.0,
