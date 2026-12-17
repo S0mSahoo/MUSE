@@ -39,6 +39,18 @@ import kotlinx.coroutines.withTimeoutOrNull
  * a playlist, radio, search and the home feed all substitute on identical
  * terms, whichever of them a track was queued from.
  */
+/**
+ * An audio catalogue row that an installed addon matched to a queued music video.
+ *
+ * The source identity is kept separately from [Song]: a music-only match is
+ * cached only while the same addon remains active, and must not outlive a
+ * removed or disabled addon.
+ */
+data class AddonAudioMatch(
+    val sourceConfigId: String,
+    val song: Song,
+)
+
 object SourceResolver {
 
     private const val TAG = "Muse"
@@ -319,6 +331,91 @@ object SourceResolver {
         val active = SourceRegistry.activeForPlayback()
         val youtube = active.firstOrNull { it.kind == SourceKind.YOUTUBE } ?: return emptyList()
         return rankedAbove(youtube.configId, active).filter { it.kind == SourceKind.ADDON }
+    }
+
+    /**
+     * Find the catalogue audio version of a music-video queue row in enabled
+     * addons. This returns metadata only; playback still goes through the
+     * normal source resolver, cache, and stream validation path.
+     *
+     * Each active addon is searched concurrently. The first acceptable match
+     * wins; simultaneous answers prefer the user's source order. Music-video
+     * rows are excluded, and a video's official audio may match without
+     * requiring the catalogue duration to equal the visual runtime.
+     */
+    suspend fun addonAudioFor(target: TrackMatcher.Target): AddonAudioMatch? {
+        if (target.title.isBlank()) return null
+        val addons = SourceRegistry.activeForPlayback().filter { it.kind == SourceKind.ADDON }
+        if (addons.isEmpty()) return null
+        return audioTrackAcross(addons, target, requestForNow())
+    }
+
+    /**
+     * The metadata-only addon race, kept separate so its source ordering,
+     * cancellation, and matching rules can be tested without a live registry.
+     */
+    internal suspend fun audioTrackAcross(
+        sources: List<MusicSource>,
+        target: TrackMatcher.Target,
+        request: StreamRequest = requestForNow(),
+    ): AddonAudioMatch? = coroutineScope {
+        if (target.title.isBlank() || sources.isEmpty()) return@coroutineScope null
+        val queries = TrackMatcher.queries(target)
+        if (queries.isEmpty()) return@coroutineScope null
+
+        val rank = sources.withIndex().associate { (index, source) -> source.configId to index }
+        val running = sources.map { source ->
+            async { source to searchAudioTrack(source, queries, target, request) }
+        }.toMutableList()
+
+        try {
+            while (running.isNotEmpty()) {
+                val first = select<Deferred<Pair<MusicSource, Song?>>> {
+                    running.forEach { candidate -> candidate.onAwait { candidate } }
+                }
+                // Include every answer that completed while select resumed so
+                // source order, rather than scheduler order, breaks close ties.
+                val ready = listOf(first) + running.filter { it !== first && it.isCompleted }
+                running.removeAll(ready.toSet())
+                val winner = ready
+                    .map { it.await() }
+                    .filter { it.second != null }
+                    .minByOrNull { rank.getValue(it.first.configId) }
+                if (winner != null) {
+                    return@coroutineScope AddonAudioMatch(
+                        sourceConfigId = winner.first.configId,
+                        song = winner.second!!,
+                    )
+                }
+            }
+            null
+        } finally {
+            running.forEach { it.cancel() }
+        }
+    }
+
+    private suspend fun searchAudioTrack(
+        source: MusicSource,
+        queries: List<String>,
+        target: TrackMatcher.Target,
+        request: StreamRequest,
+    ): Song? {
+        for (query in queries) {
+            val candidates = attempt(source) {
+                source.search(
+                    query,
+                    limit = MATCH_CANDIDATES,
+                    request = request,
+                    target = target,
+                )
+            } ?: return null
+            val audio = candidates.filterNot { it.isVideo }
+            TrackMatcher.best(audio, target)?.let { return it }
+            if (target.isVideo) {
+                TrackMatcher.bestOfficialAudioForVideo(audio, target)?.let { return it }
+            }
+        }
+        return null
     }
 
     /**
